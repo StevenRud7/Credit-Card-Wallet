@@ -1,0 +1,70 @@
+# ---- Secrets / env ----
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+.claude/settings.local.json
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---- Node / pnpm / Turborepo ----
+node_modules/
+.pnpm-store/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+coverage/
+
+# ---- Next.js ----
+.next/
+out/
+next-env.d.ts
+.vercel/
+
+# ---- Expo / React Native ----
+.expo/
+.expo-shared/
+web-build/
+expo-env.d.ts
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/dist/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---- Card data ----
+card-data/upstream/*
+!card-data/upstream/manifest.json
+card-data/dist/
+
+# ---- Playwright ----
+test-results/
+playwright-report/

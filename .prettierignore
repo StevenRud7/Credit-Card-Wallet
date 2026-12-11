@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+uv.lock
+node_modules/
+.turbo/
+.next/
+.expo/
+coverage/
+card-data/upstream/
+card-data/dist/
+card-data/schema/
+packages/api-client/src/generated/
+packages/api-client/openapi.json
+docs/PROJECT_BRIEF.md
