@@ -11,3 +11,6 @@
 *.otf binary
 *.woff binary
 *.woff2 binary
+
+# Vendored third-party data: keep byte-for-byte.
+apps/api/src/app/security/data/** -text

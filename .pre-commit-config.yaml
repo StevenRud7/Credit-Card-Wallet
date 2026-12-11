@@ -1,4 +1,6 @@
 # Install once: `pre-commit install`. Run everything: `pre-commit run --all-files`.
+# Vendored third-party data files are kept byte-for-byte as published.
+exclude: ^apps/api/src/app/security/data/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

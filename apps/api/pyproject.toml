@@ -1,0 +1,58 @@
+[project]
+name = "rp-api"
+version = "0.1.0"
+description = "Rewards planner API (FastAPI), workers, and the pure rewards engine."
+requires-python = ">=3.15"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic",
+  "pydantic-settings",
+  "sqlalchemy[asyncio]",
+  "asyncpg",
+  "alembic",
+  "arq",
+  "redis",
+  "argon2-cffi",
+  "cryptography",
+]
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "pytest-asyncio",
+  "httpx",
+  "hypothesis",
+  "mypy",
+  "ruff",
+  "aiosqlite>=0.22.1",
+]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+  "db: tests that need the local Postgres test database (pnpm db:up)",
+]
+
+[tool.mypy]
+python_version = "3.15"
+mypy_path = ["src", "."]
+packages = ["app", "tests"]
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["arq.*"]
+ignore_missing_imports = true

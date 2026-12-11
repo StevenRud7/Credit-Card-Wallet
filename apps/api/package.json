@@ -1,0 +1,17 @@
+{
+  "name": "@rp/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thin wrapper so Turborepo can run the Python API's tasks through uv.",
+  "scripts": {
+    "dev": "concurrently -k -n api,worker -c blue,magenta \"pnpm:dev:api\" \"pnpm:dev:worker\"",
+    "dev:api": "uv run uvicorn app.main:create_app --factory --reload --reload-dir src --host 127.0.0.1 --port 8000",
+    "dev:worker": "uv run arq app.workers.settings.WorkerSettings --watch src",
+    "test": "uv run pytest",
+    "lint": "uv run ruff check . && uv run ruff format --check .",
+    "typecheck": "uv run mypy"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
