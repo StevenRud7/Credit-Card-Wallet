@@ -14,7 +14,12 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "env:init": "node scripts/env-init.mjs",
+    "db:up": "node scripts/compose.mjs up",
+    "db:down": "node scripts/compose.mjs down",
+    "db:reset": "node scripts/compose.mjs reset",
+    "db:ps": "node scripts/compose.mjs ps"
   },
   "devDependencies": {
     "prettier": "^3.10.2",
