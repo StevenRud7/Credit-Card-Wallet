@@ -19,7 +19,9 @@
     "db:up": "node scripts/compose.mjs up",
     "db:down": "node scripts/compose.mjs down",
     "db:reset": "node scripts/compose.mjs reset",
-    "db:ps": "node scripts/compose.mjs ps"
+    "db:ps": "node scripts/compose.mjs ps",
+    "db:migrate": "pnpm --filter @rp/api db:migrate",
+    "db:seed": "pnpm --filter @rp/api db:seed"
   },
   "devDependencies": {
     "prettier": "^3.10.2",

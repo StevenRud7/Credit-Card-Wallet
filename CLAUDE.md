@@ -38,4 +38,7 @@
 
 ## Commands (from the repo root)
 
-`pnpm dev`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`. More (db, data, client generation) are added as each phase lands. See the root `package.json`.
+- First run: `pnpm install`, `uv sync --all-packages`, `pnpm env:init`, `pnpm db:up`, `pnpm db:migrate`, `pnpm db:seed`.
+- Daily: `pnpm dev`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`.
+- DB: `pnpm db:up|db:down|db:ps`, `pnpm db:reset --yes` (destructive), `pnpm db:migrate`, `pnpm db:seed`. New migration: `pnpm --filter @rp/api db:revision "message"`.
+- DB tests use the `rewards_test` database. They skip when Postgres is down unless `REQUIRE_DB=1`.

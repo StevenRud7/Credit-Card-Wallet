@@ -8,14 +8,15 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
 
 ## Authentication (`apps/api/src/app/auth/`)
 
-| Piece                                                                                                    | Status              | Where                      |
-| -------------------------------------------------------------------------------------------------------- | ------------------- | -------------------------- |
-| `AuthProvider` interface + `CurrentUser`                                                                 | ✅                  | `auth/base.py`             |
-| `dev_local` provider (every request = the seeded dev user)                                               | ✅                  | `auth/dev_local.py`        |
-| Startup guard: `dev_local` refuses `APP_ENV=staging\|production`                                         | ✅ tested           | `assert_dev_local_allowed` |
-| Loud startup warning while `dev_local` is active                                                         | ✅                  | `warn_dev_local_active`    |
-| `accounts` provider: Bearer header or `rp_session`/`__Host-rp_session` cookie → SHA-256 → `SessionStore` | ✅ skeleton         | `auth/accounts.py`         |
-| SQL `SessionStore`, register/login/logout/reset endpoints, CSRF, rate limits                             | ⏳ step 5 / Phase 1 |                            |
+| Piece                                                                                                    | Status      | Where                      |
+| -------------------------------------------------------------------------------------------------------- | ----------- | -------------------------- |
+| `AuthProvider` interface + `CurrentUser`                                                                 | ✅          | `auth/base.py`             |
+| `dev_local` provider (every request = the seeded dev user)                                               | ✅          | `auth/dev_local.py`        |
+| Startup guard: `dev_local` refuses `APP_ENV=staging\|production`                                         | ✅ tested   | `assert_dev_local_allowed` |
+| Loud startup warning while `dev_local` is active                                                         | ✅          | `warn_dev_local_active`    |
+| `accounts` provider: Bearer header or `rp_session`/`__Host-rp_session` cookie → SHA-256 → `SessionStore` | ✅ skeleton | `auth/accounts.py`         |
+| SQL `SessionStore` (live sessions only: not revoked/expired, user active)                                | ✅ tested   | `auth/session_store.py`    |
+| Register/login/logout/reset endpoints, CSRF, rate limits                                                 | ⏳ Phase 1  |                            |
 
 ## Cryptographic primitives (`apps/api/src/app/security/`)
 
@@ -32,7 +33,7 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
   - The DEK is wrapped with the master key of `key_version`, with its associated data bound to `user_id` and the version.
   - Rotation (`rewrap_email_key`) re-wraps DEKs only; the plaintext is never produced.
   - Master keys come from a `KeyProvider`: `EnvKeyProvider` in dev, a KMS later.
-  - **Schema note:** `user_emails` needs one more column than the brief lists, `email_wrapped_key` (the wrapped DEK). It is added in step 5.
+  - **Schema note:** `user_emails` has one more column than the brief lists, `email_wrapped_key` (the wrapped DEK). `mfa_totp` stores its secret the same way.
 - **Blind index:** `HMAC-SHA256(trim+lowercase(email), EMAIL_INDEX_KEY)`, using a separate key from encryption. No provider-specific normalization.
 - **Decryption is restricted:**
   - Only `app/services/email_access.py` may call `decrypt_email`, for two purposes: sending mail, and a user viewing their own settings.
@@ -67,7 +68,13 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
   - Every ORM SELECT/UPDATE/DELETE that touches a `UserOwnedMixin` table must contain `<table>.user_id = :param`. Otherwise it raises _before_ reaching the database.
   - This also blocks `session.get()` and join conditions that compare `user_id` to another column.
   - Cross-user access (admin, background jobs) must opt out explicitly with `SKIP_USER_SCOPE_CHECK`.
+- **Database-level same-user foreign keys:**
+  - References between a user's own rows (member, wallet card, recurring bill, import batch) are composite FKs on `(user_id, id)`.
+  - Postgres rejects cross-user references even if application checks are bypassed. See [ADR 0002](adr/0002-user-data-isolation.md).
 - Admin dependency returns 404, not 403, for non-admins.
+- **Schema guard test** (`tests/db/test_models.py`):
+  - It fails if any column looks like a card/account number, last-4, CVV, expiration, SSN, exact credit score, plain email, or IP address.
+  - It also checks that every user-owned table has an indexed, cascading `user_id`.
 
 ## Secrets
 

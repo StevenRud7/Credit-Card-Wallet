@@ -84,7 +84,9 @@ async def test_accounts_provider_resolves_by_token_hash() -> None:
 async def test_dev_local_provider_resolves_seeded_user(tmp_path: Path) -> None:
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'auth.db'}")
     async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(
+            lambda c: Base.metadata.create_all(c, tables=[Base.metadata.tables["users"]])
+        )
     factory = async_sessionmaker(engine, expire_on_commit=False)
     provider = DevLocalAuthProvider()
 
@@ -111,6 +113,8 @@ async def test_protected_route_requires_auth_in_accounts_mode() -> None:
     from app.auth.dependencies import CurrentUserDep
 
     app = create_app(make_settings(auth_mode="accounts"))
+    user = CurrentUser(id=uuid.uuid4())
+    app.state.auth_provider = AccountsAuthProvider(_FakeStore("good-token", user))
     router = APIRouter()
 
     @router.get("/whoami")
@@ -121,5 +125,7 @@ async def test_protected_route_requires_auth_in_accounts_mode() -> None:
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://t") as client:
         resp = await client.get("/whoami", headers={"Authorization": "Bearer nope"})
+        ok = await client.get("/whoami", headers={"Authorization": "Bearer good-token"})
     assert resp.status_code == 401
     assert resp.headers["content-type"] == "application/problem+json"
+    assert ok.json() == {"id": str(user.id)}

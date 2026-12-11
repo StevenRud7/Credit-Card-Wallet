@@ -8,8 +8,8 @@
 | 2. Repo init              | ✅ Done     |
 | 3. Infra                  | ✅ Done     |
 | 4. Backend skeleton       | ✅ Done     |
-| 5. Database schema        | ⏳ Next     |
-| 6. Domain engine scaffold | —           |
+| 5. Database schema        | ✅ Done     |
+| 6. Domain engine scaffold | ⏳ Next     |
 | 7. API client generation  | —           |
 | 8. Web skeleton           | —           |
 | 9. Mobile skeleton        | —           |
@@ -35,7 +35,20 @@
 - Password policy: 12–256 characters, and not on the SecLists 10k common-password list (MIT, credited in `THIRD_PARTY_NOTICES.md`).
 - `user_emails` gets one column beyond the brief, `email_wrapped_key` (the envelope-wrapped data key). See `docs/SECURITY.md`.
 - Request size limit uses our own middleware. FastAPI's built-in `max_body_size` answers with plain text and bypasses problem+json.
-- `users` and `data_attributions` models were written in step 4 because the auth and attributions code needs them. Every other model, and the first migration, come in step 5.
+- **Schema (step 5):** all tables from Sections 7.1, 7.2 and 7.3 (P1 and P2+, 51 in total) are in migration `0001`. No TODO tables remain.
+- **Schema additions and renames vs. the brief** (all additive; see ADR 0002):
+  - `user_id` is stored on child tables (rotating activations, choice selections, credit usage, bonus trackers, application history, planned cards). This enables composite same-user foreign keys.
+  - `cap_groups.key` and `card_credits.key` hold the stable IDs from the YAML files.
+  - `cards.priority` (top/normal) controls the re-verification cadence.
+  - `data_status` is added on `reward_programs` and `issuer_rules`; `issuer_rules` also gets a `slug`.
+  - `transactions.recurring_period`, with a unique `(recurring_id, recurring_period)`, makes recurring logging idempotent.
+  - `credit_profiles.max_new_cards_per_year` stores the planner preference.
+  - `application_history.issuer_id` covers cards that aren't in our catalog.
+  - `signup_bonuses.reward` is split into `reward_points` and `reward_cents`, exactly one of which is set.
+  - `data_changelog.date` is renamed `changed_on`.
+- **Enums** are stored as VARCHAR with CHECK constraints rather than Postgres ENUM types, so adding a value later is a simple migration.
+- **Effective dating** is enforced in the database: every effective-dated table has `CHECK (valid_to IS NULL OR valid_to > valid_from)`. Overlapping ranges are checked by `carddata validate` (step 10).
+- `pnpm db:migrate` runs Alembic; `pnpm db:seed` creates the dev-local user. The dev user is an admin, with timezone America/New_York.
 
 ### Open questions
 

@@ -4,9 +4,9 @@
 - Mobile: `Authorization: Bearer <token>` (stored in expo-secure-store).
 
 The database only ever holds SHA-256(token). Session resolution is delegated to a
-`SessionStore` so the storage can be swapped (e.g. for a managed auth provider).
-The SQL-backed store and the register/login/logout endpoints land with the
-`sessions` table (step 5) and Phase 1.
+`SessionStore` so the storage can be swapped (e.g. for a managed auth provider); the
+default is `app.auth.session_store.SqlSessionStore`. The register/login/logout endpoints
+land in Phase 1.
 """
 
 from __future__ import annotations

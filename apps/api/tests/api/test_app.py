@@ -52,7 +52,11 @@ async def test_attributions_read_from_database(
 ) -> None:
     app = app_factory(database_url=f"sqlite+aiosqlite:///{tmp_path / 'meta.db'}")
     async with app.state.engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(
+            lambda c: Base.metadata.create_all(
+                c, tables=[Base.metadata.tables["data_attributions"]]
+            )
+        )
     async with app.state.sessionmaker() as session:
         session.add(
             DataAttribution(

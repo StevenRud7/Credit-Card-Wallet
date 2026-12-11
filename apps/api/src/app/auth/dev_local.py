@@ -15,7 +15,8 @@ from starlette.requests import HTTPConnection
 from app.auth.base import CurrentUser
 from app.config import Settings
 from app.errors import ProblemError
-from app.models.auth.user import User, UserStatus
+from app.models.auth.user import User
+from app.models.enums import UserStatus
 
 logger = logging.getLogger(__name__)
 
