@@ -1,0 +1,404 @@
+"""Effective earn rate for (card, spend): rule selection, exclusions, caps, pooling.
+
+Rule selection (PROJECT_BRIEF.md 8.2)
+  1. Keep rules in effect on the spend date.
+  2. Keep rules that match: merchant > portal > rotating/choice (only if activated /
+     selected) > category > base. Category rules also match child categories.
+  3. Exclusions remove category/rotating/choice matches. A merchant-specific rule that
+     names the merchant still applies (it is more specific than the exclusion).
+  4. Candidates are tried in precedence order (ties: higher multiplier first).
+
+Caps (8.3)
+  Each cap group tracks, per card and per period, the TOTAL spend routed to it
+  (bonus + overflow). Spend first fills the remaining room at the rule's rate; the
+  overflow continues to the next candidate, earning at least the group's
+  `rate_after_cap`. So a single transaction that crosses a cap is split, and spend
+  beyond a rotating 5% cap still earns another applicable rate (e.g. 3x dining).
+
+Refunds (8.5)
+  Negative amounts "unspend" in reverse (LIFO): overflow is reversed first, then bonus
+  room is given back. A purchase followed by its full refund nets exactly zero.
+
+Pooling (8.4)
+  If the wallet holds a qualifying open card on the spend date, points are earned in the
+  pooled program (e.g. Freedom cash back -> transferable Ultimate Rewards).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal
+
+from app.domain.periods import period_start, quarter_of
+from app.domain.types import (
+    CapGroup,
+    CardTerms,
+    EarnMatchType,
+    EarnRule,
+    EngineContext,
+    RotatingQuarter,
+    Spend,
+    WalletCard,
+    in_effect,
+)
+from app.domain.valuation import points_for, points_value_cents
+
+PRECEDENCE: dict[EarnMatchType, int] = {
+    EarnMatchType.MERCHANT: 5,
+    EarnMatchType.PORTAL: 4,
+    EarnMatchType.ROTATING: 3,
+    EarnMatchType.CHOICE: 3,
+    EarnMatchType.CATEGORY: 2,
+    EarnMatchType.BASE: 1,
+}
+
+# (user_card_id, cap group key, period start)
+CapKey = tuple[str, str, date]
+
+
+class CapLedger:
+    """Spend routed to each cap group per card and period (mutable, copyable)."""
+
+    def __init__(self, used: Mapping[CapKey, int] | None = None) -> None:
+        self._used: dict[CapKey, int] = dict(used or {})
+
+    def used(self, key: CapKey) -> int:
+        return self._used.get(key, 0)
+
+    def apply(self, deltas: Iterable[tuple[CapKey, int]]) -> None:
+        for key, delta in deltas:
+            self._used[key] = max(0, self._used.get(key, 0) + delta)
+
+    def copy(self) -> CapLedger:
+        return CapLedger(self._used)
+
+    def snapshot(self) -> dict[CapKey, int]:
+        return dict(self._used)
+
+
+@dataclass(frozen=True, slots=True)
+class Candidate:
+    rule: EarnRule
+    cap: CapGroup | None
+    label: str
+
+    @property
+    def sort_key(self) -> tuple[int, Decimal]:
+        return (-PRECEDENCE[self.rule.match_type], -self.rule.multiplier)
+
+
+@dataclass(frozen=True, slots=True)
+class Segment:
+    amount_cents: int  # signed: negative for refunds
+    multiplier: Decimal
+    label: str
+    cap_key: CapKey | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class CapStatus:
+    """Cap room BEFORE this spend, for explanations ("$420 of $1,500 cap left")."""
+
+    key: CapKey
+    amount_cents: int
+    used_cents: int
+
+    @property
+    def remaining_cents(self) -> int:
+        return max(0, self.amount_cents - self.used_cents)
+
+
+@dataclass(frozen=True, slots=True)
+class EarnResult:
+    user_card_id: str
+    program: str
+    points: Decimal
+    value_cents: Decimal
+    segments: tuple[Segment, ...]
+    cap_deltas: tuple[tuple[CapKey, int], ...] = ()
+    cap_status: tuple[CapStatus, ...] = ()
+    # Human-readable notes: activation missing, exclusions, pooling.
+    notes: tuple[str, ...] = ()
+    top_rule: EarnRule | None = None
+
+    @property
+    def effective_multiplier(self) -> Decimal:
+        total = sum((s.amount_cents for s in self.segments), 0)
+        if total == 0:
+            return Decimal(0)
+        return self.points * 100 / Decimal(total)
+
+
+@dataclass(slots=True)
+class _Allocation:
+    segments: list[Segment] = field(default_factory=list)
+    deltas: dict[CapKey, int] = field(default_factory=dict)
+
+
+# ---------------------------------------------------------------- helpers
+
+
+def fmt_multiplier(value: Decimal) -> str:
+    text = format(value.normalize(), "f")
+    return text
+
+
+def category_lineage(category: str, ctx: EngineContext) -> frozenset[str]:
+    """The category and all its ancestors."""
+    seen: list[str] = []
+    current: str | None = category
+    while current is not None and current not in seen:
+        seen.append(current)
+        current = ctx.category_parents.get(current)
+    return frozenset(seen)
+
+
+def _spend_categories(spend: Spend, ctx: EngineContext) -> frozenset[str]:
+    return category_lineage(spend.category, ctx)
+
+
+def _excluded(card: CardTerms, spend: Spend, ctx: EngineContext) -> str | None:
+    """Return the exclusion note if the spend is excluded from bonus categories."""
+    lineage = _spend_categories(spend, ctx)
+    if spend.merchant_category:
+        lineage |= category_lineage(spend.merchant_category, ctx)
+    for exc in card.exclusions:
+        if (exc.merchant and exc.merchant == spend.merchant) or (
+            exc.category and exc.category in lineage
+        ):
+            target = exc.merchant or exc.category
+            return exc.note or f"{card.name} bonus categories exclude {target}"
+    return None
+
+
+def _cap_by_key(card: CardTerms, key: str, on: date) -> CapGroup:
+    for cap in card.cap_groups:
+        if cap.key == key and in_effect(cap.valid_from, cap.valid_to, on):
+            return cap
+    raise ValueError(f"{card.slug}: cap group {key!r} not in effect on {on}")
+
+
+def _rotating_quarter(card: CardTerms, on: date) -> RotatingQuarter | None:
+    q = quarter_of(on)
+    for rq in card.rotating:
+        if rq.year == on.year and rq.quarter == q:
+            return rq
+    return None
+
+
+def _label(rule: EarnRule, detail: str) -> str:
+    return f"{fmt_multiplier(rule.multiplier)}x {detail}"
+
+
+@dataclass(slots=True)
+class _MatchInput:
+    wallet_card: WalletCard
+    spend: Spend
+    lineage: frozenset[str]
+    exclusion: str | None
+    notes: list[str]
+
+    def blocked_by_exclusion(self) -> bool:
+        if self.exclusion:
+            self.notes.append(self.exclusion)
+            return True
+        return False
+
+
+# A matcher returns (label detail, cap-group key override) if the rule applies, else None.
+type _Matched = tuple[str, str | None] | None
+
+
+def _match_base(rule: EarnRule, m: _MatchInput) -> _Matched:
+    return ("base rate", None)
+
+
+def _match_merchant(rule: EarnRule, m: _MatchInput) -> _Matched:
+    if rule.merchant is not None and rule.merchant == m.spend.merchant:
+        return (f"at {rule.merchant}", None)
+    return None
+
+
+def _match_portal(rule: EarnRule, m: _MatchInput) -> _Matched:
+    if m.spend.via_portal and (rule.category is None or rule.category in m.lineage):
+        return ("via the issuer's portal", None)
+    return None
+
+
+def _match_category(rule: EarnRule, m: _MatchInput) -> _Matched:
+    if rule.category is None or rule.category not in m.lineage or m.blocked_by_exclusion():
+        return None
+    return (f"on {rule.category}", None)
+
+
+def _match_rotating(rule: EarnRule, m: _MatchInput) -> _Matched:
+    rq = _rotating_quarter(m.wallet_card.card, m.spend.occurred_on)
+    if rq is None:
+        return None
+    by_merchant = m.spend.merchant is not None and m.spend.merchant in rq.merchants
+    if not (rq.categories & m.lineage or by_merchant) or m.blocked_by_exclusion():
+        return None
+    if rule.requires_activation and (rq.year, rq.quarter) not in m.wallet_card.activations:
+        m.notes.append(
+            f"Activate {rq.year} Q{rq.quarter} on {m.wallet_card.label} "
+            f"to earn {fmt_multiplier(rule.multiplier)}x here"
+        )
+        return None
+    return (f"rotating {rq.year} Q{rq.quarter} category", rq.cap_group)
+
+
+def _match_choice(rule: EarnRule, m: _MatchInput) -> _Matched:
+    chosen = {
+        sel.category
+        for sel in m.wallet_card.choice_selections
+        if in_effect(sel.valid_from, sel.valid_to, m.spend.occurred_on)
+    }
+    hit = chosen & m.lineage
+    if not hit or m.blocked_by_exclusion():
+        return None
+    return (f"on chosen category {min(hit)}", None)
+
+
+_MATCHERS: dict[EarnMatchType, Callable[[EarnRule, _MatchInput], _Matched]] = {
+    EarnMatchType.BASE: _match_base,
+    EarnMatchType.MERCHANT: _match_merchant,
+    EarnMatchType.PORTAL: _match_portal,
+    EarnMatchType.CATEGORY: _match_category,
+    EarnMatchType.ROTATING: _match_rotating,
+    EarnMatchType.CHOICE: _match_choice,
+}
+
+
+def candidates_for(
+    wallet_card: WalletCard, spend: Spend, ctx: EngineContext
+) -> tuple[list[Candidate], list[str]]:
+    """Applicable rules for this spend (sorted by precedence) and explanatory notes."""
+    card = wallet_card.card
+    on = spend.occurred_on
+    m = _MatchInput(
+        wallet_card=wallet_card,
+        spend=spend,
+        lineage=_spend_categories(spend, ctx),
+        exclusion=_excluded(card, spend, ctx),
+        notes=[],
+    )
+    found: list[Candidate] = []
+    for rule in card.earn_rules:
+        if not in_effect(rule.valid_from, rule.valid_to, on):
+            continue
+        if rule.portal_only and not spend.via_portal:
+            continue
+        matched = _MATCHERS[rule.match_type](rule, m)
+        if matched is None:
+            continue
+        detail, cap_override = matched
+        cap_key = cap_override or rule.cap_group
+        cap = _cap_by_key(card, cap_key, on) if cap_key else None
+        found.append(Candidate(rule, cap, _label(rule, detail)))
+
+    found.sort(key=lambda c: c.sort_key)
+    return found, list(dict.fromkeys(m.notes))
+
+
+def _cap_key(wallet_card: WalletCard, cap: CapGroup, on: date) -> CapKey:
+    return (wallet_card.id, cap.key, period_start(cap.period, on, wallet_card.opened_on))
+
+
+def _allocate(
+    amount: int,
+    candidates: Sequence[Candidate],
+    wallet_card: WalletCard,
+    on: date,
+    ledger: CapLedger,
+) -> _Allocation:
+    """Route |amount| through the candidates. Negative amounts unspend (refunds)."""
+    sign = 1 if amount >= 0 else -1
+    remaining = abs(amount)
+    floor = Decimal(0)
+    alloc = _Allocation()
+
+    def add(part: int, multiplier: Decimal, label: str, key: CapKey | None = None) -> None:
+        if part > 0:
+            alloc.segments.append(Segment(sign * part, multiplier, label, key))
+
+    for cand in candidates:
+        if remaining == 0:
+            break
+        rate = max(cand.rule.multiplier, floor)
+        if cand.cap is None:
+            add(remaining, rate, cand.label)
+            remaining = 0
+            break
+        key = _cap_key(wallet_card, cand.cap, on)
+        if key in alloc.deltas:
+            # A shared cap already handled by a higher-precedence rule in this spend.
+            continue
+        used = ledger.used(key)
+        if sign > 0:
+            bonus = min(max(0, cand.cap.amount_cents - used), remaining)
+            add(bonus, rate, cand.label, key)
+            # Everything routed here counts toward the group (bonus + overflow).
+            alloc.deltas[key] = alloc.deltas.get(key, 0) + remaining
+            remaining -= bonus
+        else:
+            overflow_now = max(0, used - cand.cap.amount_cents)
+            over_part = min(remaining, overflow_now)
+            bonus_part = min(remaining - over_part, used, cand.cap.amount_cents)
+            add(bonus_part, rate, cand.label, key)
+            alloc.deltas[key] = alloc.deltas.get(key, 0) - (over_part + bonus_part)
+            remaining -= bonus_part
+        if remaining > 0:
+            floor = max(floor, cand.cap.rate_after_cap)
+
+    if remaining > 0:
+        add(remaining, floor, f"{fmt_multiplier(floor)}x after cap")
+    return alloc
+
+
+def earning_program(wallet_card: WalletCard, wallet: Sequence[WalletCard], on: date) -> str:
+    """The program points land in, after pooling (8.4)."""
+    held = {w.card.slug for w in wallet if w.is_open_on(on)}
+    for rule in wallet_card.card.pooling:
+        if rule.requires_any & held:
+            return rule.pools_into
+    return wallet_card.card.program
+
+
+def earn(
+    spend: Spend,
+    wallet_card: WalletCard,
+    wallet: Sequence[WalletCard],
+    ctx: EngineContext,
+    ledger: CapLedger,
+) -> EarnResult:
+    """What `wallet_card` earns for `spend`, given cap usage in `ledger`.
+
+    Pure: the ledger is NOT modified. Callers commit with `ledger.apply(result.cap_deltas)`.
+    """
+    on = spend.occurred_on
+    candidates, notes = candidates_for(wallet_card, spend, ctx)
+    alloc = _allocate(spend.amount_cents, candidates, wallet_card, on, ledger)
+
+    program = earning_program(wallet_card, wallet, on)
+    if program != wallet_card.card.program:
+        notes.append(f"Earns {ctx.programs[program].name} (points pooled)")
+
+    points = sum((points_for(s.amount_cents, s.multiplier) for s in alloc.segments), Decimal(0))
+    statuses: dict[CapKey, CapStatus] = {}
+    for cand in candidates:
+        if cand.cap is not None:
+            key = _cap_key(wallet_card, cand.cap, on)
+            statuses.setdefault(key, CapStatus(key, cand.cap.amount_cents, ledger.used(key)))
+    return EarnResult(
+        user_card_id=wallet_card.id,
+        program=program,
+        points=points,
+        value_cents=points_value_cents(points, program, ctx),
+        segments=tuple(alloc.segments),
+        cap_deltas=tuple(alloc.deltas.items()),
+        cap_status=tuple(statuses.values()),
+        notes=tuple(notes),
+        top_rule=candidates[0].rule if candidates else None,
+    )

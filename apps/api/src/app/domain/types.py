@@ -1,0 +1,182 @@
+"""Plain, immutable inputs for the rewards engine.
+
+The services layer builds these from database rows. The engine never sees ORM objects,
+sessions, or I/O. Identifiers are strings (catalog slugs or stringified UUIDs).
+
+Units:
+- money: integer cents (`*_cents`); negative transaction amounts are refunds
+- multipliers: Decimal points-per-dollar (cash programs: "points" are cents, cpp = 1)
+- cpp: Decimal cents per point
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal
+from enum import StrEnum
+
+
+class ProgramKind(StrEnum):
+    CASH = "cash"
+    POINTS = "points"
+    MILES = "miles"
+
+
+class EarnMatchType(StrEnum):
+    BASE = "base"
+    CATEGORY = "category"
+    MERCHANT = "merchant"
+    PORTAL = "portal"
+    ROTATING = "rotating"
+    CHOICE = "choice"
+
+
+class CapPeriod(StrEnum):
+    MONTH = "month"
+    QUARTER = "quarter"
+    CALENDAR_YEAR = "calendar_year"
+    CARDMEMBER_YEAR = "cardmember_year"
+
+
+def in_effect(valid_from: date, valid_to: date | None, on: date) -> bool:
+    """Effective dating: `valid_from` inclusive, `valid_to` exclusive (None = current)."""
+    return valid_from <= on and (valid_to is None or on < valid_to)
+
+
+@dataclass(frozen=True, slots=True)
+class Program:
+    slug: str
+    name: str
+    kind: ProgramKind
+    default_cpp: Decimal
+
+
+@dataclass(frozen=True, slots=True)
+class CapGroup:
+    key: str
+    amount_cents: int
+    period: CapPeriod
+    rate_after_cap: Decimal
+    valid_from: date = date.min
+    valid_to: date | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class EarnRule:
+    match_type: EarnMatchType
+    multiplier: Decimal
+    category: str | None = None
+    merchant: str | None = None
+    cap_group: str | None = None
+    requires_activation: bool = False
+    portal_only: bool = False
+    valid_from: date = date.min
+    valid_to: date | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Exclusion:
+    """Spending the card's bonus categories don't cover (e.g. superstores for groceries).
+
+    Matches a transaction by its category (or its merchant's default category), or by
+    merchant. A merchant-specific earn rule still applies to an excluded merchant.
+    """
+
+    category: str | None = None
+    merchant: str | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class RotatingQuarter:
+    year: int
+    quarter: int
+    categories: frozenset[str] = frozenset()
+    merchants: frozenset[str] = frozenset()
+    cap_group: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class PoolingRule:
+    """Points earned on this card are worth `pools_into` points when the wallet holds any
+    of `requires_any` (e.g. Freedom cash back -> Ultimate Rewards with a Sapphire)."""
+
+    pools_into: str
+    requires_any: frozenset[str]
+
+
+@dataclass(frozen=True, slots=True)
+class CardTerms:
+    """A card PRODUCT's earning terms (all effective-dated rows, the engine filters)."""
+
+    slug: str
+    name: str
+    program: str
+    earn_rules: tuple[EarnRule, ...]
+    cap_groups: tuple[CapGroup, ...] = ()
+    exclusions: tuple[Exclusion, ...] = ()
+    rotating: tuple[RotatingQuarter, ...] = ()
+    pooling: tuple[PoolingRule, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class ChoiceSelection:
+    category: str
+    valid_from: date = date.min
+    valid_to: date | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class WalletCard:
+    """A card a user holds (product + dates + per-card user state)."""
+
+    id: str
+    card: CardTerms
+    opened_on: date
+    closed_on: date | None = None
+    # (year, quarter) pairs the user activated rotating categories for.
+    activations: frozenset[tuple[int, int]] = frozenset()
+    choice_selections: tuple[ChoiceSelection, ...] = ()
+    nickname: str | None = None
+
+    def is_open_on(self, on: date) -> bool:
+        return self.opened_on <= on and (self.closed_on is None or on < self.closed_on)
+
+    @property
+    def label(self) -> str:
+        return self.nickname or self.card.name
+
+
+@dataclass(frozen=True, slots=True)
+class Spend:
+    """What is being bought: the part of a transaction the earn rules look at."""
+
+    occurred_on: date
+    amount_cents: int
+    category: str
+    merchant: str | None = None
+    # The merchant's catalog default category (used for exclusions, e.g. superstores).
+    merchant_category: str | None = None
+    via_portal: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class Transaction:
+    id: str
+    spend: Spend
+    # Wallet card used; None = unknown card.
+    user_card_id: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class EngineContext:
+    """Catalog-wide data the engine needs, plus the user's valuation overrides."""
+
+    programs: dict[str, Program]
+    # category slug -> parent slug (None for top-level). Rules on a parent category
+    # also match its children (e.g. "travel" matches "airfare").
+    category_parents: dict[str, str | None] = field(default_factory=dict)
+    # User cents-per-point overrides by program slug.
+    cpp_overrides: dict[str, Decimal] = field(default_factory=dict)

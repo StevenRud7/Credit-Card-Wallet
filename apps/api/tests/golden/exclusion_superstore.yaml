@@ -1,0 +1,81 @@
+name: exclusion-superstore
+description: >
+  A 4x groceries card excludes superstores and wholesale clubs. Groceries bought at a
+  superstore (merchant default category) earn only base. A merchant-specific rule naming
+  Costco still applies despite the wholesale-club exclusion. Points are worth 2 cents.
+programs:
+  pts: { name: Test Points, kind: points, cpp: "2" }
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+  superstores: null
+  wholesale_clubs: null
+cards:
+  gold:
+    name: Gold Card
+    program: pts
+    earn:
+      - { type: category, category: groceries, multiplier: 4 }
+      - { type: merchant, merchant: costco, multiplier: 2 }
+      - { type: base, multiplier: 1 }
+    exclusions:
+      - { category: superstores }
+      - { category: wholesale_clubs }
+  flat:
+    name: Flat 3%
+    program: cash
+    earn:
+      - { type: base, multiplier: 3 }
+wallet:
+  - { id: G, card: gold, opened_on: 2025-01-01 }
+  - { id: F, card: flat, opened_on: 2025-01-01 }
+transactions:
+  # Supermarket: 4x = 400 pts x 2c = $8.00.
+  - {
+      id: t1,
+      date: 2026-04-01,
+      amount_cents: 10000,
+      category: groceries,
+      merchant: kroger,
+      merchant_category: groceries,
+      card: G,
+    }
+  # Groceries at a superstore: excluded -> 1x = 100 pts x 2c = $2.00; flat 3% would be $3.00.
+  - {
+      id: t2,
+      date: 2026-04-02,
+      amount_cents: 10000,
+      category: groceries,
+      merchant: walmart,
+      merchant_category: superstores,
+      card: G,
+    }
+  # Costco: merchant rule 2x beats the exclusion -> 200 pts x 2c = $4.00.
+  - {
+      id: t3,
+      date: 2026-04-03,
+      amount_cents: 10000,
+      category: groceries,
+      merchant: costco,
+      merchant_category: wholesale_clubs,
+      card: G,
+    }
+expect:
+  transactions:
+    t1: { earned: "800", optimal: "800", missed: "0", best_card: G }
+    t2: { earned: "200", optimal: "300", missed: "100", best_card: F }
+    t3: { earned: "400", optimal: "400", missed: "0", best_card: G }
+  totals: { earned: "1400", optimal: "1500", missed: "100" }
+  best_card:
+    - query:
+        {
+          date: 2026-04-05,
+          category: groceries,
+          merchant: walmart,
+          merchant_category: superstores,
+          amount_cents: 10000,
+        }
+      ranking: [F, G]
+      top_value: "300"
+      card_reasons_include:
+        G: ["exclude superstores"]

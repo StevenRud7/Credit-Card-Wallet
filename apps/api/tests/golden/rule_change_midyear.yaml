@@ -1,0 +1,37 @@
+name: rule-change-midyear
+description: >
+  Effective dating: dining goes from 3x to 4x on 2026-07-01. Past spend keeps the rule
+  that applied on its date (valid_to is exclusive).
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  dining: null
+cards:
+  diner:
+    name: Diner Card
+    program: cash
+    earn:
+      - {
+          type: category,
+          category: dining,
+          multiplier: 3,
+          valid_from: 2024-01-01,
+          valid_to: 2026-07-01,
+        }
+      - { type: category, category: dining, multiplier: 4, valid_from: 2026-07-01 }
+      - { type: base, multiplier: 1 }
+wallet:
+  - { id: D, card: diner, opened_on: 2024-06-01 }
+transactions:
+  - { id: t1, date: 2026-06-30, amount_cents: 10000, category: dining, card: D }
+  - { id: t2, date: 2026-07-01, amount_cents: 10000, category: dining, card: D }
+expect:
+  transactions:
+    t1: { earned: "300" }
+    t2: { earned: "400" }
+  totals: { earned: "700", optimal: "700", missed: "0" }
+  best_card:
+    - query: { date: 2026-06-15, category: dining, amount_cents: 10000 }
+      top_value: "300"
+    - query: { date: 2026-08-15, category: dining, amount_cents: 10000 }
+      top_value: "400"

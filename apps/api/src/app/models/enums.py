@@ -2,12 +2,12 @@
 
 from enum import StrEnum
 
+# Shared with the rewards engine (single source of truth; the domain never imports models).
+from app.domain.types import CapPeriod as CapPeriod
+from app.domain.types import EarnMatchType as EarnMatchType
+from app.domain.types import ProgramKind as ProgramKind
 
 # ---- Catalog ----
-class ProgramKind(StrEnum):
-    CASH = "cash"
-    POINTS = "points"
-    MILES = "miles"
 
 
 class CardKind(StrEnum):
@@ -36,22 +36,6 @@ class VerificationPriority(StrEnum):
 class BaseOrBonus(StrEnum):
     BASE = "base"
     BONUS = "bonus"
-
-
-class EarnMatchType(StrEnum):
-    BASE = "base"
-    CATEGORY = "category"
-    MERCHANT = "merchant"
-    PORTAL = "portal"
-    ROTATING = "rotating"
-    CHOICE = "choice"
-
-
-class CapPeriod(StrEnum):
-    MONTH = "month"
-    QUARTER = "quarter"
-    CALENDAR_YEAR = "calendar_year"
-    CARDMEMBER_YEAR = "cardmember_year"
 
 
 class CreditFrequency(StrEnum):

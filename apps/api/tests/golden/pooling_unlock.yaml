@@ -1,0 +1,49 @@
+name: pooling-unlock
+description: >
+  A cash-back card's points pool into a transferable program once the wallet holds a
+  qualifying card (opened 2026-06-01). Before that they are worth 1 cent; after, they
+  are valued at the pooled program's cpp, here the user's override of 2 cents.
+programs:
+  ur-cash: { name: UR cash back, kind: cash, cpp: "1" }
+  ur: { name: Ultimate Rewards, kind: points, cpp: "1.5" }
+cpp_overrides:
+  ur: "2"
+categories:
+  dining: null
+  gas: null
+cards:
+  freedom:
+    name: Freedom
+    program: ur-cash
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+    pooling:
+      - { pools_into: ur, requires_any: [sapphire] }
+  sapphire:
+    name: Sapphire
+    program: ur
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+wallet:
+  - { id: FR, card: freedom, opened_on: 2026-01-01 }
+  - { id: SP, card: sapphire, opened_on: 2026-06-01 }
+transactions:
+  # Before the Sapphire: 300 cash points x 1c.
+  - { id: t1, date: 2026-05-01, amount_cents: 10000, category: dining, card: FR }
+  # After: pooled into UR, valued at the user's 2c override = $6.00.
+  - { id: t2, date: 2026-07-01, amount_cents: 10000, category: dining, card: FR }
+  # Base spend: 100 UR points x 2c on either card.
+  - { id: t3, date: 2026-07-02, amount_cents: 10000, category: gas, card: SP }
+expect:
+  transactions:
+    t1: { earned: "300", optimal: "300", missed: "0", best_card: FR }
+    t2: { earned: "600", optimal: "600", missed: "0" }
+    t3: { earned: "200", optimal: "200", missed: "0" }
+  totals: { earned: "1100", optimal: "1100", missed: "0" }
+  best_card:
+    - query: { date: 2026-07-05, category: dining, amount_cents: 10000 }
+      ranking: [FR, SP]
+      top_value: "600"
+      reasons_include: ["points pooled"]

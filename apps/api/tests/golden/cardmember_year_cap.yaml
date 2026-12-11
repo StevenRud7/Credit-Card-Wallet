@@ -1,0 +1,35 @@
+name: cardmember-year-cap
+description: >
+  6x groceries up to $6,000 per CARDMEMBER year (card opened 2025-03-15). The cap resets
+  on the open-date anniversary, not on January 1.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+cards:
+  grocer:
+    name: Grocer Card
+    program: cash
+    earn:
+      - { type: category, category: groceries, multiplier: 6, cap_group: g6 }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: g6, amount_cents: 600000, period: cardmember_year, rate_after_cap: 1 }
+wallet:
+  - { id: C, card: grocer, opened_on: 2025-03-15 }
+transactions:
+  # Cardmember year 2025-03-15 .. 2026-03-14: $5,900 at 6x.
+  - { id: t1, date: 2026-03-10, amount_cents: 590000, category: groceries, card: C }
+  # $200: $100 at 6x fills the cap, $100 at 1x.
+  - { id: t2, date: 2026-03-14, amount_cents: 20000, category: groceries, card: C }
+  # Anniversary: new cardmember year, full cap again.
+  - { id: t3, date: 2026-03-15, amount_cents: 20000, category: groceries, card: C }
+  # Still the 2026-03-15 cardmember year (a calendar-year cap would have reset).
+  - { id: t4, date: 2027-03-14, amount_cents: 10000, category: groceries, card: C }
+expect:
+  transactions:
+    t1: { earned: "35400" }
+    t2: { earned: "700" }
+    t3: { earned: "1200" }
+    t4: { earned: "600" }
+  totals: { earned: "37900", optimal: "37900", missed: "0" }

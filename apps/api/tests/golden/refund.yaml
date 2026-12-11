@@ -1,0 +1,39 @@
+name: refund
+description: >
+  Refunds reverse earnings and give cap room back, last-in-first-out: overflow spend is
+  reversed first, then bonus spend. A purchase and its full refund in the same period net
+  to zero. A refund in a later period (empty cap) reverses at the rate after the cap.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+cards:
+  grocer:
+    name: Grocer Card
+    program: cash
+    earn:
+      - { type: category, category: groceries, multiplier: 5, cap_group: m5 }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: m5, amount_cents: 50000, period: month, rate_after_cap: 1 }
+wallet:
+  - { id: R, card: grocer, opened_on: 2026-01-01 }
+transactions:
+  # $400 at 5x.
+  - { id: t1, date: 2026-02-01, amount_cents: 40000, category: groceries, card: R }
+  # $200: $100 at 5x (cap full) + $100 at 1x.
+  - { id: t2, date: 2026-02-02, amount_cents: 20000, category: groceries, card: R }
+  # Refund $200: reverses $100 at 1x, then $100 at 5x; cap room back to $100.
+  - { id: t3, date: 2026-02-03, amount_cents: -20000, category: groceries, card: R }
+  # $100 uses the freed room at 5x.
+  - { id: t4, date: 2026-02-04, amount_cents: 10000, category: groceries, card: R }
+  # Refund in March (nothing on the March cap): reversed at 1x.
+  - { id: t5, date: 2026-03-01, amount_cents: -10000, category: groceries, card: R }
+expect:
+  transactions:
+    t1: { earned: "2000" }
+    t2: { earned: "600" }
+    t3: { earned: "-600", optimal: "-600", missed: "0" }
+    t4: { earned: "500" }
+    t5: { earned: "-100", optimal: "-100", missed: "0" }
+  totals: { earned: "2400", optimal: "2400", missed: "0" }

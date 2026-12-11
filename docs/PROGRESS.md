@@ -9,8 +9,8 @@
 | 3. Infra                  | ✅ Done     |
 | 4. Backend skeleton       | ✅ Done     |
 | 5. Database schema        | ✅ Done     |
-| 6. Domain engine scaffold | ⏳ Next     |
-| 7. API client generation  | —           |
+| 6. Domain engine scaffold | ✅ Done     |
+| 7. API client generation  | ⏳ Next     |
 | 8. Web skeleton           | —           |
 | 9. Mobile skeleton        | —           |
 | 10. Card data tooling     | —           |
@@ -49,6 +49,21 @@
 - **Enums** are stored as VARCHAR with CHECK constraints rather than Postgres ENUM types, so adding a value later is a simple migration.
 - **Effective dating** is enforced in the database: every effective-dated table has `CHECK (valid_to IS NULL OR valid_to > valid_from)`. Overlapping ranges are checked by `carddata validate` (step 10).
 - `pnpm db:migrate` runs Alembic; `pnpm db:seed` creates the dev-local user. The dev user is an admin, with timezone America/New_York.
+
+### Rewards engine semantics (step 6). Confirm or adjust.
+
+1. **Precedence is strict:** merchant > portal > rotating/choice > category > base. A matching merchant rule wins even when a category rule has a higher multiplier. Ties at the same level go to the higher multiplier.
+2. **Cap overflow continues down the rule list.** Spend beyond a cap earns the next applicable rule, but never less than the cap's `rate_after_cap`.
+   - Example: rotating 5x dining is capped, but dining 3x still applies after the cap.
+3. **Cap usage counts all spend routed to the group**, both bonus and overflow. Refunds unspend last-in-first-out: overflow is reversed first, then bonus room is given back. A purchase plus its full refund in the same period nets exactly zero.
+   - A refund in a later period, when that period's cap is empty, reverses at the after-cap rate.
+4. **"Optimal" is per-transaction and counterfactual.** It is the best card that was open that day, against caps as the user _actually_ used them. So `optimal >= earned` and `missed >= 0` always hold.
+   - Summed "missed" can overstate when several transactions compete for the same cap room.
+   - Refunds have `missed = 0`.
+5. **Category hierarchy:** a rule on a parent category (e.g. `travel`) matches its children (`airfare`, `hotels`).
+6. **Exclusions** match the transaction's category, the merchant's default category, or the merchant itself. They block category, rotating and choice rules, but not merchant-specific rules.
+7. **Pooling:** points are valued in the pooled program on any date when a qualifying card is open in the same wallet. Household pooling is not modeled (default from 17.5).
+8. **Values stay unrounded Decimal cents internally.** Rounding happens only in the UI.
 
 ### Open questions
 

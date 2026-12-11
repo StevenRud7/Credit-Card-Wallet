@@ -23,6 +23,7 @@ select = [
 ignore = [
   "PLR0913", # too many arguments: common in engine data plumbing
   "PLR2004", # magic values: fine in tests and money math constants
+  "PLC0414", # `import X as X` is the explicit re-export idiom strict mypy requires
 ]
 
 [tool.ruff.lint.isort]

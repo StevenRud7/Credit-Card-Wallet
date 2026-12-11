@@ -1,0 +1,67 @@
+name: rotating-cap
+description: >
+  Rotating 5x quarterly category with a $1,500 cap, on two copies of the same card:
+  one activated for 2026 Q4, one not. A purchase that crosses the cap is split (5x up to
+  the cap, 1x after). Dining keeps its own 3x rule. Unactivated spend earns base and the
+  best-card lookup says to activate.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+  dining: null
+  gas: null
+cards:
+  flex:
+    name: Flex
+    program: cash
+    earn:
+      - { type: rotating, multiplier: 5, cap_group: q5, requires_activation: true }
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: q5, amount_cents: 150000, period: quarter, rate_after_cap: 1 }
+    rotating:
+      - { year: 2026, quarter: 4, categories: [groceries] }
+      - { year: 2027, quarter: 1, categories: [gas] }
+wallet:
+  - {
+      id: A,
+      card: flex,
+      nickname: Flex (activated),
+      opened_on: 2025-01-01,
+      activations: ["2026-Q4"],
+    }
+  - { id: N, card: flex, nickname: Flex (not activated), opened_on: 2025-01-01 }
+transactions:
+  # $1,000 on the NOT activated card: 1x. Activated card would have earned 5x.
+  - { id: t1, date: 2026-10-05, amount_cents: 100000, category: groceries, card: N }
+  # $1,000 at 5x on the activated card ($500 of cap left after).
+  - { id: t2, date: 2026-10-10, amount_cents: 100000, category: groceries, card: A }
+  # $800 crosses the cap: $500 at 5x + $300 at 1x.
+  - { id: t3, date: 2026-10-20, amount_cents: 80000, category: groceries, card: A }
+  # Dining is not the rotating category: 3x.
+  - { id: t4, date: 2026-10-25, amount_cents: 10000, category: dining, card: A }
+  # Cap exhausted: both cards earn 1x.
+  - { id: t5, date: 2026-11-01, amount_cents: 10000, category: groceries, card: N }
+  # 2027 Q1 (gas) is activated on neither card.
+  - { id: t6, date: 2027-01-10, amount_cents: 10000, category: gas, card: N }
+expect:
+  transactions:
+    t1: { earned: "1000", optimal: "5000", missed: "4000", best_card: A }
+    t2: { earned: "5000", optimal: "5000", missed: "0", best_card: A }
+    t3: { earned: "2800", optimal: "2800", missed: "0", best_card: A }
+    t4: { earned: "300", optimal: "300", missed: "0" }
+    t5: { earned: "100", optimal: "100", missed: "0", best_card: N }
+    t6: { earned: "100", optimal: "100", missed: "0" }
+  totals: { earned: "9300", optimal: "13300", missed: "4000" }
+  best_card:
+    - query: { date: 2026-10-06, category: groceries, amount_cents: 10000 }
+      ranking: [A, N]
+      top_value: "500"
+      reasons_include: ["5x rotating 2026 Q4 category", "activated", "$1,500 of $1,500 cap left"]
+      card_reasons_include:
+        N: ["Activate 2026 Q4"]
+    - query: { date: 2026-10-21, category: groceries, amount_cents: 10000 }
+      ranking: [A, N]
+      top_value: "100"
+      reasons_include: ["$0 of $1,500 cap left"]
