@@ -577,6 +577,46 @@ export interface paths {
         patch: operations["updateRecurring"];
         trace?: never;
     };
+    "/api/v1/rewards/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Summary
+         * @description Earned vs. missed for a date range, grouped by month, category or card.
+         */
+        get: operations["getRewardsSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rewards/missed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Missed
+         * @description Purchases where another card in your wallet would have earned more, biggest first.
+         */
+        get: operations["getMissedRewards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1032,6 +1072,65 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** MissedItem */
+        MissedItem: {
+            /**
+             * Transaction Id
+             * Format: uuid
+             */
+            transaction_id: string;
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /** Merchant */
+            merchant: string;
+            category: components["schemas"]["CategoryRef"];
+            /** Amount Cents */
+            amount_cents: number;
+            /** @description The card you used (None = not recorded). */
+            card: components["schemas"]["CardRef"] | null;
+            best_card: components["schemas"]["CardRef"] | null;
+            /** Earned Cents */
+            earned_cents: number;
+            /** Optimal Cents */
+            optimal_cents: number;
+            /** Missed Cents */
+            missed_cents: number;
+            /**
+             * Reasons
+             * @description Why the better card earns more.
+             */
+            reasons: string[];
+            /**
+             * Used Card Notes
+             * @description Notes on the card you used (e.g. a quarter you didn't activate).
+             */
+            used_card_notes: string[];
+        };
+        /** MissedResponse */
+        MissedResponse: {
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Total Missed Cents */
+            total_missed_cents: number;
+            /**
+             * Missed Count
+             * @description All purchases with missed value (items is the top).
+             */
+            missed_count: number;
+            /** Items */
+            items: components["schemas"]["MissedItem"][];
+        };
         /** PasswordResetRequest */
         PasswordResetRequest: {
             /** Email */
@@ -1307,6 +1406,97 @@ export interface components {
             token: string;
             /** Password */
             password: string;
+        };
+        /** RewardFigures */
+        RewardFigures: {
+            /**
+             * Spend Cents
+             * @description Net spend: purchases minus refunds.
+             */
+            spend_cents: number;
+            /**
+             * Earned Cents
+             * @description Value earned on the cards you used.
+             */
+            earned_cents: number;
+            /**
+             * Optimal Cents
+             * @description Best your wallet could have earned.
+             */
+            optimal_cents: number;
+            /**
+             * Missed Cents
+             * @description optimal - earned.
+             */
+            missed_cents: number;
+            /** Transaction Count */
+            transaction_count: number;
+        };
+        /** RewardGroup */
+        RewardGroup: {
+            /**
+             * Spend Cents
+             * @description Net spend: purchases minus refunds.
+             */
+            spend_cents: number;
+            /**
+             * Earned Cents
+             * @description Value earned on the cards you used.
+             */
+            earned_cents: number;
+            /**
+             * Optimal Cents
+             * @description Best your wallet could have earned.
+             */
+            optimal_cents: number;
+            /**
+             * Missed Cents
+             * @description optimal - earned.
+             */
+            missed_cents: number;
+            /** Transaction Count */
+            transaction_count: number;
+            /**
+             * Key
+             * @description '2026-11' (month), a category slug, or a wallet card id.
+             */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Color
+             * @description Card color (group_by=card).
+             */
+            color: string | null;
+        };
+        /** RewardsSummaryResponse */
+        RewardsSummaryResponse: {
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /**
+             * Group By
+             * @enum {string}
+             */
+            group_by: "month" | "category" | "card";
+            totals: components["schemas"]["RewardFigures"];
+            /**
+             * Unknown Card Count
+             * @description Transactions with no card recorded (they earn 0, so all of it is missed).
+             */
+            unknown_card_count: number;
+            /**
+             * Groups
+             * @description Months in order (every month in the range); categories and cards by size.
+             */
+            groups: components["schemas"]["RewardGroup"][];
         };
         /** RotatingSummary */
         RotatingSummary: {
@@ -2945,6 +3135,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RecurringOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getRewardsSummary: {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+                group_by?: "month" | "category" | "card";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RewardsSummaryResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMissedRewards: {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MissedResponse"];
                 };
             };
             /** @description Problem details (RFC 9457) */

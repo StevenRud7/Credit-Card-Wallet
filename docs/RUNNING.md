@@ -40,20 +40,20 @@ Stop with `Ctrl+C`. Then open:
 
 ### What to look at on the web
 
-| Page                | URL                  | What you should see                                                                                                                                                                                                                 |
-| ------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dashboard           | `/`                  | **API status** card: "ok", version, environment, `auth: dev_local`, plus `database: ok` and `redis: ok` badges. **Earned vs. missed** stacked bar chart with SAMPLE data (green earned, amber missed). Hover a bar for the tooltip. |
-| Card visuals        | `/dev/cards`         | Six generic card visuals (gradient + name/issuer/network as text, no logos), each with a **Last verified** or **Not yet verified** badge. The gold and platinum cards show the readable-text logic on light colors.                 |
-| Recurring           | `/recurring`         | Bills that log themselves; better-card note with one-click switch; pause/resume; monthly total. The worker logs due charges hourly.                                                                                                 |
-| Spending            | `/spending`          | Add a purchase or refund (merchant autocomplete, category auto-fill, card used), quick-add buttons, recent entries.                                                                                                                 |
-| Transactions        | `/transactions`      | All spending with month/card/category/merchant filters, totals, edit and delete.                                                                                                                                                    |
-| Wallet              | `/wallet`            | Your cards: add from the catalog (open date, nickname, notes; no numbers), edit status/dates, remove.                                                                                                                               |
-| Card detail         | `/cards/<slug>`      | Full terms, rotating quarters, credits, pooling, sources and "Add to my wallet".                                                                                                                                                    |
-| Cards               | `/cards`             | Verified cards (after `carddata seed`): generic visual, "Last verified" badge, fee, earning rates with caps, credits, welcome offer, issuer link and the "verify with the issuer" disclaimer.                                       |
-| Data sources        | `/credits`           | The data disclaimer, plus "No third-party data sources are in use yet." This fills in after step 10/11 seeds the attributions.                                                                                                      |
-| Disclaimer          | `/disclaimer`        | The **DRAFT** banner, plus the full disclaimer texts loaded from the API.                                                                                                                                                           |
-| Privacy / Terms     | `/privacy`, `/terms` | Draft legal pages with the **DRAFT — requires legal review before launch** banner.                                                                                                                                                  |
-| Footer (every page) | —                    | "**Not financial advice.**" plus links to Disclaimer, Privacy, Terms, Data sources.                                                                                                                                                 |
+| Page                | URL                  | What you should see                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dashboard           | `/`                  | **Earned / Missed / Captured / Spending** totals for a period (last 6 or 12 months, this year, this month). **Earned vs. missed** stacked bars by month, a **breakdown** by card or category, and **Biggest misses** with the better card and why. A note appears when purchases have no card recorded. With no spending: links to Wallet and Spending. The **API status** card sits below. |
+| Card visuals        | `/dev/cards`         | Six generic card visuals (gradient + name/issuer/network as text, no logos), each with a **Last verified** or **Not yet verified** badge. The gold and platinum cards show the readable-text logic on light colors.                                                                                                                                                                         |
+| Recurring           | `/recurring`         | Bills that log themselves; better-card note with one-click switch; pause/resume; monthly total. The worker logs due charges hourly.                                                                                                                                                                                                                                                         |
+| Spending            | `/spending`          | Add a purchase or refund (merchant autocomplete, category auto-fill, card used), quick-add buttons, recent entries.                                                                                                                                                                                                                                                                         |
+| Transactions        | `/transactions`      | All spending with month/card/category/merchant filters, totals, edit and delete.                                                                                                                                                                                                                                                                                                            |
+| Wallet              | `/wallet`            | Your cards: add from the catalog (open date, nickname, notes; no numbers), edit status/dates, remove.                                                                                                                                                                                                                                                                                       |
+| Card detail         | `/cards/<slug>`      | Full terms, rotating quarters, credits, pooling, sources and "Add to my wallet".                                                                                                                                                                                                                                                                                                            |
+| Cards               | `/cards`             | Verified cards (after `carddata seed`): generic visual, "Last verified" badge, fee, earning rates with caps, credits, welcome offer, issuer link and the "verify with the issuer" disclaimer.                                                                                                                                                                                               |
+| Data sources        | `/credits`           | The data disclaimer, plus "No third-party data sources are in use yet." This fills in after step 10/11 seeds the attributions.                                                                                                                                                                                                                                                              |
+| Disclaimer          | `/disclaimer`        | The **DRAFT** banner, plus the full disclaimer texts loaded from the API.                                                                                                                                                                                                                                                                                                                   |
+| Privacy / Terms     | `/privacy`, `/terms` | Draft legal pages with the **DRAFT — requires legal review before launch** banner.                                                                                                                                                                                                                                                                                                          |
+| Footer (every page) | —                    | "**Not financial advice.**" plus links to Disclaimer, Privacy, Terms, Data sources.                                                                                                                                                                                                                                                                                                         |
 
 **Things to try:**
 
@@ -171,21 +171,28 @@ Postgres tests are **skipped** if the database is down. Set `REQUIRE_DB=1` to ma
 
 ---
 
-## 6. Feature inventory (end of step 9)
+## 6. Feature inventory (Phase 1, step 8)
 
 **Backend (`apps/api`)**
 
 - Health (DB + Redis), attributions, and disclaimers endpoints. RFC 9457 errors, CORS allow-list, security headers, 1 MiB request limit.
-- Auth: `dev_local` (refuses staging/production) and accounts-mode plumbing (hashed opaque sessions). Login endpoints arrive in Phase 1.
-- Security: argon2id passwords + common-password check, AES-256-GCM envelope-encrypted emails with blind index and key rotation, log redaction of emails and card-like numbers.
-- Data isolation: user-scoped repositories, a runtime query guard, and same-user foreign keys in Postgres.
-- Full schema (51 tables) + migration, dev seed, background worker (heartbeat job).
-- **Rewards engine:** earn rules, caps (including cardmember year), rotating categories + activation, exclusions, portal rates, pooling, refunds, earned/optimal/missed scoring, and best-card ranking with reasons. Not wired to endpoints yet; that's Phase 1.
+- Auth: `dev_local` by default (refuses staging/production) and a tested accounts mode: register, email verification, login (web cookie or mobile token), logout, password reset, rate limits, CSRF.
+- `/me`: profile, JSON export, account deletion, your point values (`/me/valuations`).
+- Catalog (filters, card detail, programs, categories, merchant search) and your wallet (cards, rotating activations, choice picks).
+- Spending (purchases, refunds, quick-add) and recurring bills that log themselves (worker, hourly).
+- **Rewards:** `/rewards/summary` (by month, category or card) and `/rewards/missed`, scored by the engine.
+- Security: argon2id passwords + common-password check, AES-256-GCM envelope-encrypted emails with blind index and key rotation, log redaction of emails and card-like numbers. Data isolation: user-scoped repositories, a runtime query guard, and same-user foreign keys.
+- **Rewards engine:**
+  - Earn rules with effective dating and conditions: minimum purchase, intro months, spend-ratio tiers.
+  - Caps by month, quarter, calendar year, cardmember year or lifetime, including per-choice caps.
+  - Rotating categories with activation; choice categories, both picked and automatic.
+  - Exclusions, portal rates, pooling and refunds.
+  - Earned/optimal/missed scoring and best-card ranking with reasons.
 
-**Shared packages:** generated API client, design tokens (light/dark, chart palette, accessible card colors), shared TS/ESLint config.
+**Card data:** 25 verified cards, rotating calendars, 231 merchants and researched point values, with the `carddata` pipeline (see section 4).
 
-**Web:** the pages listed in section 2, generic card visual, last-verified badge, theme switching, draft legal pages.
+**Web:** dashboard (earned vs. missed), Wallet, Spending, Transactions, Recurring, Cards and card detail, Account, auth pages, Data sources, and the draft legal pages.
 
-**Mobile:** the hello screen described in section 3, plus secure token storage (unused until accounts mode).
+**Mobile:** the hello screen described in section 3, plus secure token storage.
 
-**Not built yet:** card data tooling and real card data (steps 10–11), CI (step 12), and everything in Phase 1 (wallet, spending entry, dashboard with real numbers, best-card lookup screen, login).
+**Not built yet:** the best-card lookup screen (step 9), the Settings page (step 10), and everything from Phase 2 on (see the brief).

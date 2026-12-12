@@ -2036,6 +2036,179 @@
           }
         }
       }
+    },
+    "/api/v1/rewards/summary": {
+      "get": {
+        "tags": [
+          "rewards"
+        ],
+        "summary": "Get Summary",
+        "description": "Earned vs. missed for a date range, grouped by month, category or card.",
+        "operationId": "getRewardsSummary",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "month",
+                "category",
+                "card"
+              ],
+              "type": "string",
+              "default": "month",
+              "title": "Group By"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardsSummaryResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/rewards/missed": {
+      "get": {
+        "tags": [
+          "rewards"
+        ],
+        "summary": "Get Missed",
+        "description": "Purchases where another card in your wallet would have earned more, biggest first.",
+        "operationId": "getMissedRewards",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MissedResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -3282,6 +3455,135 @@
         ],
         "title": "MerchantRef"
       },
+      "MissedItem": {
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Transaction Id"
+          },
+          "occurred_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Occurred On"
+          },
+          "merchant": {
+            "type": "string",
+            "title": "Merchant"
+          },
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents"
+          },
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The card you used (None = not recorded)."
+          },
+          "best_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "earned_cents": {
+            "type": "integer",
+            "title": "Earned Cents"
+          },
+          "optimal_cents": {
+            "type": "integer",
+            "title": "Optimal Cents"
+          },
+          "missed_cents": {
+            "type": "integer",
+            "title": "Missed Cents"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Why the better card earns more."
+          },
+          "used_card_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Used Card Notes",
+            "description": "Notes on the card you used (e.g. a quarter you didn't activate)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "transaction_id",
+          "occurred_on",
+          "merchant",
+          "category",
+          "amount_cents",
+          "card",
+          "best_card",
+          "earned_cents",
+          "optimal_cents",
+          "missed_cents",
+          "reasons",
+          "used_card_notes"
+        ],
+        "title": "MissedItem"
+      },
+      "MissedResponse": {
+        "properties": {
+          "date_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Date From"
+          },
+          "date_to": {
+            "type": "string",
+            "format": "date",
+            "title": "Date To"
+          },
+          "total_missed_cents": {
+            "type": "integer",
+            "title": "Total Missed Cents"
+          },
+          "missed_count": {
+            "type": "integer",
+            "title": "Missed Count",
+            "description": "All purchases with missed value (items is the top)."
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MissedItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date_from",
+          "date_to",
+          "total_missed_cents",
+          "missed_count",
+          "items"
+        ],
+        "title": "MissedResponse"
+      },
       "PasswordResetRequest": {
         "properties": {
           "email": {
@@ -4103,6 +4405,153 @@
           "password"
         ],
         "title": "ResetPasswordRequest"
+      },
+      "RewardFigures": {
+        "properties": {
+          "spend_cents": {
+            "type": "integer",
+            "title": "Spend Cents",
+            "description": "Net spend: purchases minus refunds."
+          },
+          "earned_cents": {
+            "type": "integer",
+            "title": "Earned Cents",
+            "description": "Value earned on the cards you used."
+          },
+          "optimal_cents": {
+            "type": "integer",
+            "title": "Optimal Cents",
+            "description": "Best your wallet could have earned."
+          },
+          "missed_cents": {
+            "type": "integer",
+            "title": "Missed Cents",
+            "description": "optimal - earned."
+          },
+          "transaction_count": {
+            "type": "integer",
+            "title": "Transaction Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "spend_cents",
+          "earned_cents",
+          "optimal_cents",
+          "missed_cents",
+          "transaction_count"
+        ],
+        "title": "RewardFigures"
+      },
+      "RewardGroup": {
+        "properties": {
+          "spend_cents": {
+            "type": "integer",
+            "title": "Spend Cents",
+            "description": "Net spend: purchases minus refunds."
+          },
+          "earned_cents": {
+            "type": "integer",
+            "title": "Earned Cents",
+            "description": "Value earned on the cards you used."
+          },
+          "optimal_cents": {
+            "type": "integer",
+            "title": "Optimal Cents",
+            "description": "Best your wallet could have earned."
+          },
+          "missed_cents": {
+            "type": "integer",
+            "title": "Missed Cents",
+            "description": "optimal - earned."
+          },
+          "transaction_count": {
+            "type": "integer",
+            "title": "Transaction Count"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "description": "'2026-11' (month), a category slug, or a wallet card id."
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color",
+            "description": "Card color (group_by=card)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "spend_cents",
+          "earned_cents",
+          "optimal_cents",
+          "missed_cents",
+          "transaction_count",
+          "key",
+          "label",
+          "color"
+        ],
+        "title": "RewardGroup"
+      },
+      "RewardsSummaryResponse": {
+        "properties": {
+          "date_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Date From"
+          },
+          "date_to": {
+            "type": "string",
+            "format": "date",
+            "title": "Date To"
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "month",
+              "category",
+              "card"
+            ],
+            "title": "Group By"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/RewardFigures"
+          },
+          "unknown_card_count": {
+            "type": "integer",
+            "title": "Unknown Card Count",
+            "description": "Transactions with no card recorded (they earn 0, so all of it is missed)."
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/RewardGroup"
+            },
+            "type": "array",
+            "title": "Groups",
+            "description": "Months in order (every month in the range); categories and cards by size."
+          }
+        },
+        "type": "object",
+        "required": [
+          "date_from",
+          "date_to",
+          "group_by",
+          "totals",
+          "unknown_card_count",
+          "groups"
+        ],
+        "title": "RewardsSummaryResponse"
       },
       "RotatingSummary": {
         "properties": {

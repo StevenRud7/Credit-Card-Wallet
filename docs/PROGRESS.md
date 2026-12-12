@@ -177,8 +177,8 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | 5. Spending                                                | ✅ Done     |
 | 6. Recurring bills                                         | ✅ Done     |
 | 7. Engine on real data                                     | ✅ Done     |
-| 8. Rewards dashboard                                       | ⏳ Next     |
-| 9. Best-card lookup                                        | —           |
+| 8. Rewards dashboard                                       | ✅ Done     |
+| 9. Best-card lookup                                        | ⏳ Next     |
 | 10. Settings                                               | —           |
 | 11. Wrap-up                                                | —           |
 
@@ -345,6 +345,27 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   - There is also a made-up-card scenario for the intro and minimum-purchase conditions.
 - **Same-day corrections:** `carddata seed` lets rows that start on a card's current verification date be corrected in place (older history stays append-only). `review` and `validate` now include `intro_months` in a rule's identity.
 - **Still not modelled** (recorded in DATA_DECISIONS.md): see the follow-up below.
+
+### Step 8 decisions (rewards dashboard)
+
+- **`GET /rewards/summary?from&to&group_by=month|category|card`**, chart-ready:
+  - Totals plus one group per month (every month in the range, in order), per category or per card (largest first; "Card not recorded" for unknown cards).
+  - Figures per group: net spend, earned, optimal, missed (whole cents of value at your point values), and the transaction count.
+  - `unknown_card_count` is returned too.
+- **`GET /rewards/missed?from&to&limit`**: purchases where another wallet card would have earned more, biggest first. Each comes with the better card, the engine's reasons (rate, cap room, notes) and notes on the card you used (e.g. "Activate 2026 Q4 ...").
+- **Both use `services/rewards.score_user`**, so the numbers are the engine's:
+  - Everything up to the range end is scored in date order, so caps from earlier months count.
+  - Only the range is reported.
+  - Ranges: the default is this month and the five before it, in your time zone; at most about three years; `from` must not be after `to`.
+- **Rounding:** each group and the totals are rounded to whole cents separately (half up), so groups can differ from the total by a cent.
+- **Web dashboard (`/`):** this replaces the SAMPLE chart. It has:
+  - totals: Earned, Missed, Captured % and Spending
+  - a stacked earned/missed chart by month
+  - a breakdown by card (with card colors) or category
+  - the top 10 misses
+  - an unknown-card notice, and an empty state that links to Wallet and Spending
+
+  Its queries sit under the transactions cache key, so logging spending refreshes it.
 
 ### Follow-up research: terms that weren't modelled (2026-12-13)
 

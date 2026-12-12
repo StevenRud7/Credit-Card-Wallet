@@ -38,7 +38,8 @@ def format_usd(cents: int | Decimal) -> str:
     return f"${value:,.2f}"
 
 
-def _reasons(result: EarnResult) -> tuple[str, ...]:
+def explain(result: EarnResult) -> tuple[str, ...]:
+    """Plain-language reasons for an earn result (rate, activation, cap room, notes)."""
     reasons: list[str] = []
     if result.segments:
         reasons.append(result.segments[0].label)
@@ -86,7 +87,7 @@ def rank_cards(
                 value_cents=result.value_cents,
                 cents_per_dollar=result.value_cents * 100 / Decimal(spend.amount_cents),
                 effective_multiplier=result.effective_multiplier,
-                reasons=_reasons(result),
+                reasons=explain(result),
                 result=result,
             )
         )

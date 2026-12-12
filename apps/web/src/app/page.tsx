@@ -1,5 +1,8 @@
+import { Suspense } from "react";
+
 import { HealthStatus } from "@/components/health-status";
-import { RewardsChartDemo } from "@/components/rewards-chart-demo";
+import { RewardsDashboard } from "@/components/rewards-dashboard";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function DashboardPage() {
   return (
@@ -7,12 +10,15 @@ export default function DashboardPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">
-          Rewards earned vs. missed across your cards will appear here (Phase 1).
+          What your cards earned, and what the best card in your wallet would have earned.
         </p>
       </div>
-      <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
+      {/* The period presets read today's date, so they render on the client. */}
+      <Suspense fallback={<Skeleton className="h-64 w-full" />}>
+        <RewardsDashboard />
+      </Suspense>
+      <div className="max-w-md">
         <HealthStatus />
-        <RewardsChartDemo />
       </div>
     </div>
   );
