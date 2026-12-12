@@ -11,3 +11,6 @@ card-data/schema/
 packages/api-client/src/generated/
 packages/api-client/openapi.json
 docs/PROJECT_BRIEF.md
+packages/design-tokens/tokens.css
+apps/web/src/components/ui/
+apps/web/AGENTS.md

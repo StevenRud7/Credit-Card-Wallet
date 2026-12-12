@@ -1,4 +1,4 @@
-# ADR 0003: TypeScript 6.0 (not 7.0) for now
+# ADR 0003: TypeScript 6.0 and ESLint 10 (lint-toolchain compatibility)
 
 - **Status:** Accepted
 - **Date:** 2026-12-12
@@ -22,3 +22,10 @@ The latest TypeScript is 7.0.x, the native compiler port. As of today the lint t
 
 - Revisit when `typescript-eslint` supports TypeScript 7. The upgrade should be a version bump plus fixing any new type errors.
 - Each package lists `typescript` as a devDependency at the same exact version.
+
+## Addendum: ESLint 10 (2026-12-12)
+
+- ESLint 9 is deprecated; ESLint 10 is current. Next.js's lint plugins (`eslint-plugin-react`, `eslint-plugin-jsx-a11y`, `eslint-plugin-import`) still declare `eslint <=9` as a peer.
+- We tested them on ESLint 10 by linting a probe file that triggers react, a11y and Next rules. All reported correctly.
+- So we use **ESLint 10**, with scoped `:peer` overrides in `pnpm-workspace.yaml`. CI lint keeps verifying that this works.
+- Web component tests use **happy-dom** instead of jsdom 31, which requires Node >= 22.22.2 (this machine has 22.17.0).

@@ -15,30 +15,24 @@ export const ignores = [
   "**/*.d.ts",
 ];
 
+const TS_FILES = ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"];
+
 /**
  * @param {string} tsconfigRootDir - directory containing the package's tsconfig.json
- * @param {import("typescript-eslint").ConfigArray} [extra] - package-specific configs
+ * @param {import("typescript-eslint").ConfigArray} [frameworkConfigs] - framework presets
+ *   (e.g. Next.js, Expo). Applied BEFORE our strict TypeScript rules so ours take precedence.
  */
-export function createConfig(tsconfigRootDir, extra = []) {
-  return tseslint.config(
-    { ignores },
-    js.configs.recommended,
-    ...tseslint.configs.strictTypeChecked,
-    ...tseslint.configs.stylisticTypeChecked,
-    {
-      languageOptions: {
-        parserOptions: { projectService: true, tsconfigRootDir },
-      },
-      rules: {
-        "@typescript-eslint/no-explicit-any": "error",
-        "@typescript-eslint/consistent-type-imports": "error",
-        "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
-      },
+export function createConfig(tsconfigRootDir, frameworkConfigs = []) {
+  return tseslint.config({ ignores }, js.configs.recommended, ...frameworkConfigs, {
+    files: TS_FILES,
+    extends: [...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir },
     },
-    {
-      files: ["**/*.js", "**/*.mjs", "**/*.cjs"],
-      ...tseslint.configs.disableTypeChecked,
+    rules: {
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/consistent-type-imports": "error",
+      "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
     },
-    ...extra,
-  );
+  });
 }
