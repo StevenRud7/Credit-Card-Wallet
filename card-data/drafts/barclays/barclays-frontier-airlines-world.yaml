@@ -25,7 +25,7 @@ earn:
     multiplier: '3'
     notes: Eligible restaurant purchases
 signup_bonuses:
-  - valid_from: '2026-11-14'
+  - valid_from: '2026-12-09'
     reward:
       points: 50000
     min_spend_cents: 50000
@@ -48,7 +48,7 @@ provenance:
   earn:
     source: opencard@17546ba1d775
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/
 upstream:
@@ -88,6 +88,38 @@ upstream:
       - 'reward currency: miles'
       - "earn 5x 'flyfrontier.com purchases (5x card earn; up to 15x total incl. 10x Frontier Miles member
         bonus)': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/barclays/frontier.json
+    name: Frontier Airlines World Mastercard
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: 3x miles on restaurant purchases
+        multiplier: '3'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 50000
+      min_spend_cents: 50000
+      window_days: 90
+    public_url: https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/
+    last_verified: '2026-12-09'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 9 dated changes since 2019-04-11; latest 2026-10-27 (2026-10-earn-flights)'
+    unmapped:
+      - 'reward program: global/programs/frontier-miles'
+      - "earn 17x 'Earn up to 17x Miles on eligible Frontier purchases': brand/merchant-specific (needs
+        merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/barclays/frontier-airlines-world.json
     name: Frontier Airlines World
@@ -113,4 +145,9 @@ draft_notes:
   - '[opencard] unmapped: reward currency: miles'
   - "[opencard] unmapped: earn 5x 'flyfrontier.com purchases (5x card earn; up to 15x total incl. 10x
     Frontier Miles member bonus)': brand/merchant-specific (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 9 dated changes since 2019-04-11; latest 2026-10-27 (2026-10-earn-flights)'
+  - '[openpoints] unmapped: reward program: global/programs/frontier-miles'
+  - "[openpoints] unmapped: earn 17x 'Earn up to 17x Miles on eligible Frontier purchases': brand/merchant-specific
+    (needs merchant catalog)"
   - '[benefits] unmapped: reward currency: FRONTIER'

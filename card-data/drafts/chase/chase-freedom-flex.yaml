@@ -65,7 +65,7 @@ credits:
       DashPass via the card (6 months complimentary, then paid). Page says through 12/31/2029 
       (activate DashPass by then).
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 20000
       program: chase-ur-cash
@@ -93,7 +93,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
   - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC60938.html
@@ -150,6 +150,51 @@ upstream:
     unmapped:
       - "earn 2x 'Lyft purchases through September 30, 2027': brand/merchant-specific (needs merchant
         catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/freedom-flex.json
+    name: Chase Freedom Flex
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: chase-ur-cash
+    base_multiplier: '1'
+    earn:
+      - label: 3% on dining at restaurants, including takeout and eligible delivery services
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: 3% on drugstore purchases
+        multiplier: '3'
+        targets:
+          - category:drugstores
+      - label: 5% on up to $1,500 on combined purchases in bonus categories each quarter you 
+          activate
+        multiplier: '5'
+        targets:
+          - rotating
+        cap_cents: 150000
+        cap_period: quarter
+      - label: 5% on travel purchased through Chase Ultimate Rewards
+        multiplier: '5'
+        targets:
+          - portal:travel_general
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 20000
+        program: chase-ur
+      min_spend_cents: 50000
+      window_days: 90
+    public_url: https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+    last_verified: '2026-12-06'
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 1 dated changes since 2020-09-28; latest 2026-09-21 (2026-10-fx-fee-bps)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/freedom-flex.json
     name: Freedom Flex
@@ -214,10 +259,12 @@ upstream:
     unmapped:
       - "earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
 draft_notes:
-  - bonus program 'chase-ur' from benefits@5c9c341fefb7 aligned to the card's program 
+  - bonus program 'chase-ur' from openpoints@70c07ceac88e aligned to the card's program 
     'chase-ur-cash'
   - '[opencard] bonus window 3 months converted to 90 days'
   - "[opencard] unmapped: earn 2x 'Lyft purchases through September 30, 2027': brand/merchant-specific
     (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 1 dated changes since 2020-09-28; latest 2026-09-21 (2026-10-fx-fee-bps)'
   - "[benefits] unmapped: earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant
     catalog)"

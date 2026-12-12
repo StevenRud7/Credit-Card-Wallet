@@ -60,7 +60,7 @@ credits:
     notes: Either a $120 Global Entry credit or up to $85 for TSA PreCheck (5-year plan); one credit
       per 4-year period, whichever fee is charged first.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-07'
     reward:
       points: 100000
       program: marriott-bonvoy
@@ -74,7 +74,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -88,9 +88,10 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+  - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant
   - https://www.uscreditcardguide.com/amex-spg-luxury-credit-card/
   - https://frequentmiler.com/amex-marriott-bonvoy-brilliant-credit-card-review/
   - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-brilliant-card/25330-10-0
@@ -124,6 +125,45 @@ upstream:
     unmapped:
       - 'reward currency: marriott_bonvoy_points'
       - "earn 6x 'Eligible purchases at hotels participating in Marriott Bonvoy': brand/merchant-specific
+        (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/amex/marriott-brilliant.json
+    name: Marriott Bonvoy Brilliant American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 65000
+    first_year_fee_cents: 65000
+    fx_fee_bps: 0
+    program: marriott-bonvoy
+    base_multiplier: '2'
+    earn:
+      - label: EARN 3X MARRIOTT BONVOY POINTS at U.S. restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: EARN 6X MARRIOTT BONVOY POINTS on eligible purchases at participating Marriott Bonvoy
+          hotels
+        multiplier: '6'
+        targets:
+          - category:hotels
+    signup_bonus:
+      valid_from: '2026-12-07'
+      reward:
+        points: 100000
+        program: marriott-bonvoy
+      min_spend_cents: 600000
+      window_days: 180
+    public_url: https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+    last_verified: '2026-12-07'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+      - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant
+    notes:
+      - bonus window 6 months converted to 180 days
+      - 'history: 6 dated changes since 2019-02-26; latest 2026-12-07 (2026-12-offers-public)'
+    unmapped:
+      - "earn 3x 'EARN 3X MARRIOTT BONVOY POINTS on flights booked directly with airlines': brand/merchant-specific
         (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/american-express/marriott-bonvoy-brilliant.json
@@ -200,6 +240,10 @@ draft_notes:
   - '[opencard] unmapped: reward currency: marriott_bonvoy_points'
   - "[opencard] unmapped: earn 6x 'Eligible purchases at hotels participating in Marriott Bonvoy': brand/merchant-specific
     (needs merchant catalog)"
+  - '[openpoints] bonus window 6 months converted to 180 days'
+  - '[openpoints] history: 6 dated changes since 2019-02-26; latest 2026-12-07 (2026-12-offers-public)'
+  - "[openpoints] unmapped: earn 3x 'EARN 3X MARRIOTT BONVOY POINTS on flights booked directly with airlines':
+    brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded
     stores': brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 3x 'flights (direct): Scheduled flights booked directly with passenger

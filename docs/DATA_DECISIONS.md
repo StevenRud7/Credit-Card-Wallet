@@ -9,6 +9,27 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-12 · open-points added as a source (ODbL)
+
+- **Decision (yours):** use momentmaker/open-points. Code is MIT; data is under the **Open Database License (ODbL) v1.0**.
+- **What it adds:**
+  - 71 US personal travel cards (business cards are filtered out). Each card's terms are rebuilt from its dated change history, which cites issuer pages and Wayback snapshots.
+  - 9 new drafts, mostly airline co-brands: Avianca, LATAM, Qatar, TAP, Etihad, Miles & More.
+  - Their issuer, First Electronic Bank, isn't in our catalog yet, so these stay `draft`.
+- **Crediting:** "Data: open-points (ODbL)" with a link to the repository (the wording it asks for) appears in:
+  - the web and mobile **Data sources & credits** sections (from the database),
+  - `README.md`,
+  - `THIRD_PARTY_NOTICES.md` and `card-data/ATTRIBUTION.md`.
+- **Share-alike (pre-launch legal item):** if our card database is derived from open-points and used publicly, the ODbL requires offering that derived database under the ODbL. The README says so. Make sure legal review confirms how this applies before launch.
+- **Cross-check against the three verified cards:** open-points agrees with the issuer pages on fees, foreign fees, earn rates, caps and bonuses, with one exception and some gaps:
+  - **Amex Gold minimum spend:** open-points says 100,000 points after **$6,000**. The issuer text you provided and us-credit-card-benefits both say **$8,000**. **Kept $8,000** (issuer page). Amex varies this offer by applicant, which may explain the difference.
+  - **Missing from open-points (issuer wins):**
+    - Sapphire Preferred: EV charging, vacation homes, Lyft, Peloton.
+    - Venture X: vacation rentals and Capital One Entertainment.
+  - **Corroborated:** open-points also lists the Bilt cards under Column N.A.
+
+---
+
 ## 2026-12-12 · First verified cards (Phase 0, step 11)
 
 Verified against the issuer pages by Steven Rud. Effective dates (`valid_from`) are the
@@ -157,14 +178,14 @@ Fees ($395, no foreign transaction fee) and the 2x base rate matched in every so
 - **Why:** `andenacitelli/credit-card-bonuses-api` is MIT **+ Commons Clause** (no selling), so it stays excluded. It also had only one commit in the last 90 days (last on 2026-12-02).
 - **Candidates checked** (license, freshness):
 
-| Repo                               | License                                   | Activity                                                                                      | Verdict                                                                                                         |
-| ---------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| tiepnv2508/us-credit-card-benefits | MIT                                       | last commit 2026-12-08, ~65 commits in 90 days; bonuses carry an `asOf` date (2026-12-01)     | **Use (already integrated).** Its bonuses matched the issuer pages exactly for all three cards                  |
-| thedavidweng/opencard-db           | CC BY 4.0 (data)                          | 100+ commits in 90 days, but per-card snapshots can be months old (Amex Gold bonus from July) | **Use as secondary** (already integrated)                                                                       |
-| momentmaker/open-points            | code MIT, **data ODbL 1.0** (share-alike) | very active; dated bonus and fee history with Wayback sources                                 | **Not enabled.** ODbL requires sharing derived databases under ODbL. Possible later, but it needs your decision |
-| rsachoc/credit-card-bonuses        | no license                                | last updated 2023                                                                             | Rejected (no license, stale)                                                                                    |
-| lalit10/card-data                  | —                                         | stale since October                                                                           | Rejected (stale)                                                                                                |
-| Jameslovecs/cardwise               | —                                         | an app, not a dataset                                                                         | Not applicable                                                                                                  |
+| Repo                               | License                                   | Activity                                                                                      | Verdict                                                                                        |
+| ---------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| tiepnv2508/us-credit-card-benefits | MIT                                       | last commit 2026-12-08, ~65 commits in 90 days; bonuses carry an `asOf` date (2026-12-01)     | **Use (already integrated).** Its bonuses matched the issuer pages exactly for all three cards |
+| thedavidweng/opencard-db           | CC BY 4.0 (data)                          | 100+ commits in 90 days, but per-card snapshots can be months old (Amex Gold bonus from July) | **Use as secondary** (already integrated)                                                      |
+| momentmaker/open-points            | code MIT, **data ODbL 1.0** (share-alike) | very active; dated bonus and fee history with Wayback sources                                 | **Enabled 2026-12-12** at your request (see the open-points entry above)                       |
+| rsachoc/credit-card-bonuses        | no license                                | last updated 2023                                                                             | Rejected (no license, stale)                                                                   |
+| lalit10/card-data                  | —                                         | stale since October                                                                           | Rejected (stale)                                                                               |
+| Jameslovecs/cardwise               | —                                         | an app, not a dataset                                                                         | Not applicable                                                                                 |
 
 - **Choice:** sign-up bonus drafts come from **us-credit-card-benefits** (primary) and **opencard-db** (secondary). Both are already fetched, licensed and credited. Every published bonus is verified on the issuer page, as for all fields.
 - credit-card-bonuses-api stays **excluded**, and no code path reads it.

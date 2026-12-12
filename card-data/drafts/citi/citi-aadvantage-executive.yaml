@@ -134,7 +134,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -153,6 +153,7 @@ sources:
   - https://creditcards.aa.com/citi-executive-card-american-airlines-direct/
   - https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/
   - https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard
+  - https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard
   - https://thepointsguy.com/news/citi-aadvantage-executive-mastercard-refresh-2026/
   - https://awardwallet.com/news/american-aadvantage/citi-aadvantage-executive-card-2026-refresh/
   - https://creditcards.aa.com/exec_standard
@@ -186,6 +187,37 @@ upstream:
     unmapped:
       - 'reward currency: miles'
       - "earn 4x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/citi/aadvantage-executive.json
+    name: Citi / AAdvantage Executive World Legend Mastercard
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 69500
+    first_year_fee_cents: 69500
+    fx_fee_bps: 0
+    program: aa-aadvantage
+    base_multiplier: '1'
+    earn:
+      - label: Eligible AAdvantage Cars bookings
+        multiplier: '12'
+        targets:
+          - portal:car_rental
+      - label: Eligible AAdvantage Hotels bookings
+        multiplier: '12'
+        targets:
+          - portal:hotels
+    public_url: https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard
+      - https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard
+      - https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/
+    notes:
+      - 'history: 2 dated changes since 2026-02-15; latest 2026-09-02 (2026-09-world-legend-rename)'
+    unmapped:
+      - "earn 4x '4 AAdvantage miles per $1 on eligible American Airlines purchases': brand/merchant-specific
+        (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/citi/aadvantage-executive.json
     name: AAdvantage Executive
@@ -325,5 +357,8 @@ draft_notes:
   - '[opencard] unmapped: reward currency: miles'
   - "[opencard] unmapped: earn 4x 'Eligible American Airlines purchases': brand/merchant-specific (needs
     merchant catalog)"
+  - '[openpoints] history: 2 dated changes since 2026-02-15; latest 2026-09-02 (2026-09-world-legend-rename)'
+  - "[openpoints] unmapped: earn 4x '4 AAdvantage miles per $1 on eligible American Airlines purchases':
+    brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 4x 'brand (direct): Purchases billed by American Airlines as merchant of
     record': brand/merchant-specific (needs merchant catalog)"

@@ -35,7 +35,7 @@ credits:
         - global
     notes: Up to $120 toward TSA PreCheck or Global Entry application fee once every four years.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-09'
     reward:
       points: 80000
       program: alaska-atmos
@@ -63,11 +63,12 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/
   - https://newsroom.bankofamerica.com/content/newsroom/press-releases/2025/08/alaska-airlines-and-bank-of-america-present-a-new-premium-credit.html
   - https://www.bankofamerica.com/content/documents/creditcard/atmos_rewards_summit_visa_infinite_english.pdf
+  - https://www.atmosrewards.com/SummitCard
   - https://upgradedpoints.com/credit-cards/reviews/atmos-rewards-summit-visa-infinite-card/
   - https://www.nerdwallet.com/credit-cards/learn/benefits-of-the-atmos-rewards-summit-card
   - https://www.bankofamerica.com/credit-cards/terms-and-conditions/
@@ -109,6 +110,41 @@ upstream:
     unmapped:
       - "earn 3x 'Dining, foreign transactions, Alaska Airlines and Hawaiian Airlines purchases': brand/merchant-specific
         (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/bank-of-america/atmos-rewards-summit.json
+    name: Atmos Rewards Summit Visa Infinite
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+    program: alaska-atmos
+    base_multiplier: '1'
+    earn:
+      - label: 3 points per $1 spent on eligible dining purchases
+        multiplier: '3'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 80000
+        program: alaska-atmos
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: 
+      https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/
+      - https://www.atmosrewards.com/SummitCard
+    notes:
+      - public offer includes extra rewards beyond the first
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 3x '3 points per $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases':
+        brand/merchant-specific (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/bank-of-america/atmos-rewards-summit.json
     name: Atmos Rewards Summit
@@ -174,6 +210,10 @@ upstream:
 draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
   - "[opencard] unmapped: earn 3x 'Dining, foreign transactions, Alaska Airlines and Hawaiian Airlines
+    purchases': brand/merchant-specific (needs merchant catalog)"
+  - '[openpoints] public offer includes extra rewards beyond the first'
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - "[openpoints] unmapped: earn 3x '3 points per $1 spent on eligible Alaska Airlines and Hawaiian Airlines
     purchases': brand/merchant-specific (needs merchant catalog)"
   - '[benefits] earn note: 10% relationship bonus on points earned if the primary or joint cardholder
     has a qualifying Bank of America deposit or Merrill account. Auto-enrolled in Atmos Rewards Dining

@@ -1,7 +1,8 @@
 """Merge per-source snapshots on a draft into its proposed card fields.
 
 Precedence (PROJECT_BRIEF.md 9.2): opencard-db is the primary base for card records;
-us-credit-card-benefits is primary for statement credits and a cross-check otherwise.
+open-points (issuer pages + Wayback history) is next, then us-credit-card-benefits, which
+is primary for statement credits and a cross-check otherwise.
 Sign-up bonuses use the most recent `as_of` among sources. Every merged field records
 its provenance; disagreements are left for `reconcile` to report.
 """
@@ -28,8 +29,8 @@ from carddata.models import (
     UpstreamSnapshot,
 )
 
-PRIMARY_ORDER = ["opencard", "benefits"]
-CREDITS_ORDER = ["benefits", "opencard"]
+PRIMARY_ORDER = ["opencard", "openpoints", "benefits"]
+CREDITS_ORDER = ["benefits", "opencard", "openpoints"]
 
 # Our own neutral palette for generic card visuals (never issuer artwork).
 PALETTE = [

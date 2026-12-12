@@ -40,11 +40,12 @@ Root shortcuts: `pnpm data:validate`, `pnpm data:build`, `pnpm data:seed`.
 
 ## Sources (re-checked at every fetch)
 
-| Key        | Dataset                               | License                      | Status                                                                                  |
-| ---------- | ------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------- |
-| `opencard` | thedavidweng/opencard-db              | code MIT; **data CC BY 4.0** | used: primary base for card records                                                     |
-| `benefits` | tiepnv2508/us-credit-card-benefits    | MIT                          | used: credits, cross-checks                                                             |
-| `bonuses`  | andenacitelli/credit-card-bonuses-api | MIT **+ Commons Clause**     | **excluded**: the Commons Clause forbids selling; treated like a non-commercial license |
+| Key          | Dataset                               | License                      | Status                                                                                               |
+| ------------ | ------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `opencard`   | thedavidweng/opencard-db              | code MIT; **data CC BY 4.0** | used: primary base for card records                                                                  |
+| `benefits`   | tiepnv2508/us-credit-card-benefits    | MIT                          | used: credits, sign-up bonuses, cross-checks                                                         |
+| `openpoints` | momentmaker/open-points               | code MIT; **data ODbL 1.0**  | used: travel cards (fees, earn, public offers) with dated history; credit "Data: open-points (ODbL)" |
+| `bonuses`    | andenacitelli/credit-card-bonuses-api | MIT **+ Commons Clause**     | **excluded**: the Commons Clause forbids selling; treated like a non-commercial license              |
 
 Optional sources from the brief (`cardfacts`, `card-data`) aren't wired yet. Excluded forever: `cwasley/earnrate` (CC BY-NC), `fuermosi777/rewards` (no license), and any images or logos.
 
@@ -56,13 +57,14 @@ Optional sources from the brief (`cardfacts`, `card-data`) aren't wired yet. Exc
   3. Special types: rotating, choice, portal.
   4. Category keywords. A parent category drops its children (travel covers airfare).
 - `benefits.yaml`: issuers, id prefixes, currencies, categories, channels, credit frequencies.
+- `openpoints.yaml`: statuses, networks, categories, cap periods, program ids, and per-card program overrides. The adapter rebuilds each card's current state by replaying its dated change events (only those in force today that apply to new applicants). A co-brand card's "direct" airline/hotel rate is reported as brand-specific.
 - `card-aliases.yaml`: manual cross-source matches.
 
 To reduce `REVIEW.md` noise, improve these files. Never "fix" mappings by guessing.
 
 ## Merge precedence
 
-opencard-db is the base for name, issuer, network, program, fees, FX fee and earn rules. us-credit-card-benefits is primary for statement credits. The sign-up bonus comes from whichever source has the newest `as_of`. A points bonus is aligned to the card's program, with a note.
+Precedence is opencard-db, then open-points, then us-credit-card-benefits for name, issuer, network, program, fees, FX fee and earn rules. us-credit-card-benefits is primary for statement credits. The sign-up bonus comes from whichever source has the newest `as_of`. A points bonus is aligned to the card's program, with a note.
 
 ## Draft vs. verified
 

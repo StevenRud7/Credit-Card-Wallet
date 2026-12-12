@@ -208,7 +208,7 @@ credits:
     notes: 'Only after $75,000 spend in a calendar year: $500 credit on Southwest flights booked through
       Chase Travel, for the rest of that year and the next. Descriptor unverified.'
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-09'
     reward:
       points: 100000
       program: chase-ur
@@ -236,10 +236,13 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
   - https://www.chase.com/personal/credit-cards/sapphire/reserve
+  - https://creditcards.chase.com/credit-cards/chase-sapphire-reserve
+  - https://www.businesswire.com/news/home/20200108005831/en/
+  - https://media.chase.com/news/the-most-rewarding-cards-are-here
   - https://www.chase.com/sapphire-cards/personal/reserve
 upstream:
   opencard:
@@ -286,6 +289,53 @@ upstream:
       - https://www.chase.com/personal/credit-cards/sapphire/reserve
     notes:
       - bonus window 3 months converted to 90 days
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/sapphire-reserve.json
+    name: Chase Sapphire Reserve
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 79500
+    first_year_fee_cents: 79500
+    fx_fee_bps: 0
+    program: chase-ur
+    base_multiplier: '1'
+    earn:
+      - label: 3X Points on dining at restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: 4x points on flights booked direct
+        multiplier: '4'
+        targets:
+          - category:airfare
+        note: direct bookings only
+      - label: 4x points on hotels booked direct
+        multiplier: '4'
+        targets:
+          - category:hotels
+        note: direct bookings only
+      - label: 8x points on all purchases through Chase Travel, including The Edit
+        multiplier: '8'
+        targets:
+          - portal:travel_general
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 100000
+        program: chase-ur
+      min_spend_cents: 600000
+      window_days: 90
+    public_url: https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+    last_verified: '2026-12-09'
+    sources:
+      - https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+      - https://creditcards.chase.com/credit-cards/chase-sapphire-reserve
+      - https://www.businesswire.com/news/home/20200108005831/en/
+      - https://media.chase.com/news/the-most-rewarding-cards-are-here
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 20 dated changes since 2016-10-14; latest 2026-06-16 (2026-06-offers-public)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/sapphire-reserve.json
     name: Sapphire Reserve
@@ -511,6 +561,8 @@ upstream:
         merchant catalog)"
 draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 20 dated changes since 2016-10-14; latest 2026-06-16 (2026-06-offers-public)'
   - '[benefits] earn note: Purchases covered by the $300 travel credit or The Edit credit earn no points.'
   - "[benefits] unmapped: earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant
     catalog)"

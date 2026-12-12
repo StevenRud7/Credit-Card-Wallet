@@ -150,6 +150,46 @@ upstream:
       - https://www.citi.com/credit-cards/citi-strata-credit-card
     notes:
       - bonus window 3 months converted to 90 days
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/citi/strata.json
+    name: Citi Strata Card
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: citi-thankyou
+    base_multiplier: '1'
+    earn:
+      - label: 5 points per dollar spent on Car Rentals booked on cititravel.com
+        multiplier: '5'
+        targets:
+          - portal:car_rental
+      - label: 2 points per dollar spent at Restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 3 points per dollar spent at Gas & EV Charging Stations
+        multiplier: '3'
+        targets:
+          - category:gas
+      - label: 3 points per dollar spent at Supermarkets
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: 5 points per dollar spent on Hotels booked on cititravel.com
+        multiplier: '5'
+        targets:
+          - portal:hotels
+      - label: 3 points per dollar spent on Select Transit
+        multiplier: '3'
+        targets:
+          - category:transit
+    public_url: https://www.citi.com/credit-cards/citi-strata-credit-card
+    last_verified: '2026-12-07'
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
   benefits:
     ref: benefits@5c9c341fefb7:cards/citi/strata.json
     name: Strata

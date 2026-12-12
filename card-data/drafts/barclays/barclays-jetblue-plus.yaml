@@ -47,7 +47,7 @@ credits:
     notes: $100 statement credit after buying a JetBlue Vacations package of $100 or more with the 
       card; one per calendar year.
 signup_bonuses:
-  - valid_from: '2026-11-14'
+  - valid_from: '2026-12-09'
     reward:
       points: 60000
       program: jetblue-trueblue
@@ -61,7 +61,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -75,7 +75,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
   - https://www.barclaycardus.com/applycontent/TnCs.jsp
@@ -115,6 +115,42 @@ upstream:
     unmapped:
       - 'reward currency: points'
       - "earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/barclays/jetblue-plus.json
+    name: JetBlue Plus Card
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    program: jetblue-trueblue
+    base_multiplier: '1'
+    earn:
+      - label: 2X points at restaurants and grocery stores
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 2X points at restaurants and grocery stores
+        multiplier: '2'
+        targets:
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 60000
+        program: jetblue-trueblue
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
+    last_verified: '2026-12-09'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 5 dated changes since 2019-08-23; latest 2026-12-09 (2026-12-offers-public)'
+    unmapped:
+      - "earn 6x '6X points on JetBlue purchases': brand/merchant-specific (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/barclays/jetblue-plus.json
     name: JetBlue Plus
@@ -179,6 +215,10 @@ draft_notes:
   - '[opencard] unmapped: reward currency: points'
   - "[opencard] unmapped: earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs
     merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 5 dated changes since 2019-08-23; latest 2026-12-09 (2026-12-offers-public)'
+  - "[openpoints] unmapped: earn 6x '6X points on JetBlue purchases': brand/merchant-specific (needs merchant
+    catalog)"
   - '[benefits] earn note: Bonus rates may not apply via mobile/wireless card readers, mobile or digital
     wallets, marketplaces/resellers or third-party payment accounts.'
   - "[benefits] unmapped: earn 6x 'brand (direct): JetBlue, JetBlue Vacations and TrueBlue Travel (truebluetravel.com)':

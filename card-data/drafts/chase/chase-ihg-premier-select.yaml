@@ -103,7 +103,7 @@ credits:
       9/1/2026 (activations 2/1/2025-8/31/2026 get $10 per calendar quarter instead). Offer runs 
       through 12/31/2027.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-09'
     reward:
       points: 150000
       program: ihg-one-rewards
@@ -117,7 +117,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -131,7 +131,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select
   - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65336.html
@@ -173,6 +173,45 @@ upstream:
     unmapped:
       - 'reward currency: ihg_one_rewards_points'
       - "earn 12x 'IHG Hotels and Resorts (card earn only)': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/ihg-premier-select.json
+    name: IHG One Rewards Premier Select
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 35000
+    first_year_fee_cents: 35000
+    fx_fee_bps: 0
+    program: ihg-one-rewards
+    base_multiplier: '3'
+    earn:
+      - label: 6X points on dining
+        multiplier: '6'
+        targets:
+          - category:dining
+      - label: 12X points at IHG Hotels and Resorts (up to 28X total including IHG One Rewards 
+          member and status points)
+        multiplier: '12'
+        targets:
+          - category:hotels
+      - label: 6X points on all other travel
+        multiplier: '6'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 150000
+        program: ihg-one-rewards
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select
+    last_verified: '2026-12-09'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 1 dated changes since 2026-10-04; latest 2026-12-09 (2026-12-offers-public)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/ihg-premier-select.json
     name: IHG Premier Select
@@ -286,5 +325,7 @@ draft_notes:
   - '[opencard] unmapped: reward currency: ihg_one_rewards_points'
   - "[opencard] unmapped: earn 12x 'IHG Hotels and Resorts (card earn only)': brand/merchant-specific
     (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 1 dated changes since 2026-10-04; latest 2026-12-09 (2026-12-offers-public)'
   - "[benefits] unmapped: earn 12x 'brand (any): Hotels participating in IHG One Rewards': brand/merchant-specific
     (needs merchant catalog)"

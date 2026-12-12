@@ -118,4 +118,43 @@ SOFTWARE.
 
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Attribution: data from opencard-db (https://github.com/thedavidweng/opencard-db) by OpenCard DB contributors. The data has been modified (see Changes made).
 
+### open-points
+
+- **Source:** https://github.com/momentmaker/open-points
+- **Commit used:** `70c07ceac88ee8d28b05bf5b67fb7cc2b5ea5da6` (fetched 2026-12-12T15:01:05+00:00)
+- **Copyright:** momentmaker and open-points contributors
+- **Used for:** Draft input and cross-check for US personal travel cards: annual fees, foreign transaction fees, earn rates and caps, public sign-up offers, and the dated history of their changes (sourced from issuer pages and Wayback snapshots).
+- **Changes made:** Data was converted to our schema, filtered to US personal cards, mapped to our category taxonomy, merged with other sources, corrected, and verified against issuer websites before publication. Card images and logos were never copied.
+- **Test fixtures:** small excerpts are kept under `tools/carddata/tests/fixtures/` together with this license.
+
+**LICENSE** (MIT License, covers code):
+
+```
+MIT License
+
+Copyright (c) 2026 momentmaker
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+**LICENSE-DATA** (Open Database License (ODbL) v1.0, covers data under data/):
+
+Licensed under Open Database License (ODbL) v1.0: https://opendatacommons.org/licenses/odbl/1-0/. Attribution: data from open-points (https://github.com/momentmaker/open-points) by momentmaker and open-points contributors. The data has been modified (see Changes made). Credit: Data: open-points (ODbL). Contains information from this database, made available under the Open Database License (ODbL) v1.0. Databases derived from it are offered under the ODbL.
+
 <!-- carddata:end -->

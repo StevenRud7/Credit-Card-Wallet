@@ -1,0 +1,103 @@
+slug: first-electronic-bank-tap-miles-and-go
+name: TAP Miles&Go American Express
+issuer: first-electronic-bank
+network: amex
+card_kind: personal
+color: '#1f4e79'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.cardless.com/cards/tap-air-portugal
+fees:
+  - valid_from: '2026-12-09'
+    annual_fee_cents: 7900
+    first_year_fee_cents: 7900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-12-09'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-12-09'
+    match:
+      type: category
+      category: car_rental
+    multiplier: '2'
+    notes: 2 x On hotels, car rentals & rideshare
+  - valid_from: '2026-12-09'
+    match:
+      type: category
+      category: hotels
+    multiplier: '2'
+    notes: 2 x On hotels, car rentals & rideshare
+signup_bonuses:
+  - valid_from: '2026-12-09'
+    reward:
+      points: 40000
+    min_spend_cents: 250000
+    window_days: 90
+provenance:
+  name:
+    source: openpoints@70c07ceac88e
+  issuer:
+    source: openpoints@70c07ceac88e
+  network:
+    source: openpoints@70c07ceac88e
+  status:
+    source: openpoints@70c07ceac88e
+  public_url:
+    source: openpoints@70c07ceac88e
+  fees[0].annual_fee_cents:
+    source: openpoints@70c07ceac88e
+  fees[0].fx_fee_bps:
+    source: openpoints@70c07ceac88e
+  earn:
+    source: openpoints@70c07ceac88e
+  signup_bonuses[0]:
+    source: openpoints@70c07ceac88e
+sources:
+  - https://www.cardless.com/cards/tap-air-portugal
+upstream:
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/cardless/tap-miles-and-go.json
+    name: TAP Miles&Go American Express
+    issuer: first-electronic-bank
+    network: amex
+    status: available
+    annual_fee_cents: 7900
+    first_year_fee_cents: 7900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: 2 x On hotels, car rentals & rideshare
+        multiplier: '2'
+        targets:
+          - category:car_rental
+      - label: 2 x On hotels, car rentals & rideshare
+        multiplier: '2'
+        targets:
+          - category:hotels
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 40000
+      min_spend_cents: 250000
+      window_days: 90
+    public_url: https://www.cardless.com/cards/tap-air-portugal
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.cardless.com/cards/tap-air-portugal
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 1 dated changes since 2023-10-16; latest 2023-12-01 (2023-12-offers-public)'
+    unmapped:
+      - 'reward program: global/programs/tap-miles-and-go'
+      - "earn 3x '3 x On flights & all other purchases from TAP Air Portugal': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 1 dated changes since 2023-10-16; latest 2023-12-01 (2023-12-offers-public)'
+  - '[openpoints] unmapped: reward program: global/programs/tap-miles-and-go'
+  - "[openpoints] unmapped: earn 3x '3 x On flights & all other purchases from TAP Air Portugal': brand/merchant-specific
+    (needs merchant catalog)"
+  - issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet

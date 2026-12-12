@@ -13,6 +13,7 @@ fees:
   - valid_from: '2026-07-25'
     annual_fee_cents: 69500
     first_year_fee_cents: 69500
+    fx_fee_bps: 0
 earn:
   - valid_from: '2026-07-25'
     match:
@@ -126,7 +127,7 @@ credits:
       via the card. Source: DoorDash Chase co-brand terms (help.doordash.com); the United card page does
       not mention DashPass.'
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 90000
       program: united-mileageplus
@@ -147,12 +148,14 @@ provenance:
     source: opencard@17546ba1d775
   fees[0].annual_fee_cents:
     source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: openpoints@70c07ceac88e
   earn:
     source: opencard@17546ba1d775
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/united/club-infinite
   - https://www2.theexplorercard.com/rewards-cards/club-card
@@ -206,6 +209,48 @@ upstream:
       - "earn 5.0x 'United airline tickets and other United purchases (seat upgrades, Economy Plus, inflight,
         baggage fees)': brand/merchant-specific (needs merchant catalog)"
       - "earn 5.0x 'Hotel stays with Renowned Hotels and Resorts through Chase Travel': brand/merchant-specific
+        (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/united-club.json
+    name: United Club Card
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 69500
+    first_year_fee_cents: 69500
+    fx_fee_bps: 0
+    program: united-mileageplus
+    base_multiplier: '1'
+    earn:
+      - label: 2 miles per $1 on dining
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 5x miles on hotel stays when you prepay directly through Renowned Hotels and Resorts 
+          for United Cardmembers
+        multiplier: '5'
+        targets:
+          - portal:hotels
+      - label: 2 miles per $1 on all other travel
+        multiplier: '2'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 90000
+        program: united-mileageplus
+      min_spend_cents: 500000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/united/club-infinite
+    last_verified: '2026-12-06'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/united/club-infinite
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 7 dated changes since 2020-09-20; latest 2026-10-01 (2026-10-offers-public)'
+    unmapped:
+      - "earn 5x '5 miles total for each $1 spent on airline tickets purchased from United': brand/merchant-specific
         (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/united-club.json
@@ -366,5 +411,9 @@ draft_notes:
     Economy Plus, inflight, baggage fees)': brand/merchant-specific (needs merchant catalog)"
   - "[opencard] unmapped: earn 5.0x 'Hotel stays with Renowned Hotels and Resorts through Chase Travel':
     brand/merchant-specific (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 7 dated changes since 2020-09-20; latest 2026-10-01 (2026-10-offers-public)'
+  - "[openpoints] unmapped: earn 5x '5 miles total for each $1 spent on airline tickets purchased from
+    United': brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 5x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag
     fees': brand/merchant-specific (needs merchant catalog)"

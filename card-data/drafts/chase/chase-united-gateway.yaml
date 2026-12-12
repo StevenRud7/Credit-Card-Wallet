@@ -47,7 +47,7 @@ credits:
       2/1/2025-8/31/2026 (monthly if first activated 9/1/2026-12/31/2027), while enrolled in DashPass
       via the card. Source: DoorDash Chase co-brand terms; the card page does not mention DashPass.'
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 40000
       program: united-mileageplus
@@ -75,7 +75,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/united/united-gateway
   - https://www.theexplorercard.com/rewards-cards/gateway-card
@@ -125,6 +125,43 @@ upstream:
     unmapped:
       - "earn 5x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)"
       - "earn 2x 'All other eligible United purchases': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/united-gateway.json
+    name: United Gateway Card
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: united-mileageplus
+    base_multiplier: '1'
+    earn:
+      - label: 2 miles per $1 at gas stations
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: 2 miles per $1 on local transit and commuting
+        multiplier: '2'
+        targets:
+          - category:transit
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 40000
+        program: united-mileageplus
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+    last_verified: '2026-12-06'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 4 dated changes since 2020-10-27; latest 2026-10-22 (2026-10-earn-flights)'
+    unmapped:
+      - "earn 2x '2 miles total for each $1 spent on airline tickets purchased from United': brand/merchant-specific
+        (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/united-gateway.json
     name: United Gateway
@@ -193,6 +230,10 @@ draft_notes:
   - "[opencard] unmapped: earn 5x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)"
   - "[opencard] unmapped: earn 2x 'All other eligible United purchases': brand/merchant-specific (needs
     merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 4 dated changes since 2020-10-27; latest 2026-10-22 (2026-10-earn-flights)'
+  - "[openpoints] unmapped: earn 2x '2 miles total for each $1 spent on airline tickets purchased from
+    United': brand/merchant-specific (needs merchant catalog)"
   - '[benefits] earn note: After $10,000 in purchases in a calendar year, earn 6x miles on United fares
     as a MileagePlus member (8x total with the card 2x); it does not change the card rates listed here.'
   - "[benefits] unmapped: earn 2x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag

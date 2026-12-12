@@ -1,0 +1,100 @@
+slug: first-electronic-bank-latam-world-elite
+name: LATAM Airlines World Elite Mastercard
+issuer: first-electronic-bank
+network: mastercard
+card_kind: personal
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.cardless.com/cards/latam/world-elite
+fees:
+  - valid_from: '2026-12-09'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-12-09'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-12-09'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants
+  - valid_from: '2026-12-09'
+    match:
+      type: category
+      category: transit
+    multiplier: '3'
+    notes: Rideshare, taxis, and public transit
+signup_bonuses:
+  - valid_from: '2026-12-09'
+    reward:
+      points: 40000
+    min_spend_cents: 250000
+    window_days: 90
+provenance:
+  name:
+    source: openpoints@70c07ceac88e
+  issuer:
+    source: openpoints@70c07ceac88e
+  network:
+    source: openpoints@70c07ceac88e
+  status:
+    source: openpoints@70c07ceac88e
+  public_url:
+    source: openpoints@70c07ceac88e
+  fees[0].annual_fee_cents:
+    source: openpoints@70c07ceac88e
+  fees[0].fx_fee_bps:
+    source: openpoints@70c07ceac88e
+  earn:
+    source: openpoints@70c07ceac88e
+  signup_bonuses[0]:
+    source: openpoints@70c07ceac88e
+sources:
+  - https://www.cardless.com/cards/latam/world-elite
+upstream:
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/cardless/latam-world-elite.json
+    name: LATAM Airlines World Elite Mastercard
+    issuer: first-electronic-bank
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Rideshare, taxis, and public transit
+        multiplier: '3'
+        targets:
+          - category:transit
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 40000
+      min_spend_cents: 250000
+      window_days: 90
+    public_url: https://www.cardless.com/cards/latam/world-elite
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.cardless.com/cards/latam/world-elite
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward program: global/programs/latam-pass'
+      - "earn 4x 'LATAM Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] unmapped: reward program: global/programs/latam-pass'
+  - "[openpoints] unmapped: earn 4x 'LATAM Airlines purchases': brand/merchant-specific (needs merchant
+    catalog)"
+  - issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet

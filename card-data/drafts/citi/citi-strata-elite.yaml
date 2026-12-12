@@ -107,7 +107,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -160,6 +160,37 @@ upstream:
       - 'reward currency: points'
       - "earn 6x 'Restaurants on Citi Nights (Friday & Saturday 6 PM - 6 AM ET)': brand/merchant-specific
         (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/citi/strata-elite.json
+    name: Citi Strata Elite Card
+    issuer: citi
+    network: mastercard
+    status: available
+    fx_fee_bps: 0
+    program: citi-thankyou
+    base_multiplier: '1.5'
+    earn:
+      - label: 12 points per dollar spent on Car Rentals booked on cititravel.com
+        multiplier: '12'
+        targets:
+          - portal:car_rental
+      - label: 6 points per dollar spent at restaurants on Citi Nights purchases, Friday and 
+          Saturday from 6 PM - 6 AM ET
+        multiplier: '6'
+        targets:
+          - category:dining
+      - label: 6 points per dollar spent on Air Travel booked on cititravel.com
+        multiplier: '6'
+        targets:
+          - portal:airfare
+      - label: 12 points per dollar spent on Hotels booked on cititravel.com
+        multiplier: '12'
+        targets:
+          - portal:hotels
+    public_url: https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+    last_verified: '2026-12-07'
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
   benefits:
     ref: benefits@5c9c341fefb7:cards/citi/strata-elite.json
     name: Strata Elite

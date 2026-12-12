@@ -94,7 +94,7 @@ def test_seed_is_idempotent(verified: DataPaths) -> None:
     assert [
         asyncio.run(_count(m)) for m in (Card, EarnRule, CardFee, RewardProgram, DataAttribution)
     ] == counts
-    assert counts[4] == 2  # attributions from the manifest
+    assert counts[4] == 3  # attributions from the manifest
 
 
 def test_drafts_only_with_flag(verified: DataPaths) -> None:

@@ -1,0 +1,256 @@
+slug: capital-one-venture-x
+name: Capital One Venture X Rewards
+issuer: capital-one
+network: visa
+card_kind: personal
+program: capital-one-miles
+color: '#2f4858'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/venture-x/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '2'
+  - valid_from: '2026-07-24'
+    match:
+      type: portal
+      category: hotels
+    multiplier: '10'
+    notes: Hotels and rental cars booked through Capital One Travel
+  - valid_from: '2026-07-24'
+    match:
+      type: portal
+      category: car_rental
+    multiplier: '10'
+    notes: Hotels and rental cars booked through Capital One Travel
+  - valid_from: '2026-07-24'
+    match:
+      type: portal
+      category: airfare
+    multiplier: '5'
+    notes: Flights and vacation rentals booked through Capital One Travel
+credits:
+  - valid_from: '2026-12-01'
+    id: travel-credit
+    name: Capital One Travel credit
+    amount_cents: 30000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      categories:
+        - travel_general
+    notes: Bookings through Capital One Travel; applied at portal checkout. Each credit expires on 
+      the next account anniversary.
+  - valid_from: '2026-12-01'
+    id: global-entry-precheck
+    name: Global Entry / PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global
+        - entry
+        - precheck
+signup_bonuses:
+  - valid_from: '2026-12-06'
+    reward:
+      points: 75000
+      program: capital-one-miles
+    min_spend_cents: 400000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: openpoints@70c07ceac88e
+sources:
+  - https://www.capitalone.com/credit-cards/venture-x/
+  - https://www.capitalone.com/learn-grow/more-than-money/all-about-venture-x/
+  - https://upgradedpoints.com/credit-cards/reviews/capital-one-venture-x/benefits-history/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/capital-one-venture-x.json
+    name: Capital One Venture X Rewards
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+    program: capital-one-miles
+    base_multiplier: '2'
+    earn:
+      - label: Hotels and rental cars booked through Capital One Travel
+        multiplier: '10'
+        targets:
+          - portal:hotels
+          - portal:car_rental
+      - label: Flights and vacation rentals booked through Capital One Travel
+        multiplier: '5'
+        targets:
+          - portal:airfare
+      - label: Capital One Entertainment purchases
+        multiplier: '5'
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 75000
+        program: capital-one-miles
+      min_spend_cents: 400000
+      window_days: 90
+      eligibility_notes: Welcome bonus marketed as 75,000 miles after spending $4,000 in the first 3
+        months on common Capital One offers (spend tokens are dynamic on the product page); confirm 
+        on Apply Now. Cross-checked vs credit-card-db-api and credit-card-bonuses-api as clues only.
+    public_url: https://www.capitalone.com/credit-cards/venture-x/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.capitalone.com/credit-cards/venture-x/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 5x 'Capital One Entertainment purchases': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/capital-one/venture-x.json
+    name: Capital One Venture X Rewards
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+    program: capital-one-miles
+    base_multiplier: '2'
+    earn:
+      - label: 10X miles on rental cars booked through Capital One Travel
+        multiplier: '10'
+        targets:
+          - portal:car_rental
+      - label: 5X miles on flights booked through Capital One Travel
+        multiplier: '5'
+        targets:
+          - portal:airfare
+      - label: 10X miles on hotels booked through Capital One Travel
+        multiplier: '10'
+        targets:
+          - portal:hotels
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 75000
+        program: capital-one-miles
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: https://www.capitalone.com/credit-cards/venture-x/
+    last_verified: '2026-12-06'
+    sources:
+      - https://www.capitalone.com/credit-cards/venture-x/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 2 dated changes since 2021-11-09; latest 2026-01-06 (2026-01-offers-public)'
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/capital-one/venture-x.json
+    name: Venture X
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    program: capital-one-miles
+    base_multiplier: '2'
+    earn:
+      - label: hotels (issuer_portal)
+        multiplier: '10'
+        targets:
+          - portal:hotels
+        note: Capital One Travel only. Vacation rentals earn 5X.
+      - label: car_rental (issuer_portal)
+        multiplier: '10'
+        targets:
+          - portal:car_rental
+        note: Capital One Travel only.
+      - label: flights (issuer_portal)
+        multiplier: '5'
+        targets:
+          - portal:airfare
+        note: Capital One Travel only.
+      - label: 'entertainment (issuer_portal): Capital One Entertainment purchases only'
+        multiplier: '5'
+        targets:
+          - portal:entertainment
+        note: 'limited to: Capital One Entertainment purchases only; Tickets bought on the Capital One
+          Entertainment platform only; cardholder-exclusive pre-sale tickets and Capital One Hall/Arena
+          ticketing excluded.'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 75000
+        program: capital-one-miles
+      min_spend_cents: 400000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        id: travel-credit
+        name: Capital One Travel credit
+        amount_cents: 30000
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          categories:
+            - travel_general
+        notes: Bookings through Capital One Travel; applied at portal checkout. Each credit expires 
+          on the next account anniversary.
+      - valid_from: '2026-12-01'
+        id: global-entry-precheck
+        name: Global Entry / PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - global
+            - entry
+            - precheck
+    public_url: https://www.capitalone.com/credit-cards/venture-x/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.capitalone.com/credit-cards/venture-x/
+      - https://www.capitalone.com/learn-grow/more-than-money/all-about-venture-x/
+      - https://upgradedpoints.com/credit-cards/reviews/capital-one-venture-x/benefits-history/
+    notes:
+      - 'earn note: Vacation rentals booked through Capital One Travel earn 5X.'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 5x 'Capital One Entertainment purchases': brand/merchant-specific (needs
+    merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 2 dated changes since 2021-11-09; latest 2026-01-06 (2026-01-offers-public)'
+  - '[benefits] earn note: Vacation rentals booked through Capital One Travel earn 5X.'

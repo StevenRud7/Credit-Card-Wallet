@@ -93,7 +93,7 @@ credits:
     notes: Up to $120 for Global Entry or up to $85 for TSA PreCheck; one credit every 4 years 
       across both programs per Amex terms. Interval counts from the last credit.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 90000
       program: delta-skymiles
@@ -121,7 +121,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/
   - https://upgradedpoints.com/credit-cards/american-express-delta-credit-cards/
@@ -167,6 +167,46 @@ upstream:
     unmapped:
       - "earn 3x 'Delta purchases made directly with Delta (including Delta flights and Delta Vacations)':
         brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/amex/delta-platinum.json
+    name: Delta SkyMiles Platinum American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 35000
+    first_year_fee_cents: 35000
+    fx_fee_bps: 0
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: 2X Miles at restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 2X Miles at U.S. supermarkets
+        multiplier: '2'
+        targets:
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 90000
+        program: delta-skymiles
+      min_spend_cents: 300000
+      window_days: 180
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/
+    last_verified: '2026-12-06'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/
+    notes:
+      - bonus window 6 months converted to 180 days
+      - 'history: 4 dated changes since 2020-01-30; latest 2026-12-05 (2026-12-offers-public)'
+    unmapped:
+      - "earn 3x '3X Miles on Delta flights and Delta Vacations': brand/merchant-specific (needs merchant
+        catalog)"
+      - "earn 3x 'Earn 3X Miles on purchases made directly with hotels': brand/merchant-specific (needs
+        merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/american-express/delta-skymiles-platinum.json
     name: Delta SkyMiles Platinum
@@ -277,6 +317,12 @@ upstream:
 draft_notes:
   - "[opencard] unmapped: earn 3x 'Delta purchases made directly with Delta (including Delta flights and
     Delta Vacations)': brand/merchant-specific (needs merchant catalog)"
+  - '[openpoints] bonus window 6 months converted to 180 days'
+  - '[openpoints] history: 4 dated changes since 2020-01-30; latest 2026-12-05 (2026-12-offers-public)'
+  - "[openpoints] unmapped: earn 3x '3X Miles on Delta flights and Delta Vacations': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[openpoints] unmapped: earn 3x 'Earn 3X Miles on purchases made directly with hotels': brand/merchant-specific
+    (needs merchant catalog)"
   - "[benefits] unmapped: earn 3x 'brand (direct): Purchases made directly with Delta, including Delta
     flights, Delta Vacations and in-flight food and drink': brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 3x 'hotels (direct): Purchases made directly with hotels worldwide': brand/merchant-specific

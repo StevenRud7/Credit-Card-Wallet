@@ -55,7 +55,7 @@ credits:
       activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
       calendar month instead. Runs through 12/31/2027.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 45000
       program: marriott-bonvoy
@@ -69,7 +69,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -83,7 +83,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold
   - https://www.instacart.com/p/chase-cobrands
@@ -123,6 +123,48 @@ upstream:
     unmapped:
       - 'reward currency: marriott_bonvoy_points'
       - "earn 3x 'Marriott Bonvoy hotels': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/marriott-bold.json
+    name: Marriott Bonvoy Bold
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: marriott-bonvoy
+    base_multiplier: '1'
+    earn:
+      - label: 2X points at grocery stores
+        multiplier: '2'
+        targets:
+          - category:groceries
+      - label: 3X points at hotels participating in Marriott Bonvoy
+        multiplier: '3'
+        targets:
+          - category:hotels
+      - label: 2X points on internet, cable, and phone services
+        multiplier: '2'
+        targets:
+          - category:phone_internet
+      - label: 2X points on select streaming
+        multiplier: '2'
+        targets:
+          - category:streaming
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 45000
+        program: marriott-bonvoy
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold
+    last_verified: '2026-12-06'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 7 dated changes since 2020-01-14; latest 2026-09-13 (2026-09-offers-public)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/marriott-bonvoy-bold.json
     name: Marriott Bonvoy Bold
@@ -211,5 +253,7 @@ draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
   - '[opencard] unmapped: reward currency: marriott_bonvoy_points'
   - "[opencard] unmapped: earn 3x 'Marriott Bonvoy hotels': brand/merchant-specific (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 7 dated changes since 2020-01-14; latest 2026-09-13 (2026-09-offers-public)'
   - "[benefits] unmapped: earn 3x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific
     (needs merchant catalog)"

@@ -201,7 +201,7 @@ credits:
     notes: Up to $120 for Global Entry or up to $85 for TSA PreCheck; one credit every 4 years for 
       either program (not both) per Amex terms. Interval counts from the last credit.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 175000
       program: amex-mr
@@ -229,10 +229,11 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.americanexpress.com/us/credit-cards/card/platinum/
   - https://icm.aexp-static.com/Internet/Acquisition/US_en/AppContent/OneSite/category/cardarts/platinum-card.png
+  - https://www.stocktitan.net/news/AXP/american-express-enhances-the-u-s-platinum-card-r-with-new-suite-of-9nfklebhlf34.html
   - https://upgradedpoints.com/credit-cards/reviews/american-express-platinum-card/benefits/
   - https://frequentmiler.com/amex-removes-saks-benefit-for-new-platinum-cardholders-cardholders-prior-to-3-26-unaffected/
   - https://upgradedpoints.com/news/clear-plus-membership-price-increase-july-2026/
@@ -266,6 +267,44 @@ upstream:
     sources:
       - https://www.americanexpress.com/us/credit-cards/card/platinum/
       - https://icm.aexp-static.com/Internet/Acquisition/US_en/AppContent/OneSite/category/cardarts/platinum-card.png
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/amex/platinum.json
+    name: The Platinum Card from American Express
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 89500
+    first_year_fee_cents: 89500
+    fx_fee_bps: 0
+    program: amex-mr
+    base_multiplier: '1'
+    earn:
+      - label: 5X Membership Rewards points for flights booked directly with airlines or with 
+          American Express Travel
+        multiplier: '5'
+        targets:
+          - category:airfare
+        cap_cents: 50000000
+        cap_period: calendar_year
+      - label: 5X Membership Rewards points on prepaid hotel bookings on amextravel.com
+        multiplier: '5'
+        targets:
+          - portal:hotels
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 175000
+        program: amex-mr
+      min_spend_cents: 1200000
+      window_days: 180
+    public_url: https://www.americanexpress.com/us/credit-cards/card/platinum/
+    last_verified: '2026-12-06'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/platinum/
+      - https://www.stocktitan.net/news/AXP/american-express-enhances-the-u-s-platinum-card-r-with-new-suite-of-9nfklebhlf34.html
+    notes:
+      - bonus window 6 months converted to 180 days
+      - 'history: 11 dated changes since 2019-10-01; latest 2026-02-05 (2026-02-offers-public)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/american-express/platinum.json
     name: Platinum
@@ -489,5 +528,7 @@ upstream:
       - "earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant
         catalog)"
 draft_notes:
+  - '[openpoints] bonus window 6 months converted to 180 days'
+  - '[openpoints] history: 11 dated changes since 2019-10-01; latest 2026-02-05 (2026-02-offers-public)'
   - "[benefits] unmapped: earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific
     (needs merchant catalog)"

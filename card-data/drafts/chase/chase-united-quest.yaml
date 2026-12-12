@@ -150,7 +150,7 @@ credits:
       via the card. Source: DoorDash Chase co-brand terms (help.doordash.com); the United card page does
       not mention DashPass.'
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 80000
       program: united-mileageplus
@@ -178,7 +178,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/united/united-quest
   - https://www2.theexplorercard.com/rewards-cards/quest-card
@@ -241,6 +241,52 @@ upstream:
       - "earn 4x 'All other eligible United purchases': brand/merchant-specific (needs merchant catalog)"
       - "earn 5x 'Hotel stays prepaid through Renowned Hotels and Resorts for United Cardmembers': brand/merchant-specific
         (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/united-quest.json
+    name: United Quest Card
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 35000
+    first_year_fee_cents: 35000
+    fx_fee_bps: 0
+    program: united-mileageplus
+    base_multiplier: '1'
+    earn:
+      - label: 2 miles per $1 spent at restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 5x miles on hotel stays when you prepay directly through Renowned Hotels and Resorts 
+          for United Cardmembers
+        multiplier: '5'
+        targets:
+          - portal:hotels
+      - label: 2 miles per $1 spent on select streaming services
+        multiplier: '2'
+        targets:
+          - category:streaming
+      - label: 2 miles per $1 spent on all other travel
+        multiplier: '2'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 80000
+        program: united-mileageplus
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/united/united-quest
+    last_verified: '2026-12-06'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/united/united-quest
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 4 dated changes since 2021-04-08; latest 2026-04-02 (2026-04-earn-flights)'
+    unmapped:
+      - "earn 10x '10x total miles on eligible United flights': brand/merchant-specific (needs merchant
+        catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/united-quest.json
     name: United Quest
@@ -417,5 +463,9 @@ draft_notes:
     merchant catalog)"
   - "[opencard] unmapped: earn 5x 'Hotel stays prepaid through Renowned Hotels and Resorts for United
     Cardmembers': brand/merchant-specific (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 4 dated changes since 2021-04-08; latest 2026-04-02 (2026-04-earn-flights)'
+  - "[openpoints] unmapped: earn 10x '10x total miles on eligible United flights': brand/merchant-specific
+    (needs merchant catalog)"
   - "[benefits] unmapped: earn 4x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag
     fees': brand/merchant-specific (needs merchant catalog)"

@@ -151,6 +151,44 @@ upstream:
     unmapped:
       - "earn 6.0x 'Bilt partner restaurants': brand/merchant-specific (needs merchant catalog)"
       - "earn 3.0x 'Lyft (linked account, total)': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/bilt/obsidian.json
+    name: Bilt Obsidian Card
+    issuer: column
+    network: mastercard
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: bilt-rewards
+    base_multiplier: '1'
+    earn:
+      - label: 3X dining
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: 3X on flights through Bilt Travel
+        multiplier: '3'
+        targets:
+          - portal:airfare
+      - label: 3X grocery (up to $25,000 per calendar year)
+        multiplier: '3'
+        targets:
+          - category:groceries
+        cap_cents: 2500000
+        cap_period: calendar_year
+      - label: 4X on hotels through Bilt Travel
+        multiplier: '4'
+        targets:
+          - portal:hotels
+      - label: 2X on other travel
+        multiplier: '2'
+        targets:
+          - category:travel_general
+    public_url: https://www.bilt.com/card/obsidian
+    last_verified: '2026-12-07'
+    sources:
+      - https://www.bilt.com/card/obsidian
   benefits:
     ref: benefits@5c9c341fefb7:cards/bilt/obsidian.json
     name: Obsidian

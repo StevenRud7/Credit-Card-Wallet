@@ -1,7 +1,7 @@
 """Approved upstream datasets and the license policy (PROJECT_BRIEF.md 9.2, 9.6).
 
 Every fetch re-checks the license files. A source is only usable if:
-- its license text is recognized as an ALLOWED license (MIT, Apache-2.0, CC BY 4.0), and
+- its license text is recognized as an ALLOWED license (MIT, Apache-2.0, CC BY 4.0, ODbL 1.0), and
 - the text contains no non-commercial / "no selling" condition (CC BY-NC, Commons Clause...).
 """
 
@@ -16,18 +16,22 @@ class LicenseId(StrEnum):
     MIT = "MIT"
     APACHE_2 = "Apache-2.0"
     CC_BY_4 = "CC-BY-4.0"
+    # Share-alike database license, accepted on 2026-12-12 (docs/DATA_DECISIONS.md).
+    ODBL_1 = "ODbL-1.0"
 
 
 LICENSE_URLS = {
     LicenseId.MIT: "https://opensource.org/license/mit",
     LicenseId.APACHE_2: "https://www.apache.org/licenses/LICENSE-2.0",
     LicenseId.CC_BY_4: "https://creativecommons.org/licenses/by/4.0/",
+    LicenseId.ODBL_1: "https://opendatacommons.org/licenses/odbl/1-0/",
 }
 
 LICENSE_NAMES = {
     LicenseId.MIT: "MIT License",
     LicenseId.APACHE_2: "Apache License 2.0",
     LicenseId.CC_BY_4: "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    LicenseId.ODBL_1: "Open Database License (ODbL) v1.0",
 }
 
 # Conditions that make a license unusable for a product that may charge later.
@@ -43,6 +47,7 @@ _DETECTORS: dict[LicenseId, re.Pattern[str]] = {
     LicenseId.CC_BY_4: re.compile(
         r"Creative Commons Attribution 4\.0 International|CC BY 4\.0", re.I
     ),
+    LicenseId.ODBL_1: re.compile(r"Open Database License \(ODbL\)", re.I),
 }
 
 
@@ -76,6 +81,8 @@ class Source:
     include: tuple[str, ...]
     approved: bool = True
     rejected_reason: str | None = None
+    # Credit line the upstream asks for, shown wherever the data is credited.
+    credit_line: str | None = None
 
     @property
     def data_license(self) -> LicenseFile:
@@ -109,6 +116,23 @@ SOURCES: dict[str, Source] = {
             "cross-checking earn rates, fees and sign-up bonuses."
         ),
         include=("/LICENSE", "/README.md", "/cards/", "/data/"),
+    ),
+    "openpoints": Source(
+        name="open-points",
+        repo_url="https://github.com/momentmaker/open-points",
+        branch="main",
+        licenses=(
+            LicenseFile("LICENSE", LicenseId.MIT, "code"),
+            LicenseFile("LICENSE-DATA", LicenseId.ODBL_1, "data under data/"),
+        ),
+        copyright_holder="momentmaker and open-points contributors",
+        used_for=(
+            "Draft input and cross-check for US personal travel cards: annual fees, foreign "
+            "transaction fees, earn rates and caps, public sign-up offers, and the dated "
+            "history of their changes (sourced from issuer pages and Wayback snapshots)."
+        ),
+        include=("/LICENSE", "/LICENSE-DATA", "/README.md", "/data/us/cards/"),
+        credit_line="Data: open-points (ODbL)",
     ),
     "bonuses": Source(
         name="credit-card-bonuses-api",

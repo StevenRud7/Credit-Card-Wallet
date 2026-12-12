@@ -1,0 +1,88 @@
+slug: fnbo-etihad-guest-premier
+name: Etihad Guest Premier Visa Signature Card
+issuer: fnbo
+network: visa
+card_kind: personal
+color: '#3d4451'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard
+fees:
+  - valid_from: '2026-12-08'
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-12-08'
+    match:
+      type: base
+    multiplier: '1'
+signup_bonuses:
+  - valid_from: '2026-12-08'
+    reward:
+      points: 60000
+    min_spend_cents: 700000
+    window_days: 90
+    eligibility_notes: You can only earn welcome Etihad Guest Miles once per lifetime per card type.
+provenance:
+  name:
+    source: openpoints@70c07ceac88e
+  issuer:
+    source: openpoints@70c07ceac88e
+  network:
+    source: openpoints@70c07ceac88e
+  status:
+    source: openpoints@70c07ceac88e
+  public_url:
+    source: openpoints@70c07ceac88e
+  fees[0].annual_fee_cents:
+    source: openpoints@70c07ceac88e
+  fees[0].fx_fee_bps:
+    source: openpoints@70c07ceac88e
+  earn:
+    source: openpoints@70c07ceac88e
+  signup_bonuses[0]:
+    source: openpoints@70c07ceac88e
+sources:
+  - https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard
+  - https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards
+upstream:
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/fnbo/etihad-guest-premier.json
+    name: Etihad Guest Premier Visa Signature Card
+    issuer: fnbo
+    network: visa
+    status: available
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    signup_bonus:
+      valid_from: '2026-12-08'
+      reward:
+        points: 60000
+      min_spend_cents: 700000
+      window_days: 90
+      eligibility_notes: You can only earn welcome Etihad Guest Miles once per lifetime per card 
+        type.
+    public_url: https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard
+    last_verified: '2026-12-08'
+    sources:
+      - https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard
+      - https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward program: global/programs/etihad-guest'
+      - "earn 5x '5 Etihad Guest Miles per $1 spent on all Etihad purchases': brand/merchant-specific
+        (needs merchant catalog)"
+      - "earn 3x '3 Etihad Guest Miles per $1 spent with Etihad partner airlines': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] unmapped: reward program: global/programs/etihad-guest'
+  - "[openpoints] unmapped: earn 5x '5 Etihad Guest Miles per $1 spent on all Etihad purchases': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[openpoints] unmapped: earn 3x '3 Etihad Guest Miles per $1 spent with Etihad partner airlines':
+    brand/merchant-specific (needs merchant catalog)"

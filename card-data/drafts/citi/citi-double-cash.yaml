@@ -82,6 +82,30 @@ upstream:
     last_verified: '2026-07-25'
     sources:
       - https://www.citi.com/credit-cards/citi-double-cash-credit-card
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/citi/double-cash.json
+    name: Citi Double Cash Card
+    issuer: citi
+    network: mastercard
+    status: available
+    fx_fee_bps: 300
+    program: citi-thankyou
+    base_multiplier: '2'
+    earn:
+      - label: 5% total cash back on car rentals booked on the Citi Travel portal
+        multiplier: '5'
+        targets:
+          - portal:car_rental
+      - label: 5% total cash back on hotels booked on the Citi Travel portal
+        multiplier: '5'
+        targets:
+          - portal:hotels
+    public_url: https://www.citi.com/credit-cards/citi-double-cash-credit-card
+    last_verified: '2026-12-07'
+    sources:
+      - https://www.citi.com/credit-cards/citi-double-cash-credit-card
+    notes:
+      - 'history: 2 dated changes since 2021-02-27; latest 2025-05-18 (2025-07-earn-car-rentals-portal)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/citi/double-cash.json
     name: Double Cash
@@ -122,5 +146,6 @@ upstream:
       - 'earn note: 1% when you buy + 1% as you pay for those purchases, paid as ThankYou Points. Citi
         Travel bookings earn 3% more, 5% in total. No caps or categories to enroll in.'
 draft_notes:
+  - '[openpoints] history: 2 dated changes since 2021-02-27; latest 2025-05-18 (2025-07-earn-car-rentals-portal)'
   - '[benefits] earn note: 1% when you buy + 1% as you pay for those purchases, paid as ThankYou Points.
     Citi Travel bookings earn 3% more, 5% in total. No caps or categories to enroll in.'

@@ -20,6 +20,15 @@ Our card database is curated by hand and verified against issuer websites. Open 
 - Used for: Draft input for US personal card records: names, issuers, networks, fees, foreign transaction fees, earn rates and caps, sign-up bonuses.
 - Modified: yes. Data was converted to our schema, filtered to US personal cards, mapped to our category taxonomy, merged with other sources, corrected, and verified against issuer websites before publication. Card images and logos were never copied.
 
+## open-points
+
+- Source: https://github.com/momentmaker/open-points
+- License: [Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+- Copyright: momentmaker and open-points contributors
+- Version used: `70c07ceac88ee8d28b05bf5b67fb7cc2b5ea5da6`
+- Used for: Draft input and cross-check for US personal travel cards: annual fees, foreign transaction fees, earn rates and caps, public sign-up offers, and the dated history of their changes (sourced from issuer pages and Wayback snapshots).
+- Modified: yes. Data: open-points (ODbL) Data was converted to our schema, filtered to US personal cards, mapped to our category taxonomy, merged with other sources, corrected, and verified against issuer websites before publication. Card images and logos were never copied. Contains information from this database, made available under the Open Database License (ODbL) v1.0. Databases derived from it are offered under the ODbL.
+
 ## Not used
 
 - credit-card-bonuses-api (https://github.com/andenacitelli/credit-card-bonuses-api): LICENSE is MIT plus the Commons Clause, which withholds the right to sell a product whose value derives substantially from the software. Excluded on 2026-12-12 pending an explicit decision (see docs/PROGRESS.md).

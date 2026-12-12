@@ -47,7 +47,7 @@ earn:
     notes: Grocery stores, dining, select streaming services, EV charging (only select merchants 
       qualify)
 signup_bonuses:
-  - valid_from: '2026-11-14'
+  - valid_from: '2026-12-09'
     reward:
       points: 60000
     min_spend_cents: 400000
@@ -70,13 +70,14 @@ provenance:
   earn:
     source: opencard@17546ba1d775
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.synchrony.com/s/partner/virgin-red-rewards-card/benefits
   - https://virginredrewardscard.syf.com/benefitsdetails
   - https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e074512.html
-  - https://upgradedpoints.com/credit-cards/reviews/virgin-red-rewards-world-elite-mastercard/
+  - https://www.synchrony.com/partner/virgin-red-rewards-card
   - https://www.virgin.com/en-us/virgin-red/rewards-credit-card
+  - https://upgradedpoints.com/credit-cards/reviews/virgin-red-rewards-world-elite-mastercard/
 upstream:
   opencard:
     ref: opencard@17546ba1d775:data/us/synchrony-virgin-red-rewards.json
@@ -111,6 +112,49 @@ upstream:
       - 'reward currency: virgin_points'
       - "earn 3x 'Virgin Atlantic, Virgin Hotels, Virgin Voyages': brand/merchant-specific (needs merchant
         catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/synchrony/virgin-red.json
+    name: Virgin Red Rewards Mastercard
+    issuer: synchrony
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: 2 Virgin Points per $1 on dining out
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 2 Virgin Points per $1 at grocery stores
+        multiplier: '2'
+        targets:
+          - category:groceries
+      - label: 2 Virgin Points per $1 on select streaming services
+        multiplier: '2'
+        targets:
+          - category:streaming
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 60000
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: https://www.synchrony.com/partner/virgin-red-rewards-card
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.synchrony.com/partner/virgin-red-rewards-card
+      - https://www.virgin.com/en-us/virgin-red/rewards-credit-card
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 1 dated changes since 2025-07-01; latest 2026-12-09 (2026-12-offers)'
+    unmapped:
+      - 'reward program: global/programs/virgin-red'
+      - "earn 3x '3 Virgin Points per $1 with Virgin Atlantic': brand/merchant-specific (needs merchant
+        catalog)"
+      - "earn 3x '3 Virgin Points per $1 with Virgin Hotels': brand/merchant-specific (needs merchant
+        catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/synchrony/virgin-red-rewards.json
     name: Virgin Red Rewards
@@ -139,6 +183,13 @@ draft_notes:
   - "[opencard] sign-up bonus unit 'virgin_points' not mapped"
   - '[opencard] unmapped: reward currency: virgin_points'
   - "[opencard] unmapped: earn 3x 'Virgin Atlantic, Virgin Hotels, Virgin Voyages': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 1 dated changes since 2025-07-01; latest 2026-12-09 (2026-12-offers)'
+  - '[openpoints] unmapped: reward program: global/programs/virgin-red'
+  - "[openpoints] unmapped: earn 3x '3 Virgin Points per $1 with Virgin Atlantic': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[openpoints] unmapped: earn 3x '3 Virgin Points per $1 with Virgin Hotels': brand/merchant-specific
     (needs merchant catalog)"
   - '[benefits] dropped aggregator/affiliate source (www.bankrate.com)'
   - '[benefits] unmapped: reward currency: VIRGIN'

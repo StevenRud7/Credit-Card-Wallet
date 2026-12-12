@@ -27,6 +27,21 @@
       },
       "name": "opencard-db",
       "repo_url": "https://github.com/thedavidweng/opencard-db"
+    },
+    "openpoints": {
+      "branch": "main",
+      "commit_sha": "70c07ceac88ee8d28b05bf5b67fb7cc2b5ea5da6",
+      "fetched_at": "2026-12-12T15:01:05+00:00",
+      "license_sha256": {
+        "LICENSE": "f5a6ef769780ac40448e3c18dd54bb76a2b69807b28055f87e958f841317a98b",
+        "LICENSE-DATA": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"
+      },
+      "licenses": {
+        "LICENSE": "MIT",
+        "LICENSE-DATA": "ODbL-1.0"
+      },
+      "name": "open-points",
+      "repo_url": "https://github.com/momentmaker/open-points"
     }
   }
 }

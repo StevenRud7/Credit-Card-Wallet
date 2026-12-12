@@ -78,15 +78,12 @@ credits:
     notes: Statement credit toward TSA PreCheck or Global Entry application fee once every four 
       years (up to $100; may be up to $120 for Global Entry per current terms).
 signup_bonuses:
-  - valid_from: '2024-03-02'
+  - valid_from: '2026-12-07'
     reward:
       points: 50000
       program: us-bank-rewards
     min_spend_cents: 450000
     window_days: 90
-    eligibility_notes: 'Archived offer (2024-03-02): 50,000 bonus points after $4,500 in eligible Net
-      Purchases within 90 days of account opening. The card no longer accepts new applications, so this
-      offer is historical.'
 provenance:
   name:
     source: opencard@17546ba1d775
@@ -109,10 +106,12 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: opencard@17546ba1d775
+    source: openpoints@70c07ceac88e
 sources:
   - https://web.archive.org/web/20240302032351/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html
   - https://www.usbank.com/credit-cards/benefits.html
+  - https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits
+  - https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html
   - https://upgradedpoints.com/news/us-bank-altitude-reserve-card-changes/
   - https://www.uscreditcardguide.com/us-bank-altitude-reserve-credit-card/
 upstream:
@@ -164,6 +163,47 @@ upstream:
     unmapped:
       - "earn 3x 'Mobile wallet purchases (Apple Pay, Google Pay, Samsung Pay)': brand/merchant-specific
         (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/us-bank/altitude-reserve.json
+    name: U.S. Bank Altitude Reserve Visa Infinite Card
+    issuer: us-bank
+    network: visa
+    status: closed_to_new_applicants
+    annual_fee_cents: 40000
+    first_year_fee_cents: 40000
+    fx_fee_bps: 0
+    program: us-bank-rewards
+    base_multiplier: '1'
+    earn:
+      - label: 5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards 
+          Center
+        multiplier: '5'
+        targets:
+          - portal:car_rental
+      - label: 5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards 
+          Center
+        multiplier: '5'
+        targets:
+          - portal:hotels
+      - label: 3X points for every $1 on eligible net travel purchases
+        multiplier: '3'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-07'
+      reward:
+        points: 50000
+        program: us-bank-rewards
+      min_spend_cents: 450000
+      window_days: 90
+    public_url: https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits
+    last_verified: '2026-12-07'
+    sources:
+      - https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits
+      - https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 7 dated changes since 2019-01-20; latest 2024-07-18 (2024-07-earn-hotels-portal)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/us-bank/altitude-reserve.json
     name: Altitude Reserve
@@ -212,3 +252,5 @@ draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
   - "[opencard] unmapped: earn 3x 'Mobile wallet purchases (Apple Pay, Google Pay, Samsung Pay)': brand/merchant-specific
     (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 7 dated changes since 2019-01-20; latest 2024-07-18 (2024-07-earn-hotels-portal)'

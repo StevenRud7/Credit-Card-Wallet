@@ -14,7 +14,7 @@ from carddata.mappings import category_parents, load_mapping
 from carddata.paths import REPO_ROOT, DataPaths
 
 FIXTURES = Path(__file__).parent / "fixtures"
-SHAS = {"opencard": "a" * 40, "benefits": "b" * 40}
+SHAS = {"opencard": "a" * 40, "benefits": "b" * 40, "openpoints": "c" * 40}
 
 
 @pytest.fixture
@@ -41,6 +41,12 @@ def paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[DataPaths
             "us-credit-card-benefits",
             "https://github.com/tiepnv2508/us-credit-card-benefits",
             {"LICENSE": "MIT"},
+        ),
+        (
+            "openpoints",
+            "open-points",
+            "https://github.com/momentmaker/open-points",
+            {"LICENSE": "MIT", "LICENSE-DATA": "ODbL-1.0"},
         ),
     ):
         shutil.copytree(FIXTURES / key, root / "upstream" / key)

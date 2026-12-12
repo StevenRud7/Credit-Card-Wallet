@@ -6,6 +6,9 @@ aliases:
   "benefits:bilt-blue": column-bilt-blue
   "benefits:bilt-obsidian": column-bilt-obsidian
   "benefits:bilt-palladium": column-bilt-palladium
+  "openpoints:us/cards/bilt/blue": column-bilt-blue
+  "openpoints:us/cards/bilt/obsidian": column-bilt-obsidian
+  "openpoints:us/cards/bilt/palladium": column-bilt-palladium
   # Same product, different upstream names.
   "benefits:capitalone-quicksilver-student": capital-one-quicksilver-student-cash-rewards
   "benefits:capitalone-savor-student": capital-one-savor-student-cash-rewards

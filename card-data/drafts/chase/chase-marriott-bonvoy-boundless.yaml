@@ -91,15 +91,12 @@ credits:
       activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
       calendar month instead. Runs through 12/31/2027.
 signup_bonuses:
-  - valid_from: '2026-07-24'
+  - valid_from: '2026-12-06'
     reward:
       points: 125000
       program: marriott-bonvoy
     min_spend_cents: 300000
     window_days: 90
-    eligibility_notes: Earn 125,000 bonus points plus 1 Free Night Award after spending $3,000 on 
-      eligible purchases within 3 months of account opening. Each Free Night Award is valid for a 
-      one-night stay at properties with a redemption level up to 50,000 points per night.
 provenance:
   name:
     source: opencard@17546ba1d775
@@ -122,10 +119,11 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: opencard@17546ba1d775
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
   - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64508.html
+  - https://media.chase.com/news/chase-marriot-bonvoy-announces-enhanced-benefits-to-mariot-bonvoy-boundless-cc
   - https://www.instacart.com/p/chase-cobrands
   - https://help.doordash.com/consumers/s/article/Chase-Partnership
 upstream:
@@ -171,6 +169,58 @@ upstream:
       - bonus window 3 months converted to 90 days
     unmapped:
       - "earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/marriott-boundless.json
+    name: Marriott Bonvoy Boundless
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: marriott-bonvoy
+    base_multiplier: '2'
+    earn:
+      - label: 3X points on dining
+        multiplier: '3'
+        targets:
+          - category:dining
+        cap_cents: 600000
+        cap_period: calendar_year
+        note: shares cap group 'cap-600000-year' upstream
+      - label: 3X points on gas stations
+        multiplier: '3'
+        targets:
+          - category:gas
+        cap_cents: 600000
+        cap_period: calendar_year
+        note: shares cap group 'cap-600000-year' upstream
+      - label: 3X points on grocery stores
+        multiplier: '3'
+        targets:
+          - category:groceries
+        cap_cents: 600000
+        cap_period: calendar_year
+        note: shares cap group 'cap-600000-year' upstream
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 125000
+        program: marriott-bonvoy
+      min_spend_cents: 300000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+    last_verified: '2026-12-06'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+      - https://media.chase.com/news/chase-marriot-bonvoy-announces-enhanced-benefits-to-mariot-bonvoy-boundless-cc
+      - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 5 dated changes since 2020-01-14; latest 2025-09-25 (2025-10-offers-public)'
+    unmapped:
+      - "earn 6x '6X points at participating Marriott Bonvoy hotels': brand/merchant-specific (needs merchant
+        catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/marriott-bonvoy-boundless.json
     name: Marriott Bonvoy Boundless
@@ -267,5 +317,9 @@ draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
   - "[opencard] unmapped: earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs
     merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 5 dated changes since 2020-01-14; latest 2025-09-25 (2025-10-offers-public)'
+  - "[openpoints] unmapped: earn 6x '6X points at participating Marriott Bonvoy hotels': brand/merchant-specific
+    (needs merchant catalog)"
   - "[benefits] unmapped: earn 6x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific
     (needs merchant catalog)"

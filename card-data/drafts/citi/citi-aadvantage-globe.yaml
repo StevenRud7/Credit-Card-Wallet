@@ -97,7 +97,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -114,8 +114,9 @@ provenance:
     source: benefits@5c9c341fefb7
 sources:
   - https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/
-  - https://creditcards.aa.com/globe_standard/
   - https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard
+  - https://news.aa.com/news/news-details/2025/American-and-Citi-launch-Globe-Mastercard-AADV-10/
+  - https://creditcards.aa.com/globe_standard/
 upstream:
   opencard:
     ref: opencard@17546ba1d775:data/us/citi-aadvantage-globe.json
@@ -150,6 +151,40 @@ upstream:
       - 'reward currency: miles'
       - "earn 6x 'Eligible AAdvantage Hotels bookings': brand/merchant-specific (needs merchant catalog)"
       - "earn 3x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/citi/aadvantage-globe.json
+    name: Citi / AAdvantage Globe Mastercard
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 35000
+    first_year_fee_cents: 35000
+    fx_fee_bps: 0
+    program: aa-aadvantage
+    base_multiplier: '1'
+    earn:
+      - label: 2 AAdvantage miles per $1 at restaurants, including takeout and delivery
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 6 AAdvantage miles per $1 on eligible AAdvantage Hotels bookings
+        multiplier: '6'
+        targets:
+          - portal:hotels
+      - label: 2 AAdvantage miles per $1 on eligible Rides and Rails purchases, including taxis, 
+          rideshares and public transit
+        multiplier: '2'
+        targets:
+          - category:transit
+    public_url: https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard
+      - https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/
+      - https://news.aa.com/news/news-details/2025/American-and-Citi-launch-Globe-Mastercard-AADV-10/
+    unmapped:
+      - "earn 3x '3 AAdvantage miles per $1 on eligible American Airlines purchases': brand/merchant-specific
+        (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/citi/aadvantage-globe.json
     name: AAdvantage Globe
@@ -260,5 +295,7 @@ draft_notes:
     merchant catalog)"
   - "[opencard] unmapped: earn 3x 'Eligible American Airlines purchases': brand/merchant-specific (needs
     merchant catalog)"
+  - "[openpoints] unmapped: earn 3x '3 AAdvantage miles per $1 on eligible American Airlines purchases':
+    brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 3x 'brand (direct): Purchases billed by American Airlines as merchant of
     record': brand/merchant-specific (needs merchant catalog)"

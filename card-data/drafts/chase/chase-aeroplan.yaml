@@ -88,7 +88,7 @@ credits:
       activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
       calendar month instead. Runs through 12/31/2027.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-09'
     reward:
       points: 60000
     min_spend_cents: 300000
@@ -113,7 +113,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
   - https://upgradedpoints.com/news/refreshed-chase-aeroplan-card-2026/
@@ -158,6 +158,50 @@ upstream:
       - 'reward currency: aeroplan_points'
       - "earn 3.0x 'Purchases made directly with Air Canada': brand/merchant-specific (needs merchant
         catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/aeroplan.json
+    name: Chase Air Canada Aeroplan Card
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 19500
+    first_year_fee_cents: 19500
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: 2X points per $1 spent on dining, including takeout and eligible delivery services
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 2X points per $1 spent at gas stations
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: 2X points per $1 spent at grocery stores
+        multiplier: '2'
+        targets:
+          - category:groceries
+      - label: 3X points per $1 spent on travel purchases
+        multiplier: '3'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 60000
+      min_spend_cents: 300000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
+    last_verified: '2026-12-09'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 13 dated changes since 2022-01-02; latest 2026-12-09 (2026-12-offers-public)'
+    unmapped:
+      - 'reward program: global/programs/aeroplan'
+      - "earn 3x '3X points per $1 spent on Air Canada purchases (up to 5X total with the 2X Aeroplan
+        25K status bonus from Air Canada)': brand/merchant-specific (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/aeroplan.json
     name: Aeroplan
@@ -281,6 +325,11 @@ draft_notes:
   - '[opencard] unmapped: reward currency: aeroplan_points'
   - "[opencard] unmapped: earn 3.0x 'Purchases made directly with Air Canada': brand/merchant-specific
     (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 13 dated changes since 2022-01-02; latest 2026-12-09 (2026-12-offers-public)'
+  - '[openpoints] unmapped: reward program: global/programs/aeroplan'
+  - "[openpoints] unmapped: earn 3x '3X points per $1 spent on Air Canada purchases (up to 5X total with
+    the 2X Aeroplan 25K status bonus from Air Canada)': brand/merchant-specific (needs merchant catalog)"
   - '[benefits] unmapped: reward currency: AEROPLAN'
   - "[benefits] unmapped: earn 3x 'brand (direct): Air Canada': brand/merchant-specific (needs merchant
     catalog)"

@@ -56,7 +56,7 @@ earn:
     multiplier: '3'
     notes: Phone plans
 signup_bonuses:
-  - valid_from: '2026-11-14'
+  - valid_from: '2026-12-07'
     reward:
       points: 20000
       program: wells-fargo-rewards
@@ -82,7 +82,7 @@ provenance:
   earn:
     source: opencard@17546ba1d775
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
   - https://creditcards.wellsfargo.com/autograph-visa-credit-card
@@ -136,6 +136,59 @@ upstream:
       - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
     notes:
       - bonus window 3 months converted to 90 days
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/wells-fargo/autograph.json
+    name: Wells Fargo Autograph Visa Card
+    issuer: wells-fargo
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: wells-fargo-rewards
+    base_multiplier: '1'
+    earn:
+      - label: Restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Gas
+        multiplier: '3'
+        targets:
+          - category:gas
+      - label: Phone Plans
+        multiplier: '3'
+        targets:
+          - category:phone_internet
+      - label: Popular Streaming Services
+        multiplier: '3'
+        targets:
+          - category:streaming
+      - label: Transit
+        multiplier: '3'
+        targets:
+          - category:transit
+      - label: Travel
+        multiplier: '3'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-07'
+      reward:
+        points: 20000
+        program: wells-fargo-rewards
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+    last_verified: '2026-12-07'
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+      - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+      - https://creditcards.wellsfargo.com/autograph-visa-credit-card
+      - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 5 dated changes since 2022-07-13; latest 2024-01-16 (2024-01-offers-public)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/wells-fargo/autograph.json
     name: Autograph
@@ -193,3 +246,5 @@ upstream:
       - https://creditcards.wellsfargo.com/autograph-visa-credit-card
 draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 5 dated changes since 2022-07-13; latest 2024-01-16 (2024-01-offers-public)'

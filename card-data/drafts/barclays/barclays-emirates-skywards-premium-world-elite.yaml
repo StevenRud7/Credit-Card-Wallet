@@ -41,7 +41,7 @@ credits:
     notes: One Global Entry or TSA PreCheck application fee (up to $120) every five years, per 
       Barclays terms.
 signup_bonuses:
-  - valid_from: '2026-11-14'
+  - valid_from: '2026-12-09'
     reward:
       points: 50000
     min_spend_cents: 300000
@@ -66,7 +66,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/
 upstream:
@@ -105,6 +105,39 @@ upstream:
     unmapped:
       - 'reward currency: skywards_miles'
       - "earn 3x 'Emirates purchases': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/barclays/emirates-skywards-premium.json
+    name: Emirates Skywards Premium World Elite Mastercard
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Earn 2 Skywards Miles on eligible travel purchases
+        multiplier: '2'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 50000
+      min_spend_cents: 300000
+      window_days: 90
+    public_url: 
+      https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/
+    last_verified: '2026-12-09'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 6 dated changes since 2021-02-27; latest 2026-12-09 (2026-12-offers-public)'
+    unmapped:
+      - 'reward program: global/programs/emirates-skywards'
+      - "earn 3x 'Earn 3 Skywards Miles on eligible Emirates purchases': brand/merchant-specific (needs
+        merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/barclays/emirates-skywards-premium.json
     name: Emirates Skywards Premium World Elite
@@ -145,4 +178,9 @@ draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
   - '[opencard] unmapped: reward currency: skywards_miles'
   - "[opencard] unmapped: earn 3x 'Emirates purchases': brand/merchant-specific (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 6 dated changes since 2021-02-27; latest 2026-12-09 (2026-12-offers-public)'
+  - '[openpoints] unmapped: reward program: global/programs/emirates-skywards'
+  - "[openpoints] unmapped: earn 3x 'Earn 3 Skywards Miles on eligible Emirates purchases': brand/merchant-specific
+    (needs merchant catalog)"
   - '[benefits] unmapped: reward currency: EMIRATES'

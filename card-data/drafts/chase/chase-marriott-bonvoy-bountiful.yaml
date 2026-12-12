@@ -73,7 +73,7 @@ credits:
       activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
       calendar month instead. Runs through 12/31/2027.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 85000
       program: marriott-bonvoy
@@ -87,7 +87,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -101,7 +101,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful
   - https://www.instacart.com/p/chase-cobrands
@@ -147,6 +147,50 @@ upstream:
     unmapped:
       - 'reward currency: marriott_bonvoy_points'
       - "earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/marriott-bountiful.json
+    name: Marriott Bonvoy Bountiful
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 25000
+    first_year_fee_cents: 25000
+    fx_fee_bps: 0
+    program: marriott-bonvoy
+    base_multiplier: '2'
+    earn:
+      - label: 4X points on dining
+        multiplier: '4'
+        targets:
+          - category:dining
+        cap_cents: 1500000
+        cap_period: calendar_year
+        note: shares cap group 'cap-1500000-year' upstream
+      - label: 4X points on grocery stores
+        multiplier: '4'
+        targets:
+          - category:groceries
+        cap_cents: 1500000
+        cap_period: calendar_year
+        note: shares cap group 'cap-1500000-year' upstream
+      - label: 6X points at hotels participating in Marriott Bonvoy
+        multiplier: '6'
+        targets:
+          - category:hotels
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 85000
+        program: marriott-bonvoy
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful
+    last_verified: '2026-12-06'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 1 dated changes since 2022-09-23; latest 2023-02-04 (2023-02-offers-public)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/marriott-bonvoy-bountiful.json
     name: Marriott Bonvoy Bountiful
@@ -227,5 +271,7 @@ draft_notes:
   - '[opencard] unmapped: reward currency: marriott_bonvoy_points'
   - "[opencard] unmapped: earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs
     merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 1 dated changes since 2022-09-23; latest 2023-02-04 (2023-02-offers-public)'
   - "[benefits] unmapped: earn 6x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific
     (needs merchant catalog)"

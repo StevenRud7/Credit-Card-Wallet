@@ -57,7 +57,7 @@ credits:
         - travel_general
     notes: One-time $50 credit each year on the first airline purchase of $50+.
 signup_bonuses:
-  - valid_from: '2026-11-14'
+  - valid_from: '2026-12-07'
     reward:
       points: 60000
       program: wells-fargo-rewards
@@ -85,10 +85,12 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card
   - https://www.wellsfargo.com/credit-cards/autograph-journey-visa/terms/
+  - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+  - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
 upstream:
   opencard:
     ref: opencard@17546ba1d775:data/us/wells-fargo-autograph-journey.json
@@ -134,6 +136,50 @@ upstream:
       - https://www.wellsfargo.com/credit-cards/autograph-journey-visa/terms/
     notes:
       - bonus window 3 months converted to 90 days
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/wells-fargo/autograph-journey.json
+    name: Wells Fargo Autograph Journey Visa Card
+    issuer: wells-fargo
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: wells-fargo-rewards
+    base_multiplier: '1'
+    earn:
+      - label: 3X points on restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: 4X points on airlines
+        multiplier: '4'
+        targets:
+          - category:airfare
+      - label: 5X points with hotels
+        multiplier: '5'
+        targets:
+          - category:hotels
+      - label: 3X points on other travel
+        multiplier: '3'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-07'
+      reward:
+        points: 60000
+        program: wells-fargo-rewards
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+    last_verified: '2026-12-07'
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 1 dated changes since 2024-03-21; latest 2026-09-10 (2026-09-earn-hotels)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/wells-fargo/autograph-journey.json
     name: Autograph Journey
@@ -192,3 +238,5 @@ upstream:
       - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card
 draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 1 dated changes since 2024-03-21; latest 2026-09-10 (2026-09-earn-hotels)'

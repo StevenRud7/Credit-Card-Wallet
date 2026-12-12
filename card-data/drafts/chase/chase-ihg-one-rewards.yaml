@@ -1,0 +1,129 @@
+slug: chase-ihg-one-rewards
+name: IHG One Rewards
+issuer: chase
+network: mastercard
+card_kind: personal
+program: ihg-one-rewards
+color: '#4a3f6b'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards
+fees:
+  - valid_from: '2026-12-08'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-12-08'
+    match:
+      type: base
+    multiplier: '2'
+  - valid_from: '2026-12-08'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: 3X points on dining at restaurants
+  - valid_from: '2026-12-08'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: 3X points at gas stations
+  - valid_from: '2026-12-08'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: 3X points at grocery stores
+  - valid_from: '2026-12-08'
+    match:
+      type: category
+      category: hotels
+    multiplier: '5'
+    notes: 5 points per $1 at IHG properties
+signup_bonuses:
+  - valid_from: '2026-12-08'
+    reward:
+      points: 80000
+      program: ihg-one-rewards
+    min_spend_cents: 200000
+    window_days: 90
+provenance:
+  name:
+    source: openpoints@70c07ceac88e
+  issuer:
+    source: openpoints@70c07ceac88e
+  network:
+    source: openpoints@70c07ceac88e
+  program:
+    source: openpoints@70c07ceac88e
+  status:
+    source: openpoints@70c07ceac88e
+  public_url:
+    source: openpoints@70c07ceac88e
+  fees[0].annual_fee_cents:
+    source: openpoints@70c07ceac88e
+  fees[0].fx_fee_bps:
+    source: openpoints@70c07ceac88e
+  earn:
+    source: openpoints@70c07ceac88e
+  signup_bonuses[0]:
+    source: openpoints@70c07ceac88e
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards
+  - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler/
+  - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler
+  - https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio
+  - https://media.chase.com/news/ihg-premier-select-card-portfolio-updates
+upstream:
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/ihg-one-rewards.json
+    name: IHG One Rewards
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: ihg-one-rewards
+    base_multiplier: '2'
+    earn:
+      - label: 3X points on dining at restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: 3X points at gas stations
+        multiplier: '3'
+        targets:
+          - category:gas
+      - label: 3X points at grocery stores
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: 5 points per $1 at IHG properties
+        multiplier: '5'
+        targets:
+          - category:hotels
+    signup_bonus:
+      valid_from: '2026-12-08'
+      reward:
+        points: 80000
+        program: ihg-one-rewards
+      min_spend_cents: 200000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards
+    last_verified: '2026-12-08'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler/
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler
+      - https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio
+      - https://media.chase.com/news/ihg-premier-select-card-portfolio-updates
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 8 dated changes since 2022-01-27; latest 2026-12-07 (2026-12-offers-public)'
+draft_notes:
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 8 dated changes since 2022-01-27; latest 2026-12-07 (2026-12-offers-public)'

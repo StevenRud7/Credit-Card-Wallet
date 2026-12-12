@@ -74,7 +74,7 @@ credits:
     notes: $100 off a single hotel stay of $500+ (excl. taxes/fees) booked via cititravel.com; 
       applied at booking.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-07'
     reward:
       points: 60000
       program: citi-thankyou
@@ -102,7 +102,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.citi.com/credit-cards/citi-premier-credit-card
   - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
@@ -145,6 +145,61 @@ upstream:
     last_verified: '2026-07-25'
     sources:
       - https://www.citi.com/credit-cards/citi-premier-credit-card
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/citi/strata-premier.json
+    name: Citi Strata Premier Card
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: citi-thankyou
+    base_multiplier: '1'
+    earn:
+      - label: 10 ThankYou Points per $1 on Car Rentals booked through CitiTravel.com
+        multiplier: '10'
+        targets:
+          - portal:car_rental
+      - label: 3X Points at Restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: 3X Points on Air Travel
+        multiplier: '3'
+        targets:
+          - category:airfare
+      - label: 3X Points at Gas Stations
+        multiplier: '3'
+        targets:
+          - category:gas
+      - label: 3X Points at Supermarkets
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: 3X Points on Hotels
+        multiplier: '3'
+        targets:
+          - category:hotels
+      - label: 10 ThankYou Points per $1 on Hotels booked through CitiTravel.com
+        multiplier: '10'
+        targets:
+          - portal:hotels
+    signup_bonus:
+      valid_from: '2026-12-07'
+      reward:
+        points: 60000
+        program: citi-thankyou
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+    last_verified: '2026-12-07'
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-premier-credit-card
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 6 dated changes since 2021-03-02; latest 2024-05-13 (2024-05-earn-hotels-portal)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/citi/strata-premier.json
     name: Strata Premier
@@ -222,3 +277,6 @@ upstream:
     last_verified: '2026-12-01'
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+draft_notes:
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 6 dated changes since 2021-03-02; latest 2024-05-13 (2024-05-earn-hotels-portal)'

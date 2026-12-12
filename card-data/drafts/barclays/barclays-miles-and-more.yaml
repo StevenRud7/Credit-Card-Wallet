@@ -1,0 +1,83 @@
+slug: barclays-miles-and-more
+name: Miles & More World Elite Mastercard
+issuer: barclays
+network: mastercard
+card_kind: personal
+color: '#1b3b5f'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/
+fees:
+  - valid_from: '2026-12-09'
+    annual_fee_cents: 8900
+    first_year_fee_cents: 8900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-12-09'
+    match:
+      type: base
+    multiplier: '1'
+signup_bonuses:
+  - valid_from: '2026-12-09'
+    reward:
+      points: 50000
+    min_spend_cents: 300000
+    window_days: 90
+provenance:
+  name:
+    source: openpoints@70c07ceac88e
+  issuer:
+    source: openpoints@70c07ceac88e
+  network:
+    source: openpoints@70c07ceac88e
+  status:
+    source: openpoints@70c07ceac88e
+  public_url:
+    source: openpoints@70c07ceac88e
+  fees[0].annual_fee_cents:
+    source: openpoints@70c07ceac88e
+  fees[0].fx_fee_bps:
+    source: openpoints@70c07ceac88e
+  earn:
+    source: openpoints@70c07ceac88e
+  signup_bonuses[0]:
+    source: openpoints@70c07ceac88e
+sources:
+  - https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/
+upstream:
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/barclays/miles-and-more.json
+    name: Miles & More World Elite Mastercard
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 8900
+    first_year_fee_cents: 8900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 50000
+      min_spend_cents: 300000
+      window_days: 90
+    public_url: 
+      https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/
+    last_verified: '2026-12-09'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 8 dated changes since 2019-05-20; latest 2026-12-09 (2026-12-offers-public)'
+    unmapped:
+      - 'reward program: global/programs/miles-and-more'
+      - "earn 2x 'Ticket purchases directly from Miles & More integrated airline partners': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 8 dated changes since 2019-05-20; latest 2026-12-09 (2026-12-offers-public)'
+  - '[openpoints] unmapped: reward program: global/programs/miles-and-more'
+  - "[openpoints] unmapped: earn 2x 'Ticket purchases directly from Miles & More integrated airline partners':
+    brand/merchant-specific (needs merchant catalog)"

@@ -101,6 +101,7 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
   - First merchants (`catalog/merchants/core.yaml`): Lyft, Peloton, Airbnb, Vrbo, Vacasa, Plum Guide, Homestay.com, Capital One Entertainment.
 - **API:** `GET /api/v1/catalog/cards` returns verified cards only, with the terms in force today: fee, earn rules with caps, credits, sign-up bonus, `last_verified_on`, and the "verify with issuer" disclaimer.
 - **Web:** new **Cards** page (`/cards`) with generic visuals, a "Last verified" badge on every card, the disclaimer, and a plain link to the issuer page (no tracking).
+- **open-points** (ODbL) added as a third source and credited ("Data: open-points (ODbL)") in the app, README and notices. It cross-checked the three verified cards; the one disagreement (Amex Gold minimum spend) is logged.
 - carddata tests now copy only the reference catalog (not the real verified cards). The real cards are checked by `carddata validate`.
 
 ### Rewards engine semantics (step 6), confirmed
@@ -120,7 +121,7 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 
 ### Open questions
 
-- **momentmaker/open-points** (data under ODbL, share-alike): it has a useful dated bonus and fee history. Should we enable it? ODbL requires sharing derived databases under ODbL. Not enabled until you decide.
+- **Pre-launch legal:** ODbL share-alike for databases derived from open-points (see DATA_DECISIONS.md).
 
 - Category taxonomy tweaks; default cents-per-point sources (step 10).
 - TOTP MFA in Phase 1 or Phase 2.

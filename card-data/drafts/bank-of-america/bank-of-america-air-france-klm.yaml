@@ -83,6 +83,29 @@ upstream:
       - 'reward currency: flying_blue_miles'
       - "earn 3x 'Air France, KLM & SkyTeam airline purchases': brand/merchant-specific (needs merchant
         catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/bank-of-america/air-france-klm.json
+    name: Air France KLM Visa Signature
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 8900
+    first_year_fee_cents: 8900
+    fx_fee_bps: 0
+    base_multiplier: '1.5'
+    earn:
+      - label: 3 Flying Blue miles per $1 on dining
+        multiplier: '3'
+        targets:
+          - category:dining
+    public_url: https://www.bankofamerica.com/credit-cards/products/air-france-credit-card/
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/air-france-credit-card/
+    unmapped:
+      - 'reward program: global/programs/flying-blue'
+      - "earn 3x '3 Flying Blue miles per $1 on Air France, KLM and SkyTeam member airline purchases':
+        brand/merchant-specific (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/bank-of-america/air-france-klm.json
     name: Air France KLM
@@ -110,4 +133,7 @@ draft_notes:
   - '[opencard] unmapped: reward currency: flying_blue_miles'
   - "[opencard] unmapped: earn 3x 'Air France, KLM & SkyTeam airline purchases': brand/merchant-specific
     (needs merchant catalog)"
+  - '[openpoints] unmapped: reward program: global/programs/flying-blue'
+  - "[openpoints] unmapped: earn 3x '3 Flying Blue miles per $1 on Air France, KLM and SkyTeam member
+    airline purchases': brand/merchant-specific (needs merchant catalog)"
   - '[benefits] unmapped: reward currency: FLYING_BLUE'

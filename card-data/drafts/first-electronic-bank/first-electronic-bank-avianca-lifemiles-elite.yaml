@@ -1,0 +1,109 @@
+slug: first-electronic-bank-avianca-lifemiles-elite
+name: avianca lifemiles American Express Elite Card
+issuer: first-electronic-bank
+network: amex
+card_kind: personal
+color: '#22314f'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.cardless.com/cards/avianca/lifemiles-elite
+fees:
+  - valid_from: '2026-12-09'
+    annual_fee_cents: 24900
+    first_year_fee_cents: 24900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-12-09'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-12-09'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: On travel and restaurants
+  - valid_from: '2026-12-09'
+    match:
+      type: category
+      category: airfare
+    multiplier: '3'
+    notes: On all avianca airlines and lifemiles purchases
+  - valid_from: '2026-12-09'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '2'
+    notes: On travel and restaurants
+signup_bonuses:
+  - valid_from: '2026-12-09'
+    reward:
+      points: 60000
+    min_spend_cents: 450000
+    window_days: 90
+provenance:
+  name:
+    source: openpoints@70c07ceac88e
+  issuer:
+    source: openpoints@70c07ceac88e
+  network:
+    source: openpoints@70c07ceac88e
+  status:
+    source: openpoints@70c07ceac88e
+  public_url:
+    source: openpoints@70c07ceac88e
+  fees[0].annual_fee_cents:
+    source: openpoints@70c07ceac88e
+  fees[0].fx_fee_bps:
+    source: openpoints@70c07ceac88e
+  earn:
+    source: openpoints@70c07ceac88e
+  signup_bonuses[0]:
+    source: openpoints@70c07ceac88e
+sources:
+  - https://www.cardless.com/cards/avianca/lifemiles-elite
+upstream:
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/cardless/avianca-lifemiles-elite.json
+    name: avianca lifemiles American Express Elite Card
+    issuer: first-electronic-bank
+    network: amex
+    status: available
+    annual_fee_cents: 24900
+    first_year_fee_cents: 24900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: On travel and restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: On all avianca airlines and lifemiles purchases
+        multiplier: '3'
+        targets:
+          - category:airfare
+      - label: On travel and restaurants
+        multiplier: '2'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 60000
+      min_spend_cents: 450000
+      window_days: 90
+    public_url: https://www.cardless.com/cards/avianca/lifemiles-elite
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.cardless.com/cards/avianca/lifemiles-elite
+    notes:
+      - public offer has 2 tiers; only the first is used
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward program: global/programs/avianca-lifemiles'
+draft_notes:
+  - '[openpoints] public offer has 2 tiers; only the first is used'
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] unmapped: reward program: global/programs/avianca-lifemiles'
+  - issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet

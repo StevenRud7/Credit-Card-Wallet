@@ -119,6 +119,30 @@ upstream:
     unmapped:
       - "earn 4.0x 'Bilt partner restaurants': brand/merchant-specific (needs merchant catalog)"
       - "earn 3.0x 'Lyft (linked account, total)': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/bilt/blue.json
+    name: Bilt Blue Card
+    issuer: column
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: bilt-rewards
+    base_multiplier: '1'
+    earn:
+      - label: 2X on flights through Bilt Travel
+        multiplier: '2'
+        targets:
+          - portal:airfare
+      - label: 3X on hotels through Bilt Travel
+        multiplier: '3'
+        targets:
+          - portal:hotels
+    public_url: https://www.bilt.com/card/blue
+    last_verified: '2026-12-07'
+    sources:
+      - https://www.bilt.com/card/blue
   benefits:
     ref: benefits@5c9c341fefb7:cards/bilt/blue.json
     name: Blue

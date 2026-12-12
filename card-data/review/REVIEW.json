@@ -6,18 +6,32 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
-    "conflicts": [],
+    "conflicts": [
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "not listed",
+          "benefits": "2x"
+        }
+      }
+    ],
     "missing": [],
     "unmapped": [
       "[opencard] earn 3.0x 'Flight purchases made directly with Aer Lingus, British Airways, Iberia and LEVEL': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 Avios per $1 on flight purchases made directly with Aer Lingus, British Airways, Iberia, and LEVEL': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2 Avios per $1 on hotel accommodations booked directly with the hotel': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): Aer Lingus, British Airways, Iberia, LEVEL': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus unit 'avios' treated as points of avios",
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 10 dated changes since 2020-02-22; latest 2026-10-29 (2026-10-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -29,14 +43,24 @@
     "data_status": "draft",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
       {
+        "field": "name (normalized)",
+        "values": {
+          "opencard": "aeroplan",
+          "openpoints": "air canada aeroplan",
+          "benefits": "aeroplan"
+        }
+      },
+      {
         "field": "annual fee",
         "values": {
           "opencard": "$95.00",
+          "openpoints": "$195.00",
           "benefits": "$195.00"
         }
       },
@@ -44,20 +68,39 @@
         "field": "first-year fee",
         "values": {
           "opencard": "$95.00",
+          "openpoints": "$195.00",
           "benefits": "$195.00"
+        }
+      },
+      {
+        "field": "earn category:dining",
+        "values": {
+          "opencard": "3x",
+          "openpoints": "2x",
+          "benefits": "3x"
         }
       },
       {
         "field": "earn category:gas",
         "values": {
           "opencard": "not listed",
+          "openpoints": "2x",
           "benefits": "2x"
+        }
+      },
+      {
+        "field": "earn category:groceries",
+        "values": {
+          "opencard": "3x",
+          "openpoints": "2x",
+          "benefits": "3x"
         }
       },
       {
         "field": "earn category:travel_general",
         "values": {
           "opencard": "not listed",
+          "openpoints": "3x",
           "benefits": "3x"
         }
       }
@@ -68,11 +111,15 @@
     "unmapped": [
       "[opencard] reward currency: aeroplan_points",
       "[opencard] earn 3.0x 'Purchases made directly with Air Canada': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] reward program: global/programs/aeroplan",
+      "[openpoints] earn 3x '3X points per $1 spent on Air Canada purchases (up to 5X total with the 2X Aeroplan 25K status bonus from Air Canada)': brand/merchant-specific (needs merchant catalog)",
       "[benefits] reward currency: AEROPLAN",
       "[benefits] earn 3x 'brand (direct): Air Canada': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 13 dated changes since 2022-01-02; latest 2026-12-09 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -121,18 +168,32 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
-    "conflicts": [],
+    "conflicts": [
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "not listed",
+          "benefits": "2x"
+        }
+      }
+    ],
     "missing": [],
     "unmapped": [
       "[opencard] earn 3.0x 'British Airways, Aer Lingus, Iberia, and LEVEL flight purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 Avios points for each $1 spent on flight purchases made directly with British Airways, Aer Lingus, Iberia and LEVEL': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2 Avios points for each $1 spent on hotel accommodations when purchased directly with the hotel': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): British Airways, Aer Lingus, Iberia, LEVEL': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus unit 'Avios' treated as points of avios",
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 13 dated changes since 2020-03-25; latest 2026-10-29 (2026-10-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -144,7 +205,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -152,7 +214,16 @@
         "field": "program",
         "values": {
           "opencard": "chase-ur-cash",
+          "openpoints": "chase-ur-cash",
           "benefits": "chase-ur"
+        }
+      },
+      {
+        "field": "foreign transaction fee",
+        "values": {
+          "opencard": "3%",
+          "openpoints": "0%",
+          "benefits": "\u2014"
         }
       }
     ],
@@ -162,8 +233,10 @@
       "[benefits] earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "bonus program 'chase-ur' from benefits@5c9c341fefb7 aligned to the card's program 'chase-ur-cash'",
-      "[opencard] bonus window 3 months converted to 90 days"
+      "bonus program 'chase-ur' from openpoints@70c07ceac88e aligned to the card's program 'chase-ur-cash'",
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 1 dated changes since 2020-09-28; latest 2026-09-21 (2026-10-fx-fee-bps)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -207,19 +280,108 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
-    "conflicts": [],
+    "conflicts": [
+      {
+        "field": "program",
+        "values": {
+          "opencard": "chase-ur",
+          "openpoints": "chase-ur-cash",
+          "benefits": "chase-ur"
+        }
+      }
+    ],
     "missing": [],
     "unmapped": [
       "[opencard] earn 2x 'Qualifying Lyft purchases through 09/30/2027': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 4 dated changes since 2016-10-14; latest 2020-09-15 (2020-09-earn-dining)"
     ],
     "catalog_diff": [],
+    "clean": false
+  },
+  {
+    "slug": "chase-sapphire-preferred",
+    "name": "Chase Sapphire Preferred Card",
+    "issuer": "chase",
+    "data_status": "needs_review",
+    "sources": [
+      "benefits",
+      "opencard",
+      "openpoints"
+    ],
+    "in_catalog": true,
+    "conflicts": [
+      {
+        "field": "earn category:ev_charging",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "not listed",
+          "benefits": "3x"
+        }
+      },
+      {
+        "field": "earn category:gas",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "3x",
+          "benefits": "3x"
+        }
+      },
+      {
+        "field": "earn category:groceries",
+        "values": {
+          "opencard": "3x",
+          "openpoints": "not listed",
+          "benefits": "3x"
+        }
+      },
+      {
+        "field": "earn category:online_groceries",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "3x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn category:travel_general",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "2x",
+          "benefits": "3x"
+        }
+      }
+    ],
+    "missing": [],
+    "unmapped": [
+      "[benefits] earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 5x 'other (direct): Peloton equipment and accessories': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 10 dated changes since 2016-07-10; latest 2026-06-16 (2026-06-earn-gas)",
+      "[benefits] earn note: Purchases covered by the $100 Chase Travel hotel credit earn no points."
+    ],
+    "catalog_diff": [
+      "earn category:ev_charging: catalog 3 vs upstream \u2014",
+      "earn category:gas: catalog 3 vs upstream \u2014",
+      "earn category:groceries: catalog \u2014 vs upstream 3",
+      "earn category:online_groceries: catalog 3 vs upstream \u2014",
+      "earn merchant:airbnb: catalog 3 vs upstream \u2014",
+      "earn merchant:homestay: catalog 3 vs upstream \u2014",
+      "earn merchant:plum-guide: catalog 3 vs upstream \u2014",
+      "earn merchant:vacasa: catalog 3 vs upstream \u2014",
+      "earn merchant:vrbo: catalog 3 vs upstream \u2014"
+    ],
     "clean": false
   },
   {
@@ -229,7 +391,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [],
@@ -240,6 +403,8 @@
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 20 dated changes since 2016-10-14; latest 2026-06-16 (2026-06-offers-public)",
       "[benefits] earn note: Purchases covered by the $300 travel credit or The Edit credit earn no points."
     ],
     "catalog_diff": [],
@@ -403,21 +568,54 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
-    "conflicts": [],
+    "conflicts": [
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "not listed",
+          "benefits": "2x"
+        }
+      }
+    ],
     "missing": [],
     "unmapped": [
       "[opencard] earn 3.0x 'Iberia, British Airways, LEVEL, and Aer Lingus flight purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 Avios points for each $1 spent on flight purchases made directly with Iberia, British Airways, LEVEL, and Aer Lingus': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2 Avios points for each $1 spent on hotel accommodations when purchased directly with the hotel': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): Iberia, British Airways, Aer Lingus, LEVEL': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus unit 'Avios' treated as points of avios",
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 8 dated changes since 2020-02-22; latest 2026-10-29 (2026-10-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
+  },
+  {
+    "slug": "chase-ihg-one-rewards",
+    "name": "IHG One Rewards",
+    "issuer": "chase",
+    "data_status": "needs_review",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [],
+    "unmapped": [],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 8 dated changes since 2022-01-27; latest 2026-12-07 (2026-12-offers-public)"
+    ],
+    "catalog_diff": [],
+    "clean": true
   },
   {
     "slug": "chase-ihg-premier",
@@ -426,7 +624,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -434,6 +633,7 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "ihg one premier",
+          "openpoints": "ihg one premier",
           "benefits": "ihg premier"
         }
       },
@@ -441,6 +641,7 @@
         "field": "annual fee",
         "values": {
           "opencard": "$99.00",
+          "openpoints": "$150.00",
           "benefits": "$150.00"
         }
       },
@@ -448,6 +649,7 @@
         "field": "first-year fee",
         "values": {
           "opencard": "$99.00",
+          "openpoints": "$150.00",
           "benefits": "$150.00"
         }
       },
@@ -455,6 +657,7 @@
         "field": "earn category:airfare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "5x"
         }
       },
@@ -462,6 +665,7 @@
         "field": "earn category:car_rental",
         "values": {
           "opencard": "not listed",
+          "openpoints": "5x",
           "benefits": "5x"
         }
       },
@@ -469,6 +673,23 @@
         "field": "earn category:groceries",
         "values": {
           "opencard": "not listed",
+          "openpoints": "5x",
+          "benefits": "5x"
+        }
+      },
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "10x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn category:travel_general",
+        "values": {
+          "opencard": "5x",
+          "openpoints": "not listed",
           "benefits": "5x"
         }
       }
@@ -477,10 +698,13 @@
     "unmapped": [
       "[opencard] reward currency: ihg_one_rewards_points",
       "[opencard] earn 10x 'Qualifying purchases at IHG Hotels and Resorts': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 5x '5X on flights booked directly': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 10x 'brand (any): Hotels participating in IHG One Rewards': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 20 dated changes since 2020-01-25; latest 2026-12-07 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -492,7 +716,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -500,6 +725,7 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "ihg one premier select",
+          "openpoints": "ihg one premier select",
           "benefits": "ihg premier select"
         }
       },
@@ -507,7 +733,24 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "200,000 pts after $5,000.00 in 90 days",
+          "openpoints": "150,000 pts after $4,000.00 in 90 days",
           "benefits": "150,000 pts after $4,000.00 in 90 days"
+        }
+      },
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "12x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn category:rideshare",
+        "values": {
+          "opencard": "6x",
+          "openpoints": "not listed",
+          "benefits": "6x"
         }
       }
     ],
@@ -518,7 +761,9 @@
       "[benefits] earn 12x 'brand (any): Hotels participating in IHG One Rewards': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 1 dated changes since 2026-10-04; latest 2026-12-09 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -649,7 +894,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -657,6 +903,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "60,000 pts after $1,000.00 in 90 days",
+          "openpoints": "45,000 pts after $1,000.00 in 90 days",
           "benefits": "45,000 pts after $1,000.00 in 90 days"
         }
       },
@@ -664,6 +911,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -671,13 +919,23 @@
         "field": "earn category:groceries",
         "values": {
           "opencard": "not listed",
+          "openpoints": "2x",
           "benefits": "2x"
+        }
+      },
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "3x",
+          "benefits": "not listed"
         }
       },
       {
         "field": "earn category:phone_internet",
         "values": {
           "opencard": "not listed",
+          "openpoints": "2x",
           "benefits": "2x"
         }
       },
@@ -685,6 +943,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -692,6 +951,7 @@
         "field": "earn category:streaming",
         "values": {
           "opencard": "not listed",
+          "openpoints": "2x",
           "benefits": "2x"
         }
       },
@@ -699,6 +959,7 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "2x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       }
@@ -710,7 +971,9 @@
       "[benefits] earn 3x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 7 dated changes since 2020-01-14; latest 2026-09-13 (2026-09-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -722,18 +985,22 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [],
     "missing": [],
     "unmapped": [
       "[opencard] earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 6x '6X points at participating Marriott Bonvoy hotels': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 6x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus unit 'Marriott Bonvoy points' treated as points of marriott-bonvoy",
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 5 dated changes since 2020-01-14; latest 2025-09-25 (2025-10-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -745,7 +1012,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -753,7 +1021,16 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "marriott bonvoy bountiful travel",
+          "openpoints": "marriott bonvoy bountiful",
           "benefits": "marriott bonvoy bountiful"
+        }
+      },
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "6x",
+          "benefits": "not listed"
         }
       }
     ],
@@ -764,7 +1041,9 @@
       "[benefits] earn 6x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 1 dated changes since 2022-09-23; latest 2023-02-04 (2023-02-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -892,7 +1171,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -900,6 +1180,7 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "southwest rapid plus",
+          "openpoints": "southwest rapid plus",
           "benefits": "southwest plus"
         }
       },
@@ -907,6 +1188,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "50,000 pts after $1,000.00 in 90 days",
+          "openpoints": "80,000 pts after $1,000.00 in 90 days",
           "benefits": "80,000 pts after $1,000.00 in 90 days"
         }
       },
@@ -914,6 +1196,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       }
@@ -922,10 +1205,13 @@
     "unmapped": [
       "[opencard] earn 2x 'Southwest Airlines purchases': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 2x 'Qualifying Lyft purchases through 12/31/2027': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2 points per $1 on purchases made directly with Southwest Airlines': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 2x 'brand (direct): Southwest flights, inflight, gift cards, Getaways by Southwest': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 19 dated changes since 2020-01-14; latest 2026-12-07 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -937,7 +1223,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -945,6 +1232,7 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "southwest rapid premier",
+          "openpoints": "southwest rapid premier",
           "benefits": "southwest premier"
         }
       },
@@ -952,6 +1240,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "55,000 pts after $1,500.00 in 90 days",
+          "openpoints": "85,000 pts after $2,000.00 in 90 days",
           "benefits": "85,000 pts after $2,000.00 in 90 days"
         }
       },
@@ -959,6 +1248,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "3x"
         }
       }
@@ -967,10 +1257,13 @@
     "unmapped": [
       "[opencard] reward currency: rapid_rewards_points",
       "[opencard] earn 3x 'Southwest Airlines purchases (flights, inflight, Southwest gift cards, and Getaways packages)': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 points per $1 on Southwest purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): Southwest flights, inflight, gift cards, Getaways by Southwest': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 16 dated changes since 2020-01-14; latest 2026-12-07 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -982,7 +1275,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -990,6 +1284,7 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "southwest rapid priority",
+          "openpoints": "southwest rapid priority",
           "benefits": "southwest priority"
         }
       },
@@ -997,6 +1292,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "60,000 pts after $2,000.00 in 90 days",
+          "openpoints": "90,000 pts after $3,000.00 in 90 days",
           "benefits": "90,000 pts after $3,000.00 in 90 days"
         }
       },
@@ -1004,6 +1300,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "5x"
         }
       }
@@ -1012,10 +1309,13 @@
     "unmapped": [
       "[opencard] reward currency: rapid_rewards_points",
       "[opencard] earn 4x 'Southwest Airlines purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 4x '4X points on Southwest Airlines purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 4x 'brand (direct): Southwest flights, inflight, gift cards, Getaways by Southwest': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 17 dated changes since 2020-01-14; latest 2026-12-07 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1027,7 +1327,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -1035,6 +1336,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "80,000 pts after $5,000.00 in 90 days",
+          "openpoints": "90,000 pts after $5,000.00 in 90 days",
           "benefits": "90,000 pts after $5,000.00 in 90 days"
         }
       },
@@ -1042,6 +1344,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -1049,6 +1352,7 @@
         "field": "earn category:transit",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -1056,20 +1360,22 @@
         "field": "earn portal:hotels",
         "values": {
           "opencard": "not listed",
+          "openpoints": "5x",
           "benefits": "5x"
         }
       }
     ],
-    "missing": [
-      "foreign transaction fee"
-    ],
+    "missing": [],
     "unmapped": [
       "[opencard] earn 5.0x 'United airline tickets and other United purchases (seat upgrades, Economy Plus, inflight, baggage fees)': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 5.0x 'Hotel stays with Renowned Hotels and Resorts through Chase Travel': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 5x '5 miles total for each $1 spent on airline tickets purchased from United': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 5x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 7 dated changes since 2020-09-20; latest 2026-10-01 (2026-10-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1081,7 +1387,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -1089,7 +1396,16 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "60,000 pts after $3,000.00 in 90 days",
+          "openpoints": "70,000 pts after $3,000.00 in 90 days",
           "benefits": "70,000 pts after $3,000.00 in 90 days"
+        }
+      },
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "not listed",
+          "benefits": "2x"
         }
       }
     ],
@@ -1097,10 +1413,14 @@
     "unmapped": [
       "[opencard] earn 9x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 3x 'All other eligible United purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 miles total for each $1 spent on airline tickets purchased from United': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2 miles per $1 spent on hotel accommodations when purchased directly with the hotel': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 6 dated changes since 2020-01-14; latest 2026-04-02 (2026-05-earn-flights)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1112,7 +1432,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -1120,6 +1441,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       }
@@ -1128,10 +1450,13 @@
     "unmapped": [
       "[opencard] earn 5x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 2x 'All other eligible United purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2 miles total for each $1 spent on airline tickets purchased from United': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 2x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 4 dated changes since 2020-10-27; latest 2026-10-22 (2026-10-earn-flights)",
       "[benefits] earn note: After $10,000 in purchases in a calendar year, earn 6x miles on United fares as a MileagePlus member (8x total with the card 2x); it does not change the card rates listed here."
     ],
     "catalog_diff": [],
@@ -1144,7 +1469,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -1152,6 +1478,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "70,000 pts after $4,000.00 in 90 days",
+          "openpoints": "80,000 pts after $4,000.00 in 90 days",
           "benefits": "80,000 pts after $4,000.00 in 90 days"
         }
       },
@@ -1159,6 +1486,15 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
+          "benefits": "2x"
+        }
+      },
+      {
+        "field": "earn category:transit",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -1166,6 +1502,7 @@
         "field": "earn portal:hotels",
         "values": {
           "opencard": "not listed",
+          "openpoints": "5x",
           "benefits": "5x"
         }
       }
@@ -1175,10 +1512,13 @@
       "[opencard] earn 10x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 4x 'All other eligible United purchases': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 5x 'Hotel stays prepaid through Renowned Hotels and Resorts for United Cardmembers': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 10x '10x total miles on eligible United flights': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 4x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 4 dated changes since 2021-04-08; latest 2026-04-02 (2026-04-earn-flights)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1210,14 +1550,40 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
       {
+        "field": "sign-up bonus",
+        "values": {
+          "opencard": "75,000 pts after $5,000.00 in 90 days",
+          "openpoints": "30,000 pts after $3,000.00 in 90 days",
+          "benefits": "\u2014"
+        }
+      },
+      {
+        "field": "earn category:airfare",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "not listed",
+          "benefits": "2x"
+        }
+      },
+      {
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
+          "benefits": "2x"
+        }
+      },
+      {
+        "field": "earn category:transit",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       }
@@ -1225,11 +1591,15 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 4x 'Qualifying purchases at Hyatt hotels and resorts': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2X on airline tickets purchased directly from airlines': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 4x '4 Bonus Points per $1 spent on purchases at all Hyatt hotels': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 4x 'brand (any): Hyatt hotels and resorts, World of Hyatt Experiences': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 2x 'other (any): Fitness clubs and gym memberships': uncategorized upstream rate"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 10 dated changes since 2018-09-28; latest 2026-12-07 (2026-12-earn-flights)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1262,20 +1632,117 @@
     "clean": false
   },
   {
+    "slug": "amex-gold",
+    "name": "American Express Gold Card",
+    "issuer": "amex",
+    "data_status": "needs_review",
+    "sources": [
+      "benefits",
+      "opencard",
+      "openpoints"
+    ],
+    "in_catalog": true,
+    "conflicts": [
+      {
+        "field": "foreign transaction fee",
+        "values": {
+          "opencard": "2.7%",
+          "openpoints": "0%",
+          "benefits": "\u2014"
+        }
+      },
+      {
+        "field": "sign-up bonus",
+        "values": {
+          "opencard": "60,000 pts after $6,000.00 in 180 days",
+          "openpoints": "100,000 pts after $6,000.00 in 180 days",
+          "benefits": "100,000 pts after $8,000.00 in 180 days"
+        }
+      },
+      {
+        "field": "earn category:airfare",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "3x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn portal:airfare",
+        "values": {
+          "opencard": "3x",
+          "openpoints": "not listed",
+          "benefits": "3x"
+        }
+      },
+      {
+        "field": "earn portal:car_rental",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "2x",
+          "benefits": "2x"
+        }
+      },
+      {
+        "field": "earn portal:hotels",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "5x",
+          "benefits": "5x"
+        }
+      },
+      {
+        "field": "earn portal:travel_general",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "not listed",
+          "benefits": "2x"
+        }
+      }
+    ],
+    "missing": [],
+    "unmapped": [
+      "[benefits] earn 3x 'flights (direct): Purchased directly from airlines': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[opencard] bonus window 6 months converted to 180 days",
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 12 dated changes since 2019-07-01; latest 2026-06-09 (2026-06-earn-car-rentals-portal)"
+    ],
+    "catalog_diff": [
+      "fx_fee_bps: catalog 0 vs upstream 270",
+      "earn category:airfare: catalog 3 vs upstream \u2014",
+      "earn portal:airfare: catalog \u2014 vs upstream 3",
+      "earn portal:car_rental: catalog 2 vs upstream \u2014",
+      "earn portal:hotels: catalog 5 vs upstream \u2014"
+    ],
+    "clean": false
+  },
+  {
     "slug": "amex-green",
     "name": "American Express Green Card",
     "issuer": "amex",
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
       {
+        "field": "name (normalized)",
+        "values": {
+          "opencard": "green",
+          "openpoints": "classic green",
+          "benefits": "green"
+        }
+      },
+      {
         "field": "status",
         "values": {
           "opencard": "available",
+          "openpoints": "closed_to_new_applicants",
           "benefits": "discontinued"
         }
       },
@@ -1283,6 +1750,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
           "benefits": "not listed"
         }
       },
@@ -1290,6 +1758,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "3x",
+          "openpoints": "3x",
           "benefits": "not listed"
         }
       },
@@ -1297,6 +1766,7 @@
         "field": "earn category:transit",
         "values": {
           "opencard": "3x",
+          "openpoints": "3x",
           "benefits": "not listed"
         }
       },
@@ -1304,6 +1774,7 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "3x",
+          "openpoints": "3x",
           "benefits": "not listed"
         }
       }
@@ -1311,7 +1782,9 @@
     "missing": [],
     "unmapped": [],
     "notes": [
-      "[opencard] bonus window 6 months converted to 180 days"
+      "[opencard] bonus window 6 months converted to 180 days",
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 7 dated changes since 2019-10-02; latest 2026-08-20 (2026-08-name)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1556,16 +2029,20 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [],
     "missing": [],
     "unmapped": [
       "[opencard] earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x 'EARN 2 MILES ON DELTA PURCHASES': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations, in-flight food and drink)': brand/merchant-specific (needs merchant catalog)"
     ],
-    "notes": [],
+    "notes": [
+      "[openpoints] bonus window 6 months converted to 180 days"
+    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -1576,17 +2053,21 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [],
     "missing": [],
     "unmapped": [
       "[opencard] earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2X Miles on Delta Purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations, Delta Stays, in-flight food and drink)': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 6 months converted to 180 days"
+      "[opencard] bonus window 6 months converted to 180 days",
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 3 dated changes since 2020-04-27; latest 2026-12-05 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1598,7 +2079,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -1606,6 +2088,7 @@
         "field": "earn category:hotels",
         "values": {
           "opencard": "3x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       }
@@ -1613,10 +2096,15 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 3x 'Delta purchases made directly with Delta (including Delta flights and Delta Vacations)': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3X Miles on Delta flights and Delta Vacations': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x 'Earn 3X Miles on purchases made directly with hotels': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): Purchases made directly with Delta, including Delta flights, Delta Vacations and in-flight food and drink': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'hotels (direct): Purchases made directly with hotels worldwide': brand/merchant-specific (needs merchant catalog)"
     ],
-    "notes": [],
+    "notes": [
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 4 dated changes since 2020-01-30; latest 2026-12-05 (2026-12-offers-public)"
+    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -1627,16 +2115,21 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [],
     "missing": [],
     "unmapped": [
       "[opencard] earn 3x 'Delta purchases made directly with Delta (including Delta flights and Delta Vacations)': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3X Miles on Delta flights': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): Purchases made directly with Delta, including Delta flights, Delta Vacations and in-flight food and drink': brand/merchant-specific (needs merchant catalog)"
     ],
-    "notes": [],
+    "notes": [
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 7 dated changes since 2020-01-30; latest 2026-12-05 (2026-12-offers-public)"
+    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -1647,7 +2140,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -1655,13 +2149,39 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "175,000 pts after $6,000.00 in 180 days",
+          "openpoints": "200,000 pts after $6,000.00 in 180 days",
           "benefits": "200,000 pts after $6,000.00 in 180 days"
+        }
+      },
+      {
+        "field": "earn category:airfare",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "7x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn category:car_rental",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "7x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn portal:airfare",
+        "values": {
+          "opencard": "7x",
+          "openpoints": "not listed",
+          "benefits": "7x"
         }
       },
       {
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "7x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       }
@@ -1669,13 +2189,16 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 14x 'Hilton hotels and resorts (eligible purchases made directly with hotels and resorts within the Hilton Portfolio)': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 14x '14X Points on eligible Hilton hotel or resort purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 14x 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 7x 'flights (direct): Scheduled flights booked directly with passenger airlines': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 7x 'car_rental (direct): Directly from select major car rental companies': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus unit 'hilton_honors_bonus_points' treated as points of hilton-honors",
-      "[opencard] bonus window 6 months converted to 180 days"
+      "[opencard] bonus window 6 months converted to 180 days",
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 9 dated changes since 2019-10-01; latest 2026-12-07 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1687,7 +2210,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -1695,6 +2219,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "100,000 pts after $2,000.00 in 180 days",
+          "openpoints": "70,000 pts after $2,000.00 in 180 days",
           "benefits": "70,000 pts after $2,000.00 in 180 days"
         }
       }
@@ -1702,11 +2227,15 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 7x 'Hilton hotels and resorts (eligible purchases made directly with hotels and resorts in the Hilton portfolio)': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 7x 'Earn 7x Points on Hilton Purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 7x 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus unit 'hilton_honors_bonus_points' treated as points of hilton-honors",
-      "[opencard] bonus window 6 months converted to 180 days"
+      "[opencard] bonus window 6 months converted to 180 days",
+      "[openpoints] public offer includes extra rewards beyond the first",
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 5 dated changes since 2019-10-01; latest 2026-09-10 (2026-09-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1718,18 +2247,40 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
-    "conflicts": [],
+    "conflicts": [
+      {
+        "field": "first-year fee",
+        "values": {
+          "opencard": "$0.00",
+          "openpoints": "$150.00",
+          "benefits": "$0.00"
+        }
+      },
+      {
+        "field": "earn category:online_retail",
+        "values": {
+          "opencard": "4x",
+          "openpoints": "not listed",
+          "benefits": "4x"
+        }
+      }
+    ],
     "missing": [],
     "unmapped": [
       "[opencard] earn 12x 'Hilton hotels and resorts (eligible purchases made directly with hotels and resorts within the Hilton portfolio)': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 12x 'Earn 12X Points on Hilton Purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 12x 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus unit 'hilton_honors_bonus_points' treated as points of hilton-honors",
-      "[opencard] bonus window 6 months converted to 180 days"
+      "[opencard] bonus window 6 months converted to 180 days",
+      "[openpoints] public offer includes extra rewards beyond the first",
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 7 dated changes since 2019-07-18; latest 2026-09-10 (2026-09-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1741,17 +2292,30 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
-    "conflicts": [],
+    "conflicts": [
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "6x",
+          "benefits": "not listed"
+        }
+      }
+    ],
     "missing": [],
     "unmapped": [
       "[opencard] reward currency: marriott_bonvoy_points",
       "[opencard] earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores': brand/merchant-specific (needs merchant catalog)"
     ],
-    "notes": [],
+    "notes": [
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 2 dated changes since 2022-10-01; latest 2026-12-07 (2026-12-offers-public)"
+    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -1762,7 +2326,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -1770,6 +2335,15 @@
         "field": "earn category:airfare",
         "values": {
           "opencard": "3x",
+          "openpoints": "not listed",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "6x",
           "benefits": "not listed"
         }
       }
@@ -1778,10 +2352,14 @@
     "unmapped": [
       "[opencard] reward currency: marriott_bonvoy_points",
       "[opencard] earn 6x 'Eligible purchases at hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x 'EARN 3X MARRIOTT BONVOY POINTS on flights booked directly with airlines': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'flights (direct): Scheduled flights booked directly with passenger airlines': brand/merchant-specific (needs merchant catalog)"
     ],
-    "notes": [],
+    "notes": [
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 6 dated changes since 2019-02-26; latest 2026-12-07 (2026-12-offers-public)"
+    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -1836,14 +2414,32 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
       {
+        "field": "earn category:airfare",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "5x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn portal:airfare",
+        "values": {
+          "opencard": "5x",
+          "openpoints": "not listed",
+          "benefits": "5x"
+        }
+      },
+      {
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -1851,6 +2447,7 @@
         "field": "earn portal:travel_general",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       }
@@ -1859,7 +2456,10 @@
     "unmapped": [
       "[benefits] earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant catalog)"
     ],
-    "notes": [],
+    "notes": [
+      "[openpoints] bonus window 6 months converted to 180 days",
+      "[openpoints] history: 11 dated changes since 2019-10-01; latest 2026-02-05 (2026-02-offers-public)"
+    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -2087,7 +2687,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -2095,6 +2696,7 @@
         "field": "first-year fee",
         "values": {
           "opencard": "$0.00",
+          "openpoints": "$95.00",
           "benefits": "$95.00"
         }
       },
@@ -2102,6 +2704,7 @@
         "field": "earn portal:entertainment",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "5x"
         }
       }
@@ -2109,26 +2712,30 @@
     "missing": [],
     "unmapped": [],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 17 dated changes since 2012-09-08; latest 2023-07-16 (2023-07-earn-hotels-portal)"
     ],
     "catalog_diff": [],
     "clean": false
   },
   {
-    "slug": "capital-one-ventureone",
-    "name": "Capital One VentureOne Rewards",
+    "slug": "capital-one-venture-x",
+    "name": "Capital One Venture X Rewards",
     "issuer": "capital-one",
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
-    "in_catalog": false,
+    "in_catalog": true,
     "conflicts": [
       {
         "field": "earn portal:entertainment",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "5x"
         }
       }
@@ -2138,7 +2745,54 @@
       "[opencard] earn 5x 'Capital One Entertainment purchases': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 2 dated changes since 2021-11-09; latest 2026-01-06 (2026-01-offers-public)",
+      "[benefits] earn note: Vacation rentals booked through Capital One Travel earn 5X."
+    ],
+    "catalog_diff": [
+      "earn merchant:capital-one-entertainment: catalog 5 vs upstream \u2014",
+      "earn portal:vacation_rentals: catalog 5 vs upstream \u2014"
+    ],
+    "clean": false
+  },
+  {
+    "slug": "capital-one-ventureone",
+    "name": "Capital One VentureOne Rewards",
+    "issuer": "capital-one",
+    "data_status": "needs_review",
+    "sources": [
+      "benefits",
+      "opencard",
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [
+      {
+        "field": "sign-up bonus",
+        "values": {
+          "opencard": "20,000 pts after $500.00 in 90 days",
+          "openpoints": "20,000 pts after $1,000.00 in 90 days",
+          "benefits": "20,000 pts after $500.00 in 90 days"
+        }
+      },
+      {
+        "field": "earn portal:entertainment",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "not listed",
+          "benefits": "5x"
+        }
+      }
+    ],
+    "missing": [],
+    "unmapped": [
+      "[opencard] earn 5x 'Capital One Entertainment purchases': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 6 dated changes since 2012-09-12; latest 2023-07-16 (2023-07-earn-hotels-portal)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -2754,7 +3408,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -2762,6 +3417,7 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "aadvantage executive world legend",
+          "openpoints": "aadvantage executive world legend",
           "benefits": "aadvantage executive"
         }
       },
@@ -2769,6 +3425,7 @@
         "field": "earn category:car_rental",
         "values": {
           "opencard": "12x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -2776,6 +3433,7 @@
         "field": "earn category:hotels",
         "values": {
           "opencard": "12x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -2783,6 +3441,7 @@
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "not listed",
+          "openpoints": "12x",
           "benefits": "12x"
         }
       },
@@ -2790,6 +3449,7 @@
         "field": "earn portal:hotels",
         "values": {
           "opencard": "not listed",
+          "openpoints": "12x",
           "benefits": "12x"
         }
       }
@@ -2798,10 +3458,12 @@
     "unmapped": [
       "[opencard] reward currency: miles",
       "[opencard] earn 4x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 4x '4 AAdvantage miles per $1 on eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 4x 'brand (direct): Purchases billed by American Airlines as merchant of record': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] sign-up bonus unit 'AAdvantage\u00ae bonus miles' not mapped"
+      "[opencard] sign-up bonus unit 'AAdvantage\u00ae bonus miles' not mapped",
+      "[openpoints] history: 2 dated changes since 2026-02-15; latest 2026-09-02 (2026-09-world-legend-rename)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -2813,7 +3475,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -2821,6 +3484,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -2828,6 +3492,7 @@
         "field": "earn portal:hotels",
         "values": {
           "opencard": "not listed",
+          "openpoints": "6x",
           "benefits": "6x"
         }
       }
@@ -2837,6 +3502,7 @@
       "[opencard] reward currency: miles",
       "[opencard] earn 6x 'Eligible AAdvantage Hotels bookings': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 3x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 AAdvantage miles per $1 on eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): Purchases billed by American Airlines as merchant of record': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
@@ -2852,7 +3518,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [],
@@ -2860,10 +3527,13 @@
     "unmapped": [
       "[opencard] reward currency: miles",
       "[opencard] earn 2x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2 Times AAdvantage Miles on eligible American Airlines Purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 2x 'brand (direct): Purchases billed by American Airlines as merchant of record': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] sign-up bonus unit 'AAdvantage\u00ae bonus miles' not mapped"
+      "[opencard] sign-up bonus unit 'AAdvantage\u00ae bonus miles' not mapped",
+      "[openpoints] bonus window 4 months converted to 120 days",
+      "[openpoints] history: 1 dated changes since 2021-04-05; latest 2026-01-26 (2026-offer-80k)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -2931,14 +3601,24 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
       {
+        "field": "program",
+        "values": {
+          "opencard": "cash",
+          "openpoints": "citi-thankyou",
+          "benefits": "cash"
+        }
+      },
+      {
         "field": "earn portal:entertainment",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "5x"
         }
       }
@@ -2946,6 +3626,7 @@
     "missing": [],
     "unmapped": [],
     "notes": [
+      "[openpoints] history: 2 dated changes since 2021-02-27; latest 2025-05-18 (2025-07-earn-car-rentals-portal)",
       "[benefits] earn note: 1% when you buy + 1% as you pay for those purchases, paid as ThankYou Points. Citi Travel bookings earn 3% more, 5% in total. No caps or categories to enroll in."
     ],
     "catalog_diff": [],
@@ -2978,7 +3659,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -2986,6 +3668,23 @@
         "field": "earn category:car_rental",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
+          "benefits": "3x"
+        }
+      },
+      {
+        "field": "earn category:ev_charging",
+        "values": {
+          "opencard": "3x",
+          "openpoints": "not listed",
+          "benefits": "3x"
+        }
+      },
+      {
+        "field": "earn choice",
+        "values": {
+          "opencard": "3x",
+          "openpoints": "not listed",
           "benefits": "3x"
         }
       },
@@ -2993,6 +3692,7 @@
         "field": "earn portal:entertainment",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "5x"
         }
       }
@@ -3012,7 +3712,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -3020,6 +3721,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "3x",
+          "openpoints": "6x",
           "benefits": "6x"
         }
       },
@@ -3027,6 +3729,7 @@
         "field": "earn portal:entertainment",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "12x"
         }
       }
@@ -3047,7 +3750,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -3055,6 +3759,15 @@
         "field": "earn category:airfare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "3x",
+          "benefits": "3x"
+        }
+      },
+      {
+        "field": "earn category:ev_charging",
+        "values": {
+          "opencard": "3x",
+          "openpoints": "not listed",
           "benefits": "3x"
         }
       },
@@ -3062,6 +3775,7 @@
         "field": "earn category:hotels",
         "values": {
           "opencard": "not listed",
+          "openpoints": "3x",
           "benefits": "3x"
         }
       },
@@ -3069,6 +3783,7 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "3x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -3076,13 +3791,17 @@
         "field": "earn portal:entertainment",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "10x"
         }
       }
     ],
     "missing": [],
     "unmapped": [],
-    "notes": [],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 6 dated changes since 2021-03-02; latest 2024-05-13 (2024-05-earn-hotels-portal)"
+    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -3539,7 +4258,8 @@
     "data_status": "draft",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -3547,6 +4267,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1.5x",
+          "openpoints": "1.5x",
           "benefits": "not listed"
         }
       },
@@ -3554,6 +4275,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "3x",
+          "openpoints": "3x",
           "benefits": "not listed"
         }
       }
@@ -3564,6 +4286,8 @@
     "unmapped": [
       "[opencard] reward currency: flying_blue_miles",
       "[opencard] earn 3x 'Air France, KLM & SkyTeam airline purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] reward program: global/programs/flying-blue",
+      "[openpoints] earn 3x '3 Flying Blue miles per $1 on Air France, KLM and SkyTeam member airline purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] reward currency: FLYING_BLUE"
     ],
     "notes": [
@@ -3666,14 +4390,24 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
       {
+        "field": "earn category:ev_charging",
+        "values": {
+          "opencard": "2x",
+          "openpoints": "not listed",
+          "benefits": "2x"
+        }
+      },
+      {
         "field": "earn category:phone_internet",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -3681,6 +4415,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       }
@@ -3688,10 +4423,13 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 3x 'Alaska Airlines and Hawaiian Airlines purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 points for every $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): Alaska Airlines and Hawaiian Airlines': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] public offer includes extra rewards beyond the first",
+      "[openpoints] bonus window 3 months converted to 90 days",
       "[benefits] earn note: 10% relationship bonus on points earned if the primary or joint cardholder has a qualifying Bank of America deposit or Merrill account. Auto-enrolled in Atmos Rewards Dining (Rewards Network): 1 point per $2 at participating restaurants."
     ],
     "catalog_diff": [],
@@ -3704,7 +4442,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -3712,6 +4451,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "100,000 pts after $6,000.00 in 90 days",
+          "openpoints": "80,000 pts after $4,000.00 in 90 days",
           "benefits": "80,000 pts after $4,000.00 in 90 days"
         }
       },
@@ -3719,6 +4459,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "not listed",
+          "openpoints": "3x",
           "benefits": "3x"
         }
       }
@@ -3726,11 +4467,14 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 3x 'Dining, foreign transactions, Alaska Airlines and Hawaiian Airlines purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 points per $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'brand (direct): Alaska Airlines and Hawaiian Airlines': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 3x 'other (any): Foreign transactions only': uncategorized upstream rate"
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] public offer includes extra rewards beyond the first",
+      "[openpoints] bonus window 3 months converted to 90 days",
       "[benefits] earn note: 10% relationship bonus on points earned if the primary or joint cardholder has a qualifying Bank of America deposit or Merrill account. Auto-enrolled in Atmos Rewards Dining (Rewards Network): 1 point per $2 at participating restaurants."
     ],
     "catalog_diff": [],
@@ -4229,14 +4973,24 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
       {
+        "field": "program",
+        "values": {
+          "opencard": "cash",
+          "openpoints": "wells-fargo-rewards",
+          "benefits": "cash"
+        }
+      },
+      {
         "field": "sign-up bonus",
         "values": {
           "opencard": "$200.00 after $500.00 in 90 days",
+          "openpoints": "\u2014",
           "benefits": "$100.00 after $500.00 in 90 days"
         }
       }
@@ -4306,7 +5060,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -4314,6 +5069,7 @@
         "field": "earn category:ev_charging",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "3x"
         }
       }
@@ -4321,7 +5077,9 @@
     "missing": [],
     "unmapped": [],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 5 dated changes since 2022-07-13; latest 2024-01-16 (2024-01-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -4333,7 +5091,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -4341,6 +5100,7 @@
         "field": "earn category:car_rental",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "3x"
         }
       }
@@ -4348,7 +5108,9 @@
     "missing": [],
     "unmapped": [],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 1 dated changes since 2024-03-21; latest 2026-09-10 (2026-09-earn-hotels)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -5117,7 +5879,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -5125,6 +5888,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
           "benefits": "not listed"
         }
       },
@@ -5132,6 +5896,7 @@
         "field": "earn category:airfare",
         "values": {
           "opencard": "2x",
+          "openpoints": "3x",
           "benefits": "not listed"
         }
       },
@@ -5139,6 +5904,7 @@
         "field": "earn category:car_rental",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -5146,6 +5912,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -5153,6 +5920,7 @@
         "field": "earn category:hotels",
         "values": {
           "opencard": "2x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       }
@@ -5160,11 +5928,15 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 3.0x 'Korean Air ticket purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] reward program: global/programs/korean-air-skypass",
+      "[openpoints] earn 2x '2 Miles for every net eligible $1 you spend on Hotels': brand/merchant-specific (needs merchant catalog)",
       "[benefits] reward currency: KOREAN"
     ],
     "notes": [
-      "bonus program None from benefits@5c9c341fefb7 aligned to the card's program 'us-bank-rewards'",
-      "[opencard] bonus window 3 months converted to 90 days"
+      "bonus program None from openpoints@70c07ceac88e aligned to the card's program 'us-bank-rewards'",
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 4 dated changes since 2018-09-02; latest 2023-09-26 (2023-09-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -5215,7 +5987,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -5223,6 +5996,15 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn category:airfare",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -5230,6 +6012,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -5237,6 +6020,7 @@
         "field": "earn category:hotels",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       }
@@ -5244,11 +6028,14 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 2.0x 'Korean Air ticket purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] reward program: global/programs/korean-air-skypass",
       "[benefits] reward currency: KOREAN"
     ],
     "notes": [
-      "bonus program None from benefits@5c9c341fefb7 aligned to the card's program 'us-bank-rewards'",
-      "[opencard] bonus window 3 months converted to 90 days"
+      "bonus program None from openpoints@70c07ceac88e aligned to the card's program 'us-bank-rewards'",
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 9 dated changes since 2009-10-08; latest 2023-09-26 (2023-09-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -5326,14 +6113,24 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
       {
+        "field": "status",
+        "values": {
+          "opencard": "discontinued",
+          "openpoints": "closed_to_new_applicants",
+          "benefits": "discontinued"
+        }
+      },
+      {
         "field": "first-year fee",
         "values": {
           "opencard": "$400.00",
+          "openpoints": "$400.00",
           "benefits": "$0.00"
         }
       },
@@ -5341,6 +6138,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
           "benefits": "not listed"
         }
       },
@@ -5348,6 +6146,7 @@
         "field": "earn category:transit",
         "values": {
           "opencard": "3x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -5355,6 +6154,7 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "3x",
+          "openpoints": "3x",
           "benefits": "not listed"
         }
       },
@@ -5362,6 +6162,7 @@
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "5x",
+          "openpoints": "5x",
           "benefits": "not listed"
         }
       },
@@ -5369,6 +6170,7 @@
         "field": "earn portal:hotels",
         "values": {
           "opencard": "5x",
+          "openpoints": "5x",
           "benefits": "not listed"
         }
       }
@@ -5378,7 +6180,9 @@
       "[opencard] earn 3x 'Mobile wallet purchases (Apple Pay, Google Pay, Samsung Pay)': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 7 dated changes since 2019-01-20; latest 2024-07-18 (2024-07-earn-hotels-portal)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -5847,7 +6651,8 @@
     "data_status": "draft",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -5855,6 +6660,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "70,000 pts after $3,000.00 in 90 days",
+          "openpoints": "50,000 pts after $3,000.00 in 90 days",
           "benefits": "50,000 pts after $3,000.00 in 90 days"
         }
       },
@@ -5862,6 +6668,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
           "benefits": "not listed"
         }
       },
@@ -5869,6 +6676,7 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       }
@@ -5879,10 +6687,14 @@
     "unmapped": [
       "[opencard] reward currency: skywards_miles",
       "[opencard] earn 3x 'Emirates purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] reward program: global/programs/emirates-skywards",
+      "[openpoints] earn 3x 'Earn 3 Skywards Miles on eligible Emirates purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] reward currency: EMIRATES"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 6 dated changes since 2021-02-27; latest 2026-12-09 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -5894,7 +6706,8 @@
     "data_status": "draft",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -5902,6 +6715,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
           "benefits": "not listed"
         }
       },
@@ -5909,6 +6723,7 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       }
@@ -5919,10 +6734,14 @@
     "unmapped": [
       "[opencard] reward currency: skywards_miles",
       "[opencard] earn 3x 'Emirates purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] reward program: global/programs/emirates-skywards",
+      "[openpoints] earn 3x 'Earn 3 Skywards Miles for every $1 spent on emirates.com or at the Emirates Sales office': brand/merchant-specific (needs merchant catalog)",
       "[benefits] reward currency: EMIRATES"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 6 dated changes since 2021-02-27; latest 2025-04-25 (2025-04-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -5934,7 +6753,8 @@
     "data_status": "draft",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -5942,6 +6762,7 @@
         "field": "first-year fee",
         "values": {
           "opencard": "$99.00",
+          "openpoints": "$99.00",
           "benefits": "$0.00"
         }
       },
@@ -5949,6 +6770,7 @@
         "field": "sign-up bonus",
         "values": {
           "opencard": "60,000 pts after $1,000.00 in 90 days",
+          "openpoints": "50,000 pts after $500.00 in 90 days",
           "benefits": "50,000 pts after $500.00 in 90 days"
         }
       },
@@ -5956,6 +6778,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
           "benefits": "not listed"
         }
       },
@@ -5963,6 +6786,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "3x",
+          "openpoints": "3x",
           "benefits": "not listed"
         }
       }
@@ -5973,10 +6797,14 @@
     "unmapped": [
       "[opencard] reward currency: miles",
       "[opencard] earn 5x 'flyfrontier.com purchases (5x card earn; up to 15x total incl. 10x Frontier Miles member bonus)': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] reward program: global/programs/frontier-miles",
+      "[openpoints] earn 17x 'Earn up to 17x Miles on eligible Frontier purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] reward currency: FRONTIER"
     ],
     "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 9 dated changes since 2019-04-11; latest 2026-10-27 (2026-10-earn-flights)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -6153,7 +6981,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [],
@@ -6161,10 +6990,13 @@
     "unmapped": [
       "[opencard] reward currency: points",
       "[opencard] earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 6x '6X points on JetBlue purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] earn 6x 'brand (direct): JetBlue, JetBlue Vacations and TrueBlue Travel (truebluetravel.com)': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 5 dated changes since 2019-08-23; latest 2026-12-09 (2026-12-offers-public)",
       "[benefits] earn note: Bonus rates may not apply via mobile/wireless card readers, mobile or digital wallets, marketplaces/resellers or third-party payment accounts."
     ],
     "catalog_diff": [],
@@ -6177,7 +7009,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -6185,6 +7018,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
           "benefits": "not listed"
         }
       },
@@ -6192,6 +7026,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -6199,6 +7034,7 @@
         "field": "earn category:groceries",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       }
@@ -6206,11 +7042,13 @@
     "missing": [],
     "unmapped": [
       "[opencard] reward currency: points",
-      "[opencard] earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs merchant catalog)"
+      "[opencard] earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 6x '6X points on eligible JetBlue and Paisly purchases': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
-      "bonus program None from opencard@17546ba1d775 aligned to the card's program 'jetblue-trueblue'",
-      "[opencard] bonus window 3 months converted to 90 days"
+      "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 2 dated changes since 2025-01-29; latest 2026-12-09 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -6256,6 +7094,30 @@
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days"
+    ],
+    "catalog_diff": [],
+    "clean": false
+  },
+  {
+    "slug": "barclays-miles-and-more",
+    "name": "Miles & More World Elite Mastercard",
+    "issuer": "barclays",
+    "data_status": "draft",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [
+      "reward program"
+    ],
+    "unmapped": [
+      "[openpoints] reward program: global/programs/miles-and-more",
+      "[openpoints] earn 2x 'Ticket purchases directly from Miles & More integrated airline partners': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 8 dated changes since 2019-05-20; latest 2026-12-09 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -7336,7 +8198,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -7344,6 +8207,7 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "bilt blue",
+          "openpoints": "bilt blue",
           "benefits": "blue"
         }
       },
@@ -7351,6 +8215,7 @@
         "field": "earn category:rent_mortgage",
         "values": {
           "opencard": "1.25x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -7358,6 +8223,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "3x"
         }
       },
@@ -7365,6 +8231,7 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "1x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -7372,6 +8239,7 @@
         "field": "earn portal:rent_mortgage",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "0.5x"
         }
       }
@@ -7395,7 +8263,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -7403,6 +8272,7 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "bilt obsidian",
+          "openpoints": "bilt obsidian",
           "benefits": "obsidian"
         }
       },
@@ -7410,6 +8280,7 @@
         "field": "earn category:airfare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -7417,13 +8288,31 @@
         "field": "earn category:car_rental",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
+        }
+      },
+      {
+        "field": "earn category:dining",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "3x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn category:groceries",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "3x",
+          "benefits": "not listed"
         }
       },
       {
         "field": "earn category:hotels",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "2x"
         }
       },
@@ -7431,6 +8320,7 @@
         "field": "earn category:rent_mortgage",
         "values": {
           "opencard": "1.25x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -7438,6 +8328,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "3x"
         }
       },
@@ -7445,13 +8336,23 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn choice",
+        "values": {
+          "opencard": "3x",
+          "openpoints": "not listed",
+          "benefits": "3x"
         }
       },
       {
         "field": "earn portal:rent_mortgage",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "0.5x"
         }
       }
@@ -7475,7 +8376,8 @@
     "data_status": "needs_review",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -7483,13 +8385,23 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "bilt palladium",
+          "openpoints": "bilt palladium",
           "benefits": "palladium"
+        }
+      },
+      {
+        "field": "earn category:dining",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "5x",
+          "benefits": "not listed"
         }
       },
       {
         "field": "earn category:rent_mortgage",
         "values": {
           "opencard": "1.25x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -7497,6 +8409,7 @@
         "field": "earn category:rideshare",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "4x"
         }
       },
@@ -7504,6 +8417,7 @@
         "field": "earn category:travel_general",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -7511,6 +8425,7 @@
         "field": "earn portal:rent_mortgage",
         "values": {
           "opencard": "not listed",
+          "openpoints": "not listed",
           "benefits": "0.5x"
         }
       }
@@ -7522,6 +8437,7 @@
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
+      "[openpoints] bonus window 3 months converted to 90 days",
       "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 5X, varies."
     ],
     "catalog_diff": [],
@@ -8421,6 +9337,56 @@
     "clean": false
   },
   {
+    "slug": "first-electronic-bank-avianca-lifemiles",
+    "name": "avianca lifemiles American Express Card",
+    "issuer": "first-electronic-bank",
+    "data_status": "draft",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [
+      "issuer 'first-electronic-bank' not in catalog/issuers.yaml",
+      "reward program"
+    ],
+    "unmapped": [
+      "[openpoints] reward program: global/programs/avianca-lifemiles",
+      "[openpoints] earn 2x 'On all avianca airlines and lifemiles purchases': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet"
+    ],
+    "catalog_diff": [],
+    "clean": false
+  },
+  {
+    "slug": "first-electronic-bank-avianca-lifemiles-elite",
+    "name": "avianca lifemiles American Express Elite Card",
+    "issuer": "first-electronic-bank",
+    "data_status": "draft",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [
+      "issuer 'first-electronic-bank' not in catalog/issuers.yaml",
+      "reward program"
+    ],
+    "unmapped": [
+      "[openpoints] reward program: global/programs/avianca-lifemiles"
+    ],
+    "notes": [
+      "[openpoints] public offer has 2 tiers; only the first is used",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet"
+    ],
+    "catalog_diff": [],
+    "clean": false
+  },
+  {
     "slug": "first-avianca-lifemiles-elite",
     "name": "Avianca LifeMiles Elite",
     "issuer": "first-electronic-bank",
@@ -8630,13 +9596,39 @@
     "clean": false
   },
   {
+    "slug": "first-electronic-bank-latam-world-elite",
+    "name": "LATAM Airlines World Elite Mastercard",
+    "issuer": "first-electronic-bank",
+    "data_status": "draft",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [
+      "issuer 'first-electronic-bank' not in catalog/issuers.yaml",
+      "reward program"
+    ],
+    "unmapped": [
+      "[openpoints] reward program: global/programs/latam-pass",
+      "[openpoints] earn 4x 'LATAM Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet"
+    ],
+    "catalog_diff": [],
+    "clean": false
+  },
+  {
     "slug": "first-cardless-qatar-infinite",
     "name": "Qatar Airways Privilege Club Credit Card (Infinite)",
     "issuer": "first-electronic-bank",
     "data_status": "draft",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -8644,21 +9636,42 @@
         "field": "name (normalized)",
         "values": {
           "opencard": "qatar airways privilege club",
+          "openpoints": "qatar airways privilege club",
           "benefits": "cardless qatar"
+        }
+      },
+      {
+        "field": "earn base",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "1x",
+          "benefits": "not listed"
+        }
+      },
+      {
+        "field": "earn category:dining",
+        "values": {
+          "opencard": "not listed",
+          "openpoints": "3x",
+          "benefits": "not listed"
         }
       }
     ],
     "missing": [
-      "issuer 'first-electronic-bank' not in catalog/issuers.yaml",
-      "base earn rate"
+      "issuer 'first-electronic-bank' not in catalog/issuers.yaml"
     ],
     "unmapped": [
+      "[openpoints] reward program: global/programs/qatar-privilege-club",
+      "[openpoints] earn 5x 'On Qatar Airways purchases': brand/merchant-specific (needs merchant catalog)",
       "[benefits] issuer: FIRST"
     ],
     "notes": [
+      "bonus program None from openpoints@70c07ceac88e aligned to the card's program 'avios'",
       "[opencard] bonus unit 'avios' treated as points of avios",
       "[opencard] bonus window 3 months converted to 90 days",
       "[opencard] possible duplicate upstream record(s): us-first-cardless-qatar-signature",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] possible duplicate upstream record(s): us/cards/cardless/qatar-signature",
       "[benefits] possible duplicate upstream record(s): first-cardless-qatar-signature",
       "issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet"
     ],
@@ -8696,6 +9709,32 @@
       "[opencard] bonus window 3 months converted to 90 days",
       "[opencard] possible duplicate upstream record(s): us-first-cardless-qatar-infinite",
       "[benefits] possible duplicate upstream record(s): first-cardless-qatar-infinite",
+      "issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet"
+    ],
+    "catalog_diff": [],
+    "clean": false
+  },
+  {
+    "slug": "first-electronic-bank-qatar-signature",
+    "name": "Qatar Airways Privilege Club Signature",
+    "issuer": "first-electronic-bank",
+    "data_status": "draft",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [
+      "issuer 'first-electronic-bank' not in catalog/issuers.yaml",
+      "reward program"
+    ],
+    "unmapped": [
+      "[openpoints] reward program: global/programs/qatar-privilege-club",
+      "[openpoints] earn 4x 'On Qatar Airways purchases': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] possible duplicate upstream record(s): us/cards/cardless/qatar-infinite",
       "issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet"
     ],
     "catalog_diff": [],
@@ -8745,6 +9784,32 @@
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
       "[benefits] earn note: Card must be linked to an active Rakuten account (and added to the Rakuten wallet for dining/in-store offers).",
+      "issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet"
+    ],
+    "catalog_diff": [],
+    "clean": false
+  },
+  {
+    "slug": "first-electronic-bank-tap-miles-and-go",
+    "name": "TAP Miles&Go American Express",
+    "issuer": "first-electronic-bank",
+    "data_status": "draft",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [
+      "issuer 'first-electronic-bank' not in catalog/issuers.yaml",
+      "reward program"
+    ],
+    "unmapped": [
+      "[openpoints] reward program: global/programs/tap-miles-and-go",
+      "[openpoints] earn 3x '3 x On flights & all other purchases from TAP Air Portugal': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 1 dated changes since 2023-10-16; latest 2023-12-01 (2023-12-offers-public)",
       "issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet"
     ],
     "catalog_diff": [],
@@ -8932,6 +9997,54 @@
     ],
     "notes": [
       "[opencard] sign-up bonus missing date, spend or months"
+    ],
+    "catalog_diff": [],
+    "clean": false
+  },
+  {
+    "slug": "fnbo-etihad-guest-premier",
+    "name": "Etihad Guest Premier Visa Signature Card",
+    "issuer": "fnbo",
+    "data_status": "draft",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [
+      "reward program"
+    ],
+    "unmapped": [
+      "[openpoints] reward program: global/programs/etihad-guest",
+      "[openpoints] earn 5x '5 Etihad Guest Miles per $1 spent on all Etihad purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 Etihad Guest Miles per $1 spent with Etihad partner airlines': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days"
+    ],
+    "catalog_diff": [],
+    "clean": false
+  },
+  {
+    "slug": "fnbo-etihad-guest",
+    "name": "Etihad Guest Visa Signature Card",
+    "issuer": "fnbo",
+    "data_status": "draft",
+    "sources": [
+      "openpoints"
+    ],
+    "in_catalog": false,
+    "conflicts": [],
+    "missing": [
+      "reward program"
+    ],
+    "unmapped": [
+      "[openpoints] reward program: global/programs/etihad-guest",
+      "[openpoints] earn 3x '3 Etihad Guest Miles per $1 spent on all Etihad purchases': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 2x '2 Etihad Guest Miles per $1 spent with Etihad partner airlines': brand/merchant-specific (needs merchant catalog)"
+    ],
+    "notes": [
+      "[openpoints] bonus window 3 months converted to 90 days"
     ],
     "catalog_diff": [],
     "clean": false
@@ -10392,7 +11505,8 @@
     "data_status": "draft",
     "sources": [
       "benefits",
-      "opencard"
+      "opencard",
+      "openpoints"
     ],
     "in_catalog": false,
     "conflicts": [
@@ -10400,6 +11514,7 @@
         "field": "earn base",
         "values": {
           "opencard": "1x",
+          "openpoints": "1x",
           "benefits": "not listed"
         }
       },
@@ -10407,6 +11522,7 @@
         "field": "earn category:dining",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -10414,6 +11530,7 @@
         "field": "earn category:ev_charging",
         "values": {
           "opencard": "2x",
+          "openpoints": "not listed",
           "benefits": "not listed"
         }
       },
@@ -10421,6 +11538,7 @@
         "field": "earn category:groceries",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       },
@@ -10428,6 +11546,7 @@
         "field": "earn category:streaming",
         "values": {
           "opencard": "2x",
+          "openpoints": "2x",
           "benefits": "not listed"
         }
       }
@@ -10438,10 +11557,15 @@
     "unmapped": [
       "[opencard] reward currency: virgin_points",
       "[opencard] earn 3x 'Virgin Atlantic, Virgin Hotels, Virgin Voyages': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] reward program: global/programs/virgin-red",
+      "[openpoints] earn 3x '3 Virgin Points per $1 with Virgin Atlantic': brand/merchant-specific (needs merchant catalog)",
+      "[openpoints] earn 3x '3 Virgin Points per $1 with Virgin Hotels': brand/merchant-specific (needs merchant catalog)",
       "[benefits] reward currency: VIRGIN"
     ],
     "notes": [
       "[opencard] sign-up bonus unit 'virgin_points' not mapped",
+      "[openpoints] bonus window 3 months converted to 90 days",
+      "[openpoints] history: 1 dated changes since 2025-07-01; latest 2026-12-09 (2026-12-offers)",
       "[benefits] dropped aggregator/affiliate source (www.bankrate.com)"
     ],
     "catalog_diff": [],

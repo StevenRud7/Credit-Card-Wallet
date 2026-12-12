@@ -1,0 +1,61 @@
+# Mapping from open-points (github.com/momentmaker/open-points, data ODbL 1.0) to our
+# vocabulary. Curated by hand. Anything not covered here is REPORTED, never guessed.
+
+statuses:
+  active: available
+  closed-to-new: closed_to_new_applicants
+  discontinued: discontinued
+
+networks: { visa: visa, mastercard: mastercard, amex: amex, discover: discover }
+
+# Upstream earn category -> our category. "other" is the base rate. Unlisted -> reported.
+categories:
+  other: base
+  travel: travel_general
+  flights: airfare
+  hotels: hotels
+  car-rentals: car_rental
+  gas: gas
+  dining: dining
+  groceries: groceries
+  transit: transit
+  streaming: streaming
+  drugstores: drugstores
+  internet-cable-phone: phone_internet
+  rotating: rotating
+
+cap_periods:
+  year: calendar_year
+  calendar-year: calendar_year
+  cardmember-year: cardmember_year
+  quarter: quarter
+  month: month
+
+# Upstream program id -> our program. Unlisted -> reported.
+programs:
+  us/programs/chase-ur: chase-ur
+  us/programs/amex-mr: amex-mr
+  us/programs/citi-thankyou: citi-thankyou
+  us/programs/capital-one-miles: capital-one-miles
+  us/programs/bilt-rewards: bilt-rewards
+  us/programs/wells-fargo-rewards: wells-fargo-rewards
+  us/programs/us-bank-altitude: us-bank-rewards
+  global/programs/united-mileageplus: united-mileageplus
+  global/programs/delta-skymiles: delta-skymiles
+  global/programs/aadvantage: aa-aadvantage
+  global/programs/southwest-rapid-rewards: southwest-rapid-rewards
+  global/programs/atmos-rewards: alaska-atmos
+  global/programs/jetblue-trueblue: jetblue-trueblue
+  global/programs/ba-executive-club: avios
+  global/programs/iberia-club: avios
+  global/programs/aerclub: avios
+  global/programs/marriott-bonvoy: marriott-bonvoy
+  global/programs/hilton-honors: hilton-honors
+  global/programs/ihg-one-rewards: ihg-one-rewards
+  global/programs/world-of-hyatt: world-of-hyatt
+
+# Cards whose points are a different program of ours than the upstream program says
+# (cash-back Ultimate Rewards cards).
+card_programs:
+  us/cards/chase/freedom-flex: chase-ur-cash
+  us/cards/chase/freedom-unlimited: chase-ur-cash

@@ -46,7 +46,7 @@ credits:
     enrollment_required: true
     notes: Up to $30 per trip, $180 per year; link card at Turo.com/AAdvantagePlatinum.
 signup_bonuses:
-  - valid_from: '2026-12-07'
+  - valid_from: '2026-12-09'
     reward:
       points: 80000
       program: aa-aadvantage
@@ -60,7 +60,7 @@ provenance:
   network:
     source: opencard@17546ba1d775
   program:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
   status:
     source: opencard@17546ba1d775
   public_url:
@@ -74,11 +74,12 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/
-  - https://creditcards.aa.com/plat_standard
   - https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard
+  - https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card
+  - https://creditcards.aa.com/plat_standard
 upstream:
   opencard:
     ref: opencard@17546ba1d775:data/us/citi-aadvantage-platinum-select-world-elite.json
@@ -110,6 +111,46 @@ upstream:
     unmapped:
       - 'reward currency: miles'
       - "earn 2x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/citi/aadvantage-platinum-select.json
+    name: Citi / AAdvantage Platinum Select World Elite Mastercard
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: aa-aadvantage
+    base_multiplier: '1'
+    earn:
+      - label: 2 Times AAdvantage Miles at Restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 2 Times AAdvantage Miles at Gas Stations
+        multiplier: '2'
+        targets:
+          - category:gas
+    signup_bonus:
+      valid_from: '2026-12-09'
+      reward:
+        points: 80000
+        program: aa-aadvantage
+      min_spend_cents: 350000
+      window_days: 120
+    public_url: 
+      https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard
+    last_verified: '2026-12-09'
+    sources:
+      - https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard
+      - https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card
+      - https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/
+    notes:
+      - bonus window 4 months converted to 120 days
+      - 'history: 1 dated changes since 2021-04-05; latest 2026-01-26 (2026-offer-80k)'
+    unmapped:
+      - "earn 2x '2 Times AAdvantage Miles on eligible American Airlines Purchases': brand/merchant-specific
+        (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/citi/aadvantage-platinum-select-world-elite.json
     name: AAdvantage Platinum Select World Elite
@@ -171,5 +212,9 @@ draft_notes:
   - '[opencard] unmapped: reward currency: miles'
   - "[opencard] unmapped: earn 2x 'Eligible American Airlines purchases': brand/merchant-specific (needs
     merchant catalog)"
+  - '[openpoints] bonus window 4 months converted to 120 days'
+  - '[openpoints] history: 1 dated changes since 2021-04-05; latest 2026-01-26 (2026-offer-80k)'
+  - "[openpoints] unmapped: earn 2x '2 Times AAdvantage Miles on eligible American Airlines Purchases':
+    brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 2x 'brand (direct): Purchases billed by American Airlines as merchant of
     record': brand/merchant-specific (needs merchant catalog)"

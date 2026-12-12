@@ -32,4 +32,8 @@ def get_adapter(source: str) -> Adapter:
         from carddata.adapters.benefits import read
 
         return read
+    if source == "openpoints":
+        from carddata.adapters.openpoints import read
+
+        return read
     raise KeyError(f"no adapter for source {source!r}")

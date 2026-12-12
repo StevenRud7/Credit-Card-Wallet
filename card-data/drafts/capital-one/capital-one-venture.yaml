@@ -45,7 +45,7 @@ credits:
         - entry
         - precheck
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-07'
     reward:
       points: 75000
       program: capital-one-miles
@@ -73,10 +73,12 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.capitalone.com/credit-cards/venture/
   - https://www.capitalone.com/credit-cards/
+  - https://www.capitalone.com:80/credit-cards/venture-rewards/
+  - https://www.capitalone.com/credit-cards/venture-rewards/
 upstream:
   opencard:
     ref: opencard@17546ba1d775:data/us/capital-one-venture.json
@@ -111,6 +113,44 @@ upstream:
       - https://www.capitalone.com/credit-cards/
     notes:
       - bonus window 3 months converted to 90 days
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/capital-one/venture.json
+    name: Capital One Venture Rewards
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: capital-one-miles
+    base_multiplier: '2'
+    earn:
+      - label: Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital 
+          One Travel
+        multiplier: '5'
+        targets:
+          - portal:car_rental
+      - label: Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital 
+          One Travel
+        multiplier: '5'
+        targets:
+          - portal:hotels
+    signup_bonus:
+      valid_from: '2026-12-07'
+      reward:
+        points: 75000
+        program: capital-one-miles
+      min_spend_cents: 400000
+      window_days: 90
+    public_url: https://www.capitalone.com/credit-cards/venture/
+    last_verified: '2026-12-07'
+    sources:
+      - https://www.capitalone.com/credit-cards/venture/
+      - https://www.capitalone.com:80/credit-cards/venture-rewards/
+      - https://www.capitalone.com/credit-cards/venture-rewards/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 17 dated changes since 2012-09-08; latest 2023-07-16 (2023-07-earn-hotels-portal)'
   benefits:
     ref: benefits@5c9c341fefb7:cards/capital-one/venture-rewards.json
     name: Venture Rewards
@@ -164,3 +204,5 @@ upstream:
       - https://www.capitalone.com/credit-cards/venture/
 draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 17 dated changes since 2012-09-08; latest 2023-07-16 (2023-07-earn-hotels-portal)'

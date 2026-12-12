@@ -55,7 +55,7 @@ credits:
       activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
       calendar month instead. Runs through 12/31/2027.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 75000
       program: avios
@@ -83,7 +83,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://creditcards.chase.com/travel-credit-cards/avios/iberia
   - https://www.instacart.com/p/chase-cobrands
@@ -127,6 +127,36 @@ upstream:
     unmapped:
       - "earn 3.0x 'Iberia, British Airways, LEVEL, and Aer Lingus flight purchases': brand/merchant-specific
         (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/chase/iberia.json
+    name: Iberia Visa Signature
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: avios
+    base_multiplier: '1'
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 75000
+        program: avios
+      min_spend_cents: 500000
+      window_days: 90
+    public_url: https://creditcards.chase.com/travel-credit-cards/avios/iberia
+    last_verified: '2026-12-06'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/avios/iberia
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'history: 8 dated changes since 2020-02-22; latest 2026-10-29 (2026-10-offers-public)'
+    unmapped:
+      - "earn 3x '3 Avios points for each $1 spent on flight purchases made directly with Iberia, British
+        Airways, LEVEL, and Aer Lingus': brand/merchant-specific (needs merchant catalog)"
+      - "earn 2x '2 Avios points for each $1 spent on hotel accommodations when purchased directly with
+        the hotel': brand/merchant-specific (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/chase/iberia-signature.json
     name: Iberia Signature
@@ -197,5 +227,11 @@ draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
   - "[opencard] unmapped: earn 3.0x 'Iberia, British Airways, LEVEL, and Aer Lingus flight purchases':
     brand/merchant-specific (needs merchant catalog)"
+  - '[openpoints] bonus window 3 months converted to 90 days'
+  - '[openpoints] history: 8 dated changes since 2020-02-22; latest 2026-10-29 (2026-10-offers-public)'
+  - "[openpoints] unmapped: earn 3x '3 Avios points for each $1 spent on flight purchases made directly
+    with Iberia, British Airways, LEVEL, and Aer Lingus': brand/merchant-specific (needs merchant catalog)"
+  - "[openpoints] unmapped: earn 2x '2 Avios points for each $1 spent on hotel accommodations when purchased
+    directly with the hotel': brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 3x 'brand (direct): Iberia, British Airways, Aer Lingus, LEVEL': brand/merchant-specific
     (needs merchant catalog)"

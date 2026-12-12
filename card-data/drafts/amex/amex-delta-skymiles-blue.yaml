@@ -27,7 +27,7 @@ earn:
     multiplier: '2'
     notes: Restaurants, including takeout and delivery in the U.S. (U.S. purchases only)
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 10000
       program: delta-skymiles
@@ -53,9 +53,10 @@ provenance:
   earn:
     source: opencard@17546ba1d775
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+  - https://www.americanexpress.com/us/credit-cards/card/delta-blue/
   - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-blue-american-express-card/26129-10-0
   - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-blue-american-express-card/25330-10-0
 upstream:
@@ -85,6 +86,37 @@ upstream:
       - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
     unmapped:
       - "earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/amex/delta-blue.json
+    name: Delta SkyMiles Blue American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    fx_fee_bps: 0
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: EARN 2 MILES AT US RESTAURANTS
+        multiplier: '2'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 10000
+        program: delta-skymiles
+      min_spend_cents: 100000
+      window_days: 180
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+    last_verified: '2026-12-06'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+      - https://www.americanexpress.com/us/credit-cards/card/delta-blue/
+    notes:
+      - bonus window 6 months converted to 180 days
+    unmapped:
+      - "earn 2x 'EARN 2 MILES ON DELTA PURCHASES': brand/merchant-specific (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/american-express/delta-skymiles-blue.json
     name: Delta SkyMiles Blue
@@ -126,5 +158,8 @@ upstream:
 draft_notes:
   - "[opencard] unmapped: earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific
     (needs merchant catalog)"
+  - '[openpoints] bonus window 6 months converted to 180 days'
+  - "[openpoints] unmapped: earn 2x 'EARN 2 MILES ON DELTA PURCHASES': brand/merchant-specific (needs
+    merchant catalog)"
   - "[benefits] unmapped: earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations,
     in-flight food and drink)': brand/merchant-specific (needs merchant catalog)"

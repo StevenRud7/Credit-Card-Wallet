@@ -72,7 +72,7 @@ credits:
     notes: Issued as a Delta eCredit after $10,000 of purchases in a calendar year; used on 
       delta.com, no statement credit.
 signup_bonuses:
-  - valid_from: '2026-12-01'
+  - valid_from: '2026-12-06'
     reward:
       points: 80000
       program: delta-skymiles
@@ -100,7 +100,7 @@ provenance:
   credits:
     source: benefits@5c9c341fefb7
   signup_bonuses[0]:
-    source: benefits@5c9c341fefb7
+    source: openpoints@70c07ceac88e
 sources:
   - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
   - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/28810-10-0
@@ -159,6 +159,43 @@ upstream:
       - bonus window 6 months converted to 180 days
     unmapped:
       - "earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific (needs merchant catalog)"
+  openpoints:
+    ref: openpoints@70c07ceac88e:data/us/cards/amex/delta-gold.json
+    name: Delta SkyMiles Gold American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 15000
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: 2X Miles at Restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 2X Miles at U.S. Supermarkets
+        multiplier: '2'
+        targets:
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-12-06'
+      reward:
+        points: 80000
+        program: delta-skymiles
+      min_spend_cents: 200000
+      window_days: 180
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
+    last_verified: '2026-12-06'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
+    notes:
+      - bonus window 6 months converted to 180 days
+      - 'history: 3 dated changes since 2020-04-27; latest 2026-12-05 (2026-12-offers-public)'
+    unmapped:
+      - "earn 2x '2X Miles on Delta Purchases': brand/merchant-specific (needs merchant catalog)"
   benefits:
     ref: benefits@5c9c341fefb7:cards/american-express/delta-skymiles-gold.json
     name: Delta SkyMiles Gold
@@ -248,5 +285,9 @@ draft_notes:
   - '[opencard] bonus window 6 months converted to 180 days'
   - "[opencard] unmapped: earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific
     (needs merchant catalog)"
+  - '[openpoints] bonus window 6 months converted to 180 days'
+  - '[openpoints] history: 3 dated changes since 2020-04-27; latest 2026-12-05 (2026-12-offers-public)'
+  - "[openpoints] unmapped: earn 2x '2X Miles on Delta Purchases': brand/merchant-specific (needs merchant
+    catalog)"
   - "[benefits] unmapped: earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations,
     Delta Stays, in-flight food and drink)': brand/merchant-specific (needs merchant catalog)"

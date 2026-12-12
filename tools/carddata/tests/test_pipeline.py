@@ -166,6 +166,7 @@ def test_review_promotes_draft_to_verified_catalog_card(imported: DataPaths) -> 
     assert [c["slug"] for c in payload["cards"]] == ["chase-freedom-flex"]
     assert {a["name"] for a in payload["attributions"]} == {
         "opencard-db",
+        "open-points",
         "us-credit-card-benefits",
     }
     assert stale_cards(imported, None, today=TODAY) == []
