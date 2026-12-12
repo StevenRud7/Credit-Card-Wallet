@@ -85,7 +85,7 @@ class TxFilters:
     offset: int = 0
 
 
-def _clean_text(value: str | None, field: str) -> str | None:
+def clean_text(value: str | None, field: str) -> str | None:
     if value is None:
         return None
     cleaned = " ".join(value.split())
@@ -107,8 +107,10 @@ class SpendingService:
 
     # ---- lookups ----
 
-    async def _merchant(self, slug: str | None, text: str | None) -> tuple[Merchant | None, str]:
-        name = _clean_text(text, "Merchant")
+    async def resolve_merchant(
+        self, slug: str | None, text: str | None
+    ) -> tuple[Merchant | None, str]:
+        name = clean_text(text, "Merchant")
         if slug:
             merchant = (
                 await self.session.execute(select(Merchant).where(Merchant.slug == slug))
@@ -140,7 +142,7 @@ class SpendingService:
                 return m, m.name
         return None, name
 
-    async def _category(
+    async def resolve_category(
         self, slug: str | None, merchant: Merchant | None
     ) -> tuple[Category, CategorySource]:
         if slug:
@@ -158,7 +160,7 @@ class SpendingService:
             raise SpendingError(422, "Unknown category.")
         return category, CategorySource.MERCHANT
 
-    async def _card(self, user_card_id: UUID | None, on: date | None) -> UserCard | None:
+    async def resolve_card(self, user_card_id: UUID | None, on: date | None) -> UserCard | None:
         if user_card_id is None:
             return None
         user_card = await self.cards.get(user_card_id)
@@ -173,7 +175,7 @@ class SpendingService:
             )
         return user_card
 
-    async def _primary_member(self) -> UUID:
+    async def primary_member(self) -> UUID:
         member = (
             await self.session.execute(
                 select(HouseholdMember.id).where(
@@ -196,15 +198,15 @@ class SpendingService:
 
     async def add(self, data: dict[str, Any]) -> TxRow:
         self._check_date(data["occurred_on"])
-        merchant, merchant_text = await self._merchant(
+        merchant, merchant_text = await self.resolve_merchant(
             data.get("merchant_slug"), data.get("merchant_text")
         )
-        category, category_source = await self._category(data.get("category_slug"), merchant)
-        user_card = await self._card(data.get("user_card_id"), data["occurred_on"])
+        category, category_source = await self.resolve_category(data.get("category_slug"), merchant)
+        user_card = await self.resolve_card(data.get("user_card_id"), data["occurred_on"])
         sign = -1 if data.get("kind") == "refund" else 1
         tx = await self.txs.add(
             Transaction(
-                member_id=user_card.member_id if user_card else await self._primary_member(),
+                member_id=user_card.member_id if user_card else await self.primary_member(),
                 user_card_id=user_card.id if user_card else None,
                 occurred_on=data["occurred_on"],
                 amount_cents=sign * data["amount_cents"],
@@ -213,7 +215,7 @@ class SpendingService:
                 category_id=category.id,
                 category_source=category_source,
                 source=TransactionSource(data.get("source") or "manual"),
-                note=_clean_text(data.get("note"), "Note"),
+                note=clean_text(data.get("note"), "Note"),
             )
         )
         await self.session.commit()
@@ -226,7 +228,7 @@ class SpendingService:
         on = changes.get("occurred_on") or tx.occurred_on
         self._check_date(on)
         if "merchant_slug" in changes or "merchant_text" in changes:
-            merchant, text = await self._merchant(
+            merchant, text = await self.resolve_merchant(
                 changes.get("merchant_slug"), changes.get("merchant_text")
             )
             tx.merchant_id = merchant.id if merchant else None
@@ -236,10 +238,10 @@ class SpendingService:
                 changes["category_slug"] = None
         merchant = await self.session.get(Merchant, tx.merchant_id) if tx.merchant_id else None
         if "category_slug" in changes:
-            category, source = await self._category(changes["category_slug"], merchant)
+            category, source = await self.resolve_category(changes["category_slug"], merchant)
             tx.category_id, tx.category_source = category.id, source
         card_id = changes.get("user_card_id", tx.user_card_id)
-        user_card = await self._card(card_id, on)
+        user_card = await self.resolve_card(card_id, on)
         tx.user_card_id = user_card.id if user_card else None
         if user_card:
             tx.member_id = user_card.member_id
@@ -248,7 +250,7 @@ class SpendingService:
         kind = changes.get("kind") or ("refund" if tx.amount_cents < 0 else "purchase")
         tx.amount_cents = -amount if kind == "refund" else amount
         if "note" in changes:
-            tx.note = _clean_text(changes["note"], "Note")
+            tx.note = clean_text(changes["note"], "Note")
         await self.session.commit()
         return await self.get(tx.id)
 
@@ -399,9 +401,11 @@ class SpendingService:
         return out
 
     async def save_quick_add(self, data: dict[str, Any]) -> None:
-        merchant, text = await self._merchant(data.get("merchant_slug"), data.get("merchant_text"))
-        category, _ = await self._category(data.get("category_slug"), merchant)
-        user_card = await self._card(data.get("user_card_id"), None)
+        merchant, text = await self.resolve_merchant(
+            data.get("merchant_slug"), data.get("merchant_text")
+        )
+        category, _ = await self.resolve_category(data.get("category_slug"), merchant)
+        user_card = await self.resolve_card(data.get("user_card_id"), None)
         existing = (
             await self.session.execute(
                 select(func.count())

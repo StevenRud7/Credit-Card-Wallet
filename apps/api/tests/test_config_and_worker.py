@@ -1,4 +1,4 @@
-from app.workers.jobs import heartbeat
+from app.workers.jobs import heartbeat, materialize_recurring_expenses
 from app.workers.settings import WorkerSettings
 from tests.conftest import make_settings
 
@@ -20,4 +20,5 @@ async def test_heartbeat_is_idempotent_noop() -> None:
 
 def test_worker_registers_scheduled_job() -> None:
     assert heartbeat in WorkerSettings.functions
-    assert len(WorkerSettings.cron_jobs) == 1
+    assert materialize_recurring_expenses in WorkerSettings.functions
+    assert len(WorkerSettings.cron_jobs) == 2

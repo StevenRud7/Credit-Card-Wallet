@@ -175,8 +175,8 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | 3. Accounts-mode auth endpoints                            | ✅ Done     |
 | 4. Catalog and wallet                                      | ✅ Done     |
 | 5. Spending                                                | ✅ Done     |
-| 6. Recurring bills                                         | ⏳ Next     |
-| 7. Engine on real data                                     | —           |
+| 6. Recurring bills                                         | ✅ Done     |
+| 7. Engine on real data                                     | ⏳ Next     |
 | 8. Rewards dashboard                                       | —           |
 | 9. Best-card lookup                                        | —           |
 | 10. Settings                                               | —           |
@@ -296,6 +296,31 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   - **Transactions** (`/transactions`): month, card, category and merchant filters, totals, paging, inline edit and delete.
   - Amounts are parsed as dollars into integer cents (`parseDollarsToCents`, tested), never floats.
 - Every query is scoped to the user; another user's transactions, cards and presets return 404/422.
+
+### Step 6 decisions (recurring bills)
+
+- **API:** `GET/POST /recurring`, `PATCH/DELETE /recurring/{id}`.
+  - Fields: merchant (catalog or typed), category (from the merchant by default), amount, frequency (weekly, every 2 weeks, monthly, every 3 months, yearly), first charge date, card.
+  - `PATCH` covers amount, card, merchant, category, schedule, and `active` (pause/resume).
+- **Schedule math** (`services/schedule.py`, pure and tested): monthly-type bills keep their day of month, falling on the last day of shorter months (31st → Feb 28/29).
+- **Logging:**
+  - On create, every charge from the first charge date through today is logged right away (back-fill allowed up to 2 years).
+  - The **`materialize_recurring_expenses`** ARQ job runs hourly (minute 7, also at worker start-up) and logs whatever has come due in each user's own time zone, catching up missed runs.
+  - **Idempotent:** the unique index `(recurring_id, recurring_period)` plus `INSERT … ON CONFLICT DO NOTHING`. Running twice never double-logs (tested).
+- **Edge cases:**
+  - Pausing stops logging; resuming continues from the next charge without back-filling the pause.
+  - Changing the schedule continues from today.
+  - Deleting keeps the logged transactions.
+  - A charge date when the card is closed or not yet open is logged as "unknown card".
+- **"Better card" flag** (`advice`): when a bill's card earns only its base rate for that merchant/category, and another open wallet card would earn more, the bill shows the better card, both rates in cents of value per dollar, the yearly gain, and the engine's reason. A bill with no card gets the best card. **The web app offers one-click "Switch to …".**
+- **Rewards engine on real data (first part of step 7):** `services/engine_loader.py` builds the pure engine's inputs from the database:
+  - every effective-dated earn rule, cap, exclusion, rotating quarter and pooling rule;
+  - the user's wallet with rotating activations and choice selections;
+  - point values with user overrides.
+
+  The advice uses it, so cap usage so far isn't considered yet; step 7 adds that.
+
+- **Web:** new **Recurring** page (`/recurring`): add form, list with the next charge, the card, a monthly total, the better-card note with a Switch button, edit (amount, card), pause/resume, and remove.
 
 ### Proposed order
 

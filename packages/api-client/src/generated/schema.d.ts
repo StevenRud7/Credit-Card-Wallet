@@ -469,6 +469,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recurring": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Recurring
+         * @description Your recurring bills with next charge dates and better-card advice.
+         */
+        get: operations["listRecurring"];
+        put?: never;
+        /** Add Recurring */
+        post: operations["addRecurring"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recurring/{bill_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Recurring
+         * @description Stop and remove a bill. Charges already logged stay in your transactions.
+         */
+        delete: operations["deleteRecurring"];
+        options?: never;
+        head?: never;
+        /** Update Recurring */
+        patch: operations["updateRecurring"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -507,6 +549,27 @@ export interface components {
             attributions: components["schemas"]["Attribution"][];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /**
+         * BillAdvice
+         * @description Set when the bill's card earns only its base rate and a better open card exists.
+         */
+        BillAdvice: {
+            better_card: components["schemas"]["CardRef"];
+            /**
+             * Current Cents Per Dollar
+             * @description Value now, in cents per dollar.
+             */
+            current_cents_per_dollar: string;
+            /** Better Cents Per Dollar */
+            better_cents_per_dollar: string;
+            /**
+             * Yearly Gain Cents
+             * @description Extra value per year by switching.
+             */
+            yearly_gain_cents: number;
+            /** Reason */
+            reason: string;
         };
         /** CardRef */
         CardRef: {
@@ -994,6 +1057,96 @@ export interface components {
         QuickAddResponse: {
             /** Presets */
             presets: components["schemas"]["QuickAddOut"][];
+        };
+        /** RecurringIn */
+        RecurringIn: {
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /** Merchant Text */
+            merchant_text?: string | null;
+            /** Category Slug */
+            category_slug?: string | null;
+            /** Amount Cents */
+            amount_cents: number;
+            /**
+             * Frequency
+             * @enum {string}
+             */
+            frequency: "weekly" | "biweekly" | "monthly" | "quarterly" | "annually";
+            /**
+             * First Charge On
+             * Format: date
+             * @description Charges up to today are logged right away.
+             */
+            first_charge_on: string;
+            /** User Card Id */
+            user_card_id?: string | null;
+        };
+        /** RecurringOut */
+        RecurringOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Merchant Text */
+            merchant_text: string;
+            merchant: components["schemas"]["MerchantRef"] | null;
+            category: components["schemas"]["CategoryRef"];
+            /** Amount Cents */
+            amount_cents: number;
+            /**
+             * Frequency
+             * @enum {string}
+             */
+            frequency: "weekly" | "biweekly" | "monthly" | "quarterly" | "annually";
+            /**
+             * First Charge On
+             * Format: date
+             */
+            first_charge_on: string;
+            /**
+             * Next Charge On
+             * Format: date
+             */
+            next_charge_on: string;
+            /** Active */
+            active: boolean;
+            /** @description None = unknown card. */
+            card: components["schemas"]["CardRef"] | null;
+            advice: components["schemas"]["BillAdvice"] | null;
+        };
+        /** RecurringResponse */
+        RecurringResponse: {
+            /** Bills */
+            bills: components["schemas"]["RecurringOut"][];
+            /**
+             * Monthly Total Cents
+             * @description Active bills normalized to a month.
+             */
+            monthly_total_cents: number;
+        };
+        /** RecurringUpdate */
+        RecurringUpdate: {
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /** Merchant Text */
+            merchant_text?: string | null;
+            /** Category Slug */
+            category_slug?: string | null;
+            /** Amount Cents */
+            amount_cents?: number | null;
+            /** Frequency */
+            frequency?: ("weekly" | "biweekly" | "monthly" | "quarterly" | "annually") | null;
+            /** First Charge On */
+            first_charge_on?: string | null;
+            /** User Card Id */
+            user_card_id?: string | null;
+            /**
+             * Active
+             * @description False pauses the bill.
+             */
+            active?: boolean | null;
         };
         /** RegisterRequest */
         RegisterRequest: {
@@ -2322,6 +2475,136 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listRecurring: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecurringResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addRecurring: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecurringIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecurringOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteRecurring: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bill_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateRecurring: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bill_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecurringUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecurringOut"];
+                };
             };
             /** @description Problem details (RFC 9457) */
             default: {

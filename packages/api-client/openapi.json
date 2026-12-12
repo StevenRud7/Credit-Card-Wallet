@@ -1577,6 +1577,185 @@
           }
         }
       }
+    },
+    "/api/v1/recurring": {
+      "get": {
+        "tags": [
+          "recurring"
+        ],
+        "summary": "List Recurring",
+        "description": "Your recurring bills with next charge dates and better-card advice.",
+        "operationId": "listRecurring",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "recurring"
+        ],
+        "summary": "Add Recurring",
+        "operationId": "addRecurring",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecurringIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringOut"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recurring/{bill_id}": {
+      "patch": {
+        "tags": [
+          "recurring"
+        ],
+        "summary": "Update Recurring",
+        "operationId": "updateRecurring",
+        "parameters": [
+          {
+            "name": "bill_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Bill Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecurringUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringOut"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "recurring"
+        ],
+        "summary": "Delete Recurring",
+        "description": "Stop and remove a bill. Charges already logged stay in your transactions.",
+        "operationId": "deleteRecurring",
+        "parameters": [
+          {
+            "name": "bill_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Bill Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1700,6 +1879,41 @@
           "disclaimer"
         ],
         "title": "AttributionsResponse"
+      },
+      "BillAdvice": {
+        "properties": {
+          "better_card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "current_cents_per_dollar": {
+            "type": "string",
+            "title": "Current Cents Per Dollar",
+            "description": "Value now, in cents per dollar."
+          },
+          "better_cents_per_dollar": {
+            "type": "string",
+            "title": "Better Cents Per Dollar"
+          },
+          "yearly_gain_cents": {
+            "type": "integer",
+            "title": "Yearly Gain Cents",
+            "description": "Extra value per year by switching."
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "better_card",
+          "current_cents_per_dollar",
+          "better_cents_per_dollar",
+          "yearly_gain_cents",
+          "reason"
+        ],
+        "title": "BillAdvice",
+        "description": "Set when the bill's card earns only its base rate and a better open card exists."
       },
       "CardRef": {
         "properties": {
@@ -3064,6 +3278,310 @@
           "presets"
         ],
         "title": "QuickAddResponse"
+      },
+      "RecurringIn": {
+        "properties": {
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Slug"
+          },
+          "merchant_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Text"
+          },
+          "category_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Slug"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "maximum": 100000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Amount Cents"
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "weekly",
+              "biweekly",
+              "monthly",
+              "quarterly",
+              "annually"
+            ],
+            "title": "Frequency"
+          },
+          "first_charge_on": {
+            "type": "string",
+            "format": "date",
+            "title": "First Charge On",
+            "description": "Charges up to today are logged right away."
+          },
+          "user_card_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Card Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amount_cents",
+          "frequency",
+          "first_charge_on"
+        ],
+        "title": "RecurringIn"
+      },
+      "RecurringOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "merchant_text": {
+            "type": "string",
+            "title": "Merchant Text"
+          },
+          "merchant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MerchantRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents"
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "weekly",
+              "biweekly",
+              "monthly",
+              "quarterly",
+              "annually"
+            ],
+            "title": "Frequency"
+          },
+          "first_charge_on": {
+            "type": "string",
+            "format": "date",
+            "title": "First Charge On"
+          },
+          "next_charge_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Next Charge On"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None = unknown card."
+          },
+          "advice": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BillAdvice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "merchant_text",
+          "merchant",
+          "category",
+          "amount_cents",
+          "frequency",
+          "first_charge_on",
+          "next_charge_on",
+          "active",
+          "card",
+          "advice"
+        ],
+        "title": "RecurringOut"
+      },
+      "RecurringResponse": {
+        "properties": {
+          "bills": {
+            "items": {
+              "$ref": "#/components/schemas/RecurringOut"
+            },
+            "type": "array",
+            "title": "Bills"
+          },
+          "monthly_total_cents": {
+            "type": "integer",
+            "title": "Monthly Total Cents",
+            "description": "Active bills normalized to a month."
+          }
+        },
+        "type": "object",
+        "required": [
+          "bills",
+          "monthly_total_cents"
+        ],
+        "title": "RecurringResponse"
+      },
+      "RecurringUpdate": {
+        "properties": {
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Slug"
+          },
+          "merchant_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Text"
+          },
+          "category_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Slug"
+          },
+          "amount_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Cents"
+          },
+          "frequency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "weekly",
+                  "biweekly",
+                  "monthly",
+                  "quarterly",
+                  "annually"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frequency"
+          },
+          "first_charge_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Charge On"
+          },
+          "user_card_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Card Id"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active",
+            "description": "False pauses the bill."
+          }
+        },
+        "type": "object",
+        "title": "RecurringUpdate"
       },
       "RegisterRequest": {
         "properties": {

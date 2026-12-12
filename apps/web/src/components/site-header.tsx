@@ -7,6 +7,7 @@ const NAV = [
   { href: "/", label: "Dashboard" },
   { href: "/spending", label: "Spending" },
   { href: "/transactions", label: "Transactions" },
+  { href: "/recurring", label: "Recurring" },
   { href: "/wallet", label: "Wallet" },
   { href: "/cards", label: "Cards" },
   { href: "/dev/cards", label: "Card visuals" },
