@@ -1,0 +1,2 @@
+# Known product-change (downgrade/upgrade) paths between card slugs, used by the fee check.
+product_change_paths: []

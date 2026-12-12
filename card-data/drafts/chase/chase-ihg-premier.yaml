@@ -1,0 +1,348 @@
+slug: chase-ihg-premier
+name: IHG One Rewards Premier
+issuer: chase
+network: mastercard
+card_kind: personal
+program: ihg-one-rewards
+color: '#2e5e4e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '3'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '5'
+    notes: "Travel excluding IHG purchases that qualify for 10x (label mentions exclusions: 'Travel excluding
+      IHG purchases that qualify for 10x')"
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: gas
+    multiplier: '5'
+    notes: Gas stations
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: dining
+    multiplier: '5'
+    notes: Dining at restaurants including takeout and eligible delivery services
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: airline-credit
+    name: Airline credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - airline
+      categories:
+        - travel_general
+    notes: $100 statement credit once per calendar year after a single $250+ flight purchase 
+      directly with an airline.
+  - valid_from: '2026-12-01'
+    id: food-beverage-reward
+    name: IHG food & beverage reward
+    amount_cents: 2500
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - dining
+    notes: $25 food & beverage reward deposited into your IHG One Rewards account each quarter for 
+      use at IHG hotels; expires at quarter end.
+  - valid_from: '2026-12-01'
+    id: united-travelbank
+    name: United TravelBank cash
+    amount_cents: 2500
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - travel_general
+    enrollment_required: true
+    notes: $25 United TravelBank cash deposited around Jan 5 and Jul 5 each year (Jan-Jun deposit 
+      expires Jul 15, Jul-Dec deposit expires Jan 15); link your MileagePlus account.
+  - valid_from: '2026-12-01'
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - precheck
+        - global
+        - nexus
+    notes: Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application fee, 
+      once every 4 years.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 credit loaded into your Instacart+ account each month; requires an active Instacart+ 
+      membership (3 months complimentary, then paid) and an order paid with the card. Unused credit 
+      expires at month end.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first 
+      activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+      calendar month instead. Runs through 12/31/2027.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 140000
+      program: ihg-one-rewards
+    min_spend_cents: 300000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC60778.html
+  - https://creditcards.chase.com/mastercard-credit-cards
+  - https://frequentmiler.com/all-the-existing-ihg-credit-cards-have-been-refreshed-here-are-the-changes/
+  - https://www.instacart.com/p/chase-cobrands
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-ihg-premier.json
+    name: IHG One Rewards Premier
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    base_multiplier: '3'
+    earn:
+      - label: Qualifying purchases at IHG Hotels and Resorts
+        multiplier: '10'
+      - label: Travel excluding IHG purchases that qualify for 10x
+        multiplier: '5'
+        targets:
+          - category:travel_general
+        note: "label mentions exclusions: 'Travel excluding IHG purchases that qualify for 10x'"
+      - label: Gas stations
+        multiplier: '5'
+        targets:
+          - category:gas
+      - label: Dining at restaurants including takeout and eligible delivery services
+        multiplier: '5'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 140000
+      min_spend_cents: 300000
+      window_days: 90
+      eligibility_notes: Earn 140,000 bonus points after spending $3,000 on purchases in the first 3
+        months from account opening.
+    public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+    last_verified: '2026-07-24'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+      - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC60778.html
+      - https://creditcards.chase.com/mastercard-credit-cards
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: ihg_one_rewards_points'
+      - "earn 10x 'Qualifying purchases at IHG Hotels and Resorts': brand/merchant-specific (needs merchant
+        catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/ihg-premier.json
+    name: IHG Premier
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 15000
+    first_year_fee_cents: 15000
+    program: ihg-one-rewards
+    base_multiplier: '3'
+    earn:
+      - label: 'brand (any): Hotels participating in IHG One Rewards'
+        multiplier: '10'
+        note: 'limited to: Hotels participating in IHG One Rewards'
+      - label: groceries (any)
+        multiplier: '5'
+        targets:
+          - category:groceries
+      - label: gas (any)
+        multiplier: '5'
+        targets:
+          - category:gas
+      - label: dining (any)
+        multiplier: '5'
+        targets:
+          - category:dining
+        note: Includes takeout and eligible delivery.
+      - label: flights (direct)
+        multiplier: '5'
+        targets:
+          - category:airfare
+        note: Airline tickets purchased directly with the airline.; direct bookings only
+      - label: car_rental (any)
+        multiplier: '5'
+        targets:
+          - category:car_rental
+      - label: travel (any)
+        multiplier: '5'
+        targets:
+          - category:travel_general
+        note: Excludes IHG hotels (10X). Purchases posted by 12/31/2026; other travel earns 3X 
+          after.; ends 2026-12-31
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 140000
+        program: ihg-one-rewards
+      min_spend_cents: 300000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: airline-credit
+        name: Airline credit
+        amount_cents: 10000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - airline
+          categories:
+            - travel_general
+        notes: $100 statement credit once per calendar year after a single $250+ flight purchase 
+          directly with an airline.
+      - valid_from: '2026-12-01'
+        id: food-beverage-reward
+        name: IHG food & beverage reward
+        amount_cents: 2500
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - dining
+        notes: $25 food & beverage reward deposited into your IHG One Rewards account each quarter 
+          for use at IHG hotels; expires at quarter end.
+      - valid_from: '2026-12-01'
+        id: united-travelbank
+        name: United TravelBank cash
+        amount_cents: 2500
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - travel_general
+        enrollment_required: true
+        notes: $25 United TravelBank cash deposited around Jan 5 and Jul 5 each year (Jan-Jun 
+          deposit expires Jul 15, Jul-Dec deposit expires Jan 15); link your MileagePlus account.
+      - valid_from: '2026-12-01'
+        id: global-entry-credit
+        name: Global Entry / TSA PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - precheck
+            - global
+            - nexus
+        notes: Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application 
+          fee, once every 4 years.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 credit loaded into your Instacart+ account each month; requires an active 
+          Instacart+ membership (3 months complimentary, then paid) and an order paid with the card.
+          Unused credit expires at month end.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+          calendar month instead. Runs through 12/31/2027.
+    public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+      - https://frequentmiler.com/all-the-existing-ihg-credit-cards-have-been-refreshed-here-are-the-changes/
+      - https://www.instacart.com/p/chase-cobrands
+    unmapped:
+      - "earn 10x 'brand (any): Hotels participating in IHG One Rewards': brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: ihg_one_rewards_points'
+  - "[opencard] unmapped: earn 10x 'Qualifying purchases at IHG Hotels and Resorts': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[benefits] unmapped: earn 10x 'brand (any): Hotels participating in IHG One Rewards': brand/merchant-specific
+    (needs merchant catalog)"

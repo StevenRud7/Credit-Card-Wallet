@@ -1,0 +1,163 @@
+slug: amex-green
+name: American Express Green Card
+issuer: amex
+network: amex
+card_kind: personal
+program: amex-mr
+color: '#5c3d2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.americanexpress.com/us/credit-cards/card/green/
+fees:
+  - valid_from: '2026-07-23'
+    annual_fee_cents: 15000
+    first_year_fee_cents: 15000
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-23'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '3'
+    notes: Eligible travel (airfare, hotels, cruises, car rentals, Amex Travel, etc.)
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: transit
+    multiplier: '3'
+    notes: Eligible transit (trains, rideshare, ferries, tolls, parking, buses, subways)
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants
+credits:
+  - valid_from: '2026-10-20'
+    id: clear-plus-credit
+    name: CLEAR+ credit
+    amount_cents: 21900
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - clear
+    enrollment_required: true
+    notes: Raised from $209 to $219 on July 1, 2026. Card closed to new applicants July 23, 2026 and
+      renamed "Classic Green" Aug 20, 2026; existing cardholders keep the credit.
+signup_bonuses:
+  - valid_from: '2026-07-23'
+    reward:
+      points: 40000
+      program: amex-mr
+    min_spend_cents: 300000
+    window_days: 180
+    eligibility_notes: Earn 40,000 Membership Rewards points after spending $3,000 in the first 6 
+      months; offers vary by advertisement/channel.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/green/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/american-express-green-card/95590-10-0/
+  - https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q1-pdf-cmas/cps-charge/american-express-green-card-03-31-2026.pdf
+  - https://dannydealguru.com/clear-raises-membership-price-to-219/
+  - https://yourmileagemayvary.com/2026/07/24/amex-green-card-disappeared-new-version-coming/
+  - https://www.americanexpress.com/us/credit-cards/view-all-personal-credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-green.json
+    name: American Express Green Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 15000
+    first_year_fee_cents: 15000
+    fx_fee_bps: 0
+    program: amex-mr
+    base_multiplier: '1'
+    earn:
+      - label: Eligible travel (airfare, hotels, cruises, car rentals, Amex Travel, etc.)
+        multiplier: '3'
+        targets:
+          - category:travel_general
+      - label: Eligible transit (trains, rideshare, ferries, tolls, parking, buses, subways)
+        multiplier: '3'
+        targets:
+          - category:transit
+      - label: Restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-07-23'
+      reward:
+        points: 40000
+        program: amex-mr
+      min_spend_cents: 300000
+      window_days: 180
+      eligibility_notes: Earn 40,000 Membership Rewards points after spending $3,000 in the first 6 
+        months; offers vary by advertisement/channel.
+    public_url: https://www.americanexpress.com/us/credit-cards/card/green/
+    last_verified: '2026-07-23'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/green/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/american-express-green-card/95590-10-0/
+      - https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q1-pdf-cmas/cps-charge/american-express-green-card-03-31-2026.pdf
+    notes:
+      - bonus window 6 months converted to 180 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/green.json
+    name: Green
+    issuer: amex
+    network: amex
+    status: discontinued
+    annual_fee_cents: 15000
+    first_year_fee_cents: 15000
+    program: amex-mr
+    credits:
+      - valid_from: '2026-10-20'
+        id: clear-plus-credit
+        name: CLEAR+ credit
+        amount_cents: 21900
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - clear
+        enrollment_required: true
+        notes: Raised from $209 to $219 on July 1, 2026. Card closed to new applicants July 23, 2026
+          and renamed "Classic Green" Aug 20, 2026; existing cardholders keep the credit.
+    public_url: https://www.americanexpress.com/us/credit-cards/card/green/
+    last_verified: '2026-10-20'
+    sources:
+      - https://dannydealguru.com/clear-raises-membership-price-to-219/
+      - https://yourmileagemayvary.com/2026/07/24/amex-green-card-disappeared-new-version-coming/
+      - https://www.americanexpress.com/us/credit-cards/view-all-personal-credit-cards/
+draft_notes:
+  - '[opencard] bonus window 6 months converted to 180 days'

@@ -1,0 +1,77 @@
+slug: synchrony-venmo-credit-card
+name: Venmo
+issuer: synchrony
+network: visa
+card_kind: personal
+program: cash
+color: '#2e5e4e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://venmo.com/about/creditcard/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://venmo.com/about/creditcard/
+  - https://www.synchronybankterms.com/syfterms/html/VenmoVCCApplyTerms_combo.htm
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/synchrony-venmo-credit-card.json
+    name: Venmo
+    issuer: synchrony
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Dining and entertainment (an extra 1% when the transaction is split and paid back in 
+          Venmo)
+        multiplier: '3'
+      - label: Paying with Venmo online, paying a business on Venmo or paying for goods and services
+          on Venmo
+        multiplier: '3'
+    public_url: https://venmo.com/about/creditcard/
+    last_verified: '2026-10-22'
+    sources:
+      - https://venmo.com/about/creditcard/
+      - https://www.synchronybankterms.com/syfterms/html/VenmoVCCApplyTerms_combo.htm
+    unmapped:
+      - "earn 3x 'Dining and entertainment (an extra 1% when the transaction is split and paid back in
+        Venmo)': brand/merchant-specific (needs merchant catalog)"
+      - "earn 3x 'Paying with Venmo online, paying a business on Venmo or paying for goods and services
+        on Venmo': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[opencard] unmapped: earn 3x 'Dining and entertainment (an extra 1% when the transaction is split
+    and paid back in Venmo)': brand/merchant-specific (needs merchant catalog)"
+  - "[opencard] unmapped: earn 3x 'Paying with Venmo online, paying a business on Venmo or paying for
+    goods and services on Venmo': brand/merchant-specific (needs merchant catalog)"

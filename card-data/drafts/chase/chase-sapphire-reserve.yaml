@@ -1,0 +1,516 @@
+slug: chase-sapphire-reserve
+name: Chase Sapphire Reserve
+issuer: chase
+network: visa
+card_kind: personal
+program: chase-ur
+color: '#2e5e4e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+fees:
+  - valid_from: '2026-07-23'
+    annual_fee_cents: 79500
+    first_year_fee_cents: 79500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-23'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-23'
+    match:
+      type: portal
+      category: travel_general
+    multiplier: '8'
+    notes: Purchases through Chase Travel, including The Edit
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: airfare
+    multiplier: '4'
+    notes: Flights booked direct
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: hotels
+    multiplier: '4'
+    notes: Hotels booked direct
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Dining worldwide
+credits:
+  - valid_from: '2026-12-01'
+    id: travel-credit
+    name: Annual travel credit
+    amount_cents: 30000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - travel
+      categories:
+        - travel_general
+    notes: Automatic statement credits on any travel purchase; resets each cardmember year.
+  - valid_from: '2026-12-01'
+    id: the-edit-credit
+    name: The Edit hotel credit
+    amount_cents: 50000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - edit
+      categories:
+        - hotels
+    notes: Two separate up-to-$250 credits per calendar year for prepaid 2+ night stays booked 
+      through The Edit by Chase Travel (since 2026 usable any time in the year; was Jan–Jun / 
+      Jul–Dec in 2025).
+  - valid_from: '2026-12-01'
+    valid_to: '2027-01-01'
+    id: select-hotels-credit
+    name: Select hotels credit
+    amount_cents: 25000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - hotel
+      categories:
+        - hotels
+    notes: 'Through 12/31/2026: up to $250 on prepaid 2+ night stays booked through Chase Travel at IHG,
+      Montage, Pendry, Omni, Virgin, Minor or Pan Pacific hotels (Chase Sapphire Reserve benefits page).
+      Stackable with The Edit credit; qualifying purchases earn no points.'
+  - valid_from: '2026-12-01'
+    valid_to: '2030-07-01'
+    id: dining-credit
+    name: Exclusive Tables dining credit
+    amount_cents: 15000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - dining
+      categories:
+        - dining
+    notes: Up to $150 Jan–Jun and $150 Jul–Dec at Sapphire Reserve Exclusive Tables restaurants on 
+      OpenTable. Chase benefit term runs through 6/30/2030.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: stubhub-credit
+    name: StubHub credit
+    amount_cents: 15000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - stubhub
+        - viagogo
+      categories:
+        - entertainment
+    enrollment_required: true
+    notes: Up to $150 Jan–Jun and $150 Jul–Dec on StubHub / viagogo purchases; activation required.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: peloton-credit
+    name: Peloton membership credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - peloton
+      categories:
+        - entertainment
+    enrollment_required: true
+    notes: Up to $10/month in statement credits toward an eligible Peloton membership; enroll at 
+      onepeloton.com.
+  - valid_from: '2026-12-01'
+    valid_to: '2027-10-01'
+    id: lyft-credit
+    name: Lyft credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - rideshare
+    enrollment_required: true
+    notes: $10 in-app Lyft credit each month; add the card as payment in the Lyft app.
+  - valid_from: '2026-12-01'
+    valid_to: '2030-01-01'
+    id: doordash-restaurant
+    name: DoorDash $15 promo
+    amount_cents: 1500
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - dining
+    enrollment_required: true
+    notes: $15 monthly promo on any qualifying DoorDash order (from 10/1/2026; replaced the earlier 
+      $5 restaurant promo), while enrolled in DashPass via the card. Part of up to $35/month 
+      ($420/yr) with the two $10 non-restaurant promos. Non-cumulative.
+  - valid_from: '2026-12-01'
+    valid_to: '2030-01-01'
+    id: doordash-grocery
+    name: DoorDash grocery
+    amount_cents: 2000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: 'Grocery / retail (non-restaurant) promo, part of the $420/yr DoorDash benefit. Monthly in-app
+      DoorDash promos with DashPass activated through the card: one restaurant promo plus two $10 non-restaurant
+      promos (Chase totals $420/yr). Non-cumulative.'
+  - valid_from: '2026-12-01'
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - precheck
+        - global
+        - nexus
+    notes: Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application fee, 
+      once every 4 years.
+  - valid_from: '2026-12-01'
+    id: shops-at-chase-credit
+    name: The Shops at Chase credit
+    amount_cents: 25000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - online_retail
+    notes: 'Only after $75,000 spend in a calendar year: $250 credit at The Shops at Chase for the rest
+      of that year and the next.'
+  - valid_from: '2026-12-01'
+    id: southwest-credit
+    name: Southwest Chase Travel credit
+    amount_cents: 50000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - southwest
+      categories:
+        - travel_general
+    notes: 'Only after $75,000 spend in a calendar year: $500 credit on Southwest flights booked through
+      Chase Travel, for the rest of that year and the next. Descriptor unverified.'
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 100000
+      program: chase-ur
+    min_spend_cents: 600000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+  - https://www.chase.com/personal/credit-cards/sapphire/reserve
+  - https://www.chase.com/sapphire-cards/personal/reserve
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-sapphire-reserve.json
+    name: Chase Sapphire Reserve
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 79500
+    first_year_fee_cents: 79500
+    fx_fee_bps: 0
+    program: chase-ur
+    base_multiplier: '1'
+    earn:
+      - label: Purchases through Chase Travel, including The Edit
+        multiplier: '8'
+        targets:
+          - portal:travel_general
+      - label: Flights booked direct
+        multiplier: '4'
+        targets:
+          - category:airfare
+      - label: Hotels booked direct
+        multiplier: '4'
+        targets:
+          - category:hotels
+      - label: Dining worldwide
+        multiplier: '3'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-07-23'
+      reward:
+        points: 100000
+        program: chase-ur
+      min_spend_cents: 600000
+      window_days: 90
+      eligibility_notes: Earn 100,000 Ultimate Rewards points after spending $6,000 in the first 3 
+        months; offer varies and may be unavailable to prior holders.
+    public_url: https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+    last_verified: '2026-07-23'
+    sources:
+      - https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+      - https://www.chase.com/personal/credit-cards/sapphire/reserve
+    notes:
+      - bonus window 3 months converted to 90 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/sapphire-reserve.json
+    name: Sapphire Reserve
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 79500
+    first_year_fee_cents: 79500
+    program: chase-ur
+    base_multiplier: '1'
+    earn:
+      - label: travel (issuer_portal)
+        multiplier: '8'
+        targets:
+          - portal:travel_general
+        note: Not bookings through FROSCH or Valerie Wilson Travel. Reserve Travel Designers only if
+          booked directly through Chase Travel.
+      - label: flights (direct)
+        multiplier: '4'
+        targets:
+          - category:airfare
+        note: direct bookings only
+      - label: hotels (direct)
+        multiplier: '4'
+        targets:
+          - category:hotels
+        note: direct bookings only
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: 'rideshare (direct): Lyft'
+        multiplier: '5'
+        targets:
+          - category:rideshare
+        note: 'limited to: Lyft; Rides and memberships bought in the Lyft app; gift cards and car rentals
+          excluded.; direct bookings only; ends 2027-09-30'
+      - label: 'other (direct): Peloton equipment and accessories'
+        multiplier: '10'
+        note: 'limited to: Peloton equipment and accessories; Purchases over $150 direct from Peloton,
+          U.S. only; $5,000 total limit for the whole offer. No apparel or gift cards.; direct bookings
+          only; ends 2027-12-31'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 100000
+        program: chase-ur
+      min_spend_cents: 600000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        id: travel-credit
+        name: Annual travel credit
+        amount_cents: 30000
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - travel
+          categories:
+            - travel_general
+        notes: Automatic statement credits on any travel purchase; resets each cardmember year.
+      - valid_from: '2026-12-01'
+        id: the-edit-credit
+        name: The Edit hotel credit
+        amount_cents: 50000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - edit
+          categories:
+            - hotels
+        notes: Two separate up-to-$250 credits per calendar year for prepaid 2+ night stays booked 
+          through The Edit by Chase Travel (since 2026 usable any time in the year; was Jan–Jun / 
+          Jul–Dec in 2025).
+      - valid_from: '2026-12-01'
+        valid_to: '2027-01-01'
+        id: select-hotels-credit
+        name: Select hotels credit
+        amount_cents: 25000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - hotel
+          categories:
+            - hotels
+        notes: 'Through 12/31/2026: up to $250 on prepaid 2+ night stays booked through Chase Travel at
+          IHG, Montage, Pendry, Omni, Virgin, Minor or Pan Pacific hotels (Chase Sapphire Reserve benefits
+          page). Stackable with The Edit credit; qualifying purchases earn no points.'
+      - valid_from: '2026-12-01'
+        valid_to: '2030-07-01'
+        id: dining-credit
+        name: Exclusive Tables dining credit
+        amount_cents: 15000
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - dining
+          categories:
+            - dining
+        notes: Up to $150 Jan–Jun and $150 Jul–Dec at Sapphire Reserve Exclusive Tables restaurants 
+          on OpenTable. Chase benefit term runs through 6/30/2030.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: stubhub-credit
+        name: StubHub credit
+        amount_cents: 15000
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - stubhub
+            - viagogo
+          categories:
+            - entertainment
+        enrollment_required: true
+        notes: Up to $150 Jan–Jun and $150 Jul–Dec on StubHub / viagogo purchases; activation 
+          required.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: peloton-credit
+        name: Peloton membership credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - peloton
+          categories:
+            - entertainment
+        enrollment_required: true
+        notes: Up to $10/month in statement credits toward an eligible Peloton membership; enroll at
+          onepeloton.com.
+      - valid_from: '2026-12-01'
+        valid_to: '2027-10-01'
+        id: lyft-credit
+        name: Lyft credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - rideshare
+        enrollment_required: true
+        notes: $10 in-app Lyft credit each month; add the card as payment in the Lyft app.
+      - valid_from: '2026-12-01'
+        valid_to: '2030-01-01'
+        id: doordash-restaurant
+        name: DoorDash $15 promo
+        amount_cents: 1500
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - dining
+        enrollment_required: true
+        notes: $15 monthly promo on any qualifying DoorDash order (from 10/1/2026; replaced the 
+          earlier $5 restaurant promo), while enrolled in DashPass via the card. Part of up to 
+          $35/month ($420/yr) with the two $10 non-restaurant promos. Non-cumulative.
+      - valid_from: '2026-12-01'
+        valid_to: '2030-01-01'
+        id: doordash-grocery
+        name: DoorDash grocery
+        amount_cents: 2000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: 'Grocery / retail (non-restaurant) promo, part of the $420/yr DoorDash benefit. Monthly
+          in-app DoorDash promos with DashPass activated through the card: one restaurant promo plus two
+          $10 non-restaurant promos (Chase totals $420/yr). Non-cumulative.'
+      - valid_from: '2026-12-01'
+        id: global-entry-credit
+        name: Global Entry / TSA PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - precheck
+            - global
+            - nexus
+        notes: Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application 
+          fee, once every 4 years.
+      - valid_from: '2026-12-01'
+        id: shops-at-chase-credit
+        name: The Shops at Chase credit
+        amount_cents: 25000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - online_retail
+        notes: 'Only after $75,000 spend in a calendar year: $250 credit at The Shops at Chase for the
+          rest of that year and the next.'
+      - valid_from: '2026-12-01'
+        id: southwest-credit
+        name: Southwest Chase Travel credit
+        amount_cents: 50000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - southwest
+          categories:
+            - travel_general
+        notes: 'Only after $75,000 spend in a calendar year: $500 credit on Southwest flights booked through
+          Chase Travel, for the rest of that year and the next. Descriptor unverified.'
+    public_url: https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+      - https://www.chase.com/sapphire-cards/personal/reserve
+    notes:
+      - 'earn note: Purchases covered by the $300 travel credit or The Edit credit earn no points.'
+    unmapped:
+      - "earn 10x 'other (direct): Peloton equipment and accessories': uncategorized upstream rate"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[benefits] earn note: Purchases covered by the $300 travel credit or The Edit credit earn no points.'
+  - "[benefits] unmapped: earn 10x 'other (direct): Peloton equipment and accessories': uncategorized
+    upstream rate"

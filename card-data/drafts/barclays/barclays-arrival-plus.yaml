@@ -1,0 +1,81 @@
+slug: barclays-arrival-plus
+name: Barclays Arrival Plus World Elite Mastercard
+issuer: barclays
+network: mastercard
+card_kind: personal
+color: '#0f5257'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://web.archive.org/web/20190119224625/https://cards.barclaycardus.com/banking/cards/barclaycard-arrival-plus-world-elite-mastercard/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 8900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '2.0'
+signup_bonuses:
+  - valid_from: '2019-01-19'
+    reward:
+      points: 70000
+    min_spend_cents: 500000
+    window_days: 90
+    eligibility_notes: Earn 70,000 bonus miles after spending $5,000 on purchases in the first 90 
+      days — enough to redeem for a $700 travel statement credit toward qualifying travel purchase.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://web.archive.org/web/20190119224625/https://cards.barclaycardus.com/banking/cards/barclaycard-arrival-plus-world-elite-mastercard/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-arrival-plus.json
+    name: Barclays Arrival Plus World Elite Mastercard
+    issuer: barclays
+    network: mastercard
+    annual_fee_cents: 8900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '2.0'
+    signup_bonus:
+      valid_from: '2019-01-19'
+      reward:
+        points: 70000
+      min_spend_cents: 500000
+      window_days: 90
+      eligibility_notes: Earn 70,000 bonus miles after spending $5,000 on purchases in the first 90 
+        days — enough to redeem for a $700 travel statement credit toward qualifying travel 
+        purchase.
+    public_url: 
+      https://web.archive.org/web/20190119224625/https://cards.barclaycardus.com/banking/cards/barclaycard-arrival-plus-world-elite-mastercard/
+    last_verified: '2026-07-26'
+    sources:
+      - https://web.archive.org/web/20190119224625/https://cards.barclaycardus.com/banking/cards/barclaycard-arrival-plus-world-elite-mastercard/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'status: unknown'
+      - 'reward currency: miles'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: status: unknown'
+  - '[opencard] unmapped: reward currency: miles'

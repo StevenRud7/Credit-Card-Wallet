@@ -1,0 +1,71 @@
+slug: barclays-diamond-resorts-international
+name: Diamond Resorts World Mastercard
+issuer: barclays
+network: mastercard
+card_kind: personal
+color: '#1b3b5f'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://web.archive.org/web/20210227185747/https://cards.barclaycardus.com/banking/cards/diamond-resorts-international-mastercard/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1.0'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://web.archive.org/web/20210227185747/https://cards.barclaycardus.com/banking/cards/diamond-resorts-international-mastercard/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-diamond-resorts-international.json
+    name: Diamond Resorts World Mastercard
+    issuer: barclays
+    network: mastercard
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    base_multiplier: '1.0'
+    earn:
+      - label: 2X Diamond Plus Points® on Diamond Resorts purchases (excluding down payments)
+        multiplier: '2.0'
+        note: "label mentions exclusions: '2X Diamond Plus Points® on Diamond Resorts purchases (excluding
+          down payments)'"
+    public_url: 
+      https://web.archive.org/web/20210227185747/https://cards.barclaycardus.com/banking/cards/diamond-resorts-international-mastercard/
+    last_verified: '2026-07-26'
+    sources:
+      - https://web.archive.org/web/20210227185747/https://cards.barclaycardus.com/banking/cards/diamond-resorts-international-mastercard/
+    notes:
+      - sign-up bonus missing date, spend or months
+    unmapped:
+      - 'status: unknown'
+      - 'reward currency: points'
+      - "earn 2.0x '2X Diamond Plus Points® on Diamond Resorts purchases (excluding down payments)': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - '[opencard] unmapped: status: unknown'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 2.0x '2X Diamond Plus Points® on Diamond Resorts purchases (excluding down
+    payments)': brand/merchant-specific (needs merchant catalog)"

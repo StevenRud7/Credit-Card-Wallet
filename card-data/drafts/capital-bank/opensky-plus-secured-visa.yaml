@@ -1,0 +1,52 @@
+slug: opensky-plus-secured-visa
+name: opensky Plus Secured Visa
+issuer: capital-bank
+network: visa
+card_kind: personal
+color: '#7a2e2e'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Plus_TC_018-443465.pdf
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+sources:
+  - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Plus_TC_018-443465.pdf
+  - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Plus_Card_Agreement_PLUS_V018-443465.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/opensky-plus-secured-visa.json
+    name: opensky Plus Secured Visa
+    issuer: capital-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    public_url: 
+      https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Plus_TC_018-443465.pdf
+    last_verified: '2026-10-22'
+    sources:
+      - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Plus_TC_018-443465.pdf
+      - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Plus_Card_Agreement_PLUS_V018-443465.pdf
+draft_notes:
+  - issuer 'capital-bank' is not in catalog/issuers.yaml yet

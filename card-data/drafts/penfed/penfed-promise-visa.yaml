@@ -1,0 +1,41 @@
+slug: penfed-promise-visa
+name: PenFed Promise Visa Card
+issuer: penfed
+network: visa
+card_kind: personal
+color: '#4a3f6b'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.penfed.org/forms
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.penfed.org/forms
+  - https://www.penfed.org/content/dam/penfed/en/general/pdf/credit-cards/PenFed-Visa-Traditional-Benefits.pdf
+  - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/penfed-promise-visa.json
+    name: PenFed Promise Visa Card
+    issuer: penfed
+    network: visa
+    public_url: https://www.penfed.org/forms
+    last_verified: '2026-12-04'
+    sources:
+      - https://www.penfed.org/forms
+      - https://www.penfed.org/content/dam/penfed/en/general/pdf/credit-cards/PenFed-Visa-Traditional-Benefits.pdf
+      - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+    unmapped:
+      - 'status: unknown'
+      - 'reward currency: unknown'
+draft_notes:
+  - '[opencard] unmapped: status: unknown'
+  - '[opencard] unmapped: reward currency: unknown'

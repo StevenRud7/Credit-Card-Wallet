@@ -1,0 +1,50 @@
+slug: affinity-fcu-secured-visa
+name: Affinity FCU Secured Visa
+issuer: affinity-fcu
+network: visa
+card_kind: personal
+color: '#2f4858'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.affinityfcu.com/personal-banking/banking/credit-card/secured-visa
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 200
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.affinityfcu.com/personal-banking/banking/credit-card/secured-visa
+  - https://www.affinityfcu.com/Privacy-Disclosures/CC-Disclosure.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/affinity-fcu-secured-visa.json
+    name: Affinity FCU Secured Visa
+    issuer: affinity-fcu
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 200
+    public_url: https://www.affinityfcu.com/personal-banking/banking/credit-card/secured-visa
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.affinityfcu.com/personal-banking/banking/credit-card/secured-visa
+      - https://www.affinityfcu.com/Privacy-Disclosures/CC-Disclosure.pdf
+draft_notes:
+  - issuer 'affinity-fcu' is not in catalog/issuers.yaml yet

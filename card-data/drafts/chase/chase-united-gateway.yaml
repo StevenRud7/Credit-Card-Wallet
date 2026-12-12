@@ -1,0 +1,199 @@
+slug: chase-united-gateway
+name: United Gateway Card
+issuer: chase
+network: visa
+card_kind: personal
+program: united-mileageplus
+color: '#1b3b5f'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas stations
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: transit
+    multiplier: '2'
+    notes: Local transit and commuting (ride share, taxicabs, train tickets, tolls, mass transit)
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: '$10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first activated
+      2/1/2025-8/31/2026 (monthly if first activated 9/1/2026-12/31/2027), while enrolled in DashPass
+      via the card. Source: DoorDash Chase co-brand terms; the card page does not mention DashPass.'
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 40000
+      program: united-mileageplus
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+  - https://www.theexplorercard.com/rewards-cards/gateway-card
+  - https://help.doordash.com/consumers/s/article/Chase-Partnership
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-united-gateway.json
+    name: United Gateway Card
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: united-mileageplus
+    base_multiplier: '1'
+    earn:
+      - label: Eligible United flights
+        multiplier: '5'
+      - label: All other eligible United purchases
+        multiplier: '2'
+      - label: Gas stations
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: Local transit and commuting (ride share, taxicabs, train tickets, tolls, mass 
+          transit)
+        multiplier: '2'
+        targets:
+          - category:transit
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 40000
+        program: united-mileageplus
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: Earn 30,000 bonus miles after you spend $1,000 on purchases in the first 3 
+        months your account is open. Plus, earn 10,000 bonus miles after you add an authorized user 
+        in the first 3 months. Total up to 40,000 bonus miles.
+    public_url: https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 5x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)"
+      - "earn 2x 'All other eligible United purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/united-gateway.json
+    name: United Gateway
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: united-mileageplus
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees'
+        multiplier: '2'
+        note: 'limited to: United tickets, upgrades, Economy Plus, inflight, bag fees; Bought from United.
+          Excludes third-party travel packages, some discount sites, United Cruises, Merchandise Awards.;
+          direct bookings only'
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: transit (any)
+        multiplier: '2'
+        targets:
+          - category:transit
+      - label: rideshare (any)
+        multiplier: '2'
+        targets:
+          - category:rideshare
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 40000
+        program: united-mileageplus
+      min_spend_cents: 100000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: '$10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated 2/1/2025-8/31/2026 (monthly if first activated 9/1/2026-12/31/2027), while enrolled
+          in DashPass via the card. Source: DoorDash Chase co-brand terms; the card page does not mention
+          DashPass.'
+    public_url: https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+      - https://www.theexplorercard.com/rewards-cards/gateway-card
+      - https://help.doordash.com/consumers/s/article/Chase-Partnership
+    notes:
+      - 'earn note: After $10,000 in purchases in a calendar year, earn 6x miles on United fares as a
+        MileagePlus member (8x total with the card 2x); it does not change the card rates listed here.'
+    unmapped:
+      - "earn 2x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 5x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)"
+  - "[opencard] unmapped: earn 2x 'All other eligible United purchases': brand/merchant-specific (needs
+    merchant catalog)"
+  - '[benefits] earn note: After $10,000 in purchases in a calendar year, earn 6x miles on United fares
+    as a MileagePlus member (8x total with the card 2x); it does not change the card rates listed here.'
+  - "[benefits] unmapped: earn 2x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag
+    fees': brand/merchant-specific (needs merchant catalog)"

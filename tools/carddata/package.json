@@ -1,0 +1,14 @@
+{
+  "name": "@rp/carddata",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thin wrapper so Turborepo can run the carddata CLI's tasks through uv.",
+  "scripts": {
+    "test": "uv run pytest",
+    "lint": "uv run ruff check . && uv run ruff format --check .",
+    "typecheck": "uv run mypy",
+    "data:validate": "uv run carddata validate",
+    "data:build": "uv run carddata build",
+    "data:seed": "uv run carddata seed"
+  }
+}

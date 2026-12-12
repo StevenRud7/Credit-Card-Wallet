@@ -1,0 +1,370 @@
+slug: chase-united-club
+name: United Club Infinite Card
+issuer: chase
+network: visa
+card_kind: personal
+program: united-mileageplus
+color: '#1b3b5f'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/united/club-infinite
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 69500
+    first_year_fee_cents: 69500
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2.0'
+    notes: Dining (restaurants, takeout, eligible delivery)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '2.0'
+    notes: "Travel (excluding United purchases) (label mentions exclusions: 'Travel (excluding United
+      purchases)')"
+credits:
+  - valid_from: '2026-12-01'
+    id: renowned-hotels-credit
+    name: Renowned Hotels credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - renowned
+        - hotels
+      categories:
+        - hotels
+    notes: Statement credit for prepaid Renowned Hotels and Resorts stays booked through United 
+      Hotels; resets each cardmember year.
+  - valid_from: '2026-12-01'
+    id: rideshare-credit
+    name: Rideshare credit
+    amount_cents: 1200
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - rideshare
+      categories:
+        - rideshare
+    enrollment_required: true
+    notes: Up to $12/month in statement credits on rideshare purchases ($18 in December, $150/yr 
+      total); opt in every calendar year.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 2000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: Two $10 Instacart credits each month in your Instacart account; Instacart+ membership 
+      included through 12/31/2027.
+  - valid_from: '2026-12-01'
+    id: avis-budget-credit
+    name: Avis / Budget credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      categories:
+        - travel_general
+    notes: 'Paid as United TravelBank cash: $50 on each of the first two Avis/Budget rentals booked via
+      mileageplustravel.united.com per cardmember year.'
+  - valid_from: '2026-12-01'
+    id: jsx-credit
+    name: JSX credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - jsx
+      categories:
+        - travel_general
+    notes: Statement credit on flights booked directly with JSX; resets each cardmember year.
+  - valid_from: '2026-12-01'
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - precheck
+        - global
+        - nexus
+    notes: Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application fee, 
+      once every 4 years.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: '$10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first activated
+      2/1/2025-8/31/2026 (monthly if first activated 9/1/2026-12/31/2027), while enrolled in DashPass
+      via the card. Source: DoorDash Chase co-brand terms (help.doordash.com); the United card page does
+      not mention DashPass.'
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 90000
+      program: united-mileageplus
+    min_spend_cents: 500000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/united/club-infinite
+  - https://www2.theexplorercard.com/rewards-cards/club-card
+  - https://www.doctorofcredit.com/chase-united-cards-add-instacart-rideshare-credits-discussion-post/
+  - https://upgradedpoints.com/credit-cards/united-hotel-credits/
+  - https://help.doordash.com/consumers/s/article/Chase-Partnership
+  - https://www.instacart.com/p/chase-united
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-united-club.json
+    name: United Club Infinite Card
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 69500
+    first_year_fee_cents: 69500
+    program: united-mileageplus
+    base_multiplier: '1.0'
+    earn:
+      - label: United airline tickets and other United purchases (seat upgrades, Economy Plus, 
+          inflight, baggage fees)
+        multiplier: '5.0'
+      - label: Hotel stays with Renowned Hotels and Resorts through Chase Travel
+        multiplier: '5.0'
+      - label: Dining (restaurants, takeout, eligible delivery)
+        multiplier: '2.0'
+        targets:
+          - category:dining
+      - label: Travel (excluding United purchases)
+        multiplier: '2.0'
+        targets:
+          - category:travel_general
+        note: "label mentions exclusions: 'Travel (excluding United purchases)'"
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 80000
+        program: united-mileageplus
+      min_spend_cents: 500000
+      window_days: 90
+      eligibility_notes: Earn 80,000 bonus miles after you spend $5,000 on purchases in the first 3 
+        months your account is open. Plus, earn 10,000 bonus miles after you add an authorized user 
+        in the first 3 months.
+    public_url: https://creditcards.chase.com/travel-credit-cards/united/club-infinite
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/united/club-infinite
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 5.0x 'United airline tickets and other United purchases (seat upgrades, Economy Plus, inflight,
+        baggage fees)': brand/merchant-specific (needs merchant catalog)"
+      - "earn 5.0x 'Hotel stays with Renowned Hotels and Resorts through Chase Travel': brand/merchant-specific
+        (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/united-club.json
+    name: United Club
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 69500
+    first_year_fee_cents: 69500
+    program: united-mileageplus
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees'
+        multiplier: '5'
+        note: 'limited to: United tickets, upgrades, Economy Plus, inflight, bag fees; Bought from United.
+          Excludes third-party travel packages, some discount sites, United Cruises, Merchandise Awards.;
+          direct bookings only'
+      - label: 'hotels (issuer_portal): Renowned Hotels and Resorts for United Cardmembers'
+        multiplier: '5'
+        targets:
+          - portal:hotels
+        note: 'limited to: Renowned Hotels and Resorts for United Cardmembers; Via Chase Travel; prepaid
+          hotel stays. FROSCH bookings do not qualify.'
+      - label: travel (any)
+        multiplier: '2'
+        targets:
+          - category:travel_general
+        note: All other travel, excluding United purchases at 5X.
+      - label: transit (any)
+        multiplier: '2'
+        targets:
+          - category:transit
+      - label: rideshare (any)
+        multiplier: '2'
+        targets:
+          - category:rideshare
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: Includes takeout and eligible delivery.
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 90000
+        program: united-mileageplus
+      min_spend_cents: 500000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        id: renowned-hotels-credit
+        name: Renowned Hotels credit
+        amount_cents: 20000
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - renowned
+            - hotels
+          categories:
+            - hotels
+        notes: Statement credit for prepaid Renowned Hotels and Resorts stays booked through United 
+          Hotels; resets each cardmember year.
+      - valid_from: '2026-12-01'
+        id: rideshare-credit
+        name: Rideshare credit
+        amount_cents: 1200
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - rideshare
+          categories:
+            - rideshare
+        enrollment_required: true
+        notes: Up to $12/month in statement credits on rideshare purchases ($18 in December, $150/yr
+          total); opt in every calendar year.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 2000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: Two $10 Instacart credits each month in your Instacart account; Instacart+ membership
+          included through 12/31/2027.
+      - valid_from: '2026-12-01'
+        id: avis-budget-credit
+        name: Avis / Budget credit
+        amount_cents: 10000
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          categories:
+            - travel_general
+        notes: 'Paid as United TravelBank cash: $50 on each of the first two Avis/Budget rentals booked
+          via mileageplustravel.united.com per cardmember year.'
+      - valid_from: '2026-12-01'
+        id: jsx-credit
+        name: JSX credit
+        amount_cents: 20000
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - jsx
+          categories:
+            - travel_general
+        notes: Statement credit on flights booked directly with JSX; resets each cardmember year.
+      - valid_from: '2026-12-01'
+        id: global-entry-credit
+        name: Global Entry / TSA PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - precheck
+            - global
+            - nexus
+        notes: Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application 
+          fee, once every 4 years.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: '$10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated 2/1/2025-8/31/2026 (monthly if first activated 9/1/2026-12/31/2027), while enrolled
+          in DashPass via the card. Source: DoorDash Chase co-brand terms (help.doordash.com); the United
+          card page does not mention DashPass.'
+    public_url: https://creditcards.chase.com/travel-credit-cards/united/club-infinite
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/united/club-infinite
+      - https://www2.theexplorercard.com/rewards-cards/club-card
+      - https://www.doctorofcredit.com/chase-united-cards-add-instacart-rideshare-credits-discussion-post/
+      - https://upgradedpoints.com/credit-cards/united-hotel-credits/
+      - https://help.doordash.com/consumers/s/article/Chase-Partnership
+      - https://www.instacart.com/p/chase-united
+    unmapped:
+      - "earn 5x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 5.0x 'United airline tickets and other United purchases (seat upgrades,
+    Economy Plus, inflight, baggage fees)': brand/merchant-specific (needs merchant catalog)"
+  - "[opencard] unmapped: earn 5.0x 'Hotel stays with Renowned Hotels and Resorts through Chase Travel':
+    brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 5x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag
+    fees': brand/merchant-specific (needs merchant catalog)"

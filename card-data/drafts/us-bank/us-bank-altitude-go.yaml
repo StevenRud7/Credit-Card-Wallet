@@ -1,0 +1,209 @@
+slug: us-bank-altitude-go
+name: U.S. Bank Altitude Go Visa Signature Card
+issuer: us-bank
+network: visa
+card_kind: personal
+program: us-bank-rewards
+color: '#5b2a86'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '4'
+    notes: Dining, takeout, and restaurant delivery (first $2,000 each quarter, then 1X) (cap stated
+      in label; confirm cap_group)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Grocery stores and grocery delivery
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas stations and EV charging stations
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '2'
+    notes: Gas stations and EV charging stations
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: streaming
+    multiplier: '2'
+    notes: Select streaming services (only select merchants qualify)
+credits:
+  - valid_from: '2026-10-20'
+    id: streaming-credit
+    name: Streaming credit
+    amount_cents: 1500
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - streaming
+      categories:
+        - entertainment
+    notes: Posts within 2 billing cycles after 11 consecutive calendar months of eligible streaming 
+      service purchases (rolling 12-month cycle).
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 20000
+      program: us-bank-rewards
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html
+  - https://www.usbank.com/credit-cards.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/us-bank-altitude-go.json
+    name: U.S. Bank Altitude Go Visa Signature Card
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: us-bank-rewards
+    base_multiplier: '1'
+    earn:
+      - label: Dining, takeout, and restaurant delivery (first $2,000 each quarter, then 1X)
+        multiplier: '4'
+        targets:
+          - category:dining
+        note: cap stated in label; confirm cap_group
+      - label: Grocery stores and grocery delivery
+        multiplier: '2'
+        targets:
+          - category:groceries
+      - label: Gas stations and EV charging stations
+        multiplier: '2'
+        targets:
+          - category:gas
+          - category:ev_charging
+      - label: Select streaming services
+        multiplier: '2'
+        targets:
+          - category:streaming
+        note: only select merchants qualify
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 20000
+        program: us-bank-rewards
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: Earn 20,000 bonus points after you make $1,000 or more in total eligible 
+        Net Purchases within 90 days of Account opening.
+    public_url: https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html
+      - https://www.usbank.com/credit-cards.html
+    notes:
+      - bonus window 3 months converted to 90 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/us-bank/altitude-go.json
+    name: Altitude Go
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: us-bank-rewards
+    base_multiplier: '1'
+    earn:
+      - label: dining (any)
+        multiplier: '4'
+        targets:
+          - category:dining
+        cap_cents: 200000
+        cap_period: quarter
+        note: Restaurants, fast food, bars, takeout and delivery; 1X after the cap.
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+        note: Excludes discount stores/supercenters and wholesale clubs.
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+        note: Excludes discount stores/supercenters and wholesale clubs. Gas at grocery stores earns
+          1X.
+      - label: ev_charging (any)
+        multiplier: '2'
+        targets:
+          - category:ev_charging
+        note: Excludes discount stores/supercenters and wholesale clubs.
+      - label: streaming (any)
+        multiplier: '2'
+        targets:
+          - category:streaming
+        note: Qualifying streaming services on U.S. Bank's list.
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 20000
+        program: us-bank-rewards
+      min_spend_cents: 100000
+      window_days: 90
+    credits:
+      - valid_from: '2026-10-20'
+        id: streaming-credit
+        name: Streaming credit
+        amount_cents: 1500
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - streaming
+          categories:
+            - entertainment
+        notes: Posts within 2 billing cycles after 11 consecutive calendar months of eligible 
+          streaming service purchases (rolling 12-month cycle).
+    public_url: https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'

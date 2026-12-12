@@ -1,0 +1,60 @@
+slug: credit-one-bank-premier-amex
+name: Credit One Bank Premier American Express Card
+issuer: credit-one-bank
+network: amex
+card_kind: personal
+program: cash
+color: '#7a2e2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.creditonebank.com/credit-cards/american-express-card
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 3900
+    first_year_fee_cents: 3900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.creditonebank.com/credit-cards/american-express-card
+  - https://www.creditonebank.com/terms/7dh
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/credit-one-bank-premier-amex.json
+    name: Credit One Bank Premier American Express Card
+    issuer: credit-one-bank
+    network: amex
+    status: available
+    annual_fee_cents: 3900
+    first_year_fee_cents: 3900
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1'
+    public_url: https://www.creditonebank.com/credit-cards/american-express-card
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.creditonebank.com/credit-cards/american-express-card
+      - https://www.creditonebank.com/terms/7dh

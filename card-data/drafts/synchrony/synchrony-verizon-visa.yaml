@@ -1,0 +1,159 @@
+slug: synchrony-verizon-visa
+name: Verizon Visa Card
+issuer: synchrony
+network: visa
+card_kind: personal
+program: cash
+color: '#7a2e2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.verizon.com/financial-services/verizon-visa-card/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '4.0'
+    notes: Grocery stores and gas/EV charging
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '4.0'
+    notes: Grocery stores and gas/EV charging
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '4.0'
+    notes: Grocery stores and gas/EV charging
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '4.0'
+    notes: Restaurants, including takeout and delivery
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.verizon.com/financial-services/verizon-visa-card/
+  - https://www.verizon.com/support/verizon-visa-card-rewards-legal/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/synchrony-verizon-visa.json
+    name: Verizon Visa Card
+    issuer: synchrony
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: Grocery stores and gas/EV charging
+        multiplier: '4.0'
+        targets:
+          - category:groceries
+          - category:gas
+          - category:ev_charging
+      - label: Restaurants, including takeout and delivery
+        multiplier: '4.0'
+        targets:
+          - category:dining
+      - label: Verizon purchases (excluding bill payment)
+        multiplier: '4.0'
+        note: "label mentions exclusions: 'Verizon purchases (excluding bill payment)'"
+      - label: Verizon wireless or Fios bill payment
+        multiplier: '1.0'
+    public_url: https://www.verizon.com/financial-services/verizon-visa-card/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.verizon.com/financial-services/verizon-visa-card/
+    notes:
+      - sign-up bonus unit 'statement_credit' not mapped
+    unmapped:
+      - 'reward currency: verizon_dollars'
+      - "earn 4.0x 'Verizon purchases (excluding bill payment)': brand/merchant-specific (needs merchant
+        catalog)"
+      - "earn 1.0x 'Verizon wireless or Fios bill payment': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/synchrony/verizon-visa.json
+    name: Verizon Visa
+    issuer: synchrony
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: groceries (any)
+        multiplier: '4'
+        targets:
+          - category:groceries
+      - label: gas (any)
+        multiplier: '4'
+        targets:
+          - category:gas
+      - label: ev_charging (any)
+        multiplier: '4'
+        targets:
+          - category:ev_charging
+      - label: dining (any)
+        multiplier: '4'
+        targets:
+          - category:dining
+        note: Restaurants, including take-out and delivery.
+      - label: 'brand (any): Verizon stores, Verizon online/phone, exclusive Verizon Authorized Retailers'
+        multiplier: '4'
+        note: 'limited to: Verizon stores, Verizon online/phone, exclusive Verizon Authorized Retailers;
+          Devices and accessories; excludes Verizon bill payment (1%).'
+    public_url: https://www.verizon.com/financial-services/verizon-visa-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.verizon.com/financial-services/verizon-visa-card/
+      - https://www.verizon.com/support/verizon-visa-card-rewards-legal/
+    notes:
+      - 'earn note: Earns Verizon Dollars, not cash. No limit on earning. Verizon Wireless/Fios bill payments
+        earn 1%.'
+    unmapped:
+      - "earn 4x 'brand (any): Verizon stores, Verizon online/phone, exclusive Verizon Authorized Retailers':
+        brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[opencard] sign-up bonus unit 'statement_credit' not mapped"
+  - '[opencard] unmapped: reward currency: verizon_dollars'
+  - "[opencard] unmapped: earn 4.0x 'Verizon purchases (excluding bill payment)': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[opencard] unmapped: earn 1.0x 'Verizon wireless or Fios bill payment': brand/merchant-specific (needs
+    merchant catalog)"
+  - '[benefits] earn note: Earns Verizon Dollars, not cash. No limit on earning. Verizon Wireless/Fios
+    bill payments earn 1%.'
+  - "[benefits] unmapped: earn 4x 'brand (any): Verizon stores, Verizon online/phone, exclusive Verizon
+    Authorized Retailers': brand/merchant-specific (needs merchant catalog)"

@@ -1,0 +1,130 @@
+slug: amex-delta-skymiles-blue
+name: Delta SkyMiles Blue American Express Card
+issuer: amex
+network: amex
+card_kind: personal
+program: delta-skymiles
+color: '#0f5257'
+status: available
+data_status: needs_review
+priority: normal
+public_url: 
+  https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Restaurants, including takeout and delivery in the U.S. (U.S. purchases only)
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 10000
+      program: delta-skymiles
+    min_spend_cents: 100000
+    window_days: 180
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-blue-american-express-card/26129-10-0
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-blue-american-express-card/25330-10-0
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-delta-skymiles-blue.json
+    name: Delta SkyMiles Blue American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: Restaurants, including takeout and delivery in the U.S.
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: U.S. purchases only
+      - label: Delta purchases made directly with Delta
+        multiplier: '2'
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+    unmapped:
+      - "earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/delta-skymiles-blue.json
+    name: Delta SkyMiles Blue
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations, in-flight food
+          and drink)'
+        multiplier: '2'
+        note: 'limited to: Purchases made directly with Delta (incl. Delta Vacations, in-flight food and
+          drink); direct bookings only'
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: Restaurants worldwide, including takeout and delivery in the U.S.
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 10000
+        program: delta-skymiles
+      min_spend_cents: 100000
+      window_days: 180
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-blue-american-express-card/26129-10-0
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-blue-american-express-card/25330-10-0
+    unmapped:
+      - "earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations, in-flight
+        food and drink)': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[opencard] unmapped: earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[benefits] unmapped: earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations,
+    in-flight food and drink)': brand/merchant-specific (needs merchant catalog)"

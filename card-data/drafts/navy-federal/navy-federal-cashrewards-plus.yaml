@@ -1,0 +1,80 @@
+slug: navy-federal-cashrewards-plus
+name: Navy Federal cashRewards Plus
+issuer: navy-federal
+network: visa
+card_kind: personal
+program: cash
+color: '#1f4e79'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '2'
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      cents: 25000
+    min_spend_cents: 250000
+    window_days: 90
+    eligibility_notes: $250 bonus cash back after $2,500 in eligible purchases within 90 days of 
+      account opening.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/navy-federal-cashrewards-plus.json
+    name: Navy Federal cashRewards Plus
+    issuer: navy-federal
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '2'
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        cents: 25000
+      min_spend_cents: 250000
+      window_days: 90
+      eligibility_notes: $250 bonus cash back after $2,500 in eligible purchases within 90 days of 
+        account opening.
+    public_url: https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html
+    notes:
+      - bonus window 3 months converted to 90 days
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'

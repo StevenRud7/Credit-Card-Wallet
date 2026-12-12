@@ -1,0 +1,71 @@
+slug: citi-dillards
+name: Dillard's
+issuer: citi
+network: unknown
+card_kind: personal
+program: cash
+color: '#6b4f1d'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.citi.com/credit-cards/dillards-credit-cards
+fees:
+  - valid_from: '2026-12-01'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-01'
+    match:
+      type: base
+    multiplier: '0'
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.citi.com/credit-cards/dillards-credit-cards
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/dillards.json
+    name: Dillard's
+    issuer: citi
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '0'
+    earn:
+      - label: "brand (any): Dillard's"
+        multiplier: '2'
+        note: "limited to: Dillard's"
+    public_url: https://www.citi.com/credit-cards/dillards-credit-cards
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/dillards-credit-cards
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - "earn note: Store card. 1,500 points = a $10 Reward Certificate or 10% off Shopping Pass at Dillard's.
+        Points expire after 12 months."
+      - 'possible duplicate upstream record(s): citi-dillards-mastercard'
+    unmapped:
+      - 'network: None'
+      - "earn 2x \"brand (any): Dillard's\": brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[benefits] earn note: Store card. 1,500 points = a $10 Reward Certificate or 10% off Shopping Pass
+    at Dillard's. Points expire after 12 months."
+  - '[benefits] possible duplicate upstream record(s): citi-dillards-mastercard'
+  - '[benefits] unmapped: network: None'
+  - "[benefits] unmapped: earn 2x \"brand (any): Dillard's\": brand/merchant-specific (needs merchant
+    catalog)"

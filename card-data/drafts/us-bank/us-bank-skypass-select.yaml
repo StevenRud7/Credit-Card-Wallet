@@ -1,0 +1,206 @@
+slug: us-bank-skypass-select
+name: SKYPASS Select Visa Signature
+issuer: us-bank
+network: visa
+card_kind: personal
+program: us-bank-rewards
+color: '#5b2a86'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.skypassvisa.com/credit/visaSelectCard.do
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 45000
+    first_year_fee_cents: 45000
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: airfare
+    multiplier: '2.0'
+    notes: Other airlines
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: hotels
+    multiplier: '2.0'
+    notes: Hotels and car rentals
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: car_rental
+    multiplier: '2.0'
+    notes: Hotels and car rentals
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2.0'
+    notes: Dining, including takeout and restaurant delivery
+credits:
+  - valid_from: '2026-10-20'
+    id: travel-credit
+    name: Travel credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - travel
+      categories:
+        - travel_general
+    notes: Up to $200 in statement credits per cardmember year on purchases made directly with 
+      airlines, hotels and car rental companies.
+  - valid_from: '2026-10-20'
+    id: global-entry-precheck
+    name: Global Entry / PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - precheck
+        - tsa
+        - global
+    notes: Up to $120 toward TSA PreCheck or Global Entry application fee (issuer lists as periodic,
+      typically every four years).
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 60000
+      program: us-bank-rewards
+    min_spend_cents: 500000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.skypassvisa.com/credit/visaSelectCard.do
+  - https://upgradedpoints.com/credit-cards/reviews/skypass-select-visa-signature-card/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/us-bank-skypass-select.json
+    name: SKYPASS Select Visa Signature
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 45000
+    first_year_fee_cents: 45000
+    fx_fee_bps: 0
+    program: us-bank-rewards
+    base_multiplier: '1.0'
+    earn:
+      - label: Korean Air ticket purchases
+        multiplier: '3.0'
+      - label: Other airlines
+        multiplier: '2.0'
+        targets:
+          - category:airfare
+      - label: Hotels and car rentals
+        multiplier: '2.0'
+        targets:
+          - category:hotels
+          - category:car_rental
+      - label: Dining, including takeout and restaurant delivery
+        multiplier: '2.0'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 60000
+        program: us-bank-rewards
+      min_spend_cents: 500000
+      window_days: 90
+      eligibility_notes: Earn 60,000 Bonus Miles when you spend $5,000 in eligible purchases within 
+        the first 90 days.
+    public_url: https://www.skypassvisa.com/credit/visaSelectCard.do
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.skypassvisa.com/credit/visaSelectCard.do
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 3.0x 'Korean Air ticket purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/us-bank/skypass-select.json
+    name: Skypass Select
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 45000
+    first_year_fee_cents: 45000
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 60000
+      min_spend_cents: 500000
+      window_days: 90
+    credits:
+      - valid_from: '2026-10-20'
+        id: travel-credit
+        name: Travel credit
+        amount_cents: 20000
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - travel
+          categories:
+            - travel_general
+        notes: Up to $200 in statement credits per cardmember year on purchases made directly with 
+          airlines, hotels and car rental companies.
+      - valid_from: '2026-10-20'
+        id: global-entry-precheck
+        name: Global Entry / PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - precheck
+            - tsa
+            - global
+        notes: Up to $120 toward TSA PreCheck or Global Entry application fee (issuer lists as 
+          periodic, typically every four years).
+    public_url: https://www.skypassvisa.com/credit/visaSelectCard.do
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.skypassvisa.com/credit/visaSelectCard.do
+      - https://upgradedpoints.com/credit-cards/reviews/skypass-select-visa-signature-card/
+    unmapped:
+      - 'reward currency: KOREAN'
+draft_notes:
+  - bonus program None from benefits@5c9c341fefb7 aligned to the card's program 'us-bank-rewards'
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 3.0x 'Korean Air ticket purchases': brand/merchant-specific (needs merchant
+    catalog)"
+  - '[benefits] unmapped: reward currency: KOREAN'

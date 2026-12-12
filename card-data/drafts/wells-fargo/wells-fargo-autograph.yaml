@@ -1,0 +1,195 @@
+slug: wells-fargo-autograph
+name: Wells Fargo Autograph Card
+issuer: wells-fargo
+network: visa
+card_kind: personal
+program: wells-fargo-rewards
+color: '#2e5e4e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '3'
+    notes: Travel
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Gas and transit
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: transit
+    multiplier: '3'
+    notes: Gas and transit
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: streaming
+    multiplier: '3'
+    notes: Popular streaming services (only select merchants qualify)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: phone_internet
+    multiplier: '3'
+    notes: Phone plans
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 20000
+      program: wells-fargo-rewards
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+  - https://creditcards.wellsfargo.com/autograph-visa-credit-card
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/wells-fargo-autograph.json
+    name: Wells Fargo Autograph Card
+    issuer: wells-fargo
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: wells-fargo-rewards
+    base_multiplier: '1'
+    earn:
+      - label: Restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Travel
+        multiplier: '3'
+        targets:
+          - category:travel_general
+      - label: Gas and transit
+        multiplier: '3'
+        targets:
+          - category:gas
+          - category:transit
+      - label: Popular streaming services
+        multiplier: '3'
+        targets:
+          - category:streaming
+        note: only select merchants qualify
+      - label: Phone plans
+        multiplier: '3'
+        targets:
+          - category:phone_internet
+    signup_bonus:
+      valid_from: '2026-07-23'
+      reward:
+        points: 20000
+        program: wells-fargo-rewards
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: Earn 20,000 bonus points after spending $1,000 in the first 3 months ($200 
+        cash redemption value as marketed).
+    public_url: https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/wells-fargo/autograph.json
+    name: Autograph
+    issuer: wells-fargo
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: wells-fargo-rewards
+    base_multiplier: '1'
+    earn:
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: travel (any)
+        multiplier: '3'
+        targets:
+          - category:travel_general
+        note: Airlines, hotels, timeshares, car rental, cruise lines, travel agencies, discount 
+          travel sites, campgrounds.
+      - label: gas (any)
+        multiplier: '3'
+        targets:
+          - category:gas
+      - label: ev_charging (any)
+        multiplier: '3'
+        targets:
+          - category:ev_charging
+      - label: transit (any)
+        multiplier: '3'
+        targets:
+          - category:transit
+        note: Rail, taxis, limousines, ferries, tolls, parking.
+      - label: 'streaming (any): Services listed at wellsfargo.com/autographstreaming'
+        multiplier: '3'
+        targets:
+          - category:streaming
+        note: 'limited to: Services listed at wellsfargo.com/autographstreaming'
+      - label: 'phone_internet (any): Landline and cell phone providers'
+        multiplier: '3'
+        targets:
+          - category:phone_internet
+        note: 'limited to: Landline and cell phone providers'
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 20000
+        program: wells-fargo-rewards
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://creditcards.wellsfargo.com/autograph-visa-credit-card
+    last_verified: '2026-10-20'
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-visa-credit-card
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'

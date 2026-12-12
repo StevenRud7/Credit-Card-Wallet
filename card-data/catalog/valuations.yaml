@@ -1,0 +1,135 @@
+# Default cents-per-point (cpp) per program. Users can override per program in the app.
+#
+# OPEN QUESTION 4: choose the valuation source. Until then every points/miles program
+# uses a conservative PLACEHOLDER of 1.0 cpp (needs_review). REVIEW.md lists the
+# published-median estimates from us-credit-card-benefits (MIT) side by side for comparison.
+# Cash programs are exactly 1 cent per point by definition.
+valuations:
+  - {
+      program: cash,
+      cpp: "1",
+      source: "Definition: 1 point = 1 cent",
+      updated_on: 2026-12-12,
+      data_status: verified,
+    }
+  - {
+      program: chase-ur-cash,
+      cpp: "1",
+      source: "Definition: redeemable at 1 cent each ($1 = 100 points)",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: chase-ur,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0 floor; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: amex-mr,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0 floor; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: citi-thankyou,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0 floor; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: capital-one-miles,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0 floor; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: bilt-rewards,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0 floor; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: wells-fargo-rewards,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0 floor; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: us-bank-rewards,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0 floor; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: boa-points,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0 floor; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: united-mileageplus,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: delta-skymiles,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: aa-aadvantage,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: southwest-rapid-rewards,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: alaska-atmos,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: jetblue-trueblue,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - { program: avios, cpp: "1", source: "PLACEHOLDER 1.0; choose a source", updated_on: 2026-12-12 }
+  - {
+      program: marriott-bonvoy,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; hotel points are often valued lower; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: hilton-honors,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; hotel points are often valued lower; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: ihg-one-rewards,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; hotel points are often valued lower; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: world-of-hyatt,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; choose a source",
+      updated_on: 2026-12-12,
+    }
+  - {
+      program: wyndham-rewards,
+      cpp: "1",
+      source: "PLACEHOLDER 1.0; choose a source",
+      updated_on: 2026-12-12,
+    }

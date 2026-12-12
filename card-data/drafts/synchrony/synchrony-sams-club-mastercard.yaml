@@ -1,0 +1,107 @@
+slug: synchrony-sams-club-mastercard
+name: Sam's Club Mastercard
+issuer: synchrony
+network: mastercard
+card_kind: personal
+color: '#5c3d2e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.synchrony.com/partner/sams-club
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '5'
+    cap_group: gas-and-ev-charging-anywhere-mastercard
+    notes: Gas and EV charging anywhere Mastercard is accepted (first $6,000 per year, then 1%) (cap
+      stated in label; confirm cap_group; upstream cap period 'year' assumed calendar year; confirm)
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '5'
+    cap_group: gas-and-ev-charging-anywhere-mastercard
+    notes: Gas and EV charging anywhere Mastercard is accepted (first $6,000 per year, then 1%) (cap
+      stated in label; confirm cap_group; upstream cap period 'year' assumed calendar year; confirm)
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Dining and takeout
+cap_groups:
+  - valid_from: '2026-10-22'
+    id: gas-and-ev-charging-anywhere-mastercard
+    amount_cents: 600000
+    period: calendar_year
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.synchrony.com/partner/sams-club
+  - https://www.synchronybankterms.com/syfterms/pdf/Sams_Club_Mastercard_Account_Agreement_and_Pricing_Addendum.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/synchrony-sams-club-mastercard.json
+    name: Sam's Club Mastercard
+    issuer: synchrony
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Gas and EV charging anywhere Mastercard is accepted (first $6,000 per year, then 1%)
+        multiplier: '5'
+        targets:
+          - category:gas
+          - category:ev_charging
+        cap_cents: 600000
+        cap_period: calendar_year
+        note: cap stated in label; confirm cap_group; upstream cap period 'year' assumed calendar 
+          year; confirm
+      - label: Sam's Club purchases for Plus members (Club members earn 1%)
+        multiplier: '3'
+      - label: Dining and takeout
+        multiplier: '3'
+        targets:
+          - category:dining
+    public_url: https://www.synchrony.com/partner/sams-club
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.synchrony.com/partner/sams-club
+      - https://www.synchronybankterms.com/syfterms/pdf/Sams_Club_Mastercard_Account_Agreement_and_Pricing_Addendum.pdf
+    unmapped:
+      - 'reward currency: sams_cash'
+      - "earn 3x \"Sam's Club purchases for Plus members (Club members earn 1%)\": brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: sams_cash'
+  - "[opencard] unmapped: earn 3x \"Sam's Club purchases for Plus members (Club members earn 1%)\": brand/merchant-specific
+    (needs merchant catalog)"

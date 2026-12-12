@@ -1,0 +1,90 @@
+slug: credit-one-bank-secured
+name: Credit One Bank Secured Card
+issuer: credit-one-bank
+network: visa
+card_kind: personal
+program: cash
+color: '#2e5e4e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.creditonebank.com/credit-cards/secured-card-visa
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '1'
+    notes: Eligible gas and grocery purchases, and mobile phone, internet, cable and satellite TV 
+      services
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '1'
+    notes: Eligible gas and grocery purchases, and mobile phone, internet, cable and satellite TV 
+      services
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: phone_internet
+    multiplier: '1'
+    notes: Eligible gas and grocery purchases, and mobile phone, internet, cable and satellite TV 
+      services
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.creditonebank.com/credit-cards/secured-card-visa
+  - https://www.creditonebank.com/terms/7dc
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/credit-one-bank-secured.json
+    name: Credit One Bank Secured Card
+    issuer: credit-one-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    earn:
+      - label: Eligible gas and grocery purchases, and mobile phone, internet, cable and satellite 
+          TV services
+        multiplier: '1'
+        targets:
+          - category:groceries
+          - category:gas
+          - category:phone_internet
+    public_url: https://www.creditonebank.com/credit-cards/secured-card-visa
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.creditonebank.com/credit-cards/secured-card-visa
+      - https://www.creditonebank.com/terms/7dc
+draft_notes:
+  - no base earn rate upstream; assumed 1x

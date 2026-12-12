@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/card.schema.json",
+  "id": "amex-gold",
+  "name": "Gold",
+  "issuer": "AMERICAN_EXPRESS",
+  "network": "amex",
+  "isBusiness": false,
+  "currency": "AMERICAN_EXPRESS",
+  "annualFee": 325,
+  "afWaivedFirstYear": false,
+  "discontinued": false,
+  "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+  "imageUrl": "https://icm.aexp-static.com/acquisition/card-art/NUS000000174_480x304_straight_withname.png",
+  "signupBonus": {
+    "amount": 100000,
+    "spend": 8000,
+    "days": 180,
+    "details": "As high as 100,000; your offer may be lower.",
+    "asOf": "2026-12-01"
+  },
+  "legacyIds": [
+    "cafe43d37256bec116dff4be6cced2cf"
+  ],
+  "lastVerified": "2026-12-01",
+  "sources": [
+    "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+    "https://upgradedpoints.com/news/amex-gold-easier-to-use-benefits-refresh/",
+    "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/gold-card/25330-10-0/"
+  ],
+  "earn": {
+    "unit": "points",
+    "baseRate": 1,
+    "lastVerified": "2026-12-01",
+    "rates": [
+      {
+        "category": "dining",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 50000,
+          "period": "year"
+        },
+        "merchants": "Restaurants worldwide",
+        "note": "Per calendar year, then 1X. Excludes restaurants inside hotels/venues, bars, nightclubs, bakeries, caterers."
+      },
+      {
+        "category": "groceries",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 25000,
+          "period": "year"
+        },
+        "merchants": "U.S. supermarkets",
+        "note": "Per calendar year, then 1X. Superstores, warehouse clubs, convenience stores and meal-kit delivery are not supermarkets."
+      },
+      {
+        "category": "hotels",
+        "rate": 5,
+        "channel": "issuer_portal",
+        "merchants": "Prepaid hotels on AmexTravel.com or Amex Travel App"
+      },
+      {
+        "category": "flights",
+        "rate": 3,
+        "channel": "issuer_portal",
+        "merchants": "AmexTravel.com or Amex Travel App"
+      },
+      {
+        "category": "flights",
+        "rate": 3,
+        "channel": "direct",
+        "merchants": "Purchased directly from airlines"
+      },
+      {
+        "category": "car_rental",
+        "rate": 2,
+        "channel": "issuer_portal",
+        "merchants": "Prepaid car rentals on AmexTravel.com or Amex Travel App"
+      },
+      {
+        "category": "hotels",
+        "rate": 2,
+        "channel": "issuer_portal",
+        "merchants": "Prepaid short-term rentals with Airbnb via AmexTravel.com or Amex Travel App",
+        "note": "Airbnb account must be linked to the Amex online account."
+      },
+      {
+        "category": "travel",
+        "rate": 2,
+        "channel": "issuer_portal",
+        "merchants": "Cruises booked and paid through AmexTravel.com"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "id": "dining-credit",
+      "name": "Dining credit",
+      "type": "credit",
+      "value": 10,
+      "frequency": "monthly",
+      "alignment": "calendar",
+      "category": "dining",
+      "inApp": false,
+      "enrollmentRequired": true,
+      "matchKeywords": [
+        "dining"
+      ],
+      "matchVerified": true,
+      "descriptorExamples": [
+        "AMEX Dining Credit"
+      ],
+      "notes": "Grubhub (incl. Seamless), Buffalo Wild Wings, Five Guys, The Cheesecake Factory and Wonder (BWW and Wonder added April 2026)."
+    },
+    {
+      "id": "uber-cash",
+      "name": "Uber Cash",
+      "type": "credit",
+      "value": 10,
+      "frequency": "monthly",
+      "alignment": "calendar",
+      "category": "rideshare",
+      "inApp": true,
+      "enrollmentRequired": false,
+      "matchKeywords": [],
+      "matchVerified": false,
+      "notes": "$10 Uber Cash each month for U.S. Uber rides or Uber Eats; card must be added to the Uber app."
+    },
+    {
+      "id": "resy-credit",
+      "name": "Resy credit",
+      "type": "credit",
+      "value": 50,
+      "frequency": "semiannual",
+      "alignment": "calendar",
+      "category": "dining",
+      "inApp": false,
+      "enrollmentRequired": true,
+      "matchKeywords": [
+        "resy"
+      ],
+      "matchVerified": true,
+      "descriptorExamples": [
+        "AMEX RESY CREDIT"
+      ],
+      "notes": "Up to $50 Jan-Jun and $50 Jul-Dec at U.S. Resy restaurants; since Sep 15, 2026 also purchases made directly on exploretock.com / the Tock app for U.S. establishments."
+    },
+    {
+      "id": "dunkin-credit",
+      "name": "Dunkin' credit",
+      "type": "credit",
+      "value": 7,
+      "frequency": "monthly",
+      "alignment": "calendar",
+      "category": "dining",
+      "inApp": false,
+      "enrollmentRequired": true,
+      "matchKeywords": [
+        "dunkin",
+        "donuts"
+      ],
+      "matchVerified": true,
+      "descriptorExamples": [
+        "Dunkin' Donuts"
+      ],
+      "notes": "U.S. Dunkin' locations."
+    },
+    {
+      "id": "hertz-five-star",
+      "name": "Hertz Five Star status",
+      "type": "perk",
+      "value": null,
+      "frequency": "annual",
+      "alignment": "anniversary",
+      "category": "travel",
+      "inApp": false,
+      "enrollmentRequired": true,
+      "autoApplied": true,
+      "matchKeywords": [],
+      "matchVerified": false
+    }
+  ]
+}

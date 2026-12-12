@@ -1,0 +1,168 @@
+slug: us-bank-cash-plus
+name: U.S. Bank Cash+ Visa Signature Card
+issuer: us-bank
+network: visa
+card_kind: personal
+program: cash
+color: '#3d4451'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-26'
+    match:
+      type: choice
+    multiplier: '5'
+    cap_group: 5-cash-back-on-two-categories-you-choose
+    notes: 5% cash back on two categories you choose each quarter (first $2,000 in combined eligible
+      purchases each quarter, then 1%) (cap stated in label; confirm cap_group)
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '5'
+    notes: 5% cash back on prepaid travel (air, hotel and car reservations booked directly in the 
+      U.S. Bank Travel Center) (U.S. purchases only; direct bookings only)
+cap_groups:
+  - valid_from: '2026-07-26'
+    id: 5-cash-back-on-two-categories-you-choose
+    amount_cents: 200000
+    period: quarter
+signup_bonuses:
+  - valid_from: '2026-12-04'
+    reward:
+      cents: 20000
+    min_spend_cents: 100000
+    window_days: 90
+    eligibility_notes: 'Published U.S. Bank offer: up to USD 200 rewards bonus after USD 1,000 in eligible
+      purchases within 90 days of account opening.'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html
+  - https://www.usbank.com/credit-cards.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/us-bank-cash-plus.json
+    name: U.S. Bank Cash+ Visa Signature Card
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 5% cash back on two categories you choose each quarter (first $2,000 in combined 
+          eligible purchases each quarter, then 1%)
+        multiplier: '5'
+        targets:
+          - choice
+        cap_cents: 200000
+        cap_period: quarter
+        note: cap stated in label; confirm cap_group
+      - label: 2% cash back on one everyday category you choose each quarter (gas stations and EV 
+          charging, grocery stores, or restaurants)
+        multiplier: '2'
+        targets:
+          - choice
+      - label: 5% cash back on prepaid travel (air, hotel and car reservations booked directly in 
+          the U.S. Bank Travel Center)
+        multiplier: '5'
+        targets:
+          - category:travel_general
+        note: U.S. purchases only; direct bookings only
+    signup_bonus:
+      valid_from: '2026-12-04'
+      reward:
+        cents: 20000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: 'Published U.S. Bank offer: up to USD 200 rewards bonus after USD 1,000 in eligible
+        purchases within 90 days of account opening.'
+    public_url: https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html
+      - https://www.usbank.com/credit-cards.html
+    notes:
+      - bonus window 3 months converted to 90 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/us-bank/cash.json
+    name: Cash+
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 'chosen_category (any): Two of 12 U.S. Bank options, e.g. utilities, TV/internet/streaming,
+          cell phone, fast food'
+        multiplier: '5'
+        targets:
+          - choice
+        cap_cents: 200000
+        cap_period: quarter
+        note: 'limited to: Two of 12 U.S. Bank options, e.g. utilities, TV/internet/streaming, cell phone,
+          fast food; Others: department, electronics, sporting goods, furniture, select clothing stores;
+          movie theaters; ground transportation; gyms. Enroll each quarter or all earns 1%. Cap combined.'
+      - label: 'chosen_category (any): One of: grocery stores/delivery, restaurants, gas & EV charging
+          stations'
+        multiplier: '2'
+        targets:
+          - choice
+        note: 'limited to: One of: grocery stores/delivery, restaurants, gas & EV charging stations; Choose
+          each quarter. Grocery and gas exclude discount stores/supercenters and wholesale clubs; gas
+          at grocery stores earns 1%.'
+      - label: 'travel (issuer_portal): Prepaid air, hotel and car reservations in the U.S. Bank Travel
+          Center'
+        multiplier: '5'
+        targets:
+          - portal:travel_general
+        note: 'limited to: Prepaid air, hotel and car reservations in the U.S. Bank Travel Center'
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        cents: 20000
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html
+draft_notes:
+  - duplicate choice rule 2x ('2% cash back on one everyday category you choose each quarter (gas 
+    stations and EV charging, grocery stores, or restaurants)') dropped
+  - '[opencard] bonus window 3 months converted to 90 days'

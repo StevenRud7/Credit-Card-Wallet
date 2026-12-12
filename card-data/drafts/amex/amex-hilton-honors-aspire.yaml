@@ -1,0 +1,275 @@
+slug: amex-hilton-honors-aspire
+name: Hilton Honors American Express Aspire Card
+issuer: amex
+network: amex
+card_kind: personal
+program: hilton-honors
+color: '#0f5257'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 55000
+    first_year_fee_cents: 55000
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '3'
+  - valid_from: '2026-07-25'
+    match:
+      type: portal
+      category: airfare
+    multiplier: '7'
+    notes: 'Select travel: flights booked directly with airlines or AmexTravel.com, and car rentals booked
+      directly with select car rental companies (direct bookings only; only select merchants qualify)'
+  - valid_from: '2026-07-25'
+    match:
+      type: portal
+      category: car_rental
+    multiplier: '7'
+    notes: 'Select travel: flights booked directly with airlines or AmexTravel.com, and car rentals booked
+      directly with select car rental companies (direct bookings only; only select merchants qualify)'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '7'
+    notes: U.S. restaurants, including takeout and delivery (U.S. purchases only)
+credits:
+  - valid_from: '2026-12-01'
+    id: hilton-resort-credit
+    name: Hilton resort credit
+    amount_cents: 20000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - hilton
+      categories:
+        - hotels
+    enrollment_required: true
+    notes: Up to $200 Jan-Jun and $200 Jul-Dec on eligible purchases made directly with 
+      participating Hilton Resorts. Shares the "Hilton" descriptor with the $50 flight credit; 
+      resort credits post at the stay amount.
+  - valid_from: '2026-12-01'
+    id: flight-credit
+    name: Flight credit
+    amount_cents: 5000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - flight
+        - airline
+        - hilton
+      categories:
+        - travel_general
+    enrollment_required: true
+    notes: Flights purchased directly with any airline or via AmexTravel.com. Posts with the SAME 
+      descriptor as the resort credit ("Hilton" / merchant "Aspire"); a credit above $50 can only be
+      the resort credit, but a $50 one is ambiguous — apps should let the user link it rather than 
+      guess.
+  - valid_from: '2026-12-01'
+    id: clear-plus-credit
+    name: CLEAR+ credit
+    amount_cents: 21900
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - clear
+    enrollment_required: true
+    notes: Raised from $209 to $219 on July 1, 2026 to match the CLEAR+ price increase.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 200000
+      program: hilton-honors
+    min_spend_cents: 600000
+    window_days: 180
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/member/terms/hilton-honors-aspire-credit-card/36182-11-0
+  - https://www.hilton.com/en/hilton-honors/credit-cards/
+  - https://upgradedpoints.com/news/hilton-honors-aspire-surpass-card-changes/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/hilton-honors-aspire-credit-card/25330-10-0
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-hilton-honors-aspire.json
+    name: Hilton Honors American Express Aspire Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 55000
+    first_year_fee_cents: 55000
+    fx_fee_bps: 0
+    program: hilton-honors
+    base_multiplier: '3'
+    earn:
+      - label: Hilton hotels and resorts (eligible purchases made directly with hotels and resorts 
+          within the Hilton Portfolio)
+        multiplier: '14'
+      - label: 'Select travel: flights booked directly with airlines or AmexTravel.com, and car rentals
+          booked directly with select car rental companies'
+        multiplier: '7'
+        targets:
+          - portal:airfare
+          - portal:car_rental
+        note: direct bookings only; only select merchants qualify
+      - label: U.S. restaurants, including takeout and delivery
+        multiplier: '7'
+        targets:
+          - category:dining
+        note: U.S. purchases only
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 175000
+        program: hilton-honors
+      min_spend_cents: 600000
+      window_days: 180
+      eligibility_notes: Earn 175,000 Hilton Honors Bonus Points after spending $6,000 in first 6 
+        months. Signup bonus not visible on product page; preserved from prior verification.
+    public_url: https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/member/terms/hilton-honors-aspire-credit-card/36182-11-0
+    notes:
+      - bonus unit 'hilton_honors_bonus_points' treated as points of hilton-honors
+      - bonus window 6 months converted to 180 days
+    unmapped:
+      - "earn 14x 'Hilton hotels and resorts (eligible purchases made directly with hotels and resorts
+        within the Hilton Portfolio)': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/hilton-honors-aspire.json
+    name: Hilton Honors Aspire
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 55000
+    first_year_fee_cents: 55000
+    program: hilton-honors
+    base_multiplier: '3'
+    earn:
+      - label: 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio'
+        multiplier: '14'
+        note: 'limited to: Purchases directly with hotels and resorts in the Hilton portfolio; direct
+          bookings only'
+      - label: 'flights (direct): Scheduled flights booked directly with passenger airlines'
+        multiplier: '7'
+        targets:
+          - category:airfare
+        note: 'limited to: Scheduled flights booked directly with passenger airlines; direct bookings
+          only'
+      - label: 'flights (issuer_portal): AmexTravel.com or Amex Travel App'
+        multiplier: '7'
+        targets:
+          - portal:airfare
+        note: 'limited to: AmexTravel.com or Amex Travel App'
+      - label: 'car_rental (direct): Directly from select major car rental companies'
+        multiplier: '7'
+        targets:
+          - category:car_rental
+        note: 'limited to: Directly from select major car rental companies; direct bookings only'
+      - label: 'dining (any): U.S. restaurants, including takeout and delivery'
+        multiplier: '7'
+        targets:
+          - category:dining
+        note: 'limited to: U.S. restaurants, including takeout and delivery'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 200000
+        program: hilton-honors
+      min_spend_cents: 600000
+      window_days: 180
+    credits:
+      - valid_from: '2026-12-01'
+        id: hilton-resort-credit
+        name: Hilton resort credit
+        amount_cents: 20000
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - hilton
+          categories:
+            - hotels
+        enrollment_required: true
+        notes: Up to $200 Jan-Jun and $200 Jul-Dec on eligible purchases made directly with 
+          participating Hilton Resorts. Shares the "Hilton" descriptor with the $50 flight credit; 
+          resort credits post at the stay amount.
+      - valid_from: '2026-12-01'
+        id: flight-credit
+        name: Flight credit
+        amount_cents: 5000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - flight
+            - airline
+            - hilton
+          categories:
+            - travel_general
+        enrollment_required: true
+        notes: Flights purchased directly with any airline or via AmexTravel.com. Posts with the 
+          SAME descriptor as the resort credit ("Hilton" / merchant "Aspire"); a credit above $50 
+          can only be the resort credit, but a $50 one is ambiguous — apps should let the user link 
+          it rather than guess.
+      - valid_from: '2026-12-01'
+        id: clear-plus-credit
+        name: CLEAR+ credit
+        amount_cents: 21900
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - clear
+        enrollment_required: true
+        notes: Raised from $209 to $219 on July 1, 2026 to match the CLEAR+ price increase.
+    public_url: https://www.hilton.com/en/hilton-honors/credit-cards/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.hilton.com/en/hilton-honors/credit-cards/
+      - https://upgradedpoints.com/news/hilton-honors-aspire-surpass-card-changes/
+      - https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/hilton-honors-aspire-credit-card/25330-10-0
+    unmapped:
+      - "earn 14x 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio':
+        brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[opencard] bonus unit 'hilton_honors_bonus_points' treated as points of hilton-honors"
+  - '[opencard] bonus window 6 months converted to 180 days'
+  - "[opencard] unmapped: earn 14x 'Hilton hotels and resorts (eligible purchases made directly with hotels
+    and resorts within the Hilton Portfolio)': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 14x 'brand (direct): Purchases directly with hotels and resorts in the
+    Hilton portfolio': brand/merchant-specific (needs merchant catalog)"

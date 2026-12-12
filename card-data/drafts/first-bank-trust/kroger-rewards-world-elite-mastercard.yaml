@@ -1,0 +1,39 @@
+slug: kroger-rewards-world-elite-mastercard
+name: Kroger Family of Companies Rewards World Elite Mastercard
+issuer: first-bank-trust
+network: mastercard
+card_kind: personal
+color: '#4a3f6b'
+status: available
+data_status: draft
+priority: normal
+public_url: https://assets.imprint.co/partners/krogerco/legal/rewards-terms/en
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+sources:
+  - https://assets.imprint.co/partners/krogerco/legal/rewards-terms/en
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/kroger-rewards-world-elite-mastercard.json
+    name: Kroger Family of Companies Rewards World Elite Mastercard
+    issuer: first-bank-trust
+    network: mastercard
+    status: available
+    public_url: https://assets.imprint.co/partners/krogerco/legal/rewards-terms/en
+    last_verified: '2026-10-22'
+    sources:
+      - https://assets.imprint.co/partners/krogerco/legal/rewards-terms/en
+    unmapped:
+      - 'reward currency: points'
+draft_notes:
+  - '[opencard] unmapped: reward currency: points'
+  - issuer 'first-bank-trust' is not in catalog/issuers.yaml yet

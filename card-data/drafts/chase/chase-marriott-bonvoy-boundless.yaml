@@ -1,0 +1,271 @@
+slug: chase-marriott-bonvoy-boundless
+name: Marriott Bonvoy Boundless
+issuer: chase
+network: visa
+card_kind: personal
+program: marriott-bonvoy
+color: '#2f4858'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '2'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    cap_group: combined-grocery-stores-gas-stations-and
+    notes: Combined grocery stores, gas stations, and dining purchases
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    cap_group: combined-grocery-stores-gas-stations-and
+    notes: Combined grocery stores, gas stations, and dining purchases
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    cap_group: combined-grocery-stores-gas-stations-and
+    notes: Combined grocery stores, gas stations, and dining purchases
+cap_groups:
+  - valid_from: '2026-07-24'
+    id: combined-grocery-stores-gas-stations-and
+    amount_cents: 600000
+    period: cardmember_year
+    rate_after_cap: '2'
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2027-07-01'
+    id: airline-credit
+    name: Airline credit
+    amount_cents: 5000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - airline
+      categories:
+        - travel_general
+    notes: '$50 statement credit after $250+ spent directly with airlines in each period. New cardmembers
+      (applied 6/4-12/31/2026): 6/4-12/31/2026 and 1/1-6/30/2027. Existing cardmembers (by 1/7/2026; one-time
+      activation required): 1/1-6/30/2026 and 7/1-12/31/2026.'
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 credit loaded into your Instacart+ account each month; requires an active Instacart+ 
+      membership (3 months complimentary, then paid) and an order paid with the card. Unused credit 
+      expires at month end.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first 
+      activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+      calendar month instead. Runs through 12/31/2027.
+signup_bonuses:
+  - valid_from: '2026-07-24'
+    reward:
+      points: 125000
+      program: marriott-bonvoy
+    min_spend_cents: 300000
+    window_days: 90
+    eligibility_notes: Earn 125,000 bonus points plus 1 Free Night Award after spending $3,000 on 
+      eligible purchases within 3 months of account opening. Each Free Night Award is valid for a 
+      one-night stay at properties with a redemption level up to 50,000 points per night.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64508.html
+  - https://www.instacart.com/p/chase-cobrands
+  - https://help.doordash.com/consumers/s/article/Chase-Partnership
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-marriott-bonvoy-boundless.json
+    name: Marriott Bonvoy Boundless
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: marriott-bonvoy
+    base_multiplier: '2'
+    earn:
+      - label: Hotels participating in Marriott Bonvoy
+        multiplier: '6'
+      - label: Combined grocery stores, gas stations, and dining purchases
+        multiplier: '3'
+        targets:
+          - category:dining
+          - category:groceries
+          - category:gas
+        cap_cents: 600000
+        cap_period: cardmember_year
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 125000
+        program: marriott-bonvoy
+      min_spend_cents: 300000
+      window_days: 90
+      eligibility_notes: Earn 125,000 bonus points plus 1 Free Night Award after spending $3,000 on 
+        eligible purchases within 3 months of account opening. Each Free Night Award is valid for a 
+        one-night stay at properties with a redemption level up to 50,000 points per night.
+    public_url: https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+    last_verified: '2026-07-24'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+      - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64508.html
+    notes:
+      - bonus unit 'Marriott Bonvoy points' treated as points of marriott-bonvoy
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/marriott-bonvoy-boundless.json
+    name: Marriott Bonvoy Boundless
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    program: marriott-bonvoy
+    base_multiplier: '2'
+    earn:
+      - label: 'brand (any): Hotels participating in Marriott Bonvoy'
+        multiplier: '6'
+        note: 'limited to: Hotels participating in Marriott Bonvoy'
+      - label: gas (any)
+        multiplier: '3'
+        targets:
+          - category:gas
+        cap_cents: 600000
+        cap_period: year
+        note: $6,000 cap is combined across these categories per year (ends with the December 
+          statement), then 2X.
+      - label: groceries (any)
+        multiplier: '3'
+        targets:
+          - category:groceries
+        cap_cents: 600000
+        cap_period: year
+        note: $6,000 cap is combined across these categories per year (ends with the December 
+          statement), then 2X.
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+        cap_cents: 600000
+        cap_period: year
+        note: $6,000 cap is combined across these categories per year (ends with the December 
+          statement), then 2X.
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2027-07-01'
+        id: airline-credit
+        name: Airline credit
+        amount_cents: 5000
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - airline
+          categories:
+            - travel_general
+        notes: '$50 statement credit after $250+ spent directly with airlines in each period. New cardmembers
+          (applied 6/4-12/31/2026): 6/4-12/31/2026 and 1/1-6/30/2027. Existing cardmembers (by 1/7/2026;
+          one-time activation required): 1/1-6/30/2026 and 7/1-12/31/2026.'
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 credit loaded into your Instacart+ account each month; requires an active 
+          Instacart+ membership (3 months complimentary, then paid) and an order paid with the card.
+          Unused credit expires at month end.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+          calendar month instead. Runs through 12/31/2027.
+    public_url: https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+      - https://www.instacart.com/p/chase-cobrands
+      - https://help.doordash.com/consumers/s/article/Chase-Partnership
+    unmapped:
+      - "earn 6x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - "[opencard] bonus unit 'Marriott Bonvoy points' treated as points of marriott-bonvoy"
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[benefits] unmapped: earn 6x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific
+    (needs merchant catalog)"

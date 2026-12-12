@@ -1,0 +1,145 @@
+slug: citi-macys-american-express
+name: Macy's American Express Card
+issuer: citi
+network: amex
+card_kind: personal
+program: cash
+color: '#0f5257'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.citi.com/credit-cards/citi-macys-credit-card
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants, including delivery
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Gas stations and supermarkets
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas stations and supermarkets
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.citi.com/credit-cards/citi-macys-credit-card
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-macys-american-express.json
+    name: Macy's American Express Card
+    issuer: citi
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '1'
+    earn:
+      - label: Restaurants, including delivery
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Gas stations and supermarkets
+        multiplier: '2'
+        targets:
+          - category:groceries
+          - category:gas
+      - label: Macy's purchases, Silver status
+        multiplier: '2'
+      - label: Macy's purchases, Gold status
+        multiplier: '3'
+      - label: Macy's purchases, Platinum status
+        multiplier: '5'
+    public_url: https://www.citi.com/credit-cards/citi-macys-credit-card
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.citi.com/credit-cards/citi-macys-credit-card
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    unmapped:
+      - 'reward currency: macys_star_rewards_points'
+      - "earn 2x \"Macy's purchases, Silver status\": brand/merchant-specific (needs merchant catalog)"
+      - "earn 3x \"Macy's purchases, Gold status\": brand/merchant-specific (needs merchant catalog)"
+      - "earn 5x \"Macy's purchases, Platinum status\": brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/macys-amex.json
+    name: Macy's American Express
+    issuer: citi
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: "brand (any): Macy's, Macy's Backstage and macys.com"
+        multiplier: '2'
+        note: "limited to: Macy's, Macy's Backstage and macys.com; 2 at Silver (where new accounts start),
+          3 at Gold, 5 at Platinum."
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+        note: U.S. stand-alone restaurants, including delivery.
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+        note: U.S. stand-alone gas stations.
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+        note: U.S. stand-alone supermarkets; excludes superstores and warehouses.
+    public_url: https://www.citi.com/credit-cards/citi-macys-credit-card
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/citi-macys-credit-card
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - "earn note: 1,000 points = $10 Star Money, usable only at Macy's."
+    unmapped:
+      - "earn 2x \"brand (any): Macy's, Macy's Backstage and macys.com\": brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: macys_star_rewards_points'
+  - "[opencard] unmapped: earn 2x \"Macy's purchases, Silver status\": brand/merchant-specific (needs
+    merchant catalog)"
+  - "[opencard] unmapped: earn 3x \"Macy's purchases, Gold status\": brand/merchant-specific (needs merchant
+    catalog)"
+  - "[opencard] unmapped: earn 5x \"Macy's purchases, Platinum status\": brand/merchant-specific (needs
+    merchant catalog)"
+  - "[benefits] earn note: 1,000 points = $10 Star Money, usable only at Macy's."
+  - "[benefits] unmapped: earn 2x \"brand (any): Macy's, Macy's Backstage and macys.com\": brand/merchant-specific
+    (needs merchant catalog)"

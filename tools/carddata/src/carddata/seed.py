@@ -1,0 +1,467 @@
+"""`carddata seed`: idempotent upsert of the catalog into Postgres.
+
+- Reference data (issuers, networks, categories, programs + default cpp, issuer rules,
+  merchants, attributions) is upserted by slug.
+- Cards: by default only verified/retired cards from catalog/; `--include-drafts` also
+  seeds drafts (data_status draft/needs_review, so the UI can mark them).
+- Effective-dated rows (fees, earn rules, caps, credits, sign-up bonuses) of VERIFIED
+  cards are append-only: new rows are inserted, an open row may be closed (valid_to set),
+  and an in-place change is an error. Draft cards' rows are simply replaced.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Any
+from uuid import UUID
+
+from sqlalchemy import delete, select
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+
+from app.db.engine import make_sessionmaker
+from app.db.mixins import new_id
+from app.models import (
+    CapGroup,
+    Card,
+    CardCategoryExclusion,
+    CardCredit,
+    CardFee,
+    Category,
+    DataAttribution,
+    EarnRule,
+    Issuer,
+    IssuerRule,
+    Merchant,
+    Network,
+    PointPoolingRule,
+    ProductChangePath,
+    RewardProgram,
+    RotatingCalendar,
+    SignupBonus,
+)
+from carddata.catalog import Catalog, load_catalog, load_drafts
+from carddata.models import CardFile, DataStatus
+from carddata.notices import attributions
+from carddata.paths import DataPaths
+
+
+class SeedError(RuntimeError):
+    pass
+
+
+@dataclass(slots=True)
+class SeedReport:
+    reference: dict[str, int] = field(default_factory=dict)
+    cards: int = 0
+    rows_inserted: int = 0
+    rows_closed: int = 0
+    rows_replaced: int = 0
+
+
+async def _upsert(session: AsyncSession, model: Any, slug: str, values: dict[str, Any]) -> Any:
+    row = (await session.execute(select(model).where(model.slug == slug))).scalar_one_or_none()
+    if row is None:
+        row = model(id=new_id(), slug=slug, **values)
+        session.add(row)
+    else:
+        for key, value in values.items():
+            setattr(row, key, value)
+    return row
+
+
+async def _seed_reference(
+    session: AsyncSession, catalog: Catalog, paths: DataPaths, report: SeedReport
+) -> dict[str, dict[str, UUID]]:
+    ids: dict[str, dict[str, UUID]] = {
+        "issuer": {},
+        "network": {},
+        "category": {},
+        "program": {},
+        "merchant": {},
+    }
+    for i in catalog.issuers.issuers:
+        ids["issuer"][i.slug] = (
+            await _upsert(session, Issuer, i.slug, {"name": i.name, "website": i.website})
+        ).id
+    for n in catalog.networks.networks:
+        ids["network"][n.slug] = (await _upsert(session, Network, n.slug, {"name": n.name})).id
+    for c in catalog.categories.categories:
+        ids["category"][c.slug] = (
+            await _upsert(session, Category, c.slug, {"name": c.name, "description": c.description})
+        ).id
+    await session.flush()
+    for c in catalog.categories.categories:
+        row = (await session.execute(select(Category).where(Category.slug == c.slug))).scalar_one()
+        row.parent_id = ids["category"][c.parent] if c.parent else None
+    valuations = {v.program: v for v in catalog.valuations.valuations}
+    for p in catalog.programs.programs:
+        v = valuations[p.slug]
+        ids["program"][p.slug] = (
+            await _upsert(
+                session,
+                RewardProgram,
+                p.slug,
+                {
+                    "name": p.name,
+                    "kind": p.kind.value,
+                    "issuer_id": ids["issuer"][p.issuer] if p.issuer else None,
+                    "is_transferable": p.is_transferable,
+                    "default_cpp": v.cpp,
+                    "cpp_source": v.source,
+                    "cpp_updated_on": v.updated_on,
+                    "data_status": v.data_status.value,
+                },
+            )
+        ).id
+    for f in catalog.merchants.values():
+        for m in f.merchants:
+            ids["merchant"][m.slug] = (
+                await _upsert(
+                    session,
+                    Merchant,
+                    m.slug,
+                    {
+                        "name": m.name,
+                        "aliases": m.aliases,
+                        "default_category_id": ids["category"][m.default_category],
+                        "confidence": m.confidence,
+                        "source": m.source,
+                    },
+                )
+            ).id
+    for r in catalog.issuer_rules.rules:
+        await _upsert(
+            session,
+            IssuerRule,
+            r.slug,
+            {
+                "issuer_id": ids["issuer"][r.issuer],
+                "name": r.name,
+                "rule_type": r.rule_type.value,
+                "params": r.params,
+                "scope": r.scope,
+                "confidence": r.confidence.value,
+                "source_ids": [],
+                "last_reviewed_on": r.last_reviewed_on,
+                "explanation": r.explanation,
+                "data_status": r.data_status.value,
+            },
+        )
+    for a in attributions(paths):
+        await _upsert(
+            session,
+            DataAttribution,
+            a.slug,
+            {
+                "upstream_name": a.upstream_name,
+                "repo_url": a.repo_url,
+                "copyright_holder": a.copyright_holder,
+                "license": a.license,
+                "license_url": a.license_url,
+                "commit_sha": a.commit_sha,
+                "what_was_used": a.what_was_used,
+                "modified": a.modified,
+                "notes": a.notes,
+            },
+        )
+    report.reference = {k: len(v) for k, v in ids.items()} | {
+        "attributions": len(attributions(paths))
+    }
+    await session.flush()
+    return ids
+
+
+def _identity_fields(row: Any, fields: Sequence[str]) -> tuple[Any, ...]:
+    return tuple(getattr(row, f) for f in fields)
+
+
+async def _sync_rows(
+    session: AsyncSession,
+    model: Any,
+    card: Card,
+    desired: list[dict[str, Any]],
+    identity: Sequence[str],
+    append_only: bool,
+    report: SeedReport,
+    label: str,
+) -> list[Any]:
+    existing = list(
+        (await session.execute(select(model).where(model.card_id == card.id))).scalars()
+    )
+    if not append_only:
+        # Rows were cleared beforehand by _clear_card_rows (dependency order).
+        rows = [model(id=new_id(), card_id=card.id, **d) for d in desired]
+        session.add_all(rows)
+        report.rows_inserted += len(rows)
+        return rows
+
+    by_identity = {_identity_fields(r, identity): r for r in existing}
+    out: list[Any] = []
+    for d in desired:
+        key = tuple(d[f] for f in identity)
+        row = by_identity.get(key)
+        if row is None:
+            row = model(id=new_id(), card_id=card.id, **d)
+            session.add(row)
+            report.rows_inserted += 1
+        else:
+            for name, value in d.items():
+                if name == "valid_to":
+                    continue
+                if getattr(row, name) != value:
+                    raise SeedError(
+                        f"{card.slug}: {label} {key} changed in place ({name}: "
+                        f"{getattr(row, name)!r} -> {value!r}). Close the old entry (valid_to) "
+                        "and add a new one with a later valid_from instead."
+                    )
+            if row.valid_to != d["valid_to"]:
+                if row.valid_to is not None:
+                    raise SeedError(
+                        f"{card.slug}: {label} {key} is already closed; can't change valid_to"
+                    )
+                row.valid_to = d["valid_to"]
+                report.rows_closed += 1
+        out.append(row)
+    return out
+
+
+# Children of a card in delete order (earn rules reference cap groups).
+_CARD_CHILDREN = (EarnRule, CapGroup, CardFee, CardCredit, SignupBonus)
+
+
+async def _clear_card_rows(session: AsyncSession, card_id: Any, report: SeedReport) -> None:
+    for model in _CARD_CHILDREN:
+        result = await session.execute(delete(model).where(model.card_id == card_id))
+        report.rows_replaced += int(getattr(result, "rowcount", 0) or 0)
+
+
+async def _seed_card(
+    session: AsyncSession, spec: CardFile, ids: dict[str, dict[str, UUID]], report: SeedReport
+) -> Card:
+    def need(kind: str, slug: str | None) -> UUID | None:
+        if slug is None:
+            return None
+        try:
+            return ids[kind][slug]
+        except KeyError as exc:
+            raise SeedError(
+                f"{spec.slug}: unknown {kind} {slug!r} (run `carddata validate`)"
+            ) from exc
+
+    existing = (
+        await session.execute(select(Card).where(Card.slug == spec.slug))
+    ).scalar_one_or_none()
+    was_verified = existing is not None and existing.data_status == DataStatus.VERIFIED.value
+    append_only = was_verified and spec.data_status is DataStatus.VERIFIED
+    if spec.program is None:
+        raise SeedError(f"{spec.slug}: no reward program")
+    card: Card = await _upsert(
+        session,
+        Card,
+        spec.slug,
+        {
+            "name": spec.name,
+            "issuer_id": need("issuer", spec.issuer),
+            "network_id": need("network", spec.network),
+            "program_id": need("program", spec.program),
+            "card_kind": spec.card_kind.value,
+            "status": spec.status.value,
+            "color": spec.color,
+            "public_url": spec.public_url,
+            "data_status": spec.data_status.value,
+            "last_verified_on": spec.last_verified_on,
+            "priority": spec.priority.value,
+        },
+    )
+    await session.flush()
+    if not append_only:
+        await _clear_card_rows(session, card.id, report)
+
+    caps = await _sync_rows(
+        session, CapGroup, card,
+        [
+            {"key": c.id, "cap_amount_cents": c.amount_cents, "period": c.period.value,
+             "rate_after_cap": c.rate_after_cap, "valid_from": c.valid_from, "valid_to": c.valid_to}
+            for c in spec.cap_groups
+        ],
+        ("key", "valid_from"), append_only, report, "cap group",
+    )  # fmt: skip
+    await session.flush()
+
+    def cap_id(key: str | None, on: date) -> UUID | None:
+        if key is None:
+            return None
+        for row in caps:
+            if (
+                row.key == key
+                and row.valid_from <= on
+                and (row.valid_to is None or on < row.valid_to)
+            ):
+                return UUID(str(row.id))
+        raise SeedError(f"{spec.slug}: no cap group {key!r} in effect on {on}")
+
+    await _sync_rows(
+        session, EarnRule, card,
+        [
+            {"base_or_bonus": "base" if e.match.type.value == "base" else "bonus",
+             "multiplier": e.multiplier, "match_type": e.match.type.value,
+             "category_id": need("category", e.match.category),
+             "merchant_id": need("merchant", e.match.merchant),
+             "cap_group_id": cap_id(e.cap_group, e.valid_from),
+             "requires_activation": e.requires_activation, "portal_only": e.portal_only,
+             "notes": e.notes, "valid_from": e.valid_from, "valid_to": e.valid_to}
+            for e in spec.earn
+        ],
+        ("match_type", "category_id", "merchant_id", "portal_only", "valid_from"),
+        append_only, report, "earn rule",
+    )  # fmt: skip
+    await _sync_rows(
+        session, CardFee, card,
+        [
+            {"annual_fee_cents": f.annual_fee_cents, "first_year_fee_cents": f.first_year_fee_cents,
+             "fx_fee_bps": f.fx_fee_bps, "valid_from": f.valid_from, "valid_to": f.valid_to}
+            for f in spec.fees
+        ],
+        ("valid_from",), append_only, report, "fee",
+    )  # fmt: skip
+    await _sync_rows(
+        session, CardCredit, card,
+        [
+            {"key": c.id, "name": c.name, "amount_cents": c.amount_cents,
+             "frequency": c.frequency.value, "every_n_years": c.every_n_years,
+             "reset_basis": c.reset_basis.value,
+             "match_hints": c.match_hints.model_dump(mode="json"),
+             "enrollment_required": c.enrollment_required,
+             "valid_from": c.valid_from, "valid_to": c.valid_to}
+            for c in spec.credits
+        ],
+        ("key", "valid_from"), append_only, report, "credit",
+    )  # fmt: skip
+    await _sync_rows(
+        session, SignupBonus, card,
+        [
+            {"reward_points": b.reward.points, "reward_cents": b.reward.cents,
+             "program_id": need("program", b.reward.program),
+             "min_spend_cents": b.min_spend_cents, "window_days": b.window_days,
+             "extra_conditions": b.conditions, "eligibility_notes": b.eligibility_notes,
+             "is_public_offer": b.is_public_offer,
+             "valid_from": b.valid_from, "valid_to": b.valid_to}
+            for b in spec.signup_bonuses
+        ],
+        ("is_public_offer", "valid_from"), append_only, report, "sign-up bonus",
+    )  # fmt: skip
+
+    # Not effective-dated: replaced wholesale.
+    await session.execute(
+        delete(CardCategoryExclusion).where(CardCategoryExclusion.card_id == card.id)
+    )
+    session.add_all(
+        CardCategoryExclusion(
+            id=new_id(), card_id=card.id, category_id=need("category", x.category),
+            merchant_id=need("merchant", x.merchant), note=x.note,
+        )
+        for x in spec.exclusions
+    )  # fmt: skip
+    report.cards += 1
+    return card
+
+
+async def _seed_links(
+    session: AsyncSession, catalog: Catalog, specs: list[CardFile], ids: dict[str, dict[str, UUID]]
+) -> None:
+    cards = {c.slug: c.id for c in (await session.execute(select(Card))).scalars()}
+    for spec in specs:
+        card_id = cards[spec.slug]
+        await session.execute(delete(PointPoolingRule).where(PointPoolingRule.card_id == card_id))
+        for p in spec.pooling:
+            session.add(
+                PointPoolingRule(
+                    id=new_id(),
+                    card_id=card_id,
+                    pools_into_program_id=ids["program"][p.pools_into],
+                    requires_any_card_ids=[cards[s] for s in p.requires_any if s in cards],
+                )
+            )
+    await session.execute(delete(ProductChangePath))
+    for pc in catalog.product_change_paths.product_change_paths:
+        if pc.from_card in cards and pc.to_card in cards:
+            session.add(
+                ProductChangePath(
+                    id=new_id(),
+                    from_card_id=cards[pc.from_card],
+                    to_card_id=cards[pc.to_card],
+                    notes=pc.notes,
+                )
+            )
+    for rot in catalog.rotating.values():
+        for entry in rot.cards:
+            if entry.card not in cards:
+                continue
+            row = (
+                await session.execute(
+                    select(RotatingCalendar).where(
+                        RotatingCalendar.card_id == cards[entry.card],
+                        RotatingCalendar.year == rot.year,
+                        RotatingCalendar.quarter == rot.quarter,
+                    )
+                )
+            ).scalar_one_or_none()
+            values = {
+                "category_ids": [ids["category"][c] for c in entry.categories],
+                "merchant_ids": [ids["merchant"][m] for m in entry.merchants],
+                "activation_start": entry.activation_start,
+                "activation_deadline": entry.activation_deadline,
+            }
+            if row is None:
+                session.add(
+                    RotatingCalendar(
+                        id=new_id(),
+                        card_id=cards[entry.card],
+                        year=rot.year,
+                        quarter=rot.quarter,
+                        **values,
+                    )
+                )
+            else:
+                for k, v in values.items():
+                    setattr(row, k, v)
+
+
+async def seed(
+    paths: DataPaths,
+    database_url: str,
+    *,
+    include_drafts: bool = False,
+    card_filter: Callable[[CardFile], bool] | None = None,
+) -> SeedReport:
+    catalog = load_catalog(paths)
+    specs = list(catalog.cards.values())
+    if include_drafts:
+        specs += [
+            card for slug, (_, card) in load_drafts(paths).items() if slug not in catalog.cards
+        ]
+    if card_filter is not None:
+        specs = [s for s in specs if card_filter(s)]
+    report = SeedReport()
+    engine = create_async_engine(database_url)
+    try:
+        async with make_sessionmaker(engine)() as session, session.begin():
+            ids = await _seed_reference(session, catalog, paths, report)
+            seedable: list[CardFile] = []
+            for spec in specs:
+                if (
+                    spec.data_status not in (DataStatus.VERIFIED, DataStatus.RETIRED)
+                    and not include_drafts
+                ):
+                    continue
+                if include_drafts and spec.data_status is DataStatus.DRAFT:
+                    continue  # incomplete drafts (unknown issuer/program) can't be stored
+                await _seed_card(session, spec, ids, report)
+                seedable.append(spec)
+            await session.flush()
+            await _seed_links(session, catalog, seedable, ids)
+    finally:
+        await engine.dispose()
+    return report

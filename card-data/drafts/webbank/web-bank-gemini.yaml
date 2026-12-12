@@ -1,0 +1,116 @@
+slug: web-bank-gemini
+name: Gemini
+issuer: webbank
+network: mastercard
+card_kind: personal
+color: '#4a3f6b'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.gemini.com/credit-card
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: gas
+    multiplier: '4'
+    cap_group: gas-ev-transit
+    notes: Gas, EV & Transit
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '4'
+    cap_group: gas-ev-transit
+    notes: Gas, EV & Transit
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: transit
+    multiplier: '4'
+    cap_group: gas-ev-transit
+    notes: Gas, EV & Transit
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Dining
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Groceries
+cap_groups:
+  - valid_from: '2026-07-24'
+    id: gas-ev-transit
+    amount_cents: 30000
+    period: month
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.gemini.com/credit-card
+  - https://support.gemini.com/hc/en-us/articles/4405135674779-What-rewards-tiers-are-available-on-the-Gemini-Credit-Card
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/web-bank-gemini.json
+    name: Gemini
+    issuer: webbank
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Gas, EV & Transit
+        multiplier: '4'
+        targets:
+          - category:gas
+          - category:ev_charging
+          - category:transit
+        cap_cents: 30000
+        cap_period: month
+      - label: Dining
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Groceries
+        multiplier: '2'
+        targets:
+          - category:groceries
+    public_url: https://www.gemini.com/credit-card
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.gemini.com/credit-card
+      - https://support.gemini.com/hc/en-us/articles/4405135674779-What-rewards-tiers-are-available-on-the-Gemini-Credit-Card
+    unmapped:
+      - 'reward currency: crypto'
+draft_notes:
+  - '[opencard] unmapped: reward currency: crypto'
+  - issuer 'webbank' is not in catalog/issuers.yaml yet

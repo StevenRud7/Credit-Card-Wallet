@@ -1,0 +1,81 @@
+slug: us-bank-shield-visa
+name: U.S. Bank Shield Visa Card
+issuer: us-bank
+network: visa
+card_kind: personal
+program: cash
+color: '#6b4f1d'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.usbank.com/credit-cards/shield-visa-credit-card.html
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: portal
+      category: hotels
+    multiplier: '4'
+    notes: Prepaid air, hotel and car reservations booked directly in the Travel Center (direct 
+      bookings only)
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.usbank.com/credit-cards/shield-visa-credit-card.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/us-bank-shield-visa.json
+    name: U.S. Bank Shield Visa Card
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    earn:
+      - label: Prepaid air, hotel and car reservations booked directly in the Travel Center
+        multiplier: '4'
+        targets:
+          - portal:hotels
+        note: direct bookings only
+    public_url: https://www.usbank.com/credit-cards/shield-visa-credit-card.html
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.usbank.com/credit-cards/shield-visa-credit-card.html
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/us-bank/shield.json
+    name: Shield
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    public_url: https://www.usbank.com/credit-cards/shield-visa-credit-card.html
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.usbank.com/credit-cards/shield-visa-credit-card.html
+draft_notes:
+  - no base earn rate upstream; assumed 1x

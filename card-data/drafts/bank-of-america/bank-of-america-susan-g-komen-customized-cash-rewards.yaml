@@ -1,0 +1,140 @@
+slug: bank-of-america-susan-g-komen-customized-cash-rewards
+name: Susan G. Komen Customized Cash Rewards Visa
+issuer: bank-of-america
+network: visa
+card_kind: personal
+program: cash
+color: '#5b2a86'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/susan-komen-credit-card/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: choice
+    multiplier: '3'
+    cap_group: choice-category-gas-and-ev-charging-onli
+    notes: Choice category (gas and EV charging, online shopping, dining, travel, drug stores, or 
+      home improvement and furnishings)
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    cap_group: grocery-stores-and-wholesale-clubs
+    notes: Grocery stores and wholesale clubs
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: wholesale_clubs
+    multiplier: '2'
+    cap_group: grocery-stores-and-wholesale-clubs
+    notes: Grocery stores and wholesale clubs
+cap_groups:
+  - valid_from: '2026-10-22'
+    id: choice-category-gas-and-ev-charging-onli
+    amount_cents: 250000
+    period: quarter
+  - valid_from: '2026-10-22'
+    id: grocery-stores-and-wholesale-clubs
+    amount_cents: 250000
+    period: quarter
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 20000
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/susan-komen-credit-card/
+  - https://www.komen.org/livepink/pink-ribbon-banking-card/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/bank-of-america-susan-g-komen-customized-cash-rewards.json
+    name: Susan G. Komen Customized Cash Rewards Visa
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Choice category (gas and EV charging, online shopping, dining, travel, drug stores, 
+          or home improvement and furnishings)
+        multiplier: '3'
+        targets:
+          - choice
+        cap_cents: 250000
+        cap_period: quarter
+      - label: Grocery stores and wholesale clubs
+        multiplier: '2'
+        targets:
+          - category:groceries
+          - category:wholesale_clubs
+        cap_cents: 250000
+        cap_period: quarter
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        cents: 20000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: $200 online cash rewards bonus after at least $1,000 in purchases in the 
+        first 90 days of account opening.
+    public_url: https://www.bankofamerica.com/credit-cards/products/susan-komen-credit-card/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/susan-komen-credit-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/bank-of-america/susan-g-komen-customized-cash-rewards.json
+    name: Susan G. Komen Customized Cash Rewards
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 20000
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://www.bankofamerica.com/credit-cards/products/susan-komen-credit-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/susan-komen-credit-card/
+      - https://www.komen.org/livepink/pink-ribbon-banking-card/
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'

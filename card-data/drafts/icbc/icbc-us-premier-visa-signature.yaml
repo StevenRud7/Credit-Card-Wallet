@@ -1,0 +1,83 @@
+slug: icbc-us-premier-visa-signature
+name: ICBC Premier Visa Signature Card
+issuer: icbc
+network: visa
+card_kind: personal
+program: cash
+color: '#5b2a86'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.icbc-us.com/en/column/1438058793715253373.html
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 8500
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '2'
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      cents: 10000
+    min_spend_cents: 200000
+    window_days: 90
+    eligibility_notes: $100 cash bonus after $2,000 in purchases in the first 3 months from account 
+      opening. Limited to one new card per network (Visa or UnionPay) per customer in the past 12 
+      months.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.icbc-us.com/en/column/1438058793715253373.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/icbc-us-premier-visa-signature.json
+    name: ICBC Premier Visa Signature Card
+    issuer: icbc
+    network: visa
+    status: available
+    annual_fee_cents: 8500
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '2'
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        cents: 10000
+      min_spend_cents: 200000
+      window_days: 90
+      eligibility_notes: $100 cash bonus after $2,000 in purchases in the first 3 months from 
+        account opening. Limited to one new card per network (Visa or UnionPay) per customer in the 
+        past 12 months.
+    public_url: https://www.icbc-us.com/en/column/1438058793715253373.html
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.icbc-us.com/en/column/1438058793715253373.html
+    notes:
+      - bonus window 3 months converted to 90 days
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - issuer 'icbc' is not in catalog/issuers.yaml yet

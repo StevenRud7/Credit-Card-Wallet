@@ -1,0 +1,131 @@
+# Mapping from opencard-db (github.com/thedavidweng/opencard-db) to our vocabulary.
+# Curated by hand. Anything not covered here is REPORTED (review/REVIEW.md), never guessed.
+# Regexes are Python, case-insensitive.
+
+statuses:
+  active: available
+  discontinued: discontinued
+  invite_only: closed_to_new_applicants
+  # "unknown" is reported
+
+networks: { visa: visa, mastercard: mastercard, amex: amex, discover: discover }
+
+# Cap periods. Ambiguous ones are mapped with a review note.
+cap_periods:
+  quarter: quarter
+  calendar_quarter: quarter
+  calendar_year: calendar_year
+  month: month
+  monthly: month
+  account_year: cardmember_year
+  account_anniversary_year: cardmember_year
+cap_period_notes:
+  year: { period: calendar_year, note: "upstream cap period 'year' assumed calendar year; confirm" }
+  billing_cycle:
+    { period: month, note: "upstream cap period 'billing_cycle' approximated as month; confirm" }
+
+# Reward currency (+ optional issuer) -> program. First match wins; unmatched -> reported.
+programs:
+  - { currency: ultimate_rewards, program: chase-ur }
+  - { currency: "^(cash_back|cashback|usd)$", issuer: chase, program: chase-ur-cash }
+  - { currency: membership_rewards, program: amex-mr }
+  - { currency: thankyou_points, program: citi-thankyou }
+  - { currency: "^(miles)$", issuer: capital-one, program: capital-one-miles }
+  - { currency: bilt_points, program: bilt-rewards }
+  - { currency: "^(wells_fargo_rewards)$", program: wells-fargo-rewards }
+  - { currency: "^(points)$", issuer: wells-fargo, program: wells-fargo-rewards }
+  - { currency: "^(points|miles)$", issuer: us-bank, program: us-bank-rewards }
+  - { currency: "^(bank_of_america_points|points)$", issuer: bank-of-america, program: boa-points }
+  - { currency: mileageplus_miles, program: united-mileageplus }
+  - { currency: skymiles, program: delta-skymiles }
+  - { currency: aadvantage_miles, program: aa-aadvantage }
+  - { currency: "^rapid_rewards", program: southwest-rapid-rewards }
+  - { currency: "^(alaska_mileage_plan|atmos_rewards_points)$", program: alaska-atmos }
+  - { currency: avios, program: avios }
+  - { currency: "^marriott_bonvoy", program: marriott-bonvoy }
+  - { currency: hilton_honors_points, program: hilton-honors }
+  - { currency: "^ihg", program: ihg-one-rewards }
+  - { currency: world_of_hyatt_points, program: world-of-hyatt }
+  - { currency: wyndham_rewards_points, program: wyndham-rewards }
+  - { currency: "^(cash_back|cashback|usd|usd_cash|cash_rewards)$", program: cash }
+
+labels:
+  # 1) Checked first: labels naming specific brands/merchants or conditional offers. These
+  #    need the merchant catalog (Phase 1) or a human decision, so they are reported.
+  report:
+    - reason: "brand/merchant-specific (needs merchant catalog)"
+      pattern: >-
+        \b(united|delta|american airlines|aadvantage|southwest|jetblue|alaska airlines|hawaiian|
+        british airways|iberia|aer lingus|level|air canada|air france|klm|skyteam|emirates|latam|
+        avianca|lifemiles|korean air|virgin|spirit|allegiant|frontier|flyfrontier|sun country|
+        miles & more|amtrak|marriott|ritz-carlton|bonvoy|hilton|ihg|hyatt|wyndham|choice hotels|
+        best western|fairmont|renowned hotels|diamond|holland america|princess|carnival|norwegian|
+        rci|priceline|booking\.com|expedia|hotels\.com|vrbo|costco|sam'?s club|walmart|target|
+        amazon|audible|whole foods|apple|google|lyft|uber|doordash|caviar|instacart|grubhub|
+        netflix|disney|hulu|espn|spotify|best buy|gap inc|crate & barrel|cb2|macy'?s|jcpenney|
+        tjx|t\.j\.maxx|ulta|walgreens|rei\b|dick'?s|bp\b|amoco|firestone|ducks unlimited|nfl|
+        ucla|harvard|at&t|t-mobile|verizon|microsoft|playstation|sony|venmo|paypal|rakuten|
+        shop your way|gm\b|aaa\b|military base|bilt partner|capital one entertainment|
+        citi nights)\b
+    - reason: "intro or time-limited rate (confirm validity dates)"
+      pattern: "first year|first 6 months|first six months|new cardmembers|during the first"
+    - reason: "automatic top-spend category (needs a dedicated rule type)"
+      pattern: "top (eligible|three) spend categor|whichever category has the most spend"
+    - reason: "payment-method or program condition (not a spend category)"
+      pattern: "apple pay|google pay|samsung pay|mobile wallet|foreign transactions|split and paid|bundles|tier|status|charitable|donation"
+
+  # 2) Special rule types, first match wins.
+  special:
+    - type: rotating
+      pattern: "rotating|quarterly bonus categor|activated rotating"
+    - type: choice
+      pattern: "choice|choose|chosen|self-select|selected .*categor|spend category \\(quarterly choice\\)"
+    - type: portal
+      pattern: >-
+        (through|via|on|in|with) (the )?(chase travel|capital one travel|amex ?travel|
+        american express travel|citi ?travel|cititravel\.com|bilt travel|coinbase one card travel|
+        travel center|altitude rewards center|travel rewards center|sofi travel|
+        credit one bank travel partner)|(booked|purchased) on cititravel|amextravel\.com
+
+  # 3) Category keywords; every match is collected (compound labels -> several rules).
+  keywords:
+    dining: "\\b(dining|restaurants?|takeout|food delivery|restaurant delivery)\\b"
+    groceries: "\\b(grocer(y|ies)|supermarkets?)\\b"
+    wholesale_clubs: "\\bwholesale clubs?\\b"
+    gas: "\\b(gas( stations?)?|fuel)\\b"
+    ev_charging: "\\b(ev charg\\w*|electric vehicle charg\\w*|ev chargers?)\\b|\\bev\\b"
+    transit: "\\b(transit|commut\\w*|tolls|parking|trains?|subways?|buses|ferries|mass transit)\\b"
+    rideshare: "\\b(ride ?share|rideshares|taxis?|taxicabs)\\b"
+    airfare: "\\b(airfare|airlines?|airline tickets|flights?|air travel)\\b"
+    hotels: "\\bhotels?\\b|hotel (stays|accommodations)"
+    car_rental: "\\b(car rentals?|rental cars?|car rental agencies)\\b"
+    travel_general: "\\btravel\\b"
+    streaming: "\\bstreaming\\b"
+    online_retail: "\\bonline (retail|purchases|shopping)\\b"
+    drugstores: "\\b(drug ?stores?|pharmacy)\\b"
+    home_improvement: "\\bhome improvement\\b"
+    entertainment: "\\bentertainment\\b"
+    utilities: "\\butilit(y|ies)\\b"
+    phone_internet: "\\b(internet|cable|satellite tv|mobile phone|phone (plans?|services?)|cell phone|wireless)\\b"
+    rent_mortgage: "\\b(rent|mortgage)\\b"
+    insurance: "\\binsurance\\b"
+    healthcare: "\\bmedical\\b"
+
+  # Exclusions mentioned inside a label become card exclusions.
+  exclusions:
+    superstores: "exclud\\w*[^)]*(target|walmart|superstores?|supercenters|discount stores)"
+    wholesale_clubs: "exclud\\w*[^)]*wholesale clubs"
+
+  # Phrases that limit a mapped rule; the rule is kept with a review note.
+  qualifiers:
+    - { pattern: "\\bu\\.s\\.", note: "U.S. purchases only" }
+    - {
+        pattern: "through \\d|through (january|february|march|april|may|june|july|august|september|october|november|december)",
+        note: "time-limited; set valid_to",
+      }
+    - {
+        pattern: "first \\$[\\d,]+|up to \\$[\\d,]+|then \\d",
+        note: "cap stated in label; confirm cap_group",
+      }
+    - { pattern: "booked directly|purchased directly|directly with", note: "direct bookings only" }
+    - { pattern: "\\bselect |\\bpopular ", note: "only select merchants qualify" }

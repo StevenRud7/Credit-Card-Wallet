@@ -1,0 +1,161 @@
+slug: citi-at-and-t-points-plus
+name: AT&T Points Plus Card from Citi
+issuer: citi
+network: mastercard
+card_kind: personal
+program: citi-thankyou
+color: '#7a2e2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.att.com/deals/att-points-plus-citi/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Gas and EV charging stations
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '3'
+    notes: Gas and EV charging stations
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Grocery stores (including grocery delivery services)
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 20000
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.att.com/deals/att-points-plus-citi/
+  - https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card
+  - https://citi.com/credit-cards/citi-att-pointsplus-credit-card
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-at-and-t-points-plus.json
+    name: AT&T Points Plus Card from Citi
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: citi-thankyou
+    base_multiplier: '1.0'
+    earn:
+      - label: Gas and EV charging stations
+        multiplier: '3'
+        targets:
+          - category:gas
+          - category:ev_charging
+      - label: AT&T products and services
+        multiplier: '2'
+      - label: Grocery stores (including grocery delivery services)
+        multiplier: '2'
+        targets:
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        cents: 20000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: $200 statement credit after spending $1,000 on purchases in your first 
+        three months.
+    public_url: https://www.att.com/deals/att-points-plus-citi/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.att.com/deals/att-points-plus-citi/
+      - https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 2x 'AT&T products and services': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/at-t-points-plus.json
+    name: AT&T Points Plus
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: gas (any)
+        multiplier: '3'
+        targets:
+          - category:gas
+        note: Gas station/EV merchant codes only.
+      - label: ev_charging (any)
+        multiplier: '3'
+        targets:
+          - category:ev_charging
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+        note: Includes grocery delivery; excludes superstores and warehouse clubs.
+      - label: 'brand (direct): Products and services purchased directly from AT&T, including phone or
+          internet bills'
+        multiplier: '2'
+        note: 'limited to: Products and services purchased directly from AT&T, including phone or internet
+          bills; direct bookings only'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 20000
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://www.att.com/deals/att-points-plus-citi/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.att.com/deals/att-points-plus-citi/
+      - https://citi.com/credit-cards/citi-att-pointsplus-credit-card
+    unmapped:
+      - "earn 2x 'brand (direct): Products and services purchased directly from AT&T, including phone
+        or internet bills': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 2x 'AT&T products and services': brand/merchant-specific (needs merchant
+    catalog)"
+  - "[benefits] unmapped: earn 2x 'brand (direct): Products and services purchased directly from AT&T,
+    including phone or internet bills': brand/merchant-specific (needs merchant catalog)"

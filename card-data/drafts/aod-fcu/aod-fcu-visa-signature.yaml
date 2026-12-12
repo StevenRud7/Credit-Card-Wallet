@@ -1,0 +1,72 @@
+slug: aod-fcu-visa-signature
+name: AOD FCU Visa Signature
+issuer: aod-fcu
+network: visa
+card_kind: personal
+program: cash
+color: '#3d4451'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.aodfcu.com/signature-visa/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.aodfcu.com/signature-visa/
+  - https://www.aodfcu.com/credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/aod-fcu-visa-signature.json
+    name: AOD FCU Visa Signature
+    issuer: aod-fcu
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: All purchases, first $1,500 spent per billing cycle
+        multiplier: '3'
+        cap_cents: 150000
+        cap_period: month
+        note: cap stated in label; confirm cap_group; upstream cap period 'billing_cycle' 
+          approximated as month; confirm
+    public_url: https://www.aodfcu.com/signature-visa/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.aodfcu.com/signature-visa/
+      - https://www.aodfcu.com/credit-cards/
+    unmapped:
+      - "earn 3x 'All purchases, first $1,500 spent per billing cycle': no category recognized"
+draft_notes:
+  - "[opencard] unmapped: earn 3x 'All purchases, first $1,500 spent per billing cycle': no category recognized"
+  - issuer 'aod-fcu' is not in catalog/issuers.yaml yet

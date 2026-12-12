@@ -1,0 +1,100 @@
+slug: citi-macys-credit-card
+name: Macy's
+issuer: citi
+network: unknown
+card_kind: personal
+program: cash
+color: '#4a3f6b'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.citi.com/credit-cards/citi-macys-credit-card
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '2'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.citi.com/credit-cards/citi-macys-credit-card
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-macys-credit-card.json
+    name: Macy's
+    issuer: citi
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '2'
+    earn:
+      - label: Macy's purchases, Gold status ($500 to $1,199 annual Macy's card spend)
+        multiplier: '3'
+      - label: Macy's purchases, Platinum status ($1,200+ annual Macy's card spend)
+        multiplier: '5'
+    public_url: https://www.citi.com/credit-cards/citi-macys-credit-card
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.citi.com/credit-cards/citi-macys-credit-card
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    unmapped:
+      - 'network: other'
+      - 'reward currency: macys_star_rewards_points'
+      - "earn 3x \"Macy's purchases, Gold status ($500 to $1,199 annual Macy's card spend)\": brand/merchant-specific
+        (needs merchant catalog)"
+      - "earn 5x \"Macy's purchases, Platinum status ($1,200+ annual Macy's card spend)\": brand/merchant-specific
+        (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/macys.json
+    name: Macy's
+    issuer: citi
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '0'
+    earn:
+      - label: "brand (any): Macy's, Macy's Backstage and macys.com"
+        multiplier: '2'
+        note: "limited to: Macy's, Macy's Backstage and macys.com; 2 at Silver (where new accounts start),
+          3 at Gold, 5 at Platinum."
+    public_url: https://www.citi.com/credit-cards/citi-macys-credit-card
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/citi-macys-credit-card
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - "earn note: Store card: usable only at Macy's. 1,000 points = $10 Star Money."
+    unmapped:
+      - 'network: None'
+      - "earn 2x \"brand (any): Macy's, Macy's Backstage and macys.com\": brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: network: other'
+  - '[opencard] unmapped: reward currency: macys_star_rewards_points'
+  - "[opencard] unmapped: earn 3x \"Macy's purchases, Gold status ($500 to $1,199 annual Macy's card spend)\"\
+    : brand/merchant-specific (needs merchant catalog)"
+  - "[opencard] unmapped: earn 5x \"Macy's purchases, Platinum status ($1,200+ annual Macy's card spend)\"\
+    : brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] earn note: Store card: usable only at Macy's. 1,000 points = $10 Star Money."
+  - '[benefits] unmapped: network: None'
+  - "[benefits] unmapped: earn 2x \"brand (any): Macy's, Macy's Backstage and macys.com\": brand/merchant-specific
+    (needs merchant catalog)"

@@ -1,0 +1,90 @@
+slug: td-aeroplan-visa-signature
+name: TD Aeroplan Visa Signature
+issuer: td
+network: visa
+card_kind: personal
+color: '#0f5257'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://web.archive.org/web/20181213224405/https://www.td.com/us/en/personal-banking/credit-cards/aeroplan-credit-card/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+signup_bonuses:
+  - valid_from: '2019-09-12'
+    reward:
+      points: 25000
+    min_spend_cents: 100000
+    window_days: 90
+    eligibility_notes: 'Historical offer in the September 2019 terms and the December 2018 product page:
+      25,000 bonus miles after $1,000 in total net purchases within the first 3 billing cycles.'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.feeds.td.com/en/document/oao/pdf/CC_AER.pdf
+  - https://web.archive.org/web/20181213224405/https://www.td.com/us/en/personal-banking/credit-cards/aeroplan-credit-card/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/td-aeroplan-visa-signature.json
+    name: TD Aeroplan Visa Signature
+    issuer: td
+    network: visa
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Air Canada purchases made online at aircanada.com, through the Air Canada app or 
+          through Air Canada call centers
+        multiplier: '2'
+    signup_bonus:
+      valid_from: '2019-09-12'
+      reward:
+        points: 25000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: 'Historical offer in the September 2019 terms and the December 2018 product page:
+        25,000 bonus miles after $1,000 in total net purchases within the first 3 billing cycles.'
+    public_url: 
+      https://web.archive.org/web/20181213224405/https://www.td.com/us/en/personal-banking/credit-cards/aeroplan-credit-card/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.feeds.td.com/en/document/oao/pdf/CC_AER.pdf
+      - https://web.archive.org/web/20181213224405/https://www.td.com/us/en/personal-banking/credit-cards/aeroplan-credit-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'status: unknown'
+      - 'reward currency: miles'
+      - "earn 2x 'Air Canada purchases made online at aircanada.com, through the Air Canada app or through
+        Air Canada call centers': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: status: unknown'
+  - '[opencard] unmapped: reward currency: miles'
+  - "[opencard] unmapped: earn 2x 'Air Canada purchases made online at aircanada.com, through the Air
+    Canada app or through Air Canada call centers': brand/merchant-specific (needs merchant catalog)"

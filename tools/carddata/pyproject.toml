@@ -1,0 +1,46 @@
+[project]
+name = "rp-carddata"
+version = "0.1.0"
+description = "Card database tooling: fetch, import, reconcile, review, validate, build, seed."
+requires-python = ">=3.15"
+dependencies = [
+  "typer",
+  "pydantic",
+  "ruamel.yaml",
+  # Golden engine scenarios (validate) and DB models (seed) come from the API package.
+  "rp-api",
+]
+
+[project.scripts]
+carddata = "carddata.cli:app"
+
+[tool.uv.sources]
+rp-api = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "mypy", "ruff", "pyyaml", "types-pyyaml"]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "carddata"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+
+[tool.mypy]
+python_version = "3.15"
+mypy_path = ["src", "."]
+packages = ["carddata", "tests"]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["ruamel.*"]
+ignore_missing_imports = true

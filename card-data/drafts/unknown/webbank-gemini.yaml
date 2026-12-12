@@ -1,0 +1,142 @@
+slug: webbank-gemini
+name: Gemini
+issuer: unknown
+network: mastercard
+card_kind: personal
+program: cash
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.gemini.com/credit-card
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-20'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: gas
+    multiplier: '4'
+    cap_group: gas-any
+    notes: gas (any) ($300 a month combined across gas, EV charging and transit, then 1% that month;
+      resets on the 1st.)
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '4'
+    cap_group: ev-charging-any
+    notes: ev_charging (any) ($300 a month combined across gas, EV charging and transit, then 1% 
+      that month; resets on the 1st.)
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: transit
+    multiplier: '4'
+    cap_group: transit-any
+    notes: transit (any) ($300 a month combined across gas, EV charging and transit, then 1% that 
+      month; resets on the 1st.)
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: dining (any)
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: groceries (any)
+cap_groups:
+  - valid_from: '2026-10-20'
+    id: gas-any
+    amount_cents: 30000
+    period: month
+  - valid_from: '2026-10-20'
+    id: ev-charging-any
+    amount_cents: 30000
+    period: month
+  - valid_from: '2026-10-20'
+    id: transit-any
+    amount_cents: 30000
+    period: month
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.gemini.com/credit-card
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/web-bank/gemini.json
+    name: Gemini
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: gas (any)
+        multiplier: '4'
+        targets:
+          - category:gas
+        cap_cents: 30000
+        cap_period: month
+        note: $300 a month combined across gas, EV charging and transit, then 1% that month; resets 
+          on the 1st.
+      - label: ev_charging (any)
+        multiplier: '4'
+        targets:
+          - category:ev_charging
+        cap_cents: 30000
+        cap_period: month
+        note: $300 a month combined across gas, EV charging and transit, then 1% that month; resets 
+          on the 1st.
+      - label: transit (any)
+        multiplier: '4'
+        targets:
+          - category:transit
+        cap_cents: 30000
+        cap_period: month
+        note: $300 a month combined across gas, EV charging and transit, then 1% that month; resets 
+          on the 1st.
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+    public_url: https://www.gemini.com/credit-card
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.gemini.com/credit-card
+    notes:
+      - 'earn note: Paid in crypto (your chosen asset) at the value at time of purchase; instant rewards.
+        10% Vault Rewards are separate merchant offers.'
+    unmapped:
+      - 'issuer: WEB_BANK'
+draft_notes:
+  - '[benefits] earn note: Paid in crypto (your chosen asset) at the value at time of purchase; instant
+    rewards. 10% Vault Rewards are separate merchant offers.'
+  - '[benefits] unmapped: issuer: WEB_BANK'

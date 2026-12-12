@@ -1,0 +1,104 @@
+slug: barclays-uber-visa
+name: Uber Visa Card
+issuer: barclays
+network: visa
+card_kind: personal
+program: cash
+color: '#264653'
+status: discontinued
+data_status: needs_review
+priority: normal
+public_url: https://web.archive.org/web/20200816075034/https://cards.barclaycardus.com/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: online_retail
+    multiplier: '2.0'
+    notes: 2% back on online purchases
+signup_bonuses:
+  - valid_from: '2020-08-16'
+    reward:
+      cents: 10000
+    min_spend_cents: 50000
+    window_days: 90
+    eligibility_notes: Earn $100 off Uber after spending $500 on purchases in the first 90 days.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://web.archive.org/web/20200816075034/https://cards.barclaycardus.com/
+  - https://cards.barclaycardus.com/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-uber-visa.json
+    name: Uber Visa Card
+    issuer: barclays
+    network: visa
+    status: discontinued
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1.0'
+    earn:
+      - label: 4% back on dining, restaurants, bars, and Uber Eats
+        multiplier: '4.0'
+      - label: 3% back on travel including hotels, airlines, and Uber rides
+        multiplier: '3.0'
+      - label: 2% back on online purchases
+        multiplier: '2.0'
+        targets:
+          - category:online_retail
+    signup_bonus:
+      valid_from: '2020-08-16'
+      reward:
+        cents: 10000
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Earn $100 off Uber after spending $500 on purchases in the first 90 days.
+    public_url: https://web.archive.org/web/20200816075034/https://cards.barclaycardus.com/
+    last_verified: '2026-07-26'
+    sources:
+      - https://web.archive.org/web/20200816075034/https://cards.barclaycardus.com/
+      - https://cards.barclaycardus.com/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 4.0x '4% back on dining, restaurants, bars, and Uber Eats': brand/merchant-specific (needs
+        merchant catalog)"
+      - "earn 3.0x '3% back on travel including hotels, airlines, and Uber rides': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 4.0x '4% back on dining, restaurants, bars, and Uber Eats': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[opencard] unmapped: earn 3.0x '3% back on travel including hotels, airlines, and Uber rides': brand/merchant-specific
+    (needs merchant catalog)"

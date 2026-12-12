@@ -1,0 +1,53 @@
+# Reward currencies. Default cents-per-point values live in valuations.yaml.
+programs:
+  - { slug: cash, name: Cash back, kind: cash }
+  - {
+      slug: chase-ur-cash,
+      name: Chase Ultimate Rewards (cash-back cards),
+      kind: points,
+      issuer: chase,
+    }
+  - {
+      slug: chase-ur,
+      name: Chase Ultimate Rewards,
+      kind: points,
+      issuer: chase,
+      is_transferable: true,
+    }
+  - {
+      slug: amex-mr,
+      name: American Express Membership Rewards,
+      kind: points,
+      issuer: amex,
+      is_transferable: true,
+    }
+  - {
+      slug: citi-thankyou,
+      name: Citi ThankYou Points,
+      kind: points,
+      issuer: citi,
+      is_transferable: true,
+    }
+  - {
+      slug: capital-one-miles,
+      name: Capital One Miles,
+      kind: miles,
+      issuer: capital-one,
+      is_transferable: true,
+    }
+  - { slug: bilt-rewards, name: Bilt Points, kind: points, issuer: bilt, is_transferable: true }
+  - { slug: wells-fargo-rewards, name: Wells Fargo Rewards, kind: points, issuer: wells-fargo }
+  - { slug: us-bank-rewards, name: U.S. Bank Rewards, kind: points, issuer: us-bank }
+  - { slug: boa-points, name: Bank of America Points, kind: points, issuer: bank-of-america }
+  - { slug: united-mileageplus, name: United MileagePlus, kind: miles }
+  - { slug: delta-skymiles, name: Delta SkyMiles, kind: miles }
+  - { slug: aa-aadvantage, name: American Airlines AAdvantage, kind: miles }
+  - { slug: southwest-rapid-rewards, name: Southwest Rapid Rewards, kind: points }
+  - { slug: alaska-atmos, name: Atmos Rewards (Alaska / Hawaiian), kind: points }
+  - { slug: jetblue-trueblue, name: JetBlue TrueBlue, kind: points }
+  - { slug: avios, name: Avios, kind: points }
+  - { slug: marriott-bonvoy, name: Marriott Bonvoy, kind: points }
+  - { slug: hilton-honors, name: Hilton Honors, kind: points }
+  - { slug: ihg-one-rewards, name: IHG One Rewards, kind: points }
+  - { slug: world-of-hyatt, name: World of Hyatt, kind: points }
+  - { slug: wyndham-rewards, name: Wyndham Rewards, kind: points }

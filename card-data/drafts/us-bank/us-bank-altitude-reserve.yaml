@@ -1,0 +1,214 @@
+slug: us-bank-altitude-reserve
+name: U.S. Bank Altitude Reserve Visa Infinite Card
+issuer: us-bank
+network: visa
+card_kind: personal
+program: us-bank-rewards
+color: '#2f4858'
+status: discontinued
+data_status: needs_review
+priority: normal
+public_url: 
+  https://web.archive.org/web/20240302032351/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html
+fees:
+  - valid_from: '2026-10-21'
+    annual_fee_cents: 40000
+    first_year_fee_cents: 40000
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-21'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-21'
+    match:
+      type: portal
+      category: hotels
+    multiplier: '5'
+    notes: Prepaid hotels and car rentals booked directly in the Altitude Rewards Center (direct 
+      bookings only)
+  - valid_from: '2026-10-21'
+    match:
+      type: portal
+      category: car_rental
+    multiplier: '5'
+    notes: Prepaid hotels and car rentals booked directly in the Altitude Rewards Center (direct 
+      bookings only)
+  - valid_from: '2026-10-21'
+    match:
+      type: category
+      category: transit
+    multiplier: '3'
+    notes: Eligible travel purchases made directly with travel merchants (airlines, hotels, car 
+      rentals, taxicabs, limousines, passenger trains, cruise lines) (direct bookings only)
+  - valid_from: '2026-10-21'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '3'
+    notes: Eligible travel purchases made directly with travel merchants (airlines, hotels, car 
+      rentals, taxicabs, limousines, passenger trains, cruise lines) (direct bookings only)
+credits:
+  - valid_from: '2026-10-20'
+    id: travel-credit
+    name: Travel credit
+    amount_cents: 32500
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - travel
+      categories:
+        - travel_general
+    notes: Up to $325 in statement credits per cardmember year. Since Dec 15, 2025 only purchases 
+      made through the U.S. Bank Travel Center qualify (previously any travel and dining). Closed to
+      new applicants.
+  - valid_from: '2026-10-20'
+    id: global-entry-precheck
+    name: Global Entry / PreCheck
+    amount_cents: 10000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - precheck
+        - tsa
+        - global
+    notes: Statement credit toward TSA PreCheck or Global Entry application fee once every four 
+      years (up to $100; may be up to $120 for Global Entry per current terms).
+signup_bonuses:
+  - valid_from: '2024-03-02'
+    reward:
+      points: 50000
+      program: us-bank-rewards
+    min_spend_cents: 450000
+    window_days: 90
+    eligibility_notes: 'Archived offer (2024-03-02): 50,000 bonus points after $4,500 in eligible Net
+      Purchases within 90 days of account opening. The card no longer accepts new applications, so this
+      offer is historical.'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://web.archive.org/web/20240302032351/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html
+  - https://www.usbank.com/credit-cards/benefits.html
+  - https://upgradedpoints.com/news/us-bank-altitude-reserve-card-changes/
+  - https://www.uscreditcardguide.com/us-bank-altitude-reserve-credit-card/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/us-bank-altitude-reserve.json
+    name: U.S. Bank Altitude Reserve Visa Infinite Card
+    issuer: us-bank
+    network: visa
+    status: discontinued
+    annual_fee_cents: 40000
+    first_year_fee_cents: 40000
+    fx_fee_bps: 0
+    program: us-bank-rewards
+    base_multiplier: '1'
+    earn:
+      - label: Prepaid hotels and car rentals booked directly in the Altitude Rewards Center
+        multiplier: '5'
+        targets:
+          - portal:hotels
+          - portal:car_rental
+        note: direct bookings only
+      - label: Eligible travel purchases made directly with travel merchants (airlines, hotels, car 
+          rentals, taxicabs, limousines, passenger trains, cruise lines)
+        multiplier: '3'
+        targets:
+          - category:transit
+          - category:travel_general
+        note: direct bookings only
+      - label: Mobile wallet purchases (Apple Pay, Google Pay, Samsung Pay)
+        multiplier: '3'
+    signup_bonus:
+      valid_from: '2024-03-02'
+      reward:
+        points: 50000
+        program: us-bank-rewards
+      min_spend_cents: 450000
+      window_days: 90
+      eligibility_notes: 'Archived offer (2024-03-02): 50,000 bonus points after $4,500 in eligible Net
+        Purchases within 90 days of account opening. The card no longer accepts new applications, so this
+        offer is historical.'
+    public_url: 
+      https://web.archive.org/web/20240302032351/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html
+    last_verified: '2026-10-21'
+    sources:
+      - https://web.archive.org/web/20240302032351/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html
+      - https://www.usbank.com/credit-cards/benefits.html
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 3x 'Mobile wallet purchases (Apple Pay, Google Pay, Samsung Pay)': brand/merchant-specific
+        (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/us-bank/altitude-reserve.json
+    name: Altitude Reserve
+    issuer: us-bank
+    network: visa
+    status: discontinued
+    annual_fee_cents: 40000
+    first_year_fee_cents: 0
+    program: us-bank-rewards
+    credits:
+      - valid_from: '2026-10-20'
+        id: travel-credit
+        name: Travel credit
+        amount_cents: 32500
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - travel
+          categories:
+            - travel_general
+        notes: Up to $325 in statement credits per cardmember year. Since Dec 15, 2025 only 
+          purchases made through the U.S. Bank Travel Center qualify (previously any travel and 
+          dining). Closed to new applicants.
+      - valid_from: '2026-10-20'
+        id: global-entry-precheck
+        name: Global Entry / PreCheck
+        amount_cents: 10000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - precheck
+            - tsa
+            - global
+        notes: Statement credit toward TSA PreCheck or Global Entry application fee once every four 
+          years (up to $100; may be up to $120 for Global Entry per current terms).
+    public_url: 
+      https://www.nerdwallet.com/article/credit-cards/u-s-bank-altitude-reserve-closed-to-new-applications
+    last_verified: '2026-10-20'
+    sources:
+      - https://upgradedpoints.com/news/us-bank-altitude-reserve-card-changes/
+      - https://www.uscreditcardguide.com/us-bank-altitude-reserve-credit-card/
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 3x 'Mobile wallet purchases (Apple Pay, Google Pay, Samsung Pay)': brand/merchant-specific
+    (needs merchant catalog)"

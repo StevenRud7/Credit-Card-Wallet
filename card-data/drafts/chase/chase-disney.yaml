@@ -1,0 +1,170 @@
+slug: chase-disney
+name: Disney Visa Card
+issuer: chase
+network: visa
+card_kind: personal
+program: chase-ur-cash
+color: '#0f5257'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/rewards-credit-cards/disney/rewards
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 credit loaded into your Instacart+ account each month; requires an active Instacart+ 
+      membership (3 months complimentary, then paid) and an order paid with the card. Unused credit 
+      expires at month end.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first 
+      activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+      calendar month instead. Runs through 12/31/2027.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 5000
+    min_spend_cents: 50000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/rewards-credit-cards/disney/rewards
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63171.html
+  - https://www.instacart.com/p/chase-cobrands
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-disney.json
+    name: Disney Visa Card
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    base_multiplier: '1'
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        cents: 15000
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Get a $100 Disney Gift Card eGift to use today upon approval + earn a $50 
+        statement credit after you spend $500 on purchases in the first 3 months from account 
+        opening.
+    public_url: https://creditcards.chase.com/rewards-credit-cards/disney/rewards
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/rewards-credit-cards/disney/rewards
+      - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63171.html
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: disney_rewards_dollars'
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/disney.json
+    name: Disney
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: chase-ur-cash
+    base_multiplier: '1'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 5000
+      min_spend_cents: 50000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 credit loaded into your Instacart+ account each month; requires an active 
+          Instacart+ membership (3 months complimentary, then paid) and an order paid with the card.
+          Unused credit expires at month end.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+          calendar month instead. Runs through 12/31/2027.
+    public_url: https://creditcards.chase.com/rewards-credit-cards/disney/rewards
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/rewards-credit-cards/disney/rewards
+      - https://www.instacart.com/p/chase-cobrands
+    notes:
+      - 'earn note: Earns Disney Rewards Dollars, not cash: $1 each, redeemable at Disney U.S. locations
+        or against airline purchases.'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: disney_rewards_dollars'
+  - '[benefits] earn note: Earns Disney Rewards Dollars, not cash: $1 each, redeemable at Disney U.S.
+    locations or against airline purchases.'

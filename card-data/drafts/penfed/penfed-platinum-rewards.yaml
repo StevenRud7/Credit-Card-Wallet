@@ -1,0 +1,155 @@
+slug: penfed-platinum-rewards
+name: Platinum Rewards
+issuer: penfed
+network: visa
+card_kind: personal
+color: '#2f4858'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.penfed.org/credit-cards/platinum-rewards-visa
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.5'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '5'
+    notes: Gas & EV Charging
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '5'
+    notes: Gas & EV Charging
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: Supermarkets
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: streaming
+    multiplier: '3'
+    notes: TV, Radio, Cable & Streaming Services
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: phone_internet
+    multiplier: '3'
+    notes: TV, Radio, Cable & Streaming Services
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 15000
+    min_spend_cents: 150000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.penfed.org/credit-cards/platinum-rewards-visa
+  - https://www.penfed.org/credit-cards/compare-credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/penfed-platinum-rewards.json
+    name: Platinum Rewards
+    issuer: penfed
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1.5'
+    earn:
+      - label: Gas & EV Charging
+        multiplier: '5'
+        targets:
+          - category:gas
+          - category:ev_charging
+      - label: Supermarkets
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: Restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: TV, Radio, Cable & Streaming Services
+        multiplier: '3'
+        targets:
+          - category:streaming
+          - category:phone_internet
+    signup_bonus:
+      valid_from: '2026-07-25'
+      reward:
+        points: 15000
+      min_spend_cents: 150000
+      window_days: 90
+      eligibility_notes: One-time 15,000 bonus points after spending $1,500 in qualified purchase 
+        transactions within 90 days of account opening.
+    public_url: https://www.penfed.org/credit-cards/platinum-rewards-visa
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.penfed.org/credit-cards/platinum-rewards-visa
+      - https://www.penfed.org/credit-cards/compare-credit-cards
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: points'
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/penfed/platinum-rewards.json
+    name: Platinum Rewards
+    issuer: penfed
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 15000
+      min_spend_cents: 150000
+      window_days: 90
+    public_url: https://www.penfed.org/credit-cards/platinum-rewards-visa
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.penfed.org/credit-cards/platinum-rewards-visa
+    unmapped:
+      - 'reward currency: PENFED'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: points'
+  - '[benefits] unmapped: reward currency: PENFED'

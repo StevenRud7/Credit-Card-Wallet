@@ -1,0 +1,105 @@
+slug: first-cardless-qatar-infinite
+name: Qatar Airways Privilege Club Credit Card (Infinite)
+issuer: first-electronic-bank
+network: visa
+card_kind: personal
+program: avios
+color: '#4a3f6b'
+status: available
+data_status: draft
+priority: normal
+public_url: https://qatarairways.cardless.com/compare
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    fx_fee_bps: 0
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 50000
+      program: avios
+    min_spend_cents: 500000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://qatarairways.cardless.com/compare
+  - https://legal.cardless.com/schumer/premium-499-qatar/rates_and_fees.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/first-cardless-qatar-infinite.json
+    name: Qatar Airways Privilege Club Credit Card (Infinite)
+    issuer: first-electronic-bank
+    network: visa
+    status: available
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    fx_fee_bps: 0
+    program: avios
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 50000
+        program: avios
+      min_spend_cents: 500000
+      window_days: 90
+      eligibility_notes: 'Earn up to 50,000 Avios: 25,000 Avios after your first transaction + 25,000
+        Avios after spending a total of $5,000 in the first 90 days. Plus 150 Qpoints after spending a
+        total of $5,000 in the first 90 days.'
+    public_url: https://qatarairways.cardless.com/compare
+    last_verified: '2026-07-25'
+    sources:
+      - https://qatarairways.cardless.com/compare
+      - https://legal.cardless.com/schumer/premium-499-qatar/rates_and_fees.pdf
+    notes:
+      - bonus unit 'avios' treated as points of avios
+      - bonus window 3 months converted to 90 days
+      - 'possible duplicate upstream record(s): us-first-cardless-qatar-signature'
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/first/cardless-qatar-infinite.json
+    name: Cardless Qatar Infinite
+    network: visa
+    status: available
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    program: avios
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 50000
+        program: avios
+      min_spend_cents: 500000
+      window_days: 90
+    public_url: https://qatarairways.cardless.com/compare
+    last_verified: '2026-10-20'
+    sources:
+      - https://qatarairways.cardless.com/compare
+    notes:
+      - 'possible duplicate upstream record(s): first-cardless-qatar-signature'
+    unmapped:
+      - 'issuer: FIRST'
+draft_notes:
+  - "[opencard] bonus unit 'avios' treated as points of avios"
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] possible duplicate upstream record(s): us-first-cardless-qatar-signature'
+  - '[benefits] possible duplicate upstream record(s): first-cardless-qatar-signature'
+  - '[benefits] unmapped: issuer: FIRST'
+  - issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet

@@ -1,0 +1,11 @@
+# Manual cross-source card matches: "<source>:<upstream id>" -> our slug.
+# Use when automatic matching (slug, then issuer + normalized name) fails or is wrong.
+aliases:
+  # Sources disagree on the issuer (opencard-db: Column N.A.; us-credit-card-benefits: Bilt).
+  # Linked here so REVIEW.md shows the issuer conflict side by side for a decision.
+  "benefits:bilt-blue": column-bilt-blue
+  "benefits:bilt-obsidian": column-bilt-obsidian
+  "benefits:bilt-palladium": column-bilt-palladium
+  # Same product, different upstream names.
+  "benefits:capitalone-quicksilver-student": capital-one-quicksilver-student-cash-rewards
+  "benefits:capitalone-savor-student": capital-one-savor-student-cash-rewards

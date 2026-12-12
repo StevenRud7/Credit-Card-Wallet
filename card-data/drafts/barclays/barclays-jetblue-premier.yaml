@@ -1,0 +1,193 @@
+slug: barclays-jetblue-premier
+name: JetBlue Premier Card
+issuer: barclays
+network: mastercard
+card_kind: personal
+program: jetblue-trueblue
+color: '#5b2a86'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: 2X points at restaurants and eligible grocery stores
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: 2X points at restaurants and eligible grocery stores
+credits:
+  - valid_from: '2026-10-20'
+    id: trueblue-travel-credit
+    name: TrueBlue Travel credit
+    amount_cents: 30000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - trueblue
+        - paisly
+      categories:
+        - travel_general
+    notes: Up to $300 in statement credits per calendar year on hotels, car rentals, cruises and 
+      other bookings made through TrueBlue Travel (formerly Paisly by JetBlue). Before the April 
+      2026 refresh it was $50 back per $250+ Paisly purchase, up to 6 times a year.
+  - valid_from: '2026-10-20'
+    id: global-entry-precheck
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global
+        - precheck
+        - tsa
+    notes: Up to $120 statement credit for the Global Entry or TSA PreCheck application fee every 4 
+      years.
+signup_bonuses:
+  - valid_from: '2026-12-04'
+    reward:
+      points: 80000
+      program: jetblue-trueblue
+    min_spend_cents: 500000
+    window_days: 90
+    eligibility_notes: 'Published Barclays offer: 80,000 TrueBlue points after USD 5,000 in purchases
+      and payment of the annual fee in full, both within the first 90 days.'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/
+  - https://www.nerdwallet.com/credit-cards/news/jetblue-premier-new-perks
+  - https://upgradedpoints.com/news/jetblue-premier-card-adds-perks-2026/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-jetblue-premier.json
+    name: JetBlue Premier Card
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: 6X points on eligible JetBlue purchases
+        multiplier: '6'
+      - label: 2X points at restaurants and eligible grocery stores
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-12-04'
+      reward:
+        points: 80000
+      min_spend_cents: 500000
+      window_days: 90
+      eligibility_notes: 'Published Barclays offer: 80,000 TrueBlue points after USD 5,000 in purchases
+        and payment of the annual fee in full, both within the first 90 days.'
+    public_url: https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/
+    last_verified: '2026-07-25'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: points'
+      - "earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/jetblue-premier.json
+    name: JetBlue Premier
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 49900
+    first_year_fee_cents: 49900
+    program: jetblue-trueblue
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 80000
+        program: jetblue-trueblue
+      min_spend_cents: 500000
+      window_days: 90
+    credits:
+      - valid_from: '2026-10-20'
+        id: trueblue-travel-credit
+        name: TrueBlue Travel credit
+        amount_cents: 30000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - trueblue
+            - paisly
+          categories:
+            - travel_general
+        notes: Up to $300 in statement credits per calendar year on hotels, car rentals, cruises and
+          other bookings made through TrueBlue Travel (formerly Paisly by JetBlue). Before the April
+          2026 refresh it was $50 back per $250+ Paisly purchase, up to 6 times a year.
+      - valid_from: '2026-10-20'
+        id: global-entry-precheck
+        name: Global Entry / TSA PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - global
+            - precheck
+            - tsa
+        notes: Up to $120 statement credit for the Global Entry or TSA PreCheck application fee 
+          every 4 years.
+    public_url: https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/
+      - https://www.nerdwallet.com/credit-cards/news/jetblue-premier-new-perks
+      - https://upgradedpoints.com/news/jetblue-premier-card-adds-perks-2026/
+draft_notes:
+  - bonus program None from opencard@17546ba1d775 aligned to the card's program 'jetblue-trueblue'
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs
+    merchant catalog)"

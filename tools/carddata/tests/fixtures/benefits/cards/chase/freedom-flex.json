@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/card.schema.json",
+  "id": "chase-freedom-flex",
+  "name": "Freedom Flex",
+  "issuer": "CHASE",
+  "network": "mastercard",
+  "isBusiness": false,
+  "currency": "CHASE",
+  "annualFee": 0,
+  "afWaivedFirstYear": false,
+  "discontinued": false,
+  "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+  "imageUrl": "https://creditcards.chase.com/content/dam/jpmc-marketplace/site-assets/images/freedom_cal_freedom_flex_card.png",
+  "signupBonus": {
+    "amount": 20000,
+    "spend": 500,
+    "days": 90,
+    "details": "$200 bonus, tracked as 20,000 points.",
+    "asOf": "2026-12-01"
+  },
+  "legacyIds": [
+    "6ba7f561f6a4f7f2934bec25bd9a3130"
+  ],
+  "lastVerified": "2026-12-01",
+  "sources": [
+    "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+  ],
+  "earn": {
+    "unit": "cashback_percent",
+    "baseRate": 1,
+    "lastVerified": "2026-12-01",
+    "rates": [
+      {
+        "category": "rotating",
+        "rate": 5,
+        "channel": "any",
+        "cap": {
+          "amount": 1500,
+          "period": "quarter"
+        },
+        "note": "Activate each quarter by the deadline; $1,500 is combined across that quarter's categories."
+      },
+      {
+        "category": "travel",
+        "rate": 5,
+        "channel": "issuer_portal"
+      },
+      {
+        "category": "dining",
+        "rate": 3,
+        "channel": "any"
+      },
+      {
+        "category": "drugstores",
+        "rate": 3,
+        "channel": "any"
+      },
+      {
+        "category": "rideshare",
+        "rate": 2,
+        "channel": "direct",
+        "merchants": "Lyft",
+        "endDate": "2027-09-30",
+        "note": "Rides and memberships bought in the Lyft app; gift cards and car rentals excluded."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "id": "doordash-promo",
+      "name": "DoorDash promo",
+      "type": "credit",
+      "value": 10,
+      "frequency": "quarterly",
+      "alignment": "calendar",
+      "category": "grocery",
+      "inApp": true,
+      "enrollmentRequired": true,
+      "matchKeywords": [],
+      "matchVerified": false,
+      "notes": "$10 off one non-restaurant DoorDash order each calendar quarter while enrolled in DashPass via the card (6 months complimentary, then paid). Page says through 12/31/2029 (activate DashPass by then).",
+      "endDate": "2029-12-31"
+    }
+  ]
+}

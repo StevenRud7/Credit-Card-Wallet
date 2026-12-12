@@ -1,0 +1,116 @@
+slug: comenity-playstation-visa
+name: PlayStation Visa
+issuer: comenity
+network: visa
+card_kind: personal
+color: '#1b3b5f'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.playstation.com/en-us/playstation-credit-card/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: streaming
+    multiplier: '3'
+    notes: Internet, cable, and streaming (monthly subscriptions and bill payments)
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: phone_internet
+    multiplier: '3'
+    notes: Internet, cable, and streaming (monthly subscriptions and bill payments)
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Grocery stores and restaurants (dine-in, takeout, and delivery)
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Grocery stores and restaurants (dine-in, takeout, and delivery)
+signup_bonuses:
+  - valid_from: '2026-07-26'
+    reward:
+      cents: 10000
+    min_spend_cents: 50000
+    window_days: 60
+    eligibility_notes: Get a $100 statement credit when you spend $500 in the first 60 days with the
+      PlayStation Visa Credit Card. Valid one time only; maximum of $100.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.playstation.com/en-us/playstation-credit-card/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/comenity-playstation-visa.json
+    name: PlayStation Visa
+    issuer: comenity
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '1'
+    earn:
+      - label: PlayStation and Sony Store purchases (direct)
+        multiplier: '5'
+      - label: Internet, cable, and streaming (monthly subscriptions and bill payments)
+        multiplier: '3'
+        targets:
+          - category:streaming
+          - category:phone_internet
+      - label: Grocery stores and restaurants (dine-in, takeout, and delivery)
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-07-26'
+      reward:
+        cents: 10000
+      min_spend_cents: 50000
+      window_days: 60
+      eligibility_notes: Get a $100 statement credit when you spend $500 in the first 60 days with 
+        the PlayStation Visa Credit Card. Valid one time only; maximum of $100.
+    public_url: https://www.playstation.com/en-us/playstation-credit-card/
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.playstation.com/en-us/playstation-credit-card/
+    notes:
+      - bonus window 2 months converted to 60 days
+    unmapped:
+      - 'reward currency: points'
+      - "earn 5x 'PlayStation and Sony Store purchases (direct)': brand/merchant-specific (needs merchant
+        catalog)"
+draft_notes:
+  - '[opencard] bonus window 2 months converted to 60 days'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 5x 'PlayStation and Sony Store purchases (direct)': brand/merchant-specific
+    (needs merchant catalog)"

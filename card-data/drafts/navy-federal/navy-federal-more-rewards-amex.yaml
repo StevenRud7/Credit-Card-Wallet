@@ -1,0 +1,117 @@
+slug: navy-federal-more-rewards-amex
+name: Navy Federal More Rewards American Express Card
+issuer: navy-federal
+network: amex
+card_kind: personal
+color: '#0f5257'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.navyfederal.org/loans-cards/credit-cards/more-rewards.html
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants and food delivery
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: Supermarkets
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Gas and transit
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: transit
+    multiplier: '3'
+    notes: Gas and transit
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      points: 20000
+    min_spend_cents: 200000
+    window_days: 90
+    eligibility_notes: 20,000 bonus points after $2,000 in eligible purchases within 90 days of 
+      account opening.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.navyfederal.org/loans-cards/credit-cards/more-rewards.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/navy-federal-more-rewards-amex.json
+    name: Navy Federal More Rewards American Express Card
+    issuer: navy-federal
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Restaurants and food delivery
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Supermarkets
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: Gas and transit
+        multiplier: '3'
+        targets:
+          - category:gas
+          - category:transit
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        points: 20000
+      min_spend_cents: 200000
+      window_days: 90
+      eligibility_notes: 20,000 bonus points after $2,000 in eligible purchases within 90 days of 
+        account opening.
+    public_url: https://www.navyfederal.org/loans-cards/credit-cards/more-rewards.html
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.navyfederal.org/loans-cards/credit-cards/more-rewards.html
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: navy_federal_rewards_points'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: navy_federal_rewards_points'

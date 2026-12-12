@@ -1,0 +1,60 @@
+slug: citi-simplicity
+name: Citi Simplicity
+issuer: citi
+network: mastercard
+card_kind: personal
+program: cash
+color: '#7a2e2e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.citi.com/credit-cards/citi-simplicity-credit-card
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.citi.com/credit-cards/citi-simplicity-credit-card
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-simplicity.json
+    name: Citi Simplicity
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    public_url: https://www.citi.com/credit-cards/citi-simplicity-credit-card
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.citi.com/credit-cards/citi-simplicity-credit-card
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/simplicity.json
+    name: Simplicity
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    public_url: https://www.citi.com/credit-cards/citi-simplicity-credit-card
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/citi-simplicity-credit-card
+      - https://www.citi.com/credit-cards/view-all-credit-cards

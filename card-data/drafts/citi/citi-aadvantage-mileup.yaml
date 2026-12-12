@@ -1,0 +1,146 @@
+slug: citi-aadvantage-mileup
+name: American Airlines AAdvantage MileUp Card
+issuer: citi
+network: mastercard
+card_kind: personal
+program: aa-aadvantage
+color: '#3b5249'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.aa.com/citi-mileup-card-american-airlines-direct/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Grocery stores (including grocery delivery services)
+signup_bonuses:
+  - valid_from: '2026-12-04'
+    reward:
+      points: 15000
+      program: aa-aadvantage
+    min_spend_cents: 50000
+    window_days: 90
+    eligibility_notes: This American Airlines application channel lists 15,000 miles plus a separate
+      USD 100 statement credit after USD 500 in purchases in three months. The numeric amount is 
+      miles only.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://creditcards.aa.com/citi-mileup-card-american-airlines-direct/
+  - https://creditcards.aa.com/credit-cards/citi-mileup-card-american-airlines-direct/
+  - https://creditcards.aa.com/mileup_standard/
+  - https://www.citi.com/credit-cards/aadvantage-mile-up-credit-card
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-aadvantage-mileup.json
+    name: American Airlines AAdvantage MileUp Card
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    program: aa-aadvantage
+    base_multiplier: '1.0'
+    earn:
+      - label: Grocery stores (including grocery delivery services)
+        multiplier: '2'
+        targets:
+          - category:groceries
+      - label: Eligible American Airlines purchases
+        multiplier: '2'
+    signup_bonus:
+      valid_from: '2026-12-04'
+      reward:
+        points: 15000
+        program: aa-aadvantage
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: This American Airlines application channel lists 15,000 miles plus a 
+        separate USD 100 statement credit after USD 500 in purchases in three months. The numeric 
+        amount is miles only.
+    public_url: https://creditcards.aa.com/citi-mileup-card-american-airlines-direct/
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.aa.com/citi-mileup-card-american-airlines-direct/
+      - https://creditcards.aa.com/credit-cards/citi-mileup-card-american-airlines-direct/
+    notes:
+      - bonus unit 'aadvantage_miles' treated as points of aa-aadvantage
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 2x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/aadvantage-mileup.json
+    name: AAdvantage MileUp
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: aa-aadvantage
+    base_multiplier: '1'
+    earn:
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+        note: Excludes superstores, warehouse clubs and candy stores; includes bakeries and 
+          convenience stores.
+      - label: 'brand (direct): Purchases billed by American Airlines as merchant of record'
+        multiplier: '2'
+        note: 'limited to: Purchases billed by American Airlines as merchant of record; direct bookings
+          only'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 15000
+        program: aa-aadvantage
+      min_spend_cents: 50000
+      window_days: 90
+    public_url: https://creditcards.aa.com/citi-mileup-card-american-airlines-direct/
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.aa.com/citi-mileup-card-american-airlines-direct/
+      - https://creditcards.aa.com/mileup_standard/
+      - https://www.citi.com/credit-cards/aadvantage-mile-up-credit-card
+    unmapped:
+      - "earn 2x 'brand (direct): Purchases billed by American Airlines as merchant of record': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - "[opencard] bonus unit 'aadvantage_miles' treated as points of aa-aadvantage"
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 2x 'Eligible American Airlines purchases': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[benefits] unmapped: earn 2x 'brand (direct): Purchases billed by American Airlines as merchant of
+    record': brand/merchant-specific (needs merchant catalog)"

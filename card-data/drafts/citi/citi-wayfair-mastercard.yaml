@@ -1,0 +1,99 @@
+slug: citi-wayfair-mastercard
+name: Wayfair Mastercard
+issuer: citi
+network: mastercard
+card_kind: personal
+program: cash
+color: '#3b5249'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.citi.com/credit-cards/wayfair-credit-cards
+fees:
+  - valid_from: '2026-12-01'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-01'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: groceries (any) (Only 1% at convenience stores, gas stations, warehouse clubs, 
+      supercenters and discount stores.)
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: online_retail
+    multiplier: '2'
+    notes: online_retail (any) (Online purchases only; excludes subscriptions, utilities, insurance,
+      medical and government payments, among others.)
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.citi.com/credit-cards/wayfair-credit-cards
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/wayfair-mastercard.json
+    name: Wayfair Mastercard
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (any): Wayfair, Joss & Main, AllModern, Birch Lane, Perigold: sites, apps, stores
+          (no outlets)'
+        multiplier: '7'
+        note: 'limited to: Wayfair, Joss & Main, AllModern, Birch Lane, Perigold: sites, apps, stores
+          (no outlets); 5%, not 7%, on purchases using promotional financing.'
+      - label: groceries (any)
+        multiplier: '3'
+        targets:
+          - category:groceries
+        note: Only 1% at convenience stores, gas stations, warehouse clubs, supercenters and 
+          discount stores.
+      - label: online_retail (any)
+        multiplier: '2'
+        targets:
+          - category:online_retail
+        note: Online purchases only; excludes subscriptions, utilities, insurance, medical and 
+          government payments, among others.
+    public_url: https://www.citi.com/credit-cards/wayfair-credit-cards
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/wayfair-credit-cards
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - 'earn note: Paid as Wayfair Rewards.'
+      - 'possible duplicate upstream record(s): citi-wayfair'
+    unmapped:
+      - "earn 7x 'brand (any): Wayfair, Joss & Main, AllModern, Birch Lane, Perigold: sites, apps, stores
+        (no outlets)': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[benefits] earn note: Paid as Wayfair Rewards.'
+  - '[benefits] possible duplicate upstream record(s): citi-wayfair'
+  - "[benefits] unmapped: earn 7x 'brand (any): Wayfair, Joss & Main, AllModern, Birch Lane, Perigold:
+    sites, apps, stores (no outlets)': brand/merchant-specific (needs merchant catalog)"

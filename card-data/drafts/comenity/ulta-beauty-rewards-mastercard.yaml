@@ -1,0 +1,92 @@
+slug: ulta-beauty-rewards-mastercard
+name: Ulta Beauty Rewards Mastercard
+issuer: comenity
+network: mastercard
+card_kind: personal
+color: '#22314f'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.ulta.com/rewards/credit-card
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '0.33'
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      points: 500
+    min_spend_cents: 50000
+    window_days: 90
+    eligibility_notes: Enjoy 500 Welcome Bonus Points when you spend $500 in the first 90 days 
+      outside of Ulta Beauty.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.ulta.com/rewards/credit-card
+  - https://c.comenity.net/ac/ultabeautyrewards/public/home
+  - https://c.comenity.net/ac/ultabeautyrewards/public/credit-card-agreement
+  - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/Comenity_Capital_Bank/Ulta_Beauty_Rewards%C2%AE_Mastercard%C2%AE_Credit_Card_-_Current_Credit_Card_Agreements-256759.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/ulta-beauty-rewards-mastercard.json
+    name: Ulta Beauty Rewards Mastercard
+    issuer: comenity
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    base_multiplier: '0.33'
+    earn:
+      - label: Ulta Beauty purchases
+        multiplier: '2'
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        points: 500
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Enjoy 500 Welcome Bonus Points when you spend $500 in the first 90 days 
+        outside of Ulta Beauty.
+    public_url: https://www.ulta.com/rewards/credit-card
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.ulta.com/rewards/credit-card
+      - https://c.comenity.net/ac/ultabeautyrewards/public/home
+      - https://c.comenity.net/ac/ultabeautyrewards/public/credit-card-agreement
+      - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/Comenity_Capital_Bank/Ulta_Beauty_Rewards%C2%AE_Mastercard%C2%AE_Credit_Card_-_Current_Credit_Card_Agreements-256759.pdf
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'possible duplicate upstream record(s): us-ulta-beauty-rewards-credit-card'
+    unmapped:
+      - 'reward currency: ulta_beauty_rewards_points'
+      - "earn 2x 'Ulta Beauty purchases': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] possible duplicate upstream record(s): us-ulta-beauty-rewards-credit-card'
+  - '[opencard] unmapped: reward currency: ulta_beauty_rewards_points'
+  - "[opencard] unmapped: earn 2x 'Ulta Beauty purchases': brand/merchant-specific (needs merchant catalog)"

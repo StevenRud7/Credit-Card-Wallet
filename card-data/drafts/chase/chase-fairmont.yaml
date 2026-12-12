@@ -1,0 +1,97 @@
+slug: chase-fairmont
+name: Fairmont
+issuer: chase
+network: visa
+card_kind: personal
+color: '#0f5257'
+status: available
+data_status: draft
+priority: normal
+public_url: https://web.archive.org/web/20160809154338/https://creditcards.chase.com/a1/fairmont/LP
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: airfare
+    multiplier: '2'
+    notes: Airline tickets purchased directly with airlines (direct bookings only)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: car_rental
+    multiplier: '2'
+    notes: Car rental agencies
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: transit
+    multiplier: '2'
+    notes: Local transit and commuting
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://web.archive.org/web/20160809154338/https://creditcards.chase.com/a1/fairmont/LP
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-fairmont.json
+    name: Fairmont
+    issuer: chase
+    network: visa
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Fairmont stays
+        multiplier: '5'
+      - label: Airline tickets purchased directly with airlines
+        multiplier: '2'
+        targets:
+          - category:airfare
+        note: direct bookings only
+      - label: Car rental agencies
+        multiplier: '2'
+        targets:
+          - category:car_rental
+      - label: Local transit and commuting
+        multiplier: '2'
+        targets:
+          - category:transit
+    public_url: 
+      https://web.archive.org/web/20160809154338/https://creditcards.chase.com/a1/fairmont/LP
+    last_verified: '2026-07-25'
+    sources:
+      - https://web.archive.org/web/20160809154338/https://creditcards.chase.com/a1/fairmont/LP
+    notes:
+      - sign-up bonus unit 'complimentary_nights' not mapped
+    unmapped:
+      - 'status: unknown'
+      - 'reward currency: fairmont_rewards_points'
+      - "earn 5x 'Fairmont stays': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[opencard] sign-up bonus unit 'complimentary_nights' not mapped"
+  - '[opencard] unmapped: status: unknown'
+  - '[opencard] unmapped: reward currency: fairmont_rewards_points'
+  - "[opencard] unmapped: earn 5x 'Fairmont stays': brand/merchant-specific (needs merchant catalog)"

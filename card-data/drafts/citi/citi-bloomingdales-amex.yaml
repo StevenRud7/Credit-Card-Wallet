@@ -1,0 +1,74 @@
+slug: citi-bloomingdales-amex
+name: Bloomingdale's American Express
+issuer: citi
+network: amex
+card_kind: personal
+program: cash
+color: '#3d4451'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.citi.com/credit-cards/bloomingdales-credit-cards
+fees:
+  - valid_from: '2026-12-01'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-01'
+    match:
+      type: base
+    multiplier: '3'
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.citi.com/credit-cards/bloomingdales-credit-cards
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/bloomingdales-amex.json
+    name: Bloomingdale's American Express
+    issuer: citi
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '3'
+    earn:
+      - label: "brand (any): Bloomingdale's, bloomingdales.com and The Outlet Store"
+        multiplier: '3'
+        note: "limited to: Bloomingdale's, bloomingdales.com and The Outlet Store; 3 at Loyallists, 4
+          at Top of the List, 10 at Top of the List Unlocked."
+    public_url: https://www.citi.com/credit-cards/bloomingdales-credit-cards
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/bloomingdales-credit-cards
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - "earn note: Outside Bloomingdale's (anywhere Amex is accepted): 3 points/$1 at Loyallists, 4 at
+        Top of the List and Unlocked. Tiers need $5,000 / $15,000 net Bloomingdale's spend per calendar
+        year. 5,000 points = $25 Reward (expires in 6 months); 85% of points forfeited each Jan 1."
+    unmapped:
+      - "earn 3x \"brand (any): Bloomingdale's, bloomingdales.com and The Outlet Store\": brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - "[benefits] earn note: Outside Bloomingdale's (anywhere Amex is accepted): 3 points/$1 at Loyallists,
+    4 at Top of the List and Unlocked. Tiers need $5,000 / $15,000 net Bloomingdale's spend per calendar
+    year. 5,000 points = $25 Reward (expires in 6 months); 85% of points forfeited each Jan 1."
+  - "[benefits] unmapped: earn 3x \"brand (any): Bloomingdale's, bloomingdales.com and The Outlet Store\"\
+    : brand/merchant-specific (needs merchant catalog)"

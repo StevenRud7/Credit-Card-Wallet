@@ -1,0 +1,221 @@
+slug: chase-freedom-flex
+name: Chase Freedom Flex
+issuer: chase
+network: mastercard
+card_kind: personal
+program: chase-ur-cash
+color: '#1f4e79'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-24'
+    match:
+      type: rotating
+    multiplier: '5'
+    cap_group: quarterly-bonus-categories-after-activat
+    requires_activation: true
+    notes: Quarterly bonus categories after activation
+  - valid_from: '2026-07-24'
+    match:
+      type: portal
+      category: travel_general
+    multiplier: '5'
+    notes: Travel purchased through Chase Travel
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Dining at restaurants, including takeout and eligible delivery services
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: drugstores
+    multiplier: '3'
+    notes: Drugstore purchases
+cap_groups:
+  - valid_from: '2026-07-24'
+    id: quarterly-bonus-categories-after-activat
+    amount_cents: 150000
+    period: quarter
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2030-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter while enrolled in 
+      DashPass via the card (6 months complimentary, then paid). Page says through 12/31/2029 
+      (activate DashPass by then).
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 20000
+      program: chase-ur-cash
+    min_spend_cents: 50000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC60938.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-freedom-flex.json
+    name: Chase Freedom Flex
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    program: chase-ur-cash
+    base_multiplier: '1'
+    earn:
+      - label: Quarterly bonus categories after activation
+        multiplier: '5'
+        targets:
+          - rotating
+          - activation
+        cap_cents: 150000
+        cap_period: quarter
+      - label: Travel purchased through Chase Travel
+        multiplier: '5'
+        targets:
+          - portal:travel_general
+      - label: Dining at restaurants, including takeout and eligible delivery services
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Drugstore purchases
+        multiplier: '3'
+        targets:
+          - category:drugstores
+      - label: Lyft purchases through September 30, 2027
+        multiplier: '2'
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 20000
+        program: chase-ur-cash
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Earn a $200 bonus (20,000 bonus points, redeemable for $200 cash back) 
+        after you spend $500 on purchases in the first 3 months from account opening.
+    public_url: https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+    last_verified: '2026-07-24'
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+      - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC60938.html
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 2x 'Lyft purchases through September 30, 2027': brand/merchant-specific (needs merchant
+        catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/freedom-flex.json
+    name: Freedom Flex
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: chase-ur
+    base_multiplier: '1'
+    earn:
+      - label: rotating (any)
+        multiplier: '5'
+        targets:
+          - rotating
+        cap_cents: 150000
+        cap_period: quarter
+        note: Activate each quarter by the deadline; $1,500 is combined across that quarter's 
+          categories.
+      - label: travel (issuer_portal)
+        multiplier: '5'
+        targets:
+          - portal:travel_general
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: drugstores (any)
+        multiplier: '3'
+        targets:
+          - category:drugstores
+      - label: 'rideshare (direct): Lyft'
+        multiplier: '2'
+        targets:
+          - category:rideshare
+        note: 'limited to: Lyft; Rides and memberships bought in the Lyft app; gift cards and car rentals
+          excluded.; direct bookings only; ends 2027-09-30'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 20000
+        program: chase-ur
+      min_spend_cents: 50000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2030-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter while enrolled in 
+          DashPass via the card (6 months complimentary, then paid). Page says through 12/31/2029 
+          (activate DashPass by then).
+    public_url: https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+draft_notes:
+  - bonus program 'chase-ur' from benefits@5c9c341fefb7 aligned to the card's program 
+    'chase-ur-cash'
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 2x 'Lyft purchases through September 30, 2027': brand/merchant-specific
+    (needs merchant catalog)"

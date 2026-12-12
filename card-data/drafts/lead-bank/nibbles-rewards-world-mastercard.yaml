@@ -1,0 +1,60 @@
+slug: nibbles-rewards-world-mastercard
+name: Nibbles Rewards
+issuer: lead-bank
+network: mastercard
+card_kind: personal
+color: '#22314f'
+status: available
+data_status: draft
+priority: normal
+public_url: https://nibbles.com/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://nibbles.com/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/nibbles-rewards-world-mastercard.json
+    name: Nibbles Rewards
+    issuer: lead-bank
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '1'
+    earn:
+      - label: Pet stores, pet services and licensed veterinarians
+        multiplier: '3'
+    public_url: https://nibbles.com/
+    last_verified: '2026-10-22'
+    sources:
+      - https://nibbles.com/
+    unmapped:
+      - 'reward currency: points'
+      - "earn 3x 'Pet stores, pet services and licensed veterinarians': no category recognized"
+draft_notes:
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 3x 'Pet stores, pet services and licensed veterinarians': no category recognized"
+  - issuer 'lead-bank' is not in catalog/issuers.yaml yet

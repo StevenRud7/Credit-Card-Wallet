@@ -1,0 +1,64 @@
+slug: barclays-old-navy-encore-mastercard
+name: Old Navy Encore Mastercard
+issuer: barclays
+network: mastercard
+card_kind: personal
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://cards.barclaycardus.com/banking/cards/old-navy-encore-mastercard/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://cards.barclaycardus.com/banking/cards/old-navy-encore-mastercard/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-old-navy-encore-mastercard.json
+    name: Old Navy Encore Mastercard
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '1'
+    earn:
+      - label: Gap Inc. family of brands
+        multiplier: '5'
+      - label: Eligible retail apparel brands
+        multiplier: '3'
+    public_url: https://cards.barclaycardus.com/banking/cards/old-navy-encore-mastercard/
+    last_verified: '2026-10-22'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/old-navy-encore-mastercard/
+    unmapped:
+      - 'reward currency: gap_encore_points'
+      - "earn 5x 'Gap Inc. family of brands': brand/merchant-specific (needs merchant catalog)"
+      - "earn 3x 'Eligible retail apparel brands': no category recognized"
+draft_notes:
+  - '[opencard] unmapped: reward currency: gap_encore_points'
+  - "[opencard] unmapped: earn 5x 'Gap Inc. family of brands': brand/merchant-specific (needs merchant
+    catalog)"
+  - "[opencard] unmapped: earn 3x 'Eligible retail apparel brands': no category recognized"

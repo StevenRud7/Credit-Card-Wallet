@@ -1,0 +1,261 @@
+slug: chase-ihg-traveler
+name: IHG One Rewards Traveler
+issuer: chase
+network: mastercard
+card_kind: personal
+program: ihg-one-rewards
+color: '#22314f'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '2.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '3.0'
+    notes: Utilities; internet, cable and phone services; select streaming services; dining at 
+      restaurants (including takeout and eligible delivery); and gas stations (only select merchants
+      qualify)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '3.0'
+    notes: Utilities; internet, cable and phone services; select streaming services; dining at 
+      restaurants (including takeout and eligible delivery); and gas stations (only select merchants
+      qualify)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: streaming
+    multiplier: '3.0'
+    notes: Utilities; internet, cable and phone services; select streaming services; dining at 
+      restaurants (including takeout and eligible delivery); and gas stations (only select merchants
+      qualify)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: utilities
+    multiplier: '3.0'
+    notes: Utilities; internet, cable and phone services; select streaming services; dining at 
+      restaurants (including takeout and eligible delivery); and gas stations (only select merchants
+      qualify)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: phone_internet
+    multiplier: '3.0'
+    notes: Utilities; internet, cable and phone services; select streaming services; dining at 
+      restaurants (including takeout and eligible delivery); and gas stations (only select merchants
+      qualify)
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 credit loaded into your Instacart+ account each month; requires an active Instacart+ 
+      membership (3 months complimentary, then paid) and an order paid with the card. Unused credit 
+      expires at month end.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first 
+      activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+      calendar month instead. Runs through 12/31/2027.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 80000
+      program: ihg-one-rewards
+    min_spend_cents: 200000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler
+  - https://www.instacart.com/p/chase-cobrands
+  - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-ihg-traveler.json
+    name: IHG One Rewards Traveler
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '2.0'
+    earn:
+      - label: Purchases at hotels participating in IHG One Rewards
+        multiplier: '5.0'
+      - label: Utilities; internet, cable and phone services; select streaming services; dining at 
+          restaurants (including takeout and eligible delivery); and gas stations
+        multiplier: '3.0'
+        targets:
+          - category:dining
+          - category:gas
+          - category:streaming
+          - category:utilities
+          - category:phone_internet
+        note: only select merchants qualify
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 80000
+      min_spend_cents: 200000
+      window_days: 90
+      eligibility_notes: Earn 80,000 Bonus Points after you spend $2,000 on purchases in the first 3
+        months from account opening. Plus, earn 10,000 bonus points after you add an authorized user
+        in the first 3 months.
+    public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: ihg_points'
+      - "earn 5.0x 'Purchases at hotels participating in IHG One Rewards': brand/merchant-specific (needs
+        merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/ihg-traveler.json
+    name: IHG Traveler
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: ihg-one-rewards
+    base_multiplier: '2'
+    earn:
+      - label: 'brand (any): Hotels participating in IHG One Rewards'
+        multiplier: '5'
+        note: 'limited to: Hotels participating in IHG One Rewards'
+      - label: groceries (any)
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: gas (any)
+        multiplier: '3'
+        targets:
+          - category:gas
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+        note: Includes takeout and eligible delivery.
+      - label: utilities (any)
+        multiplier: '3'
+        targets:
+          - category:utilities
+        note: Purchases posted by 12/31/2026; 2X after.; ends 2026-12-31
+      - label: phone_internet (any)
+        multiplier: '3'
+        targets:
+          - category:phone_internet
+        note: Internet, cable and phone. Purchases posted by 12/31/2026; 2X after.; ends 2026-12-31
+      - label: streaming (any)
+        multiplier: '3'
+        targets:
+          - category:streaming
+        note: Select streaming services. Purchases posted by 12/31/2026; 2X after.; ends 2026-12-31
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 80000
+        program: ihg-one-rewards
+      min_spend_cents: 200000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 credit loaded into your Instacart+ account each month; requires an active 
+          Instacart+ membership (3 months complimentary, then paid) and an order paid with the card.
+          Unused credit expires at month end.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+          calendar month instead. Runs through 12/31/2027.
+    public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler
+      - https://www.instacart.com/p/chase-cobrands
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards
+    unmapped:
+      - "earn 5x 'brand (any): Hotels participating in IHG One Rewards': brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: ihg_points'
+  - "[opencard] unmapped: earn 5.0x 'Purchases at hotels participating in IHG One Rewards': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[benefits] unmapped: earn 5x 'brand (any): Hotels participating in IHG One Rewards': brand/merchant-specific
+    (needs merchant catalog)"

@@ -1,0 +1,204 @@
+slug: amex-marriott-bonvoy-brilliant
+name: Marriott Bonvoy Brilliant American Express Card
+issuer: amex
+network: amex
+card_kind: personal
+program: marriott-bonvoy
+color: '#5c3d2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 65000
+    first_year_fee_cents: 65000
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '2'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants worldwide
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: airfare
+    multiplier: '3'
+    notes: Flights booked directly with airlines (direct bookings only)
+credits:
+  - valid_from: '2026-12-01'
+    id: dining-credit
+    name: Dining credit
+    amount_cents: 2500
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - dining
+      categories:
+        - dining
+    enrollment_required: true
+    notes: Eligible purchases at restaurants worldwide. Descriptor not verified.
+  - valid_from: '2026-12-01'
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global
+        - entry
+        - tsa
+    notes: Either a $120 Global Entry credit or up to $85 for TSA PreCheck (5-year plan); one credit
+      per 4-year period, whichever fee is charged first.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 100000
+      program: marriott-bonvoy
+    min_spend_cents: 600000
+    window_days: 180
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+  - https://www.uscreditcardguide.com/amex-spg-luxury-credit-card/
+  - https://frequentmiler.com/amex-marriott-bonvoy-brilliant-credit-card-review/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-brilliant-card/25330-10-0
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-marriott-bonvoy-brilliant.json
+    name: Marriott Bonvoy Brilliant American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 65000
+    first_year_fee_cents: 65000
+    fx_fee_bps: 0
+    base_multiplier: '2'
+    earn:
+      - label: Eligible purchases at hotels participating in Marriott Bonvoy
+        multiplier: '6'
+      - label: Restaurants worldwide
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Flights booked directly with airlines
+        multiplier: '3'
+        targets:
+          - category:airfare
+        note: direct bookings only
+    public_url: https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+    unmapped:
+      - 'reward currency: marriott_bonvoy_points'
+      - "earn 6x 'Eligible purchases at hotels participating in Marriott Bonvoy': brand/merchant-specific
+        (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/marriott-bonvoy-brilliant.json
+    name: Marriott Bonvoy Brilliant
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 65000
+    first_year_fee_cents: 65000
+    program: marriott-bonvoy
+    base_multiplier: '2'
+    earn:
+      - label: 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores'
+        multiplier: '6'
+        note: 'limited to: Charged directly with Marriott Bonvoy hotels and Marriott-branded stores; direct
+          bookings only'
+      - label: 'dining (any): Restaurants worldwide'
+        multiplier: '3'
+        targets:
+          - category:dining
+        note: 'limited to: Restaurants worldwide'
+      - label: 'flights (direct): Scheduled flights booked directly with passenger airlines'
+        multiplier: '3'
+        targets:
+          - category:airfare
+        note: 'limited to: Scheduled flights booked directly with passenger airlines; direct bookings
+          only'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 100000
+        program: marriott-bonvoy
+      min_spend_cents: 600000
+      window_days: 180
+    credits:
+      - valid_from: '2026-12-01'
+        id: dining-credit
+        name: Dining credit
+        amount_cents: 2500
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - dining
+          categories:
+            - dining
+        enrollment_required: true
+        notes: Eligible purchases at restaurants worldwide. Descriptor not verified.
+      - valid_from: '2026-12-01'
+        id: global-entry-credit
+        name: Global Entry / TSA PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - global
+            - entry
+            - tsa
+        notes: Either a $120 Global Entry credit or up to $85 for TSA PreCheck (5-year plan); one 
+          credit per 4-year period, whichever fee is charged first.
+    public_url: https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/
+      - https://www.uscreditcardguide.com/amex-spg-luxury-credit-card/
+      - https://frequentmiler.com/amex-marriott-bonvoy-brilliant-credit-card-review/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-brilliant-card/25330-10-0
+    unmapped:
+      - "earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores':
+        brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: marriott_bonvoy_points'
+  - "[opencard] unmapped: earn 6x 'Eligible purchases at hotels participating in Marriott Bonvoy': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[benefits] unmapped: earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded
+    stores': brand/merchant-specific (needs merchant catalog)"

@@ -1,0 +1,215 @@
+slug: amex-blue-cash-preferred
+name: Blue Cash Preferred Card
+issuer: amex
+network: amex
+card_kind: personal
+program: cash
+color: '#7a2e2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    fx_fee_bps: 270
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: groceries
+    multiplier: '6.0'
+    cap_group: u-s-supermarkets
+    notes: U.S. supermarkets (U.S. purchases only)
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: streaming
+    multiplier: '6.0'
+    notes: Select U.S. streaming subscriptions (U.S. purchases only; only select merchants qualify)
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: transit
+    multiplier: '3.0'
+    notes: Transit
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: gas
+    multiplier: '3.0'
+    notes: U.S. gas stations (U.S. purchases only)
+cap_groups:
+  - valid_from: '2026-07-24'
+    id: u-s-supermarkets
+    amount_cents: 600000
+    period: calendar_year
+credits:
+  - valid_from: '2026-12-01'
+    id: disney-streaming-credit
+    name: Disney streaming credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - disney
+      categories:
+        - entertainment
+    enrollment_required: true
+    notes: Monthly subscriptions at DisneyPlus.com, Hulu.com or Stream.ESPN.com (incl. bundles). 
+      Raised from $7 to $10 in late 2025; no minimum spend.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 30000
+    min_spend_cents: 300000
+    window_days: 180
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/member/terms/blue-cash-preferred-credit-card/36195-11-0/
+  - https://upgradedpoints.com/news/amex-blue-cash-cards-disney-streaming-credit/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/blue-cash-preferred-credit-card/28810-10-0
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/rsvp/terms/blue-cash-preferred-credit-card
+  - https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/blue-cash-preferred-credit-card/25200-10-0
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-blue-cash-preferred.json
+    name: Blue Cash Preferred Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    fx_fee_bps: 270
+    base_multiplier: '1.0'
+    earn:
+      - label: U.S. supermarkets
+        multiplier: '6.0'
+        targets:
+          - category:groceries
+        cap_cents: 600000
+        cap_period: calendar_year
+        note: U.S. purchases only
+      - label: Select U.S. streaming subscriptions
+        multiplier: '6.0'
+        targets:
+          - category:streaming
+        note: U.S. purchases only; only select merchants qualify
+      - label: Transit
+        multiplier: '3.0'
+        targets:
+          - category:transit
+      - label: U.S. gas stations
+        multiplier: '3.0'
+        targets:
+          - category:gas
+        note: U.S. purchases only
+    public_url: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/member/terms/blue-cash-preferred-credit-card/36195-11-0/
+    notes:
+      - sign-up bonus unit 'reward_dollars' not mapped
+    unmapped:
+      - 'reward currency: reward_dollars'
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/blue-cash-preferred.json
+    name: Blue Cash Preferred
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 'groceries (any): U.S. supermarkets'
+        multiplier: '6'
+        targets:
+          - category:groceries
+        cap_cents: 600000
+        cap_period: year
+        note: 'limited to: U.S. supermarkets; Per calendar year, then 1%.'
+      - label: 'streaming (any): Select U.S. streaming subscriptions'
+        multiplier: '6'
+        targets:
+          - category:streaming
+        note: 'limited to: Select U.S. streaming subscriptions'
+      - label: 'gas (any): U.S. gas stations'
+        multiplier: '3'
+        targets:
+          - category:gas
+        note: 'limited to: U.S. gas stations'
+      - label: transit (any)
+        multiplier: '3'
+        targets:
+          - category:transit
+        note: Trains, taxis, rideshare, ferries, tolls, parking, buses and subways; airfare, car 
+          rental and cruises excluded.
+      - label: rideshare (any)
+        multiplier: '3'
+        targets:
+          - category:rideshare
+        note: Counted as part of the transit category.
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 30000
+      min_spend_cents: 300000
+      window_days: 180
+    credits:
+      - valid_from: '2026-12-01'
+        id: disney-streaming-credit
+        name: Disney streaming credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - disney
+          categories:
+            - entertainment
+        enrollment_required: true
+        notes: Monthly subscriptions at DisneyPlus.com, Hulu.com or Stream.ESPN.com (incl. bundles).
+          Raised from $7 to $10 in late 2025; no minimum spend.
+    public_url: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/
+    last_verified: '2026-12-01'
+    sources:
+      - https://upgradedpoints.com/news/amex-blue-cash-cards-disney-streaming-credit/
+      - https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/blue-cash-preferred-credit-card/28810-10-0
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/rsvp/terms/blue-cash-preferred-credit-card
+      - https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/blue-cash-preferred-credit-card/25200-10-0
+draft_notes:
+  - "[opencard] sign-up bonus unit 'reward_dollars' not mapped"
+  - '[opencard] unmapped: reward currency: reward_dollars'

@@ -1,0 +1,118 @@
+slug: wells-fargo-bilt
+name: Bilt Card
+issuer: wells-fargo
+network: mastercard
+card_kind: personal
+program: bilt-rewards
+color: '#3d4451'
+status: discontinued
+data_status: needs_review
+priority: normal
+public_url: https://www.biltrewards.com/card
+fees:
+  - valid_from: '2026-12-04'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-04'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-12-04'
+    match:
+      type: category
+      category: dining
+    multiplier: '3.0'
+    notes: Dining
+  - valid_from: '2026-12-04'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '2.0'
+    notes: Travel
+  - valid_from: '2026-12-04'
+    match:
+      type: category
+      category: rent_mortgage
+    multiplier: '1.0'
+    cap_group: rent
+    notes: Rent
+cap_groups:
+  - valid_from: '2026-12-04'
+    id: rent
+    amount_cents: 10000000
+    period: calendar_year
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.biltrewards.com/card
+  - https://www.bilt.com/card
+  - https://web.archive.org/web/20260115073349/https://www.bilt.com/card
+  - https://support.biltrewards.com/hc/en-us/articles/40834037331085-Bilt-Card-2-0-Transition
+  - https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/wells-fargo-bilt.json
+    name: Bilt Card
+    issuer: wells-fargo
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: bilt-rewards
+    base_multiplier: '1.0'
+    earn:
+      - label: Dining
+        multiplier: '3.0'
+        targets:
+          - category:dining
+      - label: Travel
+        multiplier: '2.0'
+        targets:
+          - category:travel_general
+      - label: Rent
+        multiplier: '1.0'
+        targets:
+          - category:rent_mortgage
+        cap_cents: 10000000
+        cap_period: calendar_year
+    public_url: https://www.biltrewards.com/card
+    last_verified: '2026-12-04'
+    sources:
+      - https://www.biltrewards.com/card
+      - https://www.bilt.com/card
+      - https://web.archive.org/web/20260115073349/https://www.bilt.com/card
+      - https://support.biltrewards.com/hc/en-us/articles/40834037331085-Bilt-Card-2-0-Transition
+      - https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview
+    notes:
+      - discontinued on 2026-02-07
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/wells-fargo/bilt.json
+    name: Bilt
+    issuer: wells-fargo
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: wells-fargo-rewards
+    public_url: https://www.biltrewards.com/card
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.biltrewards.com/card
+draft_notes:
+  - '[opencard] discontinued on 2026-02-07'

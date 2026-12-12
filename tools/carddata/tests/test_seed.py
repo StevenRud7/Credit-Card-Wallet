@@ -1,0 +1,129 @@
+"""`carddata seed` against the Postgres test database (skipped if it isn't running)."""
+
+from __future__ import annotations
+
+import asyncio
+import os
+from collections.abc import Iterator
+from datetime import date
+from decimal import Decimal
+
+import pytest
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import func, select, text
+from sqlalchemy.ext.asyncio import create_async_engine
+
+from app.db.base import Base
+from app.models import Card, CardFee, DataAttribution, EarnRule, RewardProgram
+from carddata.catalog import load_catalog, load_drafts, write_card
+from carddata.notices import write_notices
+from carddata.paths import REPO_ROOT, DataPaths
+from carddata.review import promote, write_promotion
+from carddata.seed import SeedError, seed
+
+URL = os.environ.get(
+    "TEST_DATABASE_URL", "postgresql+asyncpg://rp:rp_dev_password@127.0.0.1:5432/rewards_test"
+)
+CHASE_URL = "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+
+
+async def _reachable() -> bool:
+    engine = create_async_engine(URL)
+    try:
+        async with asyncio.timeout(3), engine.connect() as conn:
+            await conn.execute(text("SELECT 1"))
+        return True
+    except Exception:
+        return False
+    finally:
+        await engine.dispose()
+
+
+@pytest.fixture(scope="module")
+def database() -> str:
+    if not asyncio.run(_reachable()):
+        if os.environ.get("REQUIRE_DB") == "1":
+            pytest.fail(f"test database not reachable: {URL}")
+        pytest.skip("Postgres test database not reachable (run `pnpm db:up`)")
+    cfg = Config(str(REPO_ROOT / "apps" / "api" / "alembic.ini"))
+    cfg.attributes["database_url"] = URL
+    cfg.attributes["configure_logger"] = False
+    command.upgrade(cfg, "head")
+    return URL
+
+
+async def _truncate() -> None:
+    engine = create_async_engine(URL)
+    tables = ", ".join(f'"{t.name}"' for t in Base.metadata.sorted_tables)
+    async with engine.begin() as conn:
+        await conn.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
+    await engine.dispose()
+
+
+async def _count(model: object, *where: object) -> int:
+    engine = create_async_engine(URL)
+    async with engine.connect() as conn:
+        n = (await conn.execute(select(func.count()).select_from(model).where(*where))).scalar_one()  # type: ignore[arg-type]
+    await engine.dispose()
+    return int(n)
+
+
+@pytest.fixture
+def verified(imported: DataPaths, database: str) -> Iterator[DataPaths]:
+    asyncio.run(_truncate())
+    write_notices(imported)
+    path, draft = load_drafts(imported)["chase-freedom-flex"]
+    write_promotion(
+        imported,
+        promote(draft, None, load_catalog(imported), [CHASE_URL], "Tester", date(2026, 12, 12)),
+        path,
+    )
+    yield imported
+    asyncio.run(_truncate())
+
+
+def test_seed_is_idempotent(verified: DataPaths) -> None:
+    first = asyncio.run(seed(verified, URL))
+    assert first.cards == 1
+    counts = [
+        asyncio.run(_count(m)) for m in (Card, EarnRule, CardFee, RewardProgram, DataAttribution)
+    ]
+    second = asyncio.run(seed(verified, URL))
+    assert second.rows_inserted == 0
+    assert [
+        asyncio.run(_count(m)) for m in (Card, EarnRule, CardFee, RewardProgram, DataAttribution)
+    ] == counts
+    assert counts[4] == 2  # attributions from the manifest
+
+
+def test_drafts_only_with_flag(verified: DataPaths) -> None:
+    asyncio.run(seed(verified, URL))
+    assert asyncio.run(_count(Card)) == 1
+    report = asyncio.run(seed(verified, URL, include_drafts=True))
+    assert report.cards > 1
+    assert asyncio.run(_count(Card, Card.data_status == "needs_review")) == report.cards - 1
+
+
+def test_closing_a_row_is_allowed_but_in_place_changes_are_not(verified: DataPaths) -> None:
+    asyncio.run(seed(verified, URL))
+    path = verified.cards / "chase" / "chase-freedom-flex.yaml"
+    card = load_catalog(verified).cards["chase-freedom-flex"]
+
+    dining = next(i for i, e in enumerate(card.earn) if e.match.category == "dining")
+    closed = card.earn[dining].model_copy(update={"valid_to": date(2027, 1, 1)})
+    newer = card.earn[dining].model_copy(
+        update={"valid_from": date(2027, 1, 1), "multiplier": Decimal(4)}
+    )
+    earn = [*card.earn[:dining], closed, *card.earn[dining + 1 :], newer]
+    write_card(card.model_copy(update={"earn": earn}), path)
+    report = asyncio.run(seed(verified, URL))
+    assert (report.rows_closed, report.rows_inserted) == (1, 1)
+
+    tampered = [
+        e.model_copy(update={"multiplier": Decimal(9)}) if e.match.category == "drugstores" else e
+        for e in earn
+    ]
+    write_card(card.model_copy(update={"earn": tampered}), path)
+    with pytest.raises(SeedError, match="changed in place"):
+        asyncio.run(seed(verified, URL))

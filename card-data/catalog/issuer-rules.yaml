@@ -1,0 +1,48 @@
+# Issuer application rules as DATA (PROJECT_BRIEF.md 7.5). The planner evaluates them via a
+# registry of rule-type evaluators; issuer logic is never hard-coded.
+# STARTER ENTRIES: each must be verified against current sources before it is marked
+# verified (add the sources you used to `sources`).
+rules:
+  - slug: chase-5-24
+    issuer: chase
+    name: "Chase 5/24"
+    rule_type: max_new_accounts_in_window
+    params: { max_accounts: 4, window_months: 24, counts: personal_cards_any_issuer }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: widely_reported
+    explanation: >
+      Chase generally doesn't approve applicants who opened 5 or more personal credit cards
+      (from any issuer) in the past 24 months.
+
+  - slug: amex-once-per-lifetime
+    issuer: amex
+    name: "Amex once-per-lifetime welcome offer"
+    rule_type: bonus_once_per_lifetime
+    params: { per: card_product }
+    scope: { offer_terms_mention: "once per lifetime" }
+    confidence: official
+    explanation: >
+      Many American Express offers state the welcome bonus is not available if you have or
+      have had that card. Check the current offer wording; it has changed over time.
+
+  - slug: citi-48-month
+    issuer: citi
+    name: "Citi 48-month bonus rule"
+    rule_type: bonus_cooldown_months
+    params: { months: 48, measured_from: bonus_received }
+    scope: { card_families: per_offer_terms }
+    confidence: official
+    explanation: >
+      Some Citi card families say the sign-up bonus isn't available if you received a bonus
+      on a card in the same family in the past 48 months. Check current wording per card.
+
+  - slug: capital-one-6-months
+    issuer: capital-one
+    name: "Capital One ~6-month spacing"
+    rule_type: application_velocity
+    params: { max_applications: 1, window_months: 6 }
+    scope: { all_issuer_cards: true }
+    confidence: anecdotal
+    explanation: >
+      Capital One commonly approves about one new card every six months.
+      Reported by applicants, not an official policy.

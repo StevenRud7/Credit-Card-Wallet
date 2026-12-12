@@ -1,0 +1,103 @@
+slug: td-first-class
+name: TD First Class Visa Signature
+issuer: td
+network: visa
+card_kind: personal
+color: '#5b2a86'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.td.com/us/en/personal-banking/credit-cards/first-class-card
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 8900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Travel and dining purchases
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '3'
+    notes: Travel and dining purchases
+signup_bonuses:
+  - valid_from: '2026-07-26'
+    reward:
+      points: 25000
+    min_spend_cents: 300000
+    window_days: 180
+    eligibility_notes: Earn 25,000 bonus miles when you spend $3,000 within the first 6 billing 
+      cycles. 25,000 bonus miles equals a $250 statement credit towards travel or dining purchases. 
+      Bonus miles reflected on your credit card statement 6 to 8 weeks after a qualified first 
+      purchase.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.td.com/us/en/personal-banking/credit-cards/first-class-card
+  - https://www.td.com/content/dam/tdb/document/pdf/personal-banking/firstclass-personal-terms-en.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/td-first-class.json
+    name: TD First Class Visa Signature
+    issuer: td
+    network: visa
+    status: available
+    annual_fee_cents: 8900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Travel and dining purchases
+        multiplier: '3'
+        targets:
+          - category:dining
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-07-26'
+      reward:
+        points: 25000
+      min_spend_cents: 300000
+      window_days: 180
+      eligibility_notes: Earn 25,000 bonus miles when you spend $3,000 within the first 6 billing 
+        cycles. 25,000 bonus miles equals a $250 statement credit towards travel or dining 
+        purchases. Bonus miles reflected on your credit card statement 6 to 8 weeks after a 
+        qualified first purchase.
+    public_url: https://www.td.com/us/en/personal-banking/credit-cards/first-class-card
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.td.com/us/en/personal-banking/credit-cards/first-class-card
+      - https://www.td.com/content/dam/tdb/document/pdf/personal-banking/firstclass-personal-terms-en.pdf
+    notes:
+      - bonus window 6 months converted to 180 days
+    unmapped:
+      - 'reward currency: miles'
+draft_notes:
+  - '[opencard] bonus window 6 months converted to 180 days'
+  - '[opencard] unmapped: reward currency: miles'

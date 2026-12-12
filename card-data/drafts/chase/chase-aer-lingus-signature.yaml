@@ -1,0 +1,201 @@
+slug: chase-aer-lingus-signature
+name: Aer Lingus Visa Signature Card
+issuer: chase
+network: visa
+card_kind: personal
+program: avios
+color: '#1f4e79'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: hotels
+    multiplier: '2.0'
+    notes: Hotel accommodations booked directly with the hotel (direct bookings only)
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 credit loaded into your Instacart+ account each month; requires an active Instacart+ 
+      membership (3 months complimentary, then paid) and an order paid with the card. Unused credit 
+      expires at month end.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first 
+      activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+      calendar month instead. Runs through 12/31/2027.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 75000
+      program: avios
+    min_spend_cents: 500000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus
+  - https://www.instacart.com/p/chase-cobrands
+  - https://creditcards.chase.com/avios/aerlingus
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-aer-lingus-signature.json
+    name: Aer Lingus Visa Signature Card
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: avios
+    base_multiplier: '1.0'
+    earn:
+      - label: Flight purchases made directly with Aer Lingus, British Airways, Iberia and LEVEL
+        multiplier: '3.0'
+      - label: Hotel accommodations booked directly with the hotel
+        multiplier: '2.0'
+        targets:
+          - category:hotels
+        note: direct bookings only
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 75000
+        program: avios
+      min_spend_cents: 500000
+      window_days: 90
+      eligibility_notes: Earn 75,000 Avios after you spend $5,000 on purchases within the first 3 
+        months of account opening.
+    public_url: https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus
+    notes:
+      - bonus unit 'avios' treated as points of avios
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 3.0x 'Flight purchases made directly with Aer Lingus, British Airways, Iberia and LEVEL':
+        brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/aer-lingus-signature.json
+    name: Aer Lingus Signature
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    program: avios
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Aer Lingus, British Airways, Iberia, LEVEL'
+        multiplier: '3'
+        note: 'limited to: Aer Lingus, British Airways, Iberia, LEVEL; Flight purchases only, made directly
+          with the airline.; direct bookings only'
+      - label: hotels (direct)
+        multiplier: '2'
+        targets:
+          - category:hotels
+        note: Hotel accommodations purchased directly with the hotel.; direct bookings only
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 75000
+        program: avios
+      min_spend_cents: 500000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 credit loaded into your Instacart+ account each month; requires an active 
+          Instacart+ membership (3 months complimentary, then paid) and an order paid with the card.
+          Unused credit expires at month end.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+          calendar month instead. Runs through 12/31/2027.
+    public_url: https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus
+      - https://www.instacart.com/p/chase-cobrands
+      - https://creditcards.chase.com/avios/aerlingus
+    unmapped:
+      - "earn 3x 'brand (direct): Aer Lingus, British Airways, Iberia, LEVEL': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - "[opencard] bonus unit 'avios' treated as points of avios"
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 3.0x 'Flight purchases made directly with Aer Lingus, British Airways,
+    Iberia and LEVEL': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 3x 'brand (direct): Aer Lingus, British Airways, Iberia, LEVEL': brand/merchant-specific
+    (needs merchant catalog)"

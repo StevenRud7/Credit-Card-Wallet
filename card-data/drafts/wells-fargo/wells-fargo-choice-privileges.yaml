@@ -1,0 +1,179 @@
+slug: wells-fargo-choice-privileges
+name: Wells Fargo Choice Privileges Mastercard
+issuer: wells-fargo
+network: mastercard
+card_kind: personal
+program: wells-fargo-rewards
+color: '#264653'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: Gas stations, grocery stores, home improvement stores, and phone plan services
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Gas stations, grocery stores, home improvement stores, and phone plan services
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: home_improvement
+    multiplier: '3'
+    notes: Gas stations, grocery stores, home improvement stores, and phone plan services
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: phone_internet
+    multiplier: '3'
+    notes: Gas stations, grocery stores, home improvement stores, and phone plan services
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 40000
+      program: wells-fargo-rewards
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards
+  - https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/wells-fargo-choice-privileges.json
+    name: Wells Fargo Choice Privileges Mastercard
+    issuer: wells-fargo
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: wells-fargo-rewards
+    base_multiplier: '1.0'
+    earn:
+      - label: Choice Hotels stays and Choice Privileges point purchases
+        multiplier: '5'
+      - label: Gas stations, grocery stores, home improvement stores, and phone plan services
+        multiplier: '3'
+        targets:
+          - category:groceries
+          - category:gas
+          - category:home_improvement
+          - category:phone_internet
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 60000
+        program: wells-fargo-rewards
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: EARN 60,000 BONUS POINTS when you spend $1,000 in purchases in the first 3 
+        months - enough to redeem for up to 7 reward nights at select Choice Hotels properties.
+    public_url: https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards
+      - https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 5x 'Choice Hotels stays and Choice Privileges point purchases': brand/merchant-specific
+        (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/wells-fargo/choice-privileges.json
+    name: Choice Privileges
+    issuer: wells-fargo
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Stays at participating Choice Hotels, and Choice Privileges point purchases'
+        multiplier: '5'
+        note: 'limited to: Stays at participating Choice Hotels, and Choice Privileges point purchases;
+          Stays billed by the Choice hotel, booked via choicehotels.com, the hotel or the Choice Hotels
+          Service Center.; direct bookings only'
+      - label: gas (any)
+        multiplier: '3'
+        targets:
+          - category:gas
+      - label: ev_charging (any)
+        multiplier: '3'
+        targets:
+          - category:ev_charging
+      - label: groceries (any)
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: 'phone_internet (any): Landline and cell phone providers'
+        multiplier: '3'
+        targets:
+          - category:phone_internet
+        note: 'limited to: Landline and cell phone providers'
+      - label: 'other (any): Home improvement, hardware, garden, furniture and appliance stores; contractors'
+        multiplier: '3'
+        note: 'limited to: Home improvement, hardware, garden, furniture and appliance stores; contractors'
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 40000
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards
+    last_verified: '2026-10-20'
+    sources:
+      - https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards
+    unmapped:
+      - 'reward currency: CHOICE'
+      - "earn 5x 'brand (direct): Stays at participating Choice Hotels, and Choice Privileges point purchases':
+        brand/merchant-specific (needs merchant catalog)"
+      - "earn 3x 'other (any): Home improvement, hardware, garden, furniture and appliance stores; contractors':
+        uncategorized upstream rate"
+draft_notes:
+  - bonus program None from benefits@5c9c341fefb7 aligned to the card's program 
+    'wells-fargo-rewards'
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 5x 'Choice Hotels stays and Choice Privileges point purchases': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] unmapped: reward currency: CHOICE'
+  - "[benefits] unmapped: earn 5x 'brand (direct): Stays at participating Choice Hotels, and Choice Privileges
+    point purchases': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 3x 'other (any): Home improvement, hardware, garden, furniture and appliance
+    stores; contractors': uncategorized upstream rate"

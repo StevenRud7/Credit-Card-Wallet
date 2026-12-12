@@ -1,0 +1,195 @@
+slug: amex-blue-cash-preferred-morgan-stanley
+name: Blue Cash Preferred (Morgan Stanley)
+issuer: amex
+network: amex
+card_kind: personal
+program: cash
+color: '#5b2a86'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://us.etrade.com/l/morgan-stanley-blue-cash-preferred
+fees:
+  - valid_from: '2026-12-01'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-01'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: groceries
+    multiplier: '6'
+    cap_group: groceries-any-u-s-supermarkets
+    notes: 'groceries (any): U.S. supermarkets (limited to: U.S. supermarkets; Per calendar year, then
+      1%.)'
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: streaming
+    multiplier: '6'
+    notes: 'streaming (any): Select U.S. streaming subscriptions (limited to: Select U.S. streaming subscriptions)'
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: 'gas (any): U.S. gas stations (limited to: U.S. gas stations)'
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: transit
+    multiplier: '3'
+    notes: transit (any) (Trains, taxis, rideshare, ferries, tolls, parking, buses and subways; 
+      airfare, car rental and cruises excluded.)
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: rideshare
+    multiplier: '3'
+    notes: rideshare (any) (Counted as part of the transit category.)
+cap_groups:
+  - valid_from: '2026-12-01'
+    id: groceries-any-u-s-supermarkets
+    amount_cents: 600000
+    period: calendar_year
+credits:
+  - valid_from: '2026-12-01'
+    id: disney-streaming-credit
+    name: Disney streaming credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - disney
+      categories:
+        - entertainment
+    enrollment_required: true
+    notes: Monthly subscriptions at DisneyPlus.com, Hulu.com or Stream.ESPN.com (incl. bundles).
+  - valid_from: '2026-12-01'
+    id: annual-spend-credit
+    name: Annual $15K spend credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - morgan
+        - stanley
+    notes: $100 statement credit after $15,000 of eligible purchases in a calendar year (Jan 1-Dec 
+      31, so the first year may be shorter). Descriptor not verified.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 25000
+    min_spend_cents: 300000
+    window_days: 180
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: benefits@5c9c341fefb7
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://us.etrade.com/l/morgan-stanley-blue-cash-preferred
+  - https://www.forbes.com/advisor/credit-cards/reviews/morgan-stanley-blue-cash-preferred-american-express-credit-card/
+  - https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/etrade/morgan-stanley-blue-cash-preferred-card/ep-msbcp-ms-17
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/blue-cash-preferred-morgan-stanley.json
+    name: Blue Cash Preferred (Morgan Stanley)
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 'groceries (any): U.S. supermarkets'
+        multiplier: '6'
+        targets:
+          - category:groceries
+        cap_cents: 600000
+        cap_period: year
+        note: 'limited to: U.S. supermarkets; Per calendar year, then 1%.'
+      - label: 'streaming (any): Select U.S. streaming subscriptions'
+        multiplier: '6'
+        targets:
+          - category:streaming
+        note: 'limited to: Select U.S. streaming subscriptions'
+      - label: 'gas (any): U.S. gas stations'
+        multiplier: '3'
+        targets:
+          - category:gas
+        note: 'limited to: U.S. gas stations'
+      - label: transit (any)
+        multiplier: '3'
+        targets:
+          - category:transit
+        note: Trains, taxis, rideshare, ferries, tolls, parking, buses and subways; airfare, car 
+          rental and cruises excluded.
+      - label: rideshare (any)
+        multiplier: '3'
+        targets:
+          - category:rideshare
+        note: Counted as part of the transit category.
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 25000
+      min_spend_cents: 300000
+      window_days: 180
+    credits:
+      - valid_from: '2026-12-01'
+        id: disney-streaming-credit
+        name: Disney streaming credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - disney
+          categories:
+            - entertainment
+        enrollment_required: true
+        notes: Monthly subscriptions at DisneyPlus.com, Hulu.com or Stream.ESPN.com (incl. bundles).
+      - valid_from: '2026-12-01'
+        id: annual-spend-credit
+        name: Annual $15K spend credit
+        amount_cents: 10000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - morgan
+            - stanley
+        notes: $100 statement credit after $15,000 of eligible purchases in a calendar year (Jan 
+          1-Dec 31, so the first year may be shorter). Descriptor not verified.
+    public_url: https://us.etrade.com/l/morgan-stanley-blue-cash-preferred
+    last_verified: '2026-12-01'
+    sources:
+      - https://us.etrade.com/l/morgan-stanley-blue-cash-preferred
+      - https://www.forbes.com/advisor/credit-cards/reviews/morgan-stanley-blue-cash-preferred-american-express-credit-card/
+      - https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/etrade/morgan-stanley-blue-cash-preferred-card/ep-msbcp-ms-17

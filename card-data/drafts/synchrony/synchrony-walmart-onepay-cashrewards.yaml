@@ -1,0 +1,92 @@
+slug: synchrony-walmart-onepay-cashrewards
+name: Walmart OnePay CashRewards
+issuer: synchrony
+network: mastercard
+card_kind: personal
+program: cash
+color: '#3d4451'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.onepay.com/credit-card
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1.5'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.onepay.com/credit-card
+  - https://www.onepay.com/help-center/articles/about-the-onepay-credit-card
+  - https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e079073.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/synchrony-walmart-onepay-cashrewards.json
+    name: Walmart OnePay CashRewards
+    issuer: synchrony
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1.5'
+    earn:
+      - label: Walmart purchases (Walmart+ members)
+        multiplier: '5'
+      - label: Walmart purchases (non-Walmart+ members)
+        multiplier: '3'
+    public_url: https://www.onepay.com/credit-card
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.onepay.com/credit-card
+      - https://www.onepay.com/help-center/articles/about-the-onepay-credit-card
+      - https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e079073.pdf
+    notes:
+      - sign-up bonus missing date, spend or months
+    unmapped:
+      - 'reward currency: onepay_points'
+      - "earn 5x 'Walmart purchases (Walmart+ members)': brand/merchant-specific (needs merchant catalog)"
+      - "earn 3x 'Walmart purchases (non-Walmart+ members)': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/synchrony/walmart-onepay-cashrewards.json
+    name: Walmart OnePay CashRewards
+    issuer: synchrony
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    public_url: https://www.onepay.com/credit-card
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.onepay.com/credit-card
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - '[opencard] unmapped: reward currency: onepay_points'
+  - "[opencard] unmapped: earn 5x 'Walmart purchases (Walmart+ members)': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[opencard] unmapped: earn 3x 'Walmart purchases (non-Walmart+ members)': brand/merchant-specific
+    (needs merchant catalog)"

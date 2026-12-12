@@ -1,0 +1,3 @@
+# User-facing data changelog ("Amex Gold dining rate changed on <date>"). `carddata review`
+# appends entries when a verified field changes.
+entries: []

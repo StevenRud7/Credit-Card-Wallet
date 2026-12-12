@@ -1,0 +1,40 @@
+slug: amex-mercedes-benz-platinum
+name: Mercedes-Benz Platinum Card from American Express
+issuer: amex
+network: amex
+card_kind: personal
+color: '#4a3f6b'
+status: discontinued
+data_status: draft
+priority: normal
+public_url: 
+  https://www.americanexpress.com/us/customer-service/account-management/mercedes-benz-faq.html
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.americanexpress.com/us/customer-service/account-management/mercedes-benz-faq.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-mercedes-benz-platinum.json
+    name: Mercedes-Benz Platinum Card from American Express
+    issuer: amex
+    network: amex
+    status: discontinued
+    public_url: 
+      https://www.americanexpress.com/us/customer-service/account-management/mercedes-benz-faq.html
+    last_verified: '2026-07-28'
+    sources:
+      - https://www.americanexpress.com/us/customer-service/account-management/mercedes-benz-faq.html
+    notes:
+      - discontinued on 2019-01-11
+draft_notes:
+  - '[opencard] discontinued on 2019-01-11'

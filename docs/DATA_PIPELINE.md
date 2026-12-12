@@ -1,0 +1,69 @@
+# Card data pipeline
+
+Specification: PROJECT_BRIEF.md Section 9. Tool: `tools/carddata` (run from `tools/carddata`: `uv run carddata <command> --help`).
+
+```
+ approved upstream repos ──fetch──▶ upstream/ (+ manifest.json: SHA, license hashes)
+                                        │
+                                     import (adapter + mappings/*.yaml)
+                                        ▼
+                         drafts/<issuer>/<slug>.yaml   (merged proposal + every source's
+                                        │               normalized values + provenance)
+                                    reconcile
+                                        ▼
+                               review/REVIEW.md  ── you read it, check issuer pages
+                                        │
+                                  review <slug>   (pick sources for conflicts, add issuer URL)
+                                        ▼
+                         catalog/cards/<issuer>/<slug>.yaml  (verified)
+                                        │
+                          validate ─▶ build (dist/catalog.json) ─▶ seed (Postgres)
+```
+
+## Commands
+
+| Command                            | What it does                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `carddata fetch --all`             | Partial, sparse `git clone` of each approved source. Image blobs are never downloaded. Re-checks every license file: refuses unknown licenses and non-commercial terms (CC BY-NC, Commons Clause), and **fails if a license changed** since the last fetch (`--accept-license-change NAME` after you've read it). Writes `upstream/manifest.json`.                 |
+| `carddata import <source>`         | Runs the source's adapter. US **personal** cards only (business cards are filtered but `card_kind` is supported), mapped through `mappings/<source>.yaml`. Matches cards across sources: alias → slug → issuer + normalized name → new draft. Writes drafts with field-level provenance. Unmapped values are **reported, not guessed**. Never modifies `catalog/`. |
+| `carddata reconcile`               | Compares sources field by field and writes `review/REVIEW.md` + `.json`: conflicts side by side, missing fields, unmapped values, proposed changes to verified cards, and valuation suggestions.                                                                                                                                                                   |
+| `carddata review <slug>`           | Shows the draft, lets you choose a source per conflict, asks for the issuer page URL(s) and your name, then moves the card to `catalog/` as `verified`. Re-verifying closes changed entries and adds new ones dated today, and logs to `changelog.yaml`. Non-interactive: `--source URL --verified-by NAME --take "annual fee=opencard" --yes`.                    |
+| `carddata validate`                | Schema and reference checks, effective-date overlaps, the verified-card rules, no images, no tracking URLs, credits present, golden scenarios.                                                                                                                                                                                                                     |
+| `carddata build`                   | Writes `dist/catalog.json` with verified cards and an `attributions` block.                                                                                                                                                                                                                                                                                        |
+| `carddata seed [--include-drafts]` | Idempotent upsert into Postgres. Verified cards' effective-dated rows are append-only. Drafts (dev only) are seeded as `needs_review`.                                                                                                                                                                                                                             |
+| `carddata notices`                 | Regenerates the card-data section of `THIRD_PARTY_NOTICES.md` and `card-data/ATTRIBUTION.md`.                                                                                                                                                                                                                                                                      |
+| `carddata schema`                  | Regenerates `card-data/schema/*.schema.json`.                                                                                                                                                                                                                                                                                                                      |
+| `carddata report-stale [--days N]` | Verified cards due for re-verification (default: weekly for `priority: top`, monthly otherwise).                                                                                                                                                                                                                                                                   |
+| `carddata sync`                    | fetch → import → reconcile, plus `review/UPSTREAM_CHANGES.md` (what changed upstream). **Never publishes.** Intended to run weekly.                                                                                                                                                                                                                                |
+
+Root shortcuts: `pnpm data:validate`, `pnpm data:build`, `pnpm data:seed`.
+
+## Sources (re-checked at every fetch)
+
+| Key        | Dataset                               | License                      | Status                                                                                  |
+| ---------- | ------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------- |
+| `opencard` | thedavidweng/opencard-db              | code MIT; **data CC BY 4.0** | used: primary base for card records                                                     |
+| `benefits` | tiepnv2508/us-credit-card-benefits    | MIT                          | used: credits, cross-checks                                                             |
+| `bonuses`  | andenacitelli/credit-card-bonuses-api | MIT **+ Commons Clause**     | **excluded**: the Commons Clause forbids selling; treated like a non-commercial license |
+
+Optional sources from the brief (`cardfacts`, `card-data`) aren't wired yet. Excluded forever: `cwasley/earnrate` (CC BY-NC), `fuermosi777/rewards` (no license), and any images or logos.
+
+## Mapping files (`tools/carddata/mappings/`)
+
+- `opencard.yaml`: statuses, networks, cap periods (ambiguous ones get a review note), currency → program rules, and the **label classifier**. Free-text earn labels are processed in this order:
+  1. Exclusion phrases are extracted (e.g. "excluding Target and Walmart" → `superstores`).
+  2. Brand-specific, intro-rate, auto-top-category or payment-method labels are **reported**.
+  3. Special types: rotating, choice, portal.
+  4. Category keywords. A parent category drops its children (travel covers airfare).
+- `benefits.yaml`: issuers, id prefixes, currencies, categories, channels, credit frequencies.
+- `card-aliases.yaml`: manual cross-source matches.
+
+To reduce `REVIEW.md` noise, improve these files. Never "fix" mappings by guessing.
+
+## Merge precedence
+
+opencard-db is the base for name, issuer, network, program, fees, FX fee and earn rules. us-credit-card-benefits is primary for statement credits. The sign-up bonus comes from whichever source has the newest `as_of`. A points bonus is aligned to the card's program, with a note.
+
+## Draft vs. verified
+
+Drafts carry `upstream:` (each source's normalized view) and `draft_notes:`. Verified cards never do. Imported effective dates start at the upstream `last_verified` date. Review them when verifying.

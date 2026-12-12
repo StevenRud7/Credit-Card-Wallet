@@ -1,0 +1,224 @@
+slug: chase-disney-premier
+name: Disney Premier Visa Card
+issuer: chase
+network: visa
+card_kind: personal
+program: chase-ur-cash
+color: '#6b4f1d'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/rewards-credit-cards/disney/premier
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 4900
+    first_year_fee_cents: 4900
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2.0'
+    notes: Grocery stores and restaurants
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2.0'
+    notes: Grocery stores and restaurants
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 credit loaded into your Instacart+ account each month; requires an active Instacart+ 
+      membership (3 months complimentary, then paid) and an order paid with the card. Unused credit 
+      expires at month end.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first 
+      activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+      calendar month instead. Runs through 12/31/2027.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 10000
+    min_spend_cents: 50000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/rewards-credit-cards/disney/premier
+  - https://www.instacart.com/p/chase-cobrands
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-disney-premier.json
+    name: Disney Premier Visa Card
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 4900
+    first_year_fee_cents: 4900
+    base_multiplier: '1.0'
+    earn:
+      - label: Purchases made directly at DisneyPlus.com, Hulu.com or Stream.ESPN.com
+        multiplier: '5.0'
+      - label: Gas stations and most Disney U.S. locations
+        multiplier: '2.0'
+      - label: Grocery stores and restaurants
+        multiplier: '2.0'
+        targets:
+          - category:dining
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        cents: 30000
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Get a $200 Disney Gift Card eGift to use today upon approval + earn a $100 
+        statement credit after you spend $500 on purchases in the first 3 months from account 
+        opening.
+    public_url: https://creditcards.chase.com/rewards-credit-cards/disney/premier
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/rewards-credit-cards/disney/premier
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: disney_rewards_dollars'
+      - "earn 5.0x 'Purchases made directly at DisneyPlus.com, Hulu.com or Stream.ESPN.com': brand/merchant-specific
+        (needs merchant catalog)"
+      - "earn 2.0x 'Gas stations and most Disney U.S. locations': brand/merchant-specific (needs merchant
+        catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/disney-premier.json
+    name: Disney Premier
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 4900
+    first_year_fee_cents: 4900
+    program: chase-ur-cash
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): DisneyPlus.com, Hulu.com, Stream.ESPN.com'
+        multiplier: '5'
+        note: 'limited to: DisneyPlus.com, Hulu.com, Stream.ESPN.com; Disney+, Hulu, ESPN subscriptions
+          and add-ons bought directly on their sites; not via third-party platforms or cable bundles.;
+          direct bookings only'
+      - label: 'brand (any): Disney locations in the U.S.'
+        multiplier: '2'
+        note: 'limited to: Disney locations in the U.S.'
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 10000
+      min_spend_cents: 50000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 credit loaded into your Instacart+ account each month; requires an active 
+          Instacart+ membership (3 months complimentary, then paid) and an order paid with the card.
+          Unused credit expires at month end.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+          calendar month instead. Runs through 12/31/2027.
+    public_url: https://creditcards.chase.com/rewards-credit-cards/disney/premier
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/rewards-credit-cards/disney/premier
+      - https://www.instacart.com/p/chase-cobrands
+    notes:
+      - 'earn note: Earns Disney Rewards Dollars, not cash: $1 each, redeemable at Disney U.S. locations
+        or against airline purchases.'
+    unmapped:
+      - "earn 5x 'brand (direct): DisneyPlus.com, Hulu.com, Stream.ESPN.com': brand/merchant-specific
+        (needs merchant catalog)"
+      - "earn 2x 'brand (any): Disney locations in the U.S.': brand/merchant-specific (needs merchant
+        catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: disney_rewards_dollars'
+  - "[opencard] unmapped: earn 5.0x 'Purchases made directly at DisneyPlus.com, Hulu.com or Stream.ESPN.com':
+    brand/merchant-specific (needs merchant catalog)"
+  - "[opencard] unmapped: earn 2.0x 'Gas stations and most Disney U.S. locations': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] earn note: Earns Disney Rewards Dollars, not cash: $1 each, redeemable at Disney U.S.
+    locations or against airline purchases.'
+  - "[benefits] unmapped: earn 5x 'brand (direct): DisneyPlus.com, Hulu.com, Stream.ESPN.com': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[benefits] unmapped: earn 2x 'brand (any): Disney locations in the U.S.': brand/merchant-specific
+    (needs merchant catalog)"

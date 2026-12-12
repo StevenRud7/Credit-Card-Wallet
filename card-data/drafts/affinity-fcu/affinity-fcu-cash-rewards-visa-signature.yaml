@@ -1,0 +1,123 @@
+slug: affinity-fcu-cash-rewards-visa-signature
+name: Affinity FCU Cash Rewards Visa Signature
+issuer: affinity-fcu
+network: visa
+card_kind: personal
+program: cash
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.affinityfcu.com/personal-banking/banking/credit-card/cash-rewards-visa
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: U.S. supermarkets, restaurants and gas stations (U.S. purchases only)
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: U.S. supermarkets, restaurants and gas stations (U.S. purchases only)
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: U.S. supermarkets, restaurants and gas stations (U.S. purchases only)
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      cents: 15000
+    min_spend_cents: 300000
+    window_days: 90
+    eligibility_notes: $150 cash back after $3,000 in purchases within the first 90 days, plus 
+      10,000 bonus points for spending $25,000 in the first year.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.affinityfcu.com/personal-banking/banking/credit-card/cash-rewards-visa
+  - https://www.affinityfcu.com/Privacy-Disclosures/Visa-Signature-App-Discl.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/affinity-fcu-cash-rewards-visa-signature.json
+    name: Affinity FCU Cash Rewards Visa Signature
+    issuer: affinity-fcu
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Amazon purchases (bookstore MCC)
+        multiplier: '5'
+        cap_cents: 100000
+        cap_period: month
+      - label: U.S. supermarkets, restaurants and gas stations
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:groceries
+          - category:gas
+        note: U.S. purchases only
+      - label: Streaming and rideshare services such as Netflix, Spotify and Uber
+        multiplier: '2'
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        cents: 15000
+      min_spend_cents: 300000
+      window_days: 90
+      eligibility_notes: $150 cash back after $3,000 in purchases within the first 90 days, plus 
+        10,000 bonus points for spending $25,000 in the first year.
+    public_url: https://www.affinityfcu.com/personal-banking/banking/credit-card/cash-rewards-visa
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.affinityfcu.com/personal-banking/banking/credit-card/cash-rewards-visa
+      - https://www.affinityfcu.com/Privacy-Disclosures/Visa-Signature-App-Discl.pdf
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 5x 'Amazon purchases (bookstore MCC)': brand/merchant-specific (needs merchant catalog)"
+      - "earn 2x 'Streaming and rideshare services such as Netflix, Spotify and Uber': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 5x 'Amazon purchases (bookstore MCC)': brand/merchant-specific (needs merchant
+    catalog)"
+  - "[opencard] unmapped: earn 2x 'Streaming and rideshare services such as Netflix, Spotify and Uber':
+    brand/merchant-specific (needs merchant catalog)"
+  - issuer 'affinity-fcu' is not in catalog/issuers.yaml yet

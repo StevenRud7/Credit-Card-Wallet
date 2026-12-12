@@ -1,0 +1,175 @@
+slug: citi-aadvantage-platinum-select-world-elite
+name: Citi / AAdvantage Platinum Select World Elite Mastercard
+issuer: citi
+network: mastercard
+card_kind: personal
+program: aa-aadvantage
+color: '#7a2e2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Restaurants
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas stations
+credits:
+  - valid_from: '2026-12-01'
+    id: turo-credit
+    name: Turo credit
+    amount_cents: 18000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - turo
+      categories:
+        - travel_general
+    enrollment_required: true
+    notes: Up to $30 per trip, $180 per year; link card at Turo.com/AAdvantagePlatinum.
+signup_bonuses:
+  - valid_from: '2026-12-07'
+    reward:
+      points: 80000
+      program: aa-aadvantage
+    min_spend_cents: 350000
+    window_days: 120
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/
+  - https://creditcards.aa.com/plat_standard
+  - https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-aadvantage-platinum-select-world-elite.json
+    name: Citi / AAdvantage Platinum Select World Elite Mastercard
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: Gas stations
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: Eligible American Airlines purchases
+        multiplier: '2'
+    public_url: https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/
+    notes:
+      - sign-up bonus unit 'AAdvantage® bonus miles' not mapped
+    unmapped:
+      - 'reward currency: miles'
+      - "earn 2x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/aadvantage-platinum-select-world-elite.json
+    name: AAdvantage Platinum Select World Elite
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 0
+    program: aa-aadvantage
+    base_multiplier: '1'
+    earn:
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: Excludes restaurants inside department stores, caterers and meal kits.
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+        note: Excludes warehouse clubs not coded as gas stations, discount, department and 
+          convenience stores.
+      - label: 'brand (direct): Purchases billed by American Airlines as merchant of record'
+        multiplier: '2'
+        note: 'limited to: Purchases billed by American Airlines as merchant of record; direct bookings
+          only'
+    signup_bonus:
+      valid_from: '2026-12-07'
+      reward:
+        points: 80000
+        program: aa-aadvantage
+      min_spend_cents: 350000
+      window_days: 120
+    credits:
+      - valid_from: '2026-12-01'
+        id: turo-credit
+        name: Turo credit
+        amount_cents: 18000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - turo
+          categories:
+            - travel_general
+        enrollment_required: true
+        notes: Up to $30 per trip, $180 per year; link card at Turo.com/AAdvantagePlatinum.
+    public_url: https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/
+      - https://creditcards.aa.com/plat_standard
+      - https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard
+    unmapped:
+      - "earn 2x 'brand (direct): Purchases billed by American Airlines as merchant of record': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - "[opencard] sign-up bonus unit 'AAdvantage® bonus miles' not mapped"
+  - '[opencard] unmapped: reward currency: miles'
+  - "[opencard] unmapped: earn 2x 'Eligible American Airlines purchases': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[benefits] unmapped: earn 2x 'brand (direct): Purchases billed by American Airlines as merchant of
+    record': brand/merchant-specific (needs merchant catalog)"

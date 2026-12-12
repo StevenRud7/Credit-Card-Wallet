@@ -1,0 +1,116 @@
+slug: barclays-emirates-skywards-rewards-world-elite
+name: Emirates Skywards Rewards World Elite Mastercard
+issuer: barclays
+network: mastercard
+card_kind: personal
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '2'
+    notes: Eligible travel purchases
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 40000
+    min_spend_cents: 300000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-emirates-skywards-rewards-world-elite.json
+    name: Emirates Skywards Rewards World Elite Mastercard
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Emirates purchases
+        multiplier: '3'
+      - label: Eligible travel purchases
+        multiplier: '2'
+        targets:
+          - category:travel_general
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 40000
+      min_spend_cents: 300000
+      window_days: 90
+      eligibility_notes: Earn 40,000 bonus Skywards Miles after spending $3,000 on purchases in the 
+        first 90 days. Plus enjoy Emirates Skywards Silver tier membership during your first year.
+    public_url: 
+      https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/
+    last_verified: '2026-07-25'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: skywards_miles'
+      - "earn 3x 'Emirates purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/emirates-skywards-rewards-world-elite.json
+    name: Emirates Skywards Rewards World Elite
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 40000
+      min_spend_cents: 300000
+      window_days: 90
+    public_url: 
+      https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/
+    last_verified: '2026-10-20'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/
+    unmapped:
+      - 'reward currency: EMIRATES'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: skywards_miles'
+  - "[opencard] unmapped: earn 3x 'Emirates purchases': brand/merchant-specific (needs merchant catalog)"
+  - '[benefits] unmapped: reward currency: EMIRATES'

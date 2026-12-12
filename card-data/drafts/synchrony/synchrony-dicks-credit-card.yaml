@@ -1,0 +1,62 @@
+slug: synchrony-dicks-credit-card
+name: DICK'S
+issuer: synchrony
+network: unknown
+card_kind: personal
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.synchrony.com/partner/dicks-sporting-goods
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '10'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.synchrony.com/partner/dicks-sporting-goods
+  - https://www.synchrony.com/contenthub/newsroom/dicks-sporting-goods-and-synchrony-level-up.html
+  - https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e078339.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/synchrony-dicks-credit-card.json
+    name: DICK'S
+    issuer: synchrony
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '10'
+    public_url: https://www.synchrony.com/partner/dicks-sporting-goods
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.synchrony.com/partner/dicks-sporting-goods
+      - https://www.synchrony.com/contenthub/newsroom/dicks-sporting-goods-and-synchrony-level-up.html
+      - https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e078339.pdf
+    notes:
+      - sign-up bonus missing date, spend or months
+      - 'possible duplicate upstream record(s): us-synchrony-dicks-mastercard'
+    unmapped:
+      - 'network: other'
+      - 'reward currency: scorecard_rewards'
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - '[opencard] possible duplicate upstream record(s): us-synchrony-dicks-mastercard'
+  - '[opencard] unmapped: network: other'
+  - '[opencard] unmapped: reward currency: scorecard_rewards'

@@ -1,0 +1,169 @@
+slug: barclays-aarp-essential-rewards
+name: AARP Essential Rewards Mastercard from Barclays
+issuer: barclays
+network: mastercard
+card_kind: personal
+program: cash
+color: '#1f4e79'
+status: available
+data_status: needs_review
+priority: normal
+public_url: 
+  https://cards.barclaycardus.com/banking/credit-card/aarp/mastercard-world/co-brand-partner-site/f4556161-509f-4c39-9c6c-757c24490e9d/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: "Gas stations and drug stores (excludes Target and Walmart) (label mentions exclusions: 'Gas
+      stations and drug stores (excludes Target and Walmart)')"
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: drugstores
+    multiplier: '3'
+    notes: "Gas stations and drug stores (excludes Target and Walmart) (label mentions exclusions: 'Gas
+      stations and drug stores (excludes Target and Walmart)')"
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: healthcare
+    multiplier: '2'
+    notes: Eligible medical expenses
+exclusions:
+  - category: superstores
+    note: from upstream label
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      cents: 10000
+    min_spend_cents: 50000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.aarp.org/membership/benefits/finance/aarp-essential-rewards-mastercard-from-barclays/
+  - https://cards.barclaycardus.com/banking/credit-card/aarp/mastercard-world/co-brand-partner-site/f4556161-509f-4c39-9c6c-757c24490e9d/
+  - https://www.barclaycardus.com/applycontent/TnCs.jsp
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-aarp-essential-rewards.json
+    name: AARP Essential Rewards Mastercard from Barclays
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Gas stations and drug stores (excludes Target and Walmart)
+        multiplier: '3'
+        targets:
+          - category:gas
+          - category:drugstores
+        note: "label mentions exclusions: 'Gas stations and drug stores (excludes Target and Walmart)'"
+      - label: Eligible medical expenses
+        multiplier: '2'
+        targets:
+          - category:healthcare
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        cents: 10000
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Earn a $100 cash back bonus after spending $500 on purchases in the first 
+        90 days from account opening.
+    public_url: 
+      https://cards.barclaycardus.com/banking/credit-card/aarp/mastercard-world/co-brand-partner-site/f4556161-509f-4c39-9c6c-757c24490e9d/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.aarp.org/membership/benefits/finance/aarp-essential-rewards-mastercard-from-barclays/
+      - https://cards.barclaycardus.com/banking/credit-card/aarp/mastercard-world/co-brand-partner-site/f4556161-509f-4c39-9c6c-757c24490e9d/
+    exclusions:
+      - superstores
+    notes:
+      - bonus window 3 months converted to 90 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/aarp-essential-rewards.json
+    name: AARP Essential Rewards
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: gas (any)
+        multiplier: '3'
+        targets:
+          - category:gas
+        note: Fuel dispensers and service stations.
+      - label: drugstores (any)
+        multiplier: '3'
+        targets:
+          - category:drugstores
+        note: Excludes Target and Walmart; warehouse clubs, grocery and discount stores generally 
+          don't qualify.
+      - label: 'other (any): Medical: doctors, dentists, hospitals, optical, hearing aids, labs and care
+          facilities'
+        multiplier: '2'
+        note: 'limited to: Medical: doctors, dentists, hospitals, optical, hearing aids, labs and care
+          facilities'
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        cents: 10000
+      min_spend_cents: 50000
+      window_days: 90
+    public_url: 
+      https://www.aarp.org/membership/benefits/finance/aarp-essential-rewards-mastercard-from-barclays/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.aarp.org/membership/benefits/finance/aarp-essential-rewards-mastercard-from-barclays/
+      - https://cards.barclaycardus.com/banking/credit-card/aarp/mastercard-world/co-brand-partner-site/f4556161-509f-4c39-9c6c-757c24490e9d/
+      - https://www.barclaycardus.com/applycontent/TnCs.jsp
+    notes:
+      - 'earn note: Bonus rates may not apply via mobile/wireless card readers, mobile or digital wallets,
+        marketplaces/resellers or third-party payment accounts.'
+    unmapped:
+      - "earn 2x 'other (any): Medical: doctors, dentists, hospitals, optical, hearing aids, labs and
+        care facilities': uncategorized upstream rate"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[benefits] earn note: Bonus rates may not apply via mobile/wireless card readers, mobile or digital
+    wallets, marketplaces/resellers or third-party payment accounts.'
+  - "[benefits] unmapped: earn 2x 'other (any): Medical: doctors, dentists, hospitals, optical, hearing
+    aids, labs and care facilities': uncategorized upstream rate"

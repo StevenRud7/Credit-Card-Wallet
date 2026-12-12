@@ -1,0 +1,69 @@
+slug: capital-one-platinum
+name: Platinum Mastercard from Capital One
+issuer: capital-one
+network: mastercard
+card_kind: personal
+program: cash
+color: '#1b3b5f'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/platinum/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.capitalone.com/credit-cards/platinum/
+  - https://www.mastercard.com/us/en/personal/find-a-card/credit-card/issuers/capital-one.html
+  - https://www.capitalone.com/learn-grow/money-management/no-foreign-transaction-fee-credit-card/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/capital-one-platinum.json
+    name: Platinum Mastercard from Capital One
+    issuer: capital-one
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    public_url: https://www.capitalone.com/credit-cards/platinum/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.capitalone.com/credit-cards/platinum/
+      - https://www.mastercard.com/us/en/personal/find-a-card/credit-card/issuers/capital-one.html
+      - https://www.capitalone.com/learn-grow/money-management/no-foreign-transaction-fee-credit-card/
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/capital-one/platinum.json
+    name: Platinum
+    issuer: capital-one
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    public_url: https://www.capitalone.com/credit-cards/platinum/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.capitalone.com/credit-cards/platinum/
+    unmapped:
+      - 'network: None'
+draft_notes:
+  - '[benefits] unmapped: network: None'

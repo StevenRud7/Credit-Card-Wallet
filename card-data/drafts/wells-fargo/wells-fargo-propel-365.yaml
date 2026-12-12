@@ -1,0 +1,44 @@
+slug: wells-fargo-propel-365
+name: Wells Fargo Propel 365 American Express Card
+issuer: wells-fargo
+network: amex
+card_kind: personal
+color: '#264653'
+status: discontinued
+data_status: draft
+priority: normal
+public_url: https://www.wellsfargo.com/credit-cards/
+fees:
+  - valid_from: '2026-07-28'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.wellsfargo.com/credit-cards/
+  - https://web.archive.org/web/20180104021512/https://www.wellsfargo.com/credit-cards/find-a-credit-card/all/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/wells-fargo-propel-365.json
+    name: Wells Fargo Propel 365 American Express Card
+    issuer: wells-fargo
+    network: amex
+    status: discontinued
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    public_url: https://www.wellsfargo.com/credit-cards/
+    last_verified: '2026-07-28'
+    sources:
+      - https://www.wellsfargo.com/credit-cards/
+      - https://web.archive.org/web/20180104021512/https://www.wellsfargo.com/credit-cards/find-a-credit-card/all/

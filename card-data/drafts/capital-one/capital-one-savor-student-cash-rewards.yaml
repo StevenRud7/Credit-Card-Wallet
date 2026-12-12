@@ -1,0 +1,183 @@
+slug: capital-one-savor-student-cash-rewards
+name: Savor Rewards for Students
+issuer: capital-one
+network: mastercard
+card_kind: personal
+program: cash
+color: '#6b4f1d'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/savor-student/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: "Grocery stores (excludes superstores like Walmart & Target) (label mentions exclusions: 'Grocery
+      stores (excludes superstores like Walmart & Target)')"
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Dining (restaurants, cafes, bars, fast food, bakeries)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: entertainment
+    multiplier: '3'
+    notes: Entertainment (movie theaters, live events, amusement parks and more)
+exclusions:
+  - category: superstores
+    note: from upstream label
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 5000
+    min_spend_cents: 10000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.capitalone.com/credit-cards/savor-student/
+  - https://www.capitalone.com/credit-cards/fair-and-building/
+  - https://www.capitalone.com/credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/capital-one-savor-student-cash-rewards.json
+    name: Savor Rewards for Students
+    issuer: capital-one
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1.0'
+    earn:
+      - label: Grocery stores (excludes superstores like Walmart & Target)
+        multiplier: '3'
+        targets:
+          - category:groceries
+        note: "label mentions exclusions: 'Grocery stores (excludes superstores like Walmart & Target)'"
+      - label: Dining (restaurants, cafes, bars, fast food, bakeries)
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Entertainment (movie theaters, live events, amusement parks and more)
+        multiplier: '3'
+        targets:
+          - category:entertainment
+      - label: Popular streaming services (e.g. Netflix, Hulu, Disney+)
+        multiplier: '3'
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        cents: 10000
+      min_spend_cents: 30000
+      window_days: 90
+      eligibility_notes: $100 cash bonus after spending $300 on purchases within the first 3 months 
+        from account opening. Limited time offer.
+    public_url: https://www.capitalone.com/credit-cards/savor-student/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.capitalone.com/credit-cards/savor-student/
+      - https://www.capitalone.com/credit-cards/fair-and-building/
+    exclusions:
+      - superstores
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 3x 'Popular streaming services (e.g. Netflix, Hulu, Disney+)': brand/merchant-specific (needs
+        merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/capital-one/savor-student.json
+    name: Savor Student
+    issuer: capital-one
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: groceries (any)
+        multiplier: '3'
+        targets:
+          - category:groceries
+        note: Superstores like Walmart and Target are excluded.
+      - label: entertainment (any)
+        multiplier: '3'
+        targets:
+          - category:entertainment
+        note: Tickets at theaters, live events, parks, zoos etc. Golf, collegiate sports, cable, 
+          digital streaming and memberships excluded.
+      - label: streaming (any)
+        multiplier: '3'
+        targets:
+          - category:streaming
+        note: Eligible music and video streaming services such as Netflix, Hulu and Disney+; Prime 
+          Video, AT&T TV, Verizon FIOS On Demand, audiobooks and fitness programming excluded.
+      - label: 'entertainment (issuer_portal): Capital One Entertainment purchases only'
+        multiplier: '8'
+        targets:
+          - portal:entertainment
+        note: 'limited to: Capital One Entertainment purchases only; Tickets bought on the Capital One
+          Entertainment platform only; Capital One Hall/Arena ticketing excluded.'
+      - label: hotels (issuer_portal)
+        multiplier: '5'
+        targets:
+          - portal:hotels
+        note: Also vacation rentals. Capital One Travel only.
+      - label: car_rental (issuer_portal)
+        multiplier: '5'
+        targets:
+          - portal:car_rental
+        note: Capital One Travel only.
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 5000
+      min_spend_cents: 10000
+      window_days: 90
+    public_url: https://www.capitalone.com/credit-cards/savor-student/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.capitalone.com/credit-cards/savor-student/
+      - https://www.capitalone.com/credit-cards/
+    unmapped:
+      - 'network: None'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 3x 'Popular streaming services (e.g. Netflix, Hulu, Disney+)': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] unmapped: network: None'

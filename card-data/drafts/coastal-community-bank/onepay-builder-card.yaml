@@ -1,0 +1,72 @@
+slug: onepay-builder-card
+name: OnePay Builder Card
+issuer: coastal-community-bank
+network: mastercard
+card_kind: personal
+color: '#5c3d2e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.onepay.com/banking
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.onepay.com/banking
+  - https://www.onepay.com/legal/ccb-builder-credit-card-agreement
+  - https://www.onepay.com/legal
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/onepay-builder-card.json
+    name: OnePay Builder Card
+    issuer: coastal-community-bank
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    earn:
+      - label: Chosen monthly category of Walmart, dining or gas
+        multiplier: '3'
+        cap_cents: 15000
+        cap_period: month
+    public_url: https://www.onepay.com/banking
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.onepay.com/banking
+      - https://www.onepay.com/legal/ccb-builder-credit-card-agreement
+      - https://www.onepay.com/legal
+    unmapped:
+      - 'reward currency: onepay_points'
+      - "earn 3x 'Chosen monthly category of Walmart, dining or gas': brand/merchant-specific (needs merchant
+        catalog)"
+draft_notes:
+  - no base earn rate upstream; assumed 1x
+  - '[opencard] unmapped: reward currency: onepay_points'
+  - "[opencard] unmapped: earn 3x 'Chosen monthly category of Walmart, dining or gas': brand/merchant-specific
+    (needs merchant catalog)"
+  - issuer 'coastal-community-bank' is not in catalog/issuers.yaml yet

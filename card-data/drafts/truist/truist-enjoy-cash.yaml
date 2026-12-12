@@ -1,0 +1,112 @@
+slug: truist-enjoy-cash
+name: Truist Enjoy Cash
+issuer: truist
+network: visa
+card_kind: personal
+program: cash
+color: '#6b4f1d'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.truist.com/credit-cards/enjoy-cash
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    cap_group: gas-and-ev-charging
+    notes: Gas and EV charging
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '3'
+    cap_group: gas-and-ev-charging
+    notes: Gas and EV charging
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    cap_group: utilities-and-groceries
+    notes: Utilities and groceries
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: utilities
+    multiplier: '2'
+    cap_group: utilities-and-groceries
+    notes: Utilities and groceries
+cap_groups:
+  - valid_from: '2026-10-22'
+    id: gas-and-ev-charging
+    amount_cents: 100000
+    period: month
+  - valid_from: '2026-10-22'
+    id: utilities-and-groceries
+    amount_cents: 100000
+    period: month
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.truist.com/credit-cards/enjoy-cash
+  - https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-cash-credit-card-disclosure.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/truist-enjoy-cash.json
+    name: Truist Enjoy Cash
+    issuer: truist
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Gas and EV charging
+        multiplier: '3'
+        targets:
+          - category:gas
+          - category:ev_charging
+        cap_cents: 100000
+        cap_period: month
+      - label: Utilities and groceries
+        multiplier: '2'
+        targets:
+          - category:groceries
+          - category:utilities
+        cap_cents: 100000
+        cap_period: month
+    public_url: https://www.truist.com/credit-cards/enjoy-cash
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.truist.com/credit-cards/enjoy-cash
+      - https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-cash-credit-card-disclosure.pdf

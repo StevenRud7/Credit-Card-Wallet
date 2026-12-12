@@ -1,0 +1,62 @@
+slug: us-bank-harley-davidson
+name: Harley-Davidson Visa Signature
+issuer: us-bank
+network: visa
+card_kind: personal
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.h-dvisa.com/
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 10000
+    min_spend_cents: 50000
+    window_days: 90
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.usbank.com/credit-cards/co-branded-credit-cards.html
+  - https://www.h-dvisa.com/
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/us-bank/harley-davidson.json
+    name: Harley-Davidson Visa Signature
+    issuer: us-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 10000
+      min_spend_cents: 50000
+      window_days: 90
+    public_url: https://www.h-dvisa.com/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.usbank.com/credit-cards/co-branded-credit-cards.html
+      - https://www.h-dvisa.com/
+    unmapped:
+      - 'reward currency: HARLEY_DAVIDSON'
+draft_notes:
+  - '[benefits] unmapped: reward currency: HARLEY_DAVIDSON'

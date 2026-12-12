@@ -1,0 +1,61 @@
+slug: first-ana-card-usa-plus
+name: ANA CARD U.S.A. Plus
+issuer: fnbo
+network: visa
+card_kind: personal
+color: '#3b5249'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.anacardusa.com/en/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 8500
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1.0'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.anacardusa.com/en/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/first-ana-card-usa-plus.json
+    name: ANA CARD U.S.A. Plus
+    issuer: fnbo
+    network: visa
+    status: available
+    annual_fee_cents: 8500
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    public_url: https://www.anacardusa.com/en/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.anacardusa.com/en/
+    notes:
+      - sign-up bonus missing date, spend or months
+    unmapped:
+      - 'reward currency: miles'
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - '[opencard] unmapped: reward currency: miles'

@@ -1,0 +1,46 @@
+slug: bank-of-america-nea-ratesmart
+name: NEA RateSmart Mastercard
+issuer: bank-of-america
+network: mastercard
+card_kind: personal
+color: '#5c3d2e'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://www.bankofamerica.com/content/documents/creditcard/national_education_association_ratesmart_mastercard_english.pdf
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.bankofamerica.com/content/documents/creditcard/national_education_association_ratesmart_mastercard_english.pdf
+  - https://www.neamb.com/products/the-nea-ratesmart-card
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/bank-of-america-nea-ratesmart.json
+    name: NEA RateSmart Mastercard
+    issuer: bank-of-america
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    public_url: 
+      https://www.bankofamerica.com/content/documents/creditcard/national_education_association_ratesmart_mastercard_english.pdf
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.bankofamerica.com/content/documents/creditcard/national_education_association_ratesmart_mastercard_english.pdf
+      - https://www.neamb.com/products/the-nea-ratesmart-card

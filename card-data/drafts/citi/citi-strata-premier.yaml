@@ -1,0 +1,224 @@
+slug: citi-strata-premier
+name: Citi Strata Premier Card
+issuer: citi
+network: mastercard
+card_kind: personal
+program: citi-thankyou
+color: '#1b3b5f'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.citi.com/credit-cards/citi-premier-credit-card
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: portal
+      category: hotels
+    multiplier: '10'
+    notes: Hotels, car rentals and attractions booked through cititravel.com
+  - valid_from: '2026-07-25'
+    match:
+      type: portal
+      category: car_rental
+    multiplier: '10'
+    notes: Hotels, car rentals and attractions booked through cititravel.com
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '3'
+    notes: Air travel and other eligible travel categories per Citi terms
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: Supermarkets
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Gas and EV charging stations
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '3'
+    notes: Gas and EV charging stations
+credits:
+  - valid_from: '2026-12-01'
+    id: hotel-benefit
+    name: Citi Travel hotel benefit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - hotels
+    notes: $100 off a single hotel stay of $500+ (excl. taxes/fees) booked via cititravel.com; 
+      applied at booking.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 60000
+      program: citi-thankyou
+    min_spend_cents: 400000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.citi.com/credit-cards/citi-premier-credit-card
+  - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-strata-premier.json
+    name: Citi Strata Premier Card
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: citi-thankyou
+    base_multiplier: '1'
+    earn:
+      - label: Hotels, car rentals and attractions booked through cititravel.com
+        multiplier: '10'
+        targets:
+          - portal:hotels
+          - portal:car_rental
+      - label: Air travel and other eligible travel categories per Citi terms
+        multiplier: '3'
+        targets:
+          - category:travel_general
+      - label: Restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Supermarkets
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: Gas and EV charging stations
+        multiplier: '3'
+        targets:
+          - category:gas
+          - category:ev_charging
+    public_url: https://www.citi.com/credit-cards/citi-premier-credit-card
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.citi.com/credit-cards/citi-premier-credit-card
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/strata-premier.json
+    name: Strata Premier
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    program: citi-thankyou
+    base_multiplier: '1'
+    earn:
+      - label: 'hotels (issuer_portal): Booked through Citi Travel (cititravel.com or by phone)'
+        multiplier: '10'
+        targets:
+          - portal:hotels
+        note: 'limited to: Booked through Citi Travel (cititravel.com or by phone)'
+      - label: 'car_rental (issuer_portal): Booked through Citi Travel (cititravel.com or by phone)'
+        multiplier: '10'
+        targets:
+          - portal:car_rental
+        note: 'limited to: Booked through Citi Travel (cititravel.com or by phone)'
+      - label: 'entertainment (issuer_portal): Attractions booked through Citi Travel'
+        multiplier: '10'
+        targets:
+          - portal:entertainment
+        note: 'limited to: Attractions booked through Citi Travel'
+      - label: flights (any)
+        multiplier: '3'
+        targets:
+          - category:airfare
+      - label: hotels (any)
+        multiplier: '3'
+        targets:
+          - category:hotels
+        note: Includes hotels not booked through Citi Travel; travel agencies also earn 3X.
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+        note: Excludes bakeries, caterers and restaurants inside another business.
+      - label: groceries (any)
+        multiplier: '3'
+        targets:
+          - category:groceries
+        note: Supermarkets only. Excludes superstores, warehouse clubs, drugstores, bakeries, 
+          specialty and meal kit merchants.
+      - label: gas (any)
+        multiplier: '3'
+        targets:
+          - category:gas
+      - label: ev_charging (any)
+        multiplier: '3'
+        targets:
+          - category:ev_charging
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 60000
+        program: citi-thankyou
+      min_spend_cents: 400000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        id: hotel-benefit
+        name: Citi Travel hotel benefit
+        amount_cents: 10000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - hotels
+        notes: $100 off a single hotel stay of $500+ (excl. taxes/fees) booked via cititravel.com; 
+          applied at booking.
+    public_url: https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card

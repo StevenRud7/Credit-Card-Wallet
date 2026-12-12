@@ -1,0 +1,78 @@
+slug: capital-one-quicksilver-cash-rewards
+name: Quicksilver Cash Back Rewards Card
+issuer: capital-one
+network: visa
+card_kind: personal
+program: cash
+color: '#3d4451'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/quicksilver/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.5'
+signup_bonuses:
+  - valid_from: '2026-07-25'
+    reward:
+      cents: 20000
+    min_spend_cents: 50000
+    window_days: 90
+    eligibility_notes: Earn a $200 cash bonus after spending $500 on purchases within the first 3 
+      months from account opening. Existing or previous cardmembers are not eligible if they have 
+      received a new cardmember bonus for this product in the past 48 months.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.capitalone.com/credit-cards/quicksilver/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/capital-one-quicksilver-cash-rewards.json
+    name: Quicksilver Cash Back Rewards Card
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    program: cash
+    base_multiplier: '1.5'
+    signup_bonus:
+      valid_from: '2026-07-25'
+      reward:
+        cents: 20000
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Earn a $200 cash bonus after spending $500 on purchases within the first 3 
+        months from account opening. Existing or previous cardmembers are not eligible if they have 
+        received a new cardmember bonus for this product in the past 48 months.
+    public_url: https://www.capitalone.com/credit-cards/quicksilver/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.capitalone.com/credit-cards/quicksilver/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'possible duplicate upstream record(s): us-capital-one-quicksilver'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] possible duplicate upstream record(s): us-capital-one-quicksilver'

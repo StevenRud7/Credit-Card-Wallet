@@ -1,0 +1,110 @@
+# Mapping from us-credit-card-benefits (github.com/tiepnv2508/us-credit-card-benefits).
+# Curated by hand. Anything not covered here is REPORTED, never guessed.
+
+issuers:
+  CHASE: chase
+  AMERICAN_EXPRESS: amex
+  CITI: citi
+  CAPITAL_ONE: capital-one
+  US_BANK: us-bank
+  BARCLAYS: barclays
+  BANK_OF_AMERICA: bank-of-america
+  WELLS_FARGO: wells-fargo
+  DISCOVER: discover
+  SYNCHRONY: synchrony
+  BILT: bilt
+  PENFED: penfed
+  COMENITY: comenity
+  FNBO: fnbo
+  PNC: pnc
+
+# Upstream id prefix -> our slug prefix (so slugs line up with opencard-db).
+id_prefixes:
+  "capitalone-": "capital-one-"
+  "usbank-": "us-bank-"
+  "wellsfargo-": "wells-fargo-"
+  "boa-": "bank-of-america-"
+  "discover-discover-": "discover-"
+  "american-express-": "amex-"
+
+networks: { visa: visa, mastercard: mastercard, amex: amex, discover: discover }
+
+# Currency -> program. USD (cash) maps per issuer, then the default.
+currencies:
+  CHASE: chase-ur
+  AMERICAN_EXPRESS: amex-mr
+  CITI: citi-thankyou
+  CAPITAL_ONE: capital-one-miles
+  BILT: bilt-rewards
+  WELLS_FARGO: wells-fargo-rewards
+  US_BANK: us-bank-rewards
+  BANK_OF_AMERICA: boa-points
+  UNITED: united-mileageplus
+  DELTA: delta-skymiles
+  AMERICAN: aa-aadvantage
+  SOUTHWEST: southwest-rapid-rewards
+  ALASKA: alaska-atmos
+  HAWAIIAN: alaska-atmos
+  JETBLUE: jetblue-trueblue
+  AVIOS: avios
+  MARRIOTT: marriott-bonvoy
+  HILTON: hilton-honors
+  IHG: ihg-one-rewards
+  HYATT: world-of-hyatt
+  WYNDHAM: wyndham-rewards
+usd_program:
+  chase: chase-ur-cash
+  default: cash
+
+categories:
+  dining: dining
+  groceries: groceries
+  gas: gas
+  ev_charging: ev_charging
+  hotels: hotels
+  rideshare: rideshare
+  travel: travel_general
+  car_rental: car_rental
+  flights: airfare
+  transit: transit
+  entertainment: entertainment
+  streaming: streaming
+  phone_internet: phone_internet
+  online_retail: online_retail
+  wholesale_clubs: wholesale_clubs
+  drugstores: drugstores
+  rent: rent_mortgage
+  utilities: utilities
+special_categories:
+  chosen_category: choice
+  rotating: rotating
+report_categories:
+  brand: "brand/merchant-specific (needs merchant catalog)"
+  other: "uncategorized upstream rate"
+  shipping: "business category"
+  advertising: "business category"
+  office_supplies: "business category"
+
+channels:
+  any: category
+  direct: category # note "direct bookings only" is added
+  issuer_portal: portal
+
+credit_frequencies:
+  { monthly: monthly, quarterly: quarterly, semiannual: semiannual, annual: annual }
+alignments: { calendar: calendar, anniversary: cardmember_year }
+
+# Upstream benefit categories -> our spend categories (match hints only).
+benefit_categories:
+  hotel: hotels
+  dining: dining
+  grocery: groceries
+  airline: airfare
+  travel: travel_general
+  rideshare: rideshare
+  streaming: streaming
+  entertainment: entertainment
+  gas: gas
+  phone: phone_internet
+  utilities: utilities
+  shopping: online_retail

@@ -1,0 +1,83 @@
+slug: bank-of-america-free-spirit
+name: Free Spirit Travel Mastercard
+issuer: bank-of-america
+network: mastercard
+card_kind: personal
+color: '#264653'
+status: discontinued
+data_status: draft
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/
+  - https://web.archive.org/web/20250905020846/https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/
+  - https://www.bankofamerica.com/credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/bank-of-america-free-spirit.json
+    name: Free Spirit Travel Mastercard
+    issuer: bank-of-america
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Spirit Airlines purchases
+        multiplier: '2'
+    public_url: https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/
+      - https://web.archive.org/web/20250905020846/https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/
+    unmapped:
+      - 'reward currency: free_spirit_points'
+      - "earn 2x 'Spirit Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/bank-of-america/free-spirit.json
+    name: Free Spirit
+    issuer: bank-of-america
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 7900
+    first_year_fee_cents: 0
+    public_url: https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/
+      - https://www.bankofamerica.com/credit-cards/
+    unmapped:
+      - 'reward currency: SPIRIT'
+draft_notes:
+  - '[opencard] unmapped: reward currency: free_spirit_points'
+  - "[opencard] unmapped: earn 2x 'Spirit Airlines purchases': brand/merchant-specific (needs merchant
+    catalog)"
+  - '[benefits] unmapped: reward currency: SPIRIT'

@@ -1,0 +1,110 @@
+slug: usaa-cashback-rewards-plus-amex
+name: USAA Cashback Rewards Plus American Express
+issuer: usaa
+network: amex
+card_kind: personal
+program: cash
+color: '#1f4e79'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.usaa.com/banking/credit-cards-public/cash-back/rewards-plus/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '5'
+    cap_group: gas-stations
+    notes: Gas stations (upstream cap period 'year' assumed calendar year; confirm)
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    cap_group: groceries
+    notes: Groceries (upstream cap period 'year' assumed calendar year; confirm)
+cap_groups:
+  - valid_from: '2026-10-22'
+    id: gas-stations
+    amount_cents: 300000
+    period: calendar_year
+  - valid_from: '2026-10-22'
+    id: groceries
+    amount_cents: 300000
+    period: calendar_year
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.usaa.com/banking/credit-cards-public/cash-back/rewards-plus/
+  - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/USAA_FEDERAL_SAVINGS_BANK/bk-credit-card-combined-agreement-398902.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/usaa-cashback-rewards-plus-amex.json
+    name: USAA Cashback Rewards Plus American Express
+    issuer: usaa
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Gas stations
+        multiplier: '5'
+        targets:
+          - category:gas
+        cap_cents: 300000
+        cap_period: calendar_year
+        note: upstream cap period 'year' assumed calendar year; confirm
+      - label: Military base purchases
+        multiplier: '5'
+        cap_cents: 500000
+        cap_period: calendar_year
+        note: upstream cap period 'year' assumed calendar year; confirm
+      - label: Groceries
+        multiplier: '3'
+        targets:
+          - category:groceries
+        cap_cents: 300000
+        cap_period: calendar_year
+        note: upstream cap period 'year' assumed calendar year; confirm
+    public_url: https://www.usaa.com/banking/credit-cards-public/cash-back/rewards-plus/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.usaa.com/banking/credit-cards-public/cash-back/rewards-plus/
+      - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/USAA_FEDERAL_SAVINGS_BANK/bk-credit-card-combined-agreement-398902.pdf
+    notes:
+      - sign-up bonus missing date, spend or months
+    unmapped:
+      - "earn 5x 'Military base purchases': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - "[opencard] unmapped: earn 5x 'Military base purchases': brand/merchant-specific (needs merchant catalog)"

@@ -1,0 +1,219 @@
+slug: chase-southwest-priority
+name: Southwest Rapid Rewards Priority
+issuer: chase
+network: visa
+card_kind: personal
+program: southwest-rapid-rewards
+color: '#2e5e4e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/southwest/priority
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 22900
+    first_year_fee_cents: 22900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Gas stations and restaurants
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas stations and restaurants
+credits:
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 credit loaded into your Instacart+ account each month; requires an active Instacart+ 
+      membership (3 months complimentary, then paid) and an order paid with the card. Unused credit 
+      expires at month end.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first 
+      activated 2/1/2025-8/31/2026 (monthly if first activated 9/1/2026-12/31/2027), while enrolled 
+      in DashPass via the card (12 months complimentary, then paid). Activate DashPass by 
+      12/31/2027.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 90000
+      program: southwest-rapid-rewards
+    min_spend_cents: 300000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/southwest/priority
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64006.html
+  - https://www.instacart.com/p/chase-southwest-airlines
+  - https://creditcards.chase.com/southwest/priority-credit-card
+  - https://help.doordash.com/consumers/s/article/Chase-Partnership
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-southwest-priority.json
+    name: Southwest Rapid Rewards Priority
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 22900
+    first_year_fee_cents: 22900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Southwest Airlines purchases
+        multiplier: '4'
+      - label: Gas stations and restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:gas
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 60000
+      min_spend_cents: 200000
+      window_days: 90
+      eligibility_notes: Earn 60,000 bonus points after you spend $2,000 on purchases in the first 3
+        months from account opening.
+    public_url: https://creditcards.chase.com/travel-credit-cards/southwest/priority
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/southwest/priority
+      - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64006.html
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: rapid_rewards_points'
+      - "earn 4x 'Southwest Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/southwest-priority.json
+    name: Southwest Priority
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 22900
+    first_year_fee_cents: 22900
+    program: southwest-rapid-rewards
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Southwest flights, inflight, gift cards, Getaways by Southwest'
+        multiplier: '4'
+        note: 'limited to: Southwest flights, inflight, gift cards, Getaways by Southwest; Excludes Southwest
+          Cruises, Charters and Cargo.; direct bookings only'
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: 'rideshare (any): Lyft, in the Lyft app'
+        multiplier: '5'
+        targets:
+          - category:rideshare
+        note: 'limited to: Lyft, in the Lyft app; Qualifying Lyft rides and memberships bought in the
+          Lyft app; gift cards and car rentals excluded.; ends 2027-12-31'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 90000
+        program: southwest-rapid-rewards
+      min_spend_cents: 300000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 credit loaded into your Instacart+ account each month; requires an active 
+          Instacart+ membership (3 months complimentary, then paid) and an order paid with the card.
+          Unused credit expires at month end.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated 2/1/2025-8/31/2026 (monthly if first activated 9/1/2026-12/31/2027), while 
+          enrolled in DashPass via the card (12 months complimentary, then paid). Activate DashPass 
+          by 12/31/2027.
+    public_url: https://creditcards.chase.com/travel-credit-cards/southwest/priority
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/southwest/priority
+      - https://www.instacart.com/p/chase-southwest-airlines
+      - https://creditcards.chase.com/southwest/priority-credit-card
+      - https://help.doordash.com/consumers/s/article/Chase-Partnership
+    unmapped:
+      - "earn 4x 'brand (direct): Southwest flights, inflight, gift cards, Getaways by Southwest': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: rapid_rewards_points'
+  - "[opencard] unmapped: earn 4x 'Southwest Airlines purchases': brand/merchant-specific (needs merchant
+    catalog)"
+  - "[benefits] unmapped: earn 4x 'brand (direct): Southwest flights, inflight, gift cards, Getaways by
+    Southwest': brand/merchant-specific (needs merchant catalog)"

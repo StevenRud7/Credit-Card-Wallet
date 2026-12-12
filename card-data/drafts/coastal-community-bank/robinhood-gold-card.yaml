@@ -1,0 +1,59 @@
+slug: robinhood-gold-card
+name: Robinhood Gold Card
+issuer: coastal-community-bank
+network: visa
+card_kind: personal
+color: '#5c3d2e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://robinhood.com/creditcard/
+fees:
+  - valid_from: '2026-12-06'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-06'
+    match:
+      type: base
+    multiplier: '3'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://robinhood.com/creditcard/
+  - https://cdn.robinhood.com/assets/robinhood/legal/Robinhood_Gold_Card_Rewards_Program_Rules.pdf
+  - https://api.robinhood.com/creditcard/legal/visa-signature-benefits
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/robinhood-gold-card.json
+    name: Robinhood Gold Card
+    issuer: coastal-community-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '3'
+    public_url: https://robinhood.com/creditcard/
+    last_verified: '2026-12-06'
+    sources:
+      - https://robinhood.com/creditcard/
+      - https://cdn.robinhood.com/assets/robinhood/legal/Robinhood_Gold_Card_Rewards_Program_Rules.pdf
+      - https://api.robinhood.com/creditcard/legal/visa-signature-benefits
+    unmapped:
+      - 'reward currency: points'
+draft_notes:
+  - '[opencard] unmapped: reward currency: points'
+  - issuer 'coastal-community-bank' is not in catalog/issuers.yaml yet

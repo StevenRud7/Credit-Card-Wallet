@@ -1,0 +1,154 @@
+slug: chase-amazon-prime
+name: Prime Visa
+issuer: chase
+network: visa
+card_kind: personal
+program: chase-ur-cash
+color: '#4a3f6b'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Gas stations, restaurants, and local transit & commuting (including rideshare)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas stations, restaurants, and local transit & commuting (including rideshare)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: transit
+    multiplier: '2'
+    notes: Gas stations, restaurants, and local transit & commuting (including rideshare)
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards
+  - https://www.amazon.com/dp/BT00LN946S
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC59329.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-amazon-prime.json
+    name: Prime Visa
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Amazon.com, Audible.com, Whole Foods Market, and Chase Travel (with an eligible Prime
+          membership; 3 points without Prime)
+        multiplier: '5'
+      - label: Gas stations, restaurants, and local transit & commuting (including rideshare)
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:gas
+          - category:transit
+    public_url: https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards
+      - https://www.amazon.com/dp/BT00LN946S
+      - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC59329.html
+    notes:
+      - sign-up bonus missing date, spend or months
+    unmapped:
+      - 'reward currency: points'
+      - "earn 5x 'Amazon.com, Audible.com, Whole Foods Market, and Chase Travel (with an eligible Prime
+        membership; 3 points without Prime)': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/amazon-prime.json
+    name: Amazon Prime
+    issuer: chase
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: chase-ur-cash
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (any): Amazon.com, Audible.com, Whole Foods Market'
+        multiplier: '5'
+        note: 'limited to: Amazon.com, Audible.com, Whole Foods Market; Needs an eligible Prime membership,
+          otherwise 3%. Not Amazon Pay, international Amazon sites, or Whole Foods via third parties.'
+      - label: travel (issuer_portal)
+        multiplier: '5'
+        targets:
+          - portal:travel_general
+        note: Needs an eligible Prime membership, otherwise 3%. Not earned booking directly with 
+          travel suppliers.
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+      - label: transit (any)
+        multiplier: '2'
+        targets:
+          - category:transit
+        note: Local transit and commuting.
+      - label: rideshare (any)
+        multiplier: '2'
+        targets:
+          - category:rideshare
+        note: Part of local transit and commuting.
+    public_url: https://www.amazon.com/dp/BT00LN946S
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.amazon.com/dp/BT00LN946S
+      - https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards
+    notes:
+      - 'earn note: Rotating 10%+ back on selected Amazon.com items for eligible Prime members is a limited-time
+        offer and is not listed.'
+    unmapped:
+      - "earn 5x 'brand (any): Amazon.com, Audible.com, Whole Foods Market': brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 5x 'Amazon.com, Audible.com, Whole Foods Market, and Chase Travel (with
+    an eligible Prime membership; 3 points without Prime)': brand/merchant-specific (needs merchant catalog)"
+  - '[benefits] earn note: Rotating 10%+ back on selected Amazon.com items for eligible Prime members
+    is a limited-time offer and is not listed.'
+  - "[benefits] unmapped: earn 5x 'brand (any): Amazon.com, Audible.com, Whole Foods Market': brand/merchant-specific
+    (needs merchant catalog)"

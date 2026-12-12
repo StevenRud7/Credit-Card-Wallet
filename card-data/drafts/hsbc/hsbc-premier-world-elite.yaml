@@ -1,0 +1,74 @@
+slug: hsbc-premier-world-elite
+name: HSBC Premier World Elite Mastercard
+issuer: hsbc
+network: mastercard
+card_kind: personal
+color: '#3b5249'
+status: discontinued
+data_status: draft
+priority: normal
+public_url: https://www.us.hsbc.com/credit-cards/products/elite/
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-20'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '3.0'
+    notes: Travel (flights, hotels, car rentals)
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.us.hsbc.com/credit-cards/products/elite/
+  - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+  - https://web.archive.org/web/20190626114404/https://www.us.hsbc.com/credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/hsbc-premier-world-elite.json
+    name: HSBC Premier World Elite Mastercard
+    issuer: hsbc
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: Travel (flights, hotels, car rentals)
+        multiplier: '3.0'
+        targets:
+          - category:travel_general
+    public_url: https://www.us.hsbc.com/credit-cards/products/elite/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.us.hsbc.com/credit-cards/products/elite/
+      - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+      - https://web.archive.org/web/20190626114404/https://www.us.hsbc.com/credit-cards/
+    unmapped:
+      - 'reward currency: hsbc_rewards_points'
+draft_notes:
+  - '[opencard] unmapped: reward currency: hsbc_rewards_points'
+  - issuer 'hsbc' is not in catalog/issuers.yaml yet

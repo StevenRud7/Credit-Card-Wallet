@@ -1,0 +1,100 @@
+slug: chase-ritz-carlton-rewards
+name: Ritz-Carlton Rewards
+issuer: chase
+network: visa
+card_kind: personal
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://web.archive.org/web/20160531161213/https://creditcards.chase.com/a1/ritzcarlton/aep2CN
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: airfare
+    multiplier: '2'
+    notes: Airline tickets purchased directly with the airline (direct bookings only)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: car_rental
+    multiplier: '2'
+    notes: Car rental agencies
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Restaurants
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://web.archive.org/web/20160531161213/https://creditcards.chase.com/a1/ritzcarlton/aep2CN
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-ritz-carlton-rewards.json
+    name: Ritz-Carlton Rewards
+    issuer: chase
+    network: visa
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Stays at The Ritz-Carlton and Marriott hotels (room charges)
+        multiplier: '5'
+      - label: Airline tickets purchased directly with the airline
+        multiplier: '2'
+        targets:
+          - category:airfare
+        note: direct bookings only
+      - label: Car rental agencies
+        multiplier: '2'
+        targets:
+          - category:car_rental
+      - label: Restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+    public_url: 
+      https://web.archive.org/web/20160531161213/https://creditcards.chase.com/a1/ritzcarlton/aep2CN
+    last_verified: '2026-07-25'
+    sources:
+      - https://web.archive.org/web/20160531161213/https://creditcards.chase.com/a1/ritzcarlton/aep2CN
+    notes:
+      - sign-up bonus unit 'complimentary_nights' not mapped
+    unmapped:
+      - 'status: unknown'
+      - 'reward currency: ritz_carlton_rewards_points'
+      - "earn 5x 'Stays at The Ritz-Carlton and Marriott hotels (room charges)': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - "[opencard] sign-up bonus unit 'complimentary_nights' not mapped"
+  - '[opencard] unmapped: status: unknown'
+  - '[opencard] unmapped: reward currency: ritz_carlton_rewards_points'
+  - "[opencard] unmapped: earn 5x 'Stays at The Ritz-Carlton and Marriott hotels (room charges)': brand/merchant-specific
+    (needs merchant catalog)"

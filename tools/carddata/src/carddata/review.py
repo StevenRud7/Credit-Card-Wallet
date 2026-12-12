@@ -1,0 +1,240 @@
+"""`carddata review <slug>`: verify a draft against the issuer and promote it to catalog/.
+
+Minimal first version (PROJECT_BRIEF.md 9.4.4):
+- shows the proposed card and the source conflicts side by side
+- lets the reviewer pick a source per conflicting field (or keep the merged value)
+- requires at least one issuer-domain source URL and the reviewer's name
+- writes catalog/cards/<issuer>/<slug>.yaml with data_status verified and removes the draft
+- re-verifying an existing card never edits effective-dated rows in place: changed rows are
+  closed (valid_to = today) and new rows added (valid_from = today); changes are logged
+  to changelog.yaml
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Any
+from urllib.parse import urlsplit
+
+from pydantic import BaseModel
+
+from carddata import yamlio
+from carddata.catalog import Catalog, write_card
+from carddata.merge import _earn_rules
+from carddata.models import (
+    CardFile,
+    ChangelogEntry,
+    ChangelogFile,
+    DataStatus,
+    Effective,
+    Provenance,
+)
+from carddata.paths import DataPaths
+from carddata.reconcile import Conflict, _conflicts
+
+# Conflict field -> how to apply a source's value to the card.
+SCALAR_FIELDS = {"issuer", "network", "status", "program"}
+
+
+class ReviewError(RuntimeError):
+    pass
+
+
+@dataclass(slots=True)
+class PromoteResult:
+    card: CardFile
+    changelog: list[ChangelogEntry] = field(default_factory=list)
+
+
+def conflicts_for(draft: CardFile) -> list[Conflict]:
+    return _conflicts(draft.upstream)
+
+
+def apply_choice(card: CardFile, conflict_field: str, source: str, today: date) -> CardFile:
+    """Take `source`'s value for one conflicting field."""
+    snap = card.upstream.get(source)
+    if snap is None:
+        raise ReviewError(f"{card.slug}: no upstream source {source!r}")
+    if conflict_field in SCALAR_FIELDS:
+        return card.model_copy(update={conflict_field: getattr(snap, conflict_field)})
+    if conflict_field in ("annual fee", "first-year fee", "foreign transaction fee"):
+        if not card.fees:
+            raise ReviewError(f"{card.slug}: no fee entry to update")
+        attr = {
+            "annual fee": "annual_fee_cents",
+            "first-year fee": "first_year_fee_cents",
+            "foreign transaction fee": "fx_fee_bps",
+        }[conflict_field]
+        fee = card.fees[0].model_copy(update={attr: getattr(snap, attr)})
+        return card.model_copy(update={"fees": [fee, *card.fees[1:]]})
+    if conflict_field == "sign-up bonus":
+        bonuses = [snap.signup_bonus] if snap.signup_bonus else []
+        return card.model_copy(update={"signup_bonuses": bonuses})
+    if conflict_field.startswith("earn "):
+        notes: list[str] = []
+        earn, caps = _earn_rules(snap, today, notes)
+        return card.model_copy(update={"earn": earn, "cap_groups": caps})
+    if conflict_field.startswith("name"):
+        return card.model_copy(update={"name": snap.name})
+    raise ReviewError(f"don't know how to apply field {conflict_field!r}")
+
+
+def check_sources(card: CardFile, catalog: Catalog, urls: Sequence[str]) -> list[str]:
+    issuer = next((i for i in catalog.issuers.issuers if i.slug == card.issuer), None)
+    if issuer is None:
+        raise ReviewError(f"{card.slug}: issuer {card.issuer!r} is not in catalog/issuers.yaml")
+    clean = [u.strip() for u in urls if u.strip()]
+    if not clean:
+        raise ReviewError("at least one issuer source URL is required")
+    for url in clean:
+        parts = urlsplit(url)
+        if parts.scheme != "https" or parts.query or parts.fragment:
+            raise ReviewError(f"use a plain https URL without query/fragment: {url}")
+    if issuer.domains and not any(
+        (urlsplit(u).hostname or "").endswith(tuple(issuer.domains)) for u in clean
+    ):
+        raise ReviewError(f"at least one URL must be on {', '.join(issuer.domains)}")
+    return clean
+
+
+def _key(entry: BaseModel) -> Any:
+    """Identity of an effective-dated entry (what 'the same rule' means)."""
+    data = entry.model_dump(mode="json", exclude={"valid_from", "valid_to"})
+    if "match" in data:
+        m = data["match"]
+        return ("earn", m["type"], m.get("category"), m.get("merchant"), data.get("portal_only"))
+    if "id" in data:
+        return ("id", data["id"])
+    if "annual_fee_cents" in data:
+        return ("fee",)
+    if "reward" in data:
+        return ("bonus", data.get("is_public_offer"))
+    return ("other", str(data))
+
+
+def _values(entry: BaseModel) -> Any:
+    # valid_to is part of an open entry's value (a changed end date is a change).
+    return entry.model_dump(mode="json", exclude={"valid_from"})
+
+
+def _evolve[E: Effective](
+    old: list[E], new: list[E], today: date, label: str, slug: str, log: list[ChangelogEntry]
+) -> list[E]:
+    """Keep history: unchanged rows stay; changed/removed open rows are closed today;
+    new or changed values are added from today."""
+    # History = entries that already ended; everything else is current (maybe with a future end).
+    out: list[E] = [e for e in old if e.valid_to is not None and e.valid_to <= today]
+    open_old = {_key(e): e for e in old if e.valid_to is None or e.valid_to > today}
+    new_by_key = {_key(e): e for e in new}
+    for key, e in open_old.items():
+        replacement = new_by_key.get(key)
+        if replacement is not None and _values(replacement) == _values(e):
+            out.append(e)
+            continue
+        if e.valid_from < today:  # an entry created today is replaced, not closed
+            out.append(e.model_copy(update={"valid_to": today}))
+        if replacement is None:
+            log.append(
+                ChangelogEntry(date=today, card=slug, summary=f"{label} removed: {_describe(e)}")
+            )
+    for key, e in new_by_key.items():
+        prev = open_old.get(key)
+        if prev is not None and _values(prev) == _values(e):
+            continue
+        out.append(e.model_copy(update={"valid_from": today}))
+        summary = (
+            f"{label} changed: {_describe(prev)} -> {_describe(e)}"
+            if prev
+            else f"{label} added: {_describe(e)}"
+        )
+        log.append(ChangelogEntry(date=today, card=slug, summary=summary))
+    return out
+
+
+def _describe(entry: BaseModel | None) -> str:
+    if entry is None:
+        return "—"
+    data = _values(entry)
+    if "match" in data:
+        m = data["match"]
+        return f"{data['multiplier']}x {m.get('category') or m.get('merchant') or m['type']}"
+    if "annual_fee_cents" in data:
+        return f"annual fee ${data['annual_fee_cents'] / 100:,.2f}"
+    if "amount_cents" in data and "name" in data:
+        return f"{data['name']} ${data['amount_cents'] / 100:,.2f}"
+    return str({k: v for k, v in data.items() if v not in (None, [], {})})
+
+
+def promote(
+    draft: CardFile,
+    existing: CardFile | None,
+    catalog: Catalog,
+    source_urls: Sequence[str],
+    verified_by: str,
+    today: date,
+) -> PromoteResult:
+    if not verified_by.strip():
+        raise ReviewError("verified_by (your name) is required")
+    urls = check_sources(draft, catalog, source_urls)
+    if draft.program is None:
+        raise ReviewError(f"{draft.slug}: choose a reward program first")
+    sources = list(dict.fromkeys([*urls, *draft.sources, *(existing.sources if existing else [])]))
+    provenance = {
+        k: Provenance(source=v.source, verified_on=today) for k, v in draft.provenance.items()
+    } | {"verification": Provenance(source="issuer", verified_on=today)}
+
+    log: list[ChangelogEntry] = []
+    fees, earn, caps, credits, bonuses = (
+        draft.fees,
+        draft.earn,
+        draft.cap_groups,
+        draft.credits,
+        draft.signup_bonuses,
+    )
+    if existing is not None:
+        fees = _evolve(existing.fees, draft.fees, today, "fee", draft.slug, log)
+        earn = _evolve(existing.earn, draft.earn, today, "earn rate", draft.slug, log)
+        caps = _evolve(existing.cap_groups, draft.cap_groups, today, "cap", draft.slug, log)
+        credits = _evolve(existing.credits, draft.credits, today, "credit", draft.slug, log)
+        bonuses = _evolve(
+            existing.signup_bonuses, draft.signup_bonuses, today, "sign-up bonus", draft.slug, log
+        )
+
+    card = draft.model_copy(
+        update={
+            "data_status": DataStatus.VERIFIED,
+            "last_verified_on": today,
+            "verified_by": verified_by.strip(),
+            "sources": sources,
+            "provenance": provenance,
+            "fees": fees,
+            "earn": earn,
+            "cap_groups": caps,
+            "credits": credits,
+            "signup_bonuses": bonuses,
+            "upstream": {},
+            "draft_notes": [],
+        }
+    )
+    CardFile.model_validate(card.model_dump())  # re-run verified-card validation
+    return PromoteResult(card=card, changelog=log)
+
+
+def write_promotion(paths: DataPaths, result: PromoteResult, draft_path: Any) -> None:
+    card = result.card
+    write_card(card, paths.cards / card.issuer / f"{card.slug}.yaml")
+    if draft_path is not None and draft_path.exists():
+        draft_path.unlink()
+    if result.changelog:
+        # Round-trip load/dump keeps the file's comments.
+        doc = yamlio.load(paths.changelog) if paths.changelog.exists() else None
+        if doc is None:
+            doc = yamlio.loads("entries: []\n")
+        if doc.get("entries") is None:
+            doc["entries"] = []
+        for entry in result.changelog:
+            doc["entries"].append(entry.model_dump(mode="json", exclude_none=True))
+        ChangelogFile.model_validate(yamlio.plain(doc))
+        yamlio.dump(doc, paths.changelog)

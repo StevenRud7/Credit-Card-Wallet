@@ -1,0 +1,155 @@
+slug: amex-marriott-bonvoy-bevy
+name: Marriott Bonvoy Bevy American Express Card
+issuer: amex
+network: amex
+card_kind: personal
+program: marriott-bonvoy
+color: '#1b3b5f'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 25000
+    first_year_fee_cents: 25000
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '2'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: dining
+    multiplier: '4'
+    cap_group: restaurants-worldwide-and-u-s-supermarke
+    notes: Restaurants worldwide and U.S. Supermarkets (U.S. purchases only)
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: groceries
+    multiplier: '4'
+    cap_group: restaurants-worldwide-and-u-s-supermarke
+    notes: Restaurants worldwide and U.S. Supermarkets (U.S. purchases only)
+cap_groups:
+  - valid_from: '2026-07-24'
+    id: restaurants-worldwide-and-u-s-supermarke
+    amount_cents: 1500000
+    period: calendar_year
+    rate_after_cap: '2'
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 85000
+      program: marriott-bonvoy
+    min_spend_cents: 500000
+    window_days: 180
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/
+  - https://upgradedpoints.com/credit-cards/reviews/marriott-bonvoy-bevy-card/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-bevy-card/25330-10-0
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-marriott-bonvoy-bevy.json
+    name: Marriott Bonvoy Bevy American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 25000
+    first_year_fee_cents: 25000
+    fx_fee_bps: 0
+    base_multiplier: '2'
+    earn:
+      - label: Hotels participating in Marriott Bonvoy
+        multiplier: '6'
+      - label: Restaurants worldwide and U.S. Supermarkets
+        multiplier: '4'
+        targets:
+          - category:dining
+          - category:groceries
+        cap_cents: 1500000
+        cap_period: calendar_year
+        note: U.S. purchases only
+    public_url: https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/
+    unmapped:
+      - 'reward currency: marriott_bonvoy_points'
+      - "earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/marriott-bonvoy-bevy.json
+    name: Marriott Bonvoy Bevy
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 25000
+    first_year_fee_cents: 25000
+    program: marriott-bonvoy
+    base_multiplier: '2'
+    earn:
+      - label: 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores'
+        multiplier: '6'
+        note: 'limited to: Charged directly with Marriott Bonvoy hotels and Marriott-branded stores; direct
+          bookings only'
+      - label: 'dining (any): Restaurants worldwide, including takeout and delivery in the U.S.'
+        multiplier: '4'
+        targets:
+          - category:dining
+        cap_cents: 1500000
+        cap_period: year
+        note: 'limited to: Restaurants worldwide, including takeout and delivery in the U.S.; $15,000
+          cap is combined across restaurants and U.S. supermarkets per calendar year, then 2X.'
+      - label: 'groceries (any): U.S. supermarkets (not superstores, warehouse clubs or meal kits)'
+        multiplier: '4'
+        targets:
+          - category:groceries
+        cap_cents: 1500000
+        cap_period: year
+        note: 'limited to: U.S. supermarkets (not superstores, warehouse clubs or meal kits); $15,000
+          cap is combined across restaurants and U.S. supermarkets per calendar year, then 2X.'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 85000
+        program: marriott-bonvoy
+      min_spend_cents: 500000
+      window_days: 180
+    public_url: https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/
+      - https://upgradedpoints.com/credit-cards/reviews/marriott-bonvoy-bevy-card/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-bevy-card/25330-10-0
+    unmapped:
+      - "earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores':
+        brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: marriott_bonvoy_points'
+  - "[opencard] unmapped: earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[benefits] unmapped: earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded
+    stores': brand/merchant-specific (needs merchant catalog)"

@@ -1,0 +1,199 @@
+slug: bank-of-america-atmos-rewards-ascent
+name: Atmos Rewards Ascent Visa Signature
+issuer: bank-of-america
+network: visa
+card_kind: personal
+program: alaska-atmos
+color: '#4a3f6b'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/
+fees:
+  - valid_from: '2026-07-23'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-23'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas, EV charging, cable, streaming, local transit/rideshare
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '2'
+    notes: Gas, EV charging, cable, streaming, local transit/rideshare
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: transit
+    multiplier: '2'
+    notes: Gas, EV charging, cable, streaming, local transit/rideshare
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: streaming
+    multiplier: '2'
+    notes: Gas, EV charging, cable, streaming, local transit/rideshare
+  - valid_from: '2026-07-23'
+    match:
+      type: category
+      category: phone_internet
+    multiplier: '2'
+    notes: Gas, EV charging, cable, streaming, local transit/rideshare
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 70000
+      program: alaska-atmos
+    min_spend_cents: 250000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/
+  - https://www.bankofamerica.com/content/documents/creditcard/atmos_rewards_ascent_visa_signature_english.pdf
+  - https://www.alaskaair.com/atmosrewards/content/credit-cards/benefits/visa-ascent
+  - https://upgradedpoints.com/credit-cards/reviews/atmos-rewards-ascent-visa-card/
+  - https://www.bankofamerica.com/credit-cards/terms-and-conditions/
+  - https://www.alaskaair.com/atmosrewards/content/credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/bank-of-america-atmos-rewards-ascent.json
+    name: Atmos Rewards Ascent Visa Signature
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    program: alaska-atmos
+    base_multiplier: '1'
+    earn:
+      - label: Alaska Airlines and Hawaiian Airlines purchases
+        multiplier: '3'
+      - label: Gas, EV charging, cable, streaming, local transit/rideshare
+        multiplier: '2'
+        targets:
+          - category:gas
+          - category:ev_charging
+          - category:transit
+          - category:streaming
+          - category:phone_internet
+    signup_bonus:
+      valid_from: '2026-07-23'
+      reward:
+        points: 70000
+        program: alaska-atmos
+      min_spend_cents: 250000
+      window_days: 90
+      eligibility_notes: 70,000 bonus points and a $99 Companion Fare (plus taxes and fees from $23)
+        after spending $2,500 in purchases within first 90 days. Limited-time online offer.
+    public_url: https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/
+    last_verified: '2026-07-23'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/
+      - https://www.bankofamerica.com/content/documents/creditcard/atmos_rewards_ascent_visa_signature_english.pdf
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 3x 'Alaska Airlines and Hawaiian Airlines purchases': brand/merchant-specific (needs merchant
+        catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/bank-of-america/atmos-rewards-ascent.json
+    name: Atmos Rewards Ascent
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    program: alaska-atmos
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Alaska Airlines and Hawaiian Airlines'
+        multiplier: '3'
+        note: 'limited to: Alaska Airlines and Hawaiian Airlines; Tickets, flight subscriptions, inflight
+          food/drink, lounge memberships, cargo, vacation packages booked directly with Alaska/Hawaiian.;
+          direct bookings only'
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+        note: Service stations, fuel dispensers, marinas, fuel dealers.
+      - label: ev_charging (any)
+        multiplier: '2'
+        targets:
+          - category:ev_charging
+      - label: streaming (any)
+        multiplier: '2'
+        targets:
+          - category:streaming
+        note: Cable, satellite and select streaming services; digital media (books, movies, music).
+      - label: transit (any)
+        multiplier: '2'
+        targets:
+          - category:transit
+        note: Local commuter transit incl. ferries, passenger rail, buses, taxis/limousines, tolls 
+          and bridge fees.
+      - label: rideshare (any)
+        multiplier: '2'
+        targets:
+          - category:rideshare
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 70000
+        program: alaska-atmos
+      min_spend_cents: 250000
+      window_days: 90
+    public_url: https://www.alaskaair.com/atmosrewards/content/credit-cards
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.alaskaair.com/atmosrewards/content/credit-cards/benefits/visa-ascent
+      - https://upgradedpoints.com/credit-cards/reviews/atmos-rewards-ascent-visa-card/
+      - https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/
+      - https://www.bankofamerica.com/credit-cards/terms-and-conditions/
+      - https://www.alaskaair.com/atmosrewards/content/credit-cards
+    notes:
+      - 'earn note: 10% relationship bonus on points earned if the primary or joint cardholder has a qualifying
+        Bank of America deposit or Merrill account. Auto-enrolled in Atmos Rewards Dining (Rewards Network):
+        1 point per $2 at participating restaurants.'
+    unmapped:
+      - "earn 3x 'brand (direct): Alaska Airlines and Hawaiian Airlines': brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 3x 'Alaska Airlines and Hawaiian Airlines purchases': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] earn note: 10% relationship bonus on points earned if the primary or joint cardholder
+    has a qualifying Bank of America deposit or Merrill account. Auto-enrolled in Atmos Rewards Dining
+    (Rewards Network): 1 point per $2 at participating restaurants.'
+  - "[benefits] unmapped: earn 3x 'brand (direct): Alaska Airlines and Hawaiian Airlines': brand/merchant-specific
+    (needs merchant catalog)"

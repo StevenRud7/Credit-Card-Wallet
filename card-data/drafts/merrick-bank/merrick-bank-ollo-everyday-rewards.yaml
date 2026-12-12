@@ -1,0 +1,89 @@
+slug: merrick-bank-ollo-everyday-rewards
+name: Ollo Everyday Rewards Mastercard
+issuer: merrick-bank
+network: mastercard
+card_kind: personal
+program: cash
+color: '#4a3f6b'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.ollocard.com/credit-cards/everyday-cash-back-card/
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Gas stations and public EV chargers
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '3'
+    notes: Gas stations and public EV chargers
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: Grocery stores
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: drugstores
+    multiplier: '3'
+    notes: Drugstores
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.ollocard.com/credit-cards/everyday-cash-back-card/
+  - https://www.ollocard.com/resources/cardmember-agreement/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/merrick-bank-ollo-everyday-rewards.json
+    name: Ollo Everyday Rewards Mastercard
+    issuer: merrick-bank
+    network: mastercard
+    status: available
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Gas stations and public EV chargers
+        multiplier: '3'
+        targets:
+          - category:gas
+          - category:ev_charging
+      - label: Grocery stores
+        multiplier: '3'
+        targets:
+          - category:groceries
+      - label: Drugstores
+        multiplier: '3'
+        targets:
+          - category:drugstores
+    public_url: https://www.ollocard.com/credit-cards/everyday-cash-back-card/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.ollocard.com/credit-cards/everyday-cash-back-card/
+      - https://www.ollocard.com/resources/cardmember-agreement/
+draft_notes:
+  - issuer 'merrick-bank' is not in catalog/issuers.yaml yet

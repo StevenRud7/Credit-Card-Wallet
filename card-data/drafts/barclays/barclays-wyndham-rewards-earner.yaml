@@ -1,0 +1,165 @@
+slug: barclays-wyndham-rewards-earner
+name: Wyndham Rewards Earner Card
+issuer: barclays
+network: visa
+card_kind: personal
+program: wyndham-rewards
+color: '#4a3f6b'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.wyndhamrewardscreditcard.com/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '3.0'
+    notes: "Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store purchases (excluding
+      Target and Walmart), as well as eligible gas and EV charging purchases. (label mentions exclusions:
+      'Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store purchases (excluding
+      Target and Walmart), as well as eligible gas and EV charging purchases.')"
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3.0'
+    notes: "Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store purchases (excluding
+      Target and Walmart), as well as eligible gas and EV charging purchases. (label mentions exclusions:
+      'Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store purchases (excluding
+      Target and Walmart), as well as eligible gas and EV charging purchases.')"
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '3.0'
+    notes: "Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store purchases (excluding
+      Target and Walmart), as well as eligible gas and EV charging purchases. (label mentions exclusions:
+      'Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store purchases (excluding
+      Target and Walmart), as well as eligible gas and EV charging purchases.')"
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '3.0'
+    notes: "Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store purchases (excluding
+      Target and Walmart), as well as eligible gas and EV charging purchases. (label mentions exclusions:
+      'Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store purchases (excluding
+      Target and Walmart), as well as eligible gas and EV charging purchases.')"
+exclusions:
+  - category: superstores
+    note: from upstream label
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 45000
+      program: wyndham-rewards
+    min_spend_cents: 200000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.wyndhamrewardscreditcard.com/
+  - https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-card/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-wyndham-rewards-earner.json
+    name: Wyndham Rewards Earner Card
+    issuer: barclays
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: Earn 5 points per $1 spent on eligible purchases made at Hotels by Wyndham, including
+          hotels through Wyndham Travel Bundles.
+        multiplier: '5.0'
+      - label: Earn 3 points per $1 spent on eligible Vacation Club, dining and grocery store 
+          purchases (excluding Target and Walmart), as well as eligible gas and EV charging 
+          purchases.
+        multiplier: '3.0'
+        targets:
+          - category:dining
+          - category:groceries
+          - category:gas
+          - category:ev_charging
+        note: "label mentions exclusions: 'Earn 3 points per $1 spent on eligible Vacation Club, dining
+          and grocery store purchases (excluding Target and Walmart), as well as eligible gas and EV charging
+          purchases.'"
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 75000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: Earn 30,000 bonus points after spending $1,000 on purchases in the first 90
+        days and also earn 45,000 bonus points after spending $500 at Hotels by Wyndham in the first
+        180 days. Total up to 75,000 bonus points.
+    public_url: https://www.wyndhamrewardscreditcard.com/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.wyndhamrewardscreditcard.com/
+    exclusions:
+      - superstores
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: points'
+      - "earn 5.0x 'Earn 5 points per $1 spent on eligible purchases made at Hotels by Wyndham, including
+        hotels through Wyndham Travel Bundles.': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/wyndham-rewards-earner.json
+    name: Wyndham Rewards Earner
+    issuer: barclays
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: wyndham-rewards
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 45000
+        program: wyndham-rewards
+      min_spend_cents: 200000
+      window_days: 90
+    public_url: https://www.wyndhamrewardscreditcard.com/
+    last_verified: '2026-10-20'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-card/
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 5.0x 'Earn 5 points per $1 spent on eligible purchases made at Hotels by
+    Wyndham, including hotels through Wyndham Travel Bundles.': brand/merchant-specific (needs merchant
+    catalog)"

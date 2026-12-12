@@ -1,0 +1,118 @@
+slug: first-avianca-lifemiles
+name: Avianca LifeMiles
+issuer: first-electronic-bank
+network: amex
+card_kind: personal
+color: '#7a2e2e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.cardless.com/cards/avianca/lifemiles
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Groceries and restaurants
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Groceries and restaurants
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 40000
+    min_spend_cents: 300000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.cardless.com/cards/avianca/lifemiles
+  - https://www.cardless.com/rates-and-fees-99-avianca
+  - https://www.lifemiles.com/discover/landing-page/avianca-lifemiles-creditcard
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/first-avianca-lifemiles.json
+    name: Avianca LifeMiles
+    issuer: first-electronic-bank
+    network: amex
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Avianca airlines and LifeMiles purchases
+        multiplier: '2'
+      - label: Groceries and restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:groceries
+    public_url: https://www.cardless.com/cards/avianca/lifemiles
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.cardless.com/cards/avianca/lifemiles
+      - https://www.cardless.com/rates-and-fees-99-avianca
+    notes:
+      - sign-up bonus unit 'lifemiles' not mapped
+    unmapped:
+      - 'reward currency: lifemiles'
+      - "earn 2x 'Avianca airlines and LifeMiles purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/first/avianca-lifemiles.json
+    name: Avianca LifeMiles
+    network: amex
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 40000
+      min_spend_cents: 300000
+      window_days: 90
+    public_url: https://www.lifemiles.com/discover/landing-page/avianca-lifemiles-creditcard
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.lifemiles.com/discover/landing-page/avianca-lifemiles-creditcard
+    unmapped:
+      - 'issuer: FIRST'
+      - 'reward currency: AVIANCA'
+draft_notes:
+  - "[opencard] sign-up bonus unit 'lifemiles' not mapped"
+  - '[opencard] unmapped: reward currency: lifemiles'
+  - "[opencard] unmapped: earn 2x 'Avianca airlines and LifeMiles purchases': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] unmapped: issuer: FIRST'
+  - '[benefits] unmapped: reward currency: AVIANCA'
+  - issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet

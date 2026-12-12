@@ -14,3 +14,8 @@ docs/PROJECT_BRIEF.md
 packages/design-tokens/tokens.css
 apps/web/src/components/ui/
 apps/web/AGENTS.md
+card-data/drafts/
+card-data/review/
+card-data/ATTRIBUTION.md
+THIRD_PARTY_NOTICES.md
+tools/carddata/tests/fixtures/

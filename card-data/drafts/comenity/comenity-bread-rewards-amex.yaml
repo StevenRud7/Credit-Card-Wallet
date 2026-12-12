@@ -1,0 +1,92 @@
+slug: comenity-bread-rewards-amex
+name: Bread Rewards American Express
+issuer: comenity
+network: amex
+card_kind: personal
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.breadfinancial.com/en/bread-rewards-credit-card.html
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Gas stations, grocery stores, dining and utilities
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: Gas stations, grocery stores, dining and utilities
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Gas stations, grocery stores, dining and utilities
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: utilities
+    multiplier: '3'
+    notes: Gas stations, grocery stores, dining and utilities
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.breadfinancial.com/en/bread-rewards-credit-card.html
+  - https://d.comenity.net/legaldocs/breadrewards/legal-documents/schumerbox
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/comenity-bread-rewards-amex.json
+    name: Bread Rewards American Express
+    issuer: comenity
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Gas stations, grocery stores, dining and utilities
+        multiplier: '3'
+        targets:
+          - category:dining
+          - category:groceries
+          - category:gas
+          - category:utilities
+    public_url: https://www.breadfinancial.com/en/bread-rewards-credit-card.html
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.breadfinancial.com/en/bread-rewards-credit-card.html
+      - https://d.comenity.net/legaldocs/breadrewards/legal-documents/schumerbox
+    unmapped:
+      - 'reward currency: bread_rewards_points'
+draft_notes:
+  - '[opencard] unmapped: reward currency: bread_rewards_points'

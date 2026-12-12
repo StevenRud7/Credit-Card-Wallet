@@ -1,0 +1,43 @@
+slug: synchrony-car-care-credit-card
+name: Synchrony Car Care
+issuer: synchrony
+network: unknown
+card_kind: personal
+color: '#2f4858'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.synchrony.com/financing/car-care/cardholder
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.synchrony.com/financing/car-care/cardholder
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/synchrony-car-care-credit-card.json
+    name: Synchrony Car Care
+    issuer: synchrony
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    public_url: https://www.synchrony.com/financing/car-care/cardholder
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.synchrony.com/financing/car-care/cardholder
+    unmapped:
+      - 'network: other'
+draft_notes:
+  - '[opencard] unmapped: network: other'

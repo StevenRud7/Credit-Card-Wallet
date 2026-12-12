@@ -25,7 +25,10 @@
     "db:reset": "node scripts/compose.mjs reset",
     "db:ps": "node scripts/compose.mjs ps",
     "db:migrate": "pnpm --filter @rp/api db:migrate",
-    "db:seed": "pnpm --filter @rp/api db:seed"
+    "db:seed": "pnpm --filter @rp/api db:seed",
+    "data:validate": "pnpm --filter @rp/carddata data:validate",
+    "data:build": "pnpm --filter @rp/carddata data:build",
+    "data:seed": "pnpm --filter @rp/carddata data:seed"
   },
   "devDependencies": {
     "prettier": "^3.10.2",

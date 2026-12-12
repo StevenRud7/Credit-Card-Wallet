@@ -1,0 +1,122 @@
+slug: booking-com-genius-rewards-visa-signature
+name: Booking.com Genius Rewards Visa Signature
+issuer: first-electronic-bank
+network: visa
+card_kind: personal
+color: '#0f5257'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.booking.com/co_brand_card.en-us.html
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '2'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Dining, gas and groceries
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3'
+    notes: Dining, gas and groceries
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Dining, gas and groceries
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      cents: 15000
+    min_spend_cents: 150000
+    window_days: 90
+    eligibility_notes: 'Limited-time offer for the first 10,000 new cardholders: $150 in Travel Credits
+      after $1,500 in purchases in the first 90 days.'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.booking.com/co_brand_card.en-us.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/booking-com-genius-rewards-visa-signature.json
+    name: Booking.com Genius Rewards Visa Signature
+    issuer: first-electronic-bank
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '2'
+    earn:
+      - label: Stays booked in the Booking.com app
+        multiplier: '6'
+      - label: Flights, stays, car rentals, attractions, cruises and airport taxis on Booking.com
+        multiplier: '5'
+      - label: Purchases at your destination during a stay booked on Booking.com
+        multiplier: '3'
+      - label: Dining, gas and groceries
+        multiplier: '3'
+        targets:
+          - category:dining
+          - category:groceries
+          - category:gas
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        cents: 15000
+      min_spend_cents: 150000
+      window_days: 90
+      eligibility_notes: 'Limited-time offer for the first 10,000 new cardholders: $150 in Travel Credits
+        after $1,500 in purchases in the first 90 days.'
+    public_url: https://www.booking.com/co_brand_card.en-us.html
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.booking.com/co_brand_card.en-us.html
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: travel_credits'
+      - "earn 6x 'Stays booked in the Booking.com app': brand/merchant-specific (needs merchant catalog)"
+      - "earn 5x 'Flights, stays, car rentals, attractions, cruises and airport taxis on Booking.com':
+        brand/merchant-specific (needs merchant catalog)"
+      - "earn 3x 'Purchases at your destination during a stay booked on Booking.com': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: travel_credits'
+  - "[opencard] unmapped: earn 6x 'Stays booked in the Booking.com app': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[opencard] unmapped: earn 5x 'Flights, stays, car rentals, attractions, cruises and airport taxis
+    on Booking.com': brand/merchant-specific (needs merchant catalog)"
+  - "[opencard] unmapped: earn 3x 'Purchases at your destination during a stay booked on Booking.com':
+    brand/merchant-specific (needs merchant catalog)"
+  - issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet

@@ -1,0 +1,107 @@
+slug: bank-of-america-unlimited-cash-rewards
+name: Bank of America Unlimited Cash Rewards
+issuer: bank-of-america
+network: visa
+card_kind: personal
+program: cash
+color: '#6b4f1d'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1.5'
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 25000
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/
+  - https://www.bankofamerica.com/content/documents/creditcard/bank_of_america_unlimited_cash_rewards_english.pdf
+  - https://www.bankofamerica.com/credit-cards/terms-and-conditions/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/bank-of-america-unlimited-cash-rewards.json
+    name: Bank of America Unlimited Cash Rewards
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    program: cash
+    base_multiplier: '1.5'
+    earn:
+      - label: All purchases during the first year from account opening
+        multiplier: '2.0'
+    public_url: https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/
+      - https://www.bankofamerica.com/content/documents/creditcard/bank_of_america_unlimited_cash_rewards_english.pdf
+    notes:
+      - sign-up bonus unit 'cash_rewards' not mapped
+    unmapped:
+      - "earn 2.0x 'All purchases during the first year from account opening': intro or time-limited rate
+        (confirm validity dates)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/bank-of-america/unlimited-cash-rewards.json
+    name: Unlimited Cash Rewards
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1.5'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 25000
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/
+      - https://www.bankofamerica.com/credit-cards/terms-and-conditions/
+    notes:
+      - 'earn note: Unlimited 1.5% on all purchases, no categories or caps. BofA Rewards members earn
+        10%–75% more cash back on every purchase (relationship bonus by tier); base rates shown.'
+draft_notes:
+  - "[opencard] sign-up bonus unit 'cash_rewards' not mapped"
+  - "[opencard] unmapped: earn 2.0x 'All purchases during the first year from account opening': intro
+    or time-limited rate (confirm validity dates)"
+  - '[benefits] earn note: Unlimited 1.5% on all purchases, no categories or caps. BofA Rewards members
+    earn 10%–75% more cash back on every purchase (relationship bonus by tier); base rates shown.'

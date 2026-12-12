@@ -1,0 +1,51 @@
+slug: us-bank-skypass-visa-classic
+name: SKYPASS Visa Classic Card
+issuer: us-bank
+network: visa
+card_kind: personal
+program: us-bank-rewards
+color: '#5b2a86'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.skypassvisa.com/credit/visaClassicCard.do
+earn:
+  - valid_from: '2026-10-19'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.skypassvisa.com/credit/contactUs.do
+  - https://www.skypassvisa.com/credit/faqs.do
+  - https://www.skypassvisa.com/credit/visaClassicCard.do
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/us-bank-skypass-visa-classic.json
+    name: SKYPASS Visa Classic Card
+    issuer: us-bank
+    network: visa
+    program: us-bank-rewards
+    base_multiplier: '1'
+    public_url: https://www.skypassvisa.com/credit/visaClassicCard.do
+    last_verified: '2026-10-19'
+    sources:
+      - https://www.skypassvisa.com/credit/contactUs.do
+      - https://www.skypassvisa.com/credit/faqs.do
+      - https://www.skypassvisa.com/credit/visaClassicCard.do
+    unmapped:
+      - 'status: unknown'
+draft_notes:
+  - '[opencard] unmapped: status: unknown'

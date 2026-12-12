@@ -1,0 +1,174 @@
+slug: amex-rakuten
+name: Rakuten American Express Card
+issuer: first-electronic-bank
+network: amex
+card_kind: personal
+program: cash
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.rakuten.com/american-express-card/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Groceries and other restaurants
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Groceries and other restaurants
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 10000
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.rakuten.com/american-express-card/
+  - https://www.rakuten.com/help/article/rakuten-american-express-card-rewards-program-terms-41545446323987
+  - https://www.rakuten.com/blog/rakuten-american-express-credit-card/
+  - https://rakuten.imprint.co/
+  - https://media-assets.imprint.co/partners/rak/legal/rewards-terms-en
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-rakuten.json
+    name: Rakuten American Express Card
+    issuer: first-electronic-bank
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Rakuten Dining Program purchases
+        multiplier: '10'
+      - label: Eligible Rakuten purchases (online and in-store), extra Cash Back up to $10,000 per 
+          calendar year (cap was $7,000 before July 15, 2026)
+        multiplier: '4'
+      - label: Groceries and other restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-07-25'
+      reward:
+        cents: 10000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: Get a $100 bonus when you spend $1,000 in the first 90 days on your Rakuten
+        Card. Bonus awarded as Cash Back after the 90-day qualification period.
+    public_url: https://www.rakuten.com/american-express-card/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.rakuten.com/american-express-card/
+      - https://www.rakuten.com/help/article/rakuten-american-express-card-rewards-program-terms-41545446323987
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - "earn 10x 'Rakuten Dining Program purchases': brand/merchant-specific (needs merchant catalog)"
+      - "earn 4x 'Eligible Rakuten purchases (online and in-store), extra Cash Back up to $10,000 per
+        calendar year (cap was $7,000 before July 15, 2026)': brand/merchant-specific (needs merchant
+        catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/rakuten.json
+    name: Rakuten
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (any): Eligible Rakuten purchases (online and in-store) through your linked Rakuten
+          account'
+        multiplier: '4'
+        cap_cents: 1000000
+        cap_period: year
+        note: 'limited to: Eligible Rakuten purchases (online and in-store) through your linked Rakuten
+          account; Extra 4% on top of Rakuten Cash Back; then 1%. BNPL, most travel and coupon-only merchants
+          earn 1%.'
+      - label: 'dining (any): Rakuten Dining Program restaurants'
+        multiplier: '10'
+        targets:
+          - category:dining
+        note: 'limited to: Rakuten Dining Program restaurants; Total of 10%: extra 5% from the card plus
+          the 5% Rakuten Dining Cash Back. Not counted toward the $10,000 cap.'
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+      - label: 'dining (any): Restaurants'
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: 'limited to: Restaurants'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 10000
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://rakuten.imprint.co/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.rakuten.com/american-express-card/
+      - https://www.rakuten.com/blog/rakuten-american-express-credit-card/
+      - https://rakuten.imprint.co/
+      - https://media-assets.imprint.co/partners/rak/legal/rewards-terms-en
+    notes:
+      - 'earn note: Card must be linked to an active Rakuten account (and added to the Rakuten wallet
+        for dining/in-store offers).'
+    unmapped:
+      - "earn 4x 'brand (any): Eligible Rakuten purchases (online and in-store) through your linked Rakuten
+        account': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - "[opencard] unmapped: earn 10x 'Rakuten Dining Program purchases': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[opencard] unmapped: earn 4x 'Eligible Rakuten purchases (online and in-store), extra Cash Back up
+    to $10,000 per calendar year (cap was $7,000 before July 15, 2026)': brand/merchant-specific (needs
+    merchant catalog)"
+  - '[benefits] earn note: Card must be linked to an active Rakuten account (and added to the Rakuten
+    wallet for dining/in-store offers).'
+  - "[benefits] unmapped: earn 4x 'brand (any): Eligible Rakuten purchases (online and in-store) through
+    your linked Rakuten account': brand/merchant-specific (needs merchant catalog)"
+  - issuer 'first-electronic-bank' is not in catalog/issuers.yaml yet

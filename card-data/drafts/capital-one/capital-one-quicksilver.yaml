@@ -1,0 +1,148 @@
+slug: capital-one-quicksilver
+name: Quicksilver from Capital One
+issuer: capital-one
+network: visa
+card_kind: personal
+program: cash
+color: '#0f5257'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/quicksilver/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1.5'
+  - valid_from: '2026-07-24'
+    match:
+      type: portal
+      category: hotels
+    multiplier: '5'
+    notes: Hotels, rental cars, vacation rentals and activities booked through Capital One Travel
+  - valid_from: '2026-07-24'
+    match:
+      type: portal
+      category: car_rental
+    multiplier: '5'
+    notes: Hotels, rental cars, vacation rentals and activities booked through Capital One Travel
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 20000
+    min_spend_cents: 50000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.capitalone.com/credit-cards/quicksilver/
+  - https://www.capitalone.com/learn-grow/money-management/quicksilver-card-benefits/
+  - https://www.capitalone.com/credit-cards/cash-back/quicksilver/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/capital-one-quicksilver.json
+    name: Quicksilver from Capital One
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1.5'
+    earn:
+      - label: Capital One Entertainment purchases
+        multiplier: '5'
+      - label: Hotels, rental cars, vacation rentals and activities booked through Capital One 
+          Travel
+        multiplier: '5'
+        targets:
+          - portal:hotels
+          - portal:car_rental
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        cents: 20000
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Earn a $200 cash bonus after spending $500 on purchases within the first 3 
+        months from account opening. Existing or previous cardmembers are not eligible if they have 
+        received a new cardmember bonus for this product in the past 48 months.
+    public_url: https://www.capitalone.com/credit-cards/quicksilver/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.capitalone.com/credit-cards/quicksilver/
+      - https://www.capitalone.com/learn-grow/money-management/quicksilver-card-benefits/
+      - https://www.capitalone.com/credit-cards/cash-back/quicksilver/
+    notes:
+      - bonus window 3 months converted to 90 days
+      - 'possible duplicate upstream record(s): us-capital-one-quicksilver-cash-rewards'
+    unmapped:
+      - "earn 5x 'Capital One Entertainment purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/capital-one/quicksilver.json
+    name: Quicksilver
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1.5'
+    earn:
+      - label: hotels (issuer_portal)
+        multiplier: '5'
+        targets:
+          - portal:hotels
+        note: Also vacation rentals. Capital One Travel only.
+      - label: car_rental (issuer_portal)
+        multiplier: '5'
+        targets:
+          - portal:car_rental
+        note: Capital One Travel only.
+      - label: 'entertainment (issuer_portal): Capital One Entertainment purchases only'
+        multiplier: '5'
+        targets:
+          - portal:entertainment
+        note: 'limited to: Capital One Entertainment purchases only; Tickets bought on the Capital One
+          Entertainment platform only; cardholder-exclusive pre-sale tickets and Capital One Hall/Arena
+          ticketing excluded.'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 20000
+      min_spend_cents: 50000
+      window_days: 90
+    public_url: https://www.capitalone.com/credit-cards/quicksilver/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.capitalone.com/credit-cards/quicksilver/
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] possible duplicate upstream record(s): us-capital-one-quicksilver-cash-rewards'
+  - "[opencard] unmapped: earn 5x 'Capital One Entertainment purchases': brand/merchant-specific (needs
+    merchant catalog)"

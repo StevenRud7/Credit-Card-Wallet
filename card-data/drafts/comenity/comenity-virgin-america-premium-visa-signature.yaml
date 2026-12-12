@@ -1,0 +1,61 @@
+slug: comenity-virgin-america-premium-visa-signature
+name: Virgin America Premium Visa Signature Card
+issuer: comenity
+network: visa
+card_kind: personal
+color: '#1b3b5f'
+status: discontinued
+data_status: draft
+priority: normal
+public_url: https://d.comenity.net/legaldocs/virginamericavisa/legal-documents/termsandconditions
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 14900
+    first_year_fee_cents: 14900
+earn:
+  - valid_from: '2026-10-20'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://d.comenity.net/legaldocs/virginamericavisa/legal-documents/termsandconditions
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/comenity-virgin-america-premium-visa-signature.json
+    name: Virgin America Premium Visa Signature Card
+    issuer: comenity
+    network: visa
+    status: discontinued
+    annual_fee_cents: 14900
+    first_year_fee_cents: 14900
+    base_multiplier: '1'
+    earn:
+      - label: Virgin America purchases
+        multiplier: '3'
+    public_url: 
+      https://d.comenity.net/legaldocs/virginamericavisa/legal-documents/termsandconditions
+    last_verified: '2026-10-20'
+    sources:
+      - https://d.comenity.net/legaldocs/virginamericavisa/legal-documents/termsandconditions
+    unmapped:
+      - 'reward currency: elevate_points'
+      - "earn 3x 'Virgin America purchases': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: elevate_points'
+  - "[opencard] unmapped: earn 3x 'Virgin America purchases': brand/merchant-specific (needs merchant
+    catalog)"

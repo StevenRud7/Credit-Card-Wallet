@@ -1,0 +1,136 @@
+slug: chase-instacart-mastercard
+name: Instacart Mastercard
+issuer: chase
+network: mastercard
+card_kind: personal
+program: chase-ur-cash
+color: '#0f5257'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/cash-back-credit-cards/instacart
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '5'
+    notes: Chase Travel purchases
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://creditcards.chase.com/cash-back-credit-cards/instacart
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC60680.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-instacart-mastercard.json
+    name: Instacart Mastercard
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: chase-ur-cash
+    base_multiplier: '1'
+    earn:
+      - label: Qualifying Instacart.com and Instacart app purchases
+        multiplier: '5'
+        cap_cents: 600000
+        cap_period: calendar_year
+        note: upstream cap period 'year' assumed calendar year; confirm
+      - label: Chase Travel purchases
+        multiplier: '5'
+        targets:
+          - category:travel_general
+      - label: Restaurants (including orders on Instacart powered by Uber Eats), gas stations and 
+          select streaming services
+        multiplier: '2'
+    public_url: https://creditcards.chase.com/cash-back-credit-cards/instacart
+    last_verified: '2026-10-22'
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/instacart
+      - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC60680.html
+    notes:
+      - sign-up bonus missing date, spend or months
+    unmapped:
+      - "earn 5x 'Qualifying Instacart.com and Instacart app purchases': brand/merchant-specific (needs
+        merchant catalog)"
+      - "earn 2x 'Restaurants (including orders on Instacart powered by Uber Eats), gas stations and select
+        streaming services': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/instacart.json
+    name: Instacart
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: chase-ur-cash
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Instacart.com, Instacart app, Instacart memberships'
+        multiplier: '5'
+        cap_cents: 600000
+        cap_period: year
+        note: 'limited to: Instacart.com, Instacart app, Instacart memberships; Qualifying purchases only.
+          Year runs between December statement dates.; direct bookings only'
+      - label: travel (issuer_portal)
+        multiplier: '5'
+        targets:
+          - portal:travel_general
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: Includes restaurant orders on Instacart powered by Uber Eats.
+      - label: 'streaming (any): Select streaming services'
+        multiplier: '2'
+        targets:
+          - category:streaming
+        note: 'limited to: Select streaming services'
+    public_url: https://creditcards.chase.com/cash-back-credit-cards/instacart
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/instacart
+    unmapped:
+      - "earn 5x 'brand (direct): Instacart.com, Instacart app, Instacart memberships': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - "[opencard] unmapped: earn 5x 'Qualifying Instacart.com and Instacart app purchases': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[opencard] unmapped: earn 2x 'Restaurants (including orders on Instacart powered by Uber Eats), gas
+    stations and select streaming services': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 5x 'brand (direct): Instacart.com, Instacart app, Instacart memberships':
+    brand/merchant-specific (needs merchant catalog)"

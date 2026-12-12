@@ -1,0 +1,96 @@
+slug: capital-one-williams-sonoma-key-rewards
+name: Williams Sonoma Key Rewards Visa
+issuer: capital-one
+network: visa
+card_kind: personal
+program: cash
+color: '#0f5257'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/williams-sonoma/
+fees:
+  - valid_from: '2026-12-01'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-01'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: groceries
+    multiplier: '4'
+    notes: groceries (any) (Gas stations, convenience stores, warehouse clubs, discount and super 
+      stores earn 1%.)
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: dining
+    multiplier: '4'
+    notes: dining (any) (Restaurants and food delivery services.)
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.capitalone.com/credit-cards/williams-sonoma/
+  - https://www.capitalone.com/credit-cards/
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/capital-one/williams-sonoma-key-rewards.json
+    name: Williams Sonoma Key Rewards Visa
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (any): Williams Sonoma, Pottery Barn (incl. Kids, Teen), West Elm, Rejuvenation,
+          Mark & Graham'
+        multiplier: '5'
+        note: 'limited to: Williams Sonoma, Pottery Barn (incl. Kids, Teen), West Elm, Rejuvenation, Mark
+          & Graham; Excludes GreenRow and Dormify. No rewards on 12-month promotional financing purchases.'
+      - label: groceries (any)
+        multiplier: '4'
+        targets:
+          - category:groceries
+        note: Gas stations, convenience stores, warehouse clubs, discount and super stores earn 1%.
+      - label: dining (any)
+        multiplier: '4'
+        targets:
+          - category:dining
+        note: Restaurants and food delivery services.
+    public_url: https://www.capitalone.com/credit-cards/williams-sonoma/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.capitalone.com/credit-cards/williams-sonoma/
+      - https://www.capitalone.com/credit-cards/
+    notes:
+      - 'earn note: Earns Key Rewards, redeemable at Williams-Sonoma, Inc. brands. New card members earn
+        10% at the brands for the first 30 days.'
+    unmapped:
+      - "earn 5x 'brand (any): Williams Sonoma, Pottery Barn (incl. Kids, Teen), West Elm, Rejuvenation,
+        Mark & Graham': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[benefits] earn note: Earns Key Rewards, redeemable at Williams-Sonoma, Inc. brands. New card members
+    earn 10% at the brands for the first 30 days.'
+  - "[benefits] unmapped: earn 5x 'brand (any): Williams Sonoma, Pottery Barn (incl. Kids, Teen), West
+    Elm, Rejuvenation, Mark & Graham': brand/merchant-specific (needs merchant catalog)"

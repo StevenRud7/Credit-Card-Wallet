@@ -1,0 +1,48 @@
+slug: citizens-amp
+name: Citizens Amp Mastercard
+issuer: citizens
+network: mastercard
+card_kind: personal
+color: '#5c3d2e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.citizensbank.com/credit-cards/amp.aspx
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.citizensbank.com/credit-cards/amp.aspx
+  - https://www.citizensbank.com/dam/8c526d5a-c9d2-4a88-8950-b3fa00fb401f/cc-amp-passive-tc-original-file.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citizens-amp.json
+    name: Citizens Amp Mastercard
+    issuer: citizens
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    public_url: https://www.citizensbank.com/credit-cards/amp.aspx
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.citizensbank.com/credit-cards/amp.aspx
+      - https://www.citizensbank.com/dam/8c526d5a-c9d2-4a88-8950-b3fa00fb401f/cc-amp-passive-tc-original-file.pdf

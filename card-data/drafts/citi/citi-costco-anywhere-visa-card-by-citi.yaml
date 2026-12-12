@@ -1,0 +1,169 @@
+slug: citi-costco-anywhere-visa-card-by-citi
+name: Costco Anywhere Visa Card by Citi
+issuer: citi
+network: visa
+card_kind: personal
+program: cash
+color: '#264653'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.citi.com/credit-cards/costco-anywhere-visa-card
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: gas
+    multiplier: '4.0'
+    cap_group: other-eligible-gas-and-ev-charging
+    notes: Other eligible gas and EV charging
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '4.0'
+    cap_group: other-eligible-gas-and-ev-charging
+    notes: Other eligible gas and EV charging
+cap_groups:
+  - valid_from: '2026-07-25'
+    id: other-eligible-gas-and-ev-charging
+    amount_cents: 700000
+    period: calendar_year
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.citi.com/credit-cards/costco-anywhere-visa-card
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-costco-anywhere-visa-card-by-citi.json
+    name: Costco Anywhere Visa Card by Citi
+    issuer: citi
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1.0'
+    earn:
+      - label: Gas at Costco (worldwide)
+        multiplier: '5.0'
+        cap_cents: 700000
+        cap_period: calendar_year
+      - label: Other eligible gas and EV charging
+        multiplier: '4.0'
+        targets:
+          - category:gas
+          - category:ev_charging
+        cap_cents: 700000
+        cap_period: calendar_year
+      - label: Restaurants and eligible travel (incl. Costco Travel)
+        multiplier: '3.0'
+      - label: All other Costco and Costco.com purchases
+        multiplier: '2.0'
+    public_url: https://www.citi.com/credit-cards/costco-anywhere-visa-card
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.citi.com/credit-cards/costco-anywhere-visa-card
+    unmapped:
+      - "earn 5.0x 'Gas at Costco (worldwide)': brand/merchant-specific (needs merchant catalog)"
+      - "earn 3.0x 'Restaurants and eligible travel (incl. Costco Travel)': brand/merchant-specific (needs
+        merchant catalog)"
+      - "earn 2.0x 'All other Costco and Costco.com purchases': brand/merchant-specific (needs merchant
+        catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/costco-anywhere-visa.json
+    name: Costco Anywhere Visa
+    issuer: citi
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 'gas (any): Gas at Costco warehouse locations'
+        multiplier: '5'
+        targets:
+          - category:gas
+        cap_cents: 700000
+        cap_period: year
+        note: 'limited to: Gas at Costco warehouse locations; 5% and 4% share one $7,000 per year cap
+          across Costco gas, other gas and EV charging; then 1%.'
+      - label: gas (any)
+        multiplier: '4'
+        targets:
+          - category:gas
+        cap_cents: 700000
+        cap_period: year
+        note: 5% and 4% share one $7,000 per year cap across Costco gas, other gas and EV charging; 
+          then 1%. Excludes some superstores, supermarkets and warehouse clubs.
+      - label: ev_charging (any)
+        multiplier: '4'
+        targets:
+          - category:ev_charging
+        cap_cents: 700000
+        cap_period: year
+        note: 5% and 4% share one $7,000 per year cap across Costco gas, other gas and EV charging; 
+          then 1%.
+      - label: dining (any)
+        multiplier: '3'
+        targets:
+          - category:dining
+        note: Only 1% at bakeries and certain restaurants inside department stores, grocery stores 
+          or warehouse clubs.
+      - label: travel (any)
+        multiplier: '3'
+        targets:
+          - category:travel_general
+        note: Airfare, hotels, car rentals, travel agencies, cruise lines, Costco Travel. Only 1% on
+          timeshares, campgrounds, B&Bs, train and commuter travel.
+      - label: 'brand (any): Costco and Costco.com'
+        multiplier: '2'
+        note: 'limited to: Costco and Costco.com'
+    public_url: https://www.citi.com/credit-cards/costco-anywhere-visa-card
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/costco-anywhere-visa-card
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - 'earn note: Paid once a year as a reward certificate redeemable at U.S. Costco warehouses.'
+    unmapped:
+      - "earn 2x 'brand (any): Costco and Costco.com': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[opencard] unmapped: earn 5.0x 'Gas at Costco (worldwide)': brand/merchant-specific (needs merchant
+    catalog)"
+  - "[opencard] unmapped: earn 3.0x 'Restaurants and eligible travel (incl. Costco Travel)': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[opencard] unmapped: earn 2.0x 'All other Costco and Costco.com purchases': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] earn note: Paid once a year as a reward certificate redeemable at U.S. Costco warehouses.'
+  - "[benefits] unmapped: earn 2x 'brand (any): Costco and Costco.com': brand/merchant-specific (needs
+    merchant catalog)"

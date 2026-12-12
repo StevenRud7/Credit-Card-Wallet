@@ -1,0 +1,71 @@
+slug: capital-one-premier-dining-rewards
+name: Capital One Premier Dining Rewards
+issuer: capital-one
+network: mastercard
+card_kind: personal
+program: cash
+color: '#5b2a86'
+status: discontinued
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-20'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Dining
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.capitalone.com/credit-cards/
+  - https://www.capitalone.com/credit-cards/savor/
+  - https://web.archive.org/web/20170504203433/https://www.capitalone.com/credit-cards/premier-dining-rewards/
+  - https://web.archive.org/web/20170930115820/https://www.capitalone.com/credit-cards/premier-dining-rewards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/capital-one-premier-dining-rewards.json
+    name: Capital One Premier Dining Rewards
+    issuer: capital-one
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Dining
+        multiplier: '3'
+        targets:
+          - category:dining
+    public_url: https://www.capitalone.com/credit-cards/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.capitalone.com/credit-cards/
+      - https://www.capitalone.com/credit-cards/savor/
+      - https://web.archive.org/web/20170504203433/https://www.capitalone.com/credit-cards/premier-dining-rewards/
+      - https://web.archive.org/web/20170930115820/https://www.capitalone.com/credit-cards/premier-dining-rewards/

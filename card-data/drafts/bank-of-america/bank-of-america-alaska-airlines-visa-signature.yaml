@@ -1,0 +1,38 @@
+slug: bank-of-america-alaska-airlines-visa-signature
+name: Alaska Airlines Visa Signature
+issuer: bank-of-america
+network: visa
+card_kind: personal
+color: '#5b2a86'
+status: discontinued
+data_status: draft
+priority: normal
+public_url: 
+  https://newsroom.bankofamerica.com/content/newsroom/press-releases/2025/08/alaska-airlines-and-bank-of-america-present-a-new-premium-credit.html
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.bankofamerica.com/credit-cards/
+  - https://newsroom.bankofamerica.com/content/newsroom/press-releases/2025/08/alaska-airlines-and-bank-of-america-present-a-new-premium-credit.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/bank-of-america-alaska-airlines-visa-signature.json
+    name: Alaska Airlines Visa Signature
+    issuer: bank-of-america
+    network: visa
+    status: discontinued
+    public_url: 
+      https://newsroom.bankofamerica.com/content/newsroom/press-releases/2025/08/alaska-airlines-and-bank-of-america-present-a-new-premium-credit.html
+    last_verified: '2026-10-19'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/
+      - https://newsroom.bankofamerica.com/content/newsroom/press-releases/2025/08/alaska-airlines-and-bank-of-america-present-a-new-premium-credit.html

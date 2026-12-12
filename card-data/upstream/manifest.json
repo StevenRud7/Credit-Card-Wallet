@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "benefits": {
+      "branch": "main",
+      "commit_sha": "5c9c341fefb729bce8233e8a9f2049ecc73ed0bf",
+      "fetched_at": "2026-12-12T12:19:17+00:00",
+      "license_sha256": {
+        "LICENSE": "36570cab3c77c621a57e8213c00fcaab9a2c06b7574cfa81a48ad09fca668295"
+      },
+      "licenses": {
+        "LICENSE": "MIT"
+      },
+      "name": "us-credit-card-benefits",
+      "repo_url": "https://github.com/tiepnv2508/us-credit-card-benefits"
+    },
+    "opencard": {
+      "branch": "main",
+      "commit_sha": "17546ba1d775cb460140e5516a2cd6ef6f8e1713",
+      "fetched_at": "2026-12-12T12:19:15+00:00",
+      "license_sha256": {
+        "LICENSE": "c91066a5a415370a615ea5c7a4a2dd40d663c54a5bda03abcffe397585badfeb",
+        "LICENSE-DATA": "a466b24fecf4d9e58b50d3e5fa8438f4f2e19ead9fcf0138cc3125a7c67a7c84"
+      },
+      "licenses": {
+        "LICENSE": "MIT",
+        "LICENSE-DATA": "CC-BY-4.0"
+      },
+      "name": "opencard-db",
+      "repo_url": "https://github.com/thedavidweng/opencard-db"
+    }
+  }
+}

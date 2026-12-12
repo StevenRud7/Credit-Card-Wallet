@@ -1,0 +1,79 @@
+slug: navy-federal-go-rewards
+name: Navy Federal GO REWARDS
+issuer: navy-federal
+network: visa
+card_kind: personal
+color: '#5b2a86'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.navyfederal.org/loans-cards/credit-cards/go-rewards.html
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.navyfederal.org/loans-cards/credit-cards/go-rewards.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/navy-federal-go-rewards.json
+    name: Navy Federal GO REWARDS
+    issuer: navy-federal
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+      - label: Gas
+        multiplier: '2'
+        targets:
+          - category:gas
+    public_url: https://www.navyfederal.org/loans-cards/credit-cards/go-rewards.html
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.navyfederal.org/loans-cards/credit-cards/go-rewards.html
+    unmapped:
+      - 'reward currency: navy_federal_rewards_points'
+draft_notes:
+  - '[opencard] unmapped: reward currency: navy_federal_rewards_points'

@@ -1,0 +1,118 @@
+slug: bank-of-america-allways-rewards
+name: Allegiant Allways Rewards Visa Card
+issuer: bank-of-america
+network: visa
+card_kind: personal
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/allegiant-credit-card/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 5900
+    first_year_fee_cents: 5900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Qualifying dining purchases
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 30000
+    min_spend_cents: 150000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/allegiant-credit-card/
+  - https://www.allegiantair.com/allegiant-credit-card-benefits
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/bank-of-america-allways-rewards.json
+    name: Allegiant Allways Rewards Visa Card
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 5900
+    first_year_fee_cents: 5900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Allegiant purchases (air, hotel, car rental and attractions)
+        multiplier: '3'
+      - label: Qualifying dining purchases
+        multiplier: '2'
+        targets:
+          - category:dining
+    signup_bonus:
+      valid_from: '2026-07-26'
+      reward:
+        points: 30000
+      min_spend_cents: 150000
+      window_days: 90
+      eligibility_notes: 'Online Offer: Earn 30,000 Bonus Points — equal to $300 off a future Allegiant
+        trip when you redeem points — after you make $1,500 or more in purchases within the first 90 days
+        of account opening.'
+    public_url: https://www.bankofamerica.com/credit-cards/products/allegiant-credit-card/
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/allegiant-credit-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: allways_rewards_points'
+      - "earn 3x 'Allegiant purchases (air, hotel, car rental and attractions)': brand/merchant-specific
+        (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/bank-of-america/allways-rewards.json
+    name: Allways Rewards
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 5900
+    first_year_fee_cents: 5900
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 30000
+      min_spend_cents: 150000
+      window_days: 90
+    public_url: https://www.bankofamerica.com/credit-cards/products/allegiant-credit-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/allegiant-credit-card/
+      - https://www.allegiantair.com/allegiant-credit-card-benefits
+    unmapped:
+      - 'reward currency: ALLEGIANT'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: allways_rewards_points'
+  - "[opencard] unmapped: earn 3x 'Allegiant purchases (air, hotel, car rental and attractions)': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] unmapped: reward currency: ALLEGIANT'

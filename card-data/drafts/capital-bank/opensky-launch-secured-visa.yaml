@@ -1,0 +1,52 @@
+slug: opensky-launch-secured-visa
+name: opensky Launch Secured Visa
+issuer: capital-bank
+network: visa
+card_kind: personal
+color: '#3b5249'
+status: available
+data_status: draft
+priority: normal
+public_url: 
+  https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Launch_Application_TC_SKY1-013-463230.pdf
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 3600
+    first_year_fee_cents: 2400
+    fx_fee_bps: 300
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+sources:
+  - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Launch_Application_TC_SKY1-013-463230.pdf
+  - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Launch_CH_Agreement_SKY1-013-463230.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/opensky-launch-secured-visa.json
+    name: opensky Launch Secured Visa
+    issuer: capital-bank
+    network: visa
+    status: available
+    annual_fee_cents: 3600
+    first_year_fee_cents: 2400
+    fx_fee_bps: 300
+    public_url: 
+      https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Launch_Application_TC_SKY1-013-463230.pdf
+    last_verified: '2026-10-22'
+    sources:
+      - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Launch_Application_TC_SKY1-013-463230.pdf
+      - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CAPITAL_BANK_NATIONAL_ASSOCIATION/opensky_Launch_CH_Agreement_SKY1-013-463230.pdf
+draft_notes:
+  - issuer 'capital-bank' is not in catalog/issuers.yaml yet

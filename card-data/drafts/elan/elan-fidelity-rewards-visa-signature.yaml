@@ -1,0 +1,59 @@
+slug: elan-fidelity-rewards-visa-signature
+name: Fidelity Rewards Visa Signature Card
+issuer: elan
+network: visa
+card_kind: personal
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.fidelity.com/spend-save/visa-signature-card
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '2'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.fidelity.com/spend-save/visa-signature-card
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/elan-fidelity-rewards-visa-signature.json
+    name: Fidelity Rewards Visa Signature Card
+    issuer: elan
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '2'
+    public_url: https://www.fidelity.com/spend-save/visa-signature-card
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.fidelity.com/spend-save/visa-signature-card
+    unmapped:
+      - 'reward currency: fidelity_rewards_points'
+draft_notes:
+  - '[opencard] unmapped: reward currency: fidelity_rewards_points'
+  - issuer 'elan' is not in catalog/issuers.yaml yet

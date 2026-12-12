@@ -1,0 +1,230 @@
+slug: amex-delta-skymiles-reserve
+name: Delta SkyMiles Reserve American Express Card
+issuer: amex
+network: amex
+card_kind: personal
+program: delta-skymiles
+color: '#6b4f1d'
+status: available
+data_status: needs_review
+priority: normal
+public_url: 
+  https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 65000
+    first_year_fee_cents: 65000
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1'
+credits:
+  - valid_from: '2026-12-01'
+    id: delta-stays-credit
+    name: Delta Stays credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - stays
+      categories:
+        - hotels
+    notes: Prepaid hotels / vacation rentals booked through Delta Stays on delta.com.
+  - valid_from: '2026-12-01'
+    id: resy-credit
+    name: Resy credit
+    amount_cents: 2000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - resy
+      categories:
+        - dining
+    enrollment_required: true
+    notes: Up to $20 per month at U.S. Resy restaurants; since Sep 15, 2026 also purchases made 
+      directly on exploretock.com / the Tock app for U.S. establishments.
+  - valid_from: '2026-12-01'
+    id: rideshare-credit
+    name: Rideshare credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - rideshare
+      categories:
+        - rideshare
+    enrollment_required: true
+    notes: U.S. rideshare purchases with select providers (Uber, Lyft, Curb, Alto).
+  - valid_from: '2026-12-01'
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global
+        - entry
+        - tsa
+    notes: Up to $120 for Global Entry or up to $85 for TSA PreCheck; one credit every 4 years 
+      across both programs per Amex terms. Interval counts from the last credit.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 125000
+      program: delta-skymiles
+    min_spend_cents: 500000
+    window_days: 180
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/
+  - https://upgradedpoints.com/credit-cards/american-express-delta-credit-cards/
+  - https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-reserve-american-express-card/26129-10-0
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-reserve-american-express-card/25330-10-0
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-delta-skymiles-reserve.json
+    name: Delta SkyMiles Reserve American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 65000
+    first_year_fee_cents: 65000
+    fx_fee_bps: 0
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: Delta purchases made directly with Delta (including Delta flights and Delta 
+          Vacations)
+        multiplier: '3'
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/
+    unmapped:
+      - "earn 3x 'Delta purchases made directly with Delta (including Delta flights and Delta Vacations)':
+        brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/delta-skymiles-reserve.json
+    name: Delta SkyMiles Reserve
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 65000
+    first_year_fee_cents: 65000
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Purchases made directly with Delta, including Delta flights, Delta Vacations
+          and in-flight food and drink'
+        multiplier: '3'
+        note: 'limited to: Purchases made directly with Delta, including Delta flights, Delta Vacations
+          and in-flight food and drink; direct bookings only'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 125000
+        program: delta-skymiles
+      min_spend_cents: 500000
+      window_days: 180
+    credits:
+      - valid_from: '2026-12-01'
+        id: delta-stays-credit
+        name: Delta Stays credit
+        amount_cents: 20000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - stays
+          categories:
+            - hotels
+        notes: Prepaid hotels / vacation rentals booked through Delta Stays on delta.com.
+      - valid_from: '2026-12-01'
+        id: resy-credit
+        name: Resy credit
+        amount_cents: 2000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - resy
+          categories:
+            - dining
+        enrollment_required: true
+        notes: Up to $20 per month at U.S. Resy restaurants; since Sep 15, 2026 also purchases made 
+          directly on exploretock.com / the Tock app for U.S. establishments.
+      - valid_from: '2026-12-01'
+        id: rideshare-credit
+        name: Rideshare credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - rideshare
+          categories:
+            - rideshare
+        enrollment_required: true
+        notes: U.S. rideshare purchases with select providers (Uber, Lyft, Curb, Alto).
+      - valid_from: '2026-12-01'
+        id: global-entry-credit
+        name: Global Entry / TSA PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - global
+            - entry
+            - tsa
+        notes: Up to $120 for Global Entry or up to $85 for TSA PreCheck; one credit every 4 years 
+          across both programs per Amex terms. Interval counts from the last credit.
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/
+    last_verified: '2026-12-01'
+    sources:
+      - https://upgradedpoints.com/credit-cards/american-express-delta-credit-cards/
+      - https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-reserve-american-express-card/26129-10-0
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-reserve-american-express-card/25330-10-0
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/
+    unmapped:
+      - "earn 3x 'brand (direct): Purchases made directly with Delta, including Delta flights, Delta Vacations
+        and in-flight food and drink': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[opencard] unmapped: earn 3x 'Delta purchases made directly with Delta (including Delta flights and
+    Delta Vacations)': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 3x 'brand (direct): Purchases made directly with Delta, including Delta
+    flights, Delta Vacations and in-flight food and drink': brand/merchant-specific (needs merchant catalog)"

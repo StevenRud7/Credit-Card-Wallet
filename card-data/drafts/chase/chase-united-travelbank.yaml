@@ -1,0 +1,84 @@
+slug: chase-united-travelbank
+name: United TravelBank Card
+issuer: chase
+network: visa
+card_kind: personal
+program: united-mileageplus
+color: '#2f4858'
+status: discontinued
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.chase.com/
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-20'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas stations and local transit
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: transit
+    multiplier: '2'
+    notes: Gas stations and local transit
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://creditcards.chase.com/
+  - https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+  - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+  - https://web.archive.org/web/20190428082926/https://creditcards.chase.com/travel-credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-united-travelbank.json
+    name: United TravelBank Card
+    issuer: chase
+    network: visa
+    status: discontinued
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: united-mileageplus
+    base_multiplier: '1'
+    earn:
+      - label: Eligible United flights
+        multiplier: '3'
+      - label: Gas stations and local transit
+        multiplier: '2'
+        targets:
+          - category:gas
+          - category:transit
+    public_url: https://creditcards.chase.com/
+    last_verified: '2026-10-20'
+    sources:
+      - https://creditcards.chase.com/
+      - https://creditcards.chase.com/travel-credit-cards/united/united-gateway
+      - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+      - https://web.archive.org/web/20190428082926/https://creditcards.chase.com/travel-credit-cards
+    unmapped:
+      - "earn 3x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - "[opencard] unmapped: earn 3x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)"

@@ -1,0 +1,50 @@
+slug: becu-low-rate-visa
+name: BECU Low Rate Visa
+issuer: becu
+network: visa
+card_kind: personal
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.becu.org/everyday-banking/credit-card/low-rate-credit-card
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.becu.org/everyday-banking/credit-card/low-rate-credit-card
+  - https://www.becu.org/-/media/Files/PDF/461.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/becu-low-rate-visa.json
+    name: BECU Low Rate Visa
+    issuer: becu
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    public_url: https://www.becu.org/everyday-banking/credit-card/low-rate-credit-card
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.becu.org/everyday-banking/credit-card/low-rate-credit-card
+      - https://www.becu.org/-/media/Files/PDF/461.pdf
+draft_notes:
+  - issuer 'becu' is not in catalog/issuers.yaml yet

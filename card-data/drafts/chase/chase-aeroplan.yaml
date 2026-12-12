@@ -1,0 +1,286 @@
+slug: chase-aeroplan
+name: Aeroplan Card
+issuer: chase
+network: mastercard
+card_kind: personal
+color: '#4a3f6b'
+status: available
+data_status: draft
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3.0'
+    notes: Grocery stores
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '3.0'
+    notes: Dining at restaurants, including takeout and eligible delivery services
+credits:
+  - valid_from: '2026-12-01'
+    id: air-canada-credit
+    name: Air Canada credit
+    amount_cents: 5000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - canada
+      categories:
+        - travel_general
+    notes: Up to $50 Jan 1-Jun 30 and up to $50 Jul 1-Dec 31 each calendar year on purchases made 
+      directly with Air Canada (tickets via agencies/third parties, gift cards, car rentals, hotels 
+      and Wi-Fi excluded).
+  - valid_from: '2026-12-01'
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - precheck
+        - global
+        - nexus
+    notes: Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application fee, 
+      once every 4 years.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 credit loaded into your Instacart+ account each month; requires an active Instacart+ 
+      membership (3 months complimentary, then paid) and an order paid with the card. Unused credit 
+      expires at month end.
+  - valid_from: '2026-12-01'
+    valid_to: '2028-01-01'
+    id: doordash-promo
+    name: DoorDash promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - groceries
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first 
+      activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+      calendar month instead. Runs through 12/31/2027.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 60000
+    min_spend_cents: 300000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
+  - https://upgradedpoints.com/news/refreshed-chase-aeroplan-card-2026/
+  - https://www.instacart.com/p/chase-cobrands
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-aeroplan.json
+    name: Aeroplan Card
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: Grocery stores
+        multiplier: '3.0'
+        targets:
+          - category:groceries
+      - label: Dining at restaurants, including takeout and eligible delivery services
+        multiplier: '3.0'
+        targets:
+          - category:dining
+      - label: Purchases made directly with Air Canada
+        multiplier: '3.0'
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 60000
+      min_spend_cents: 300000
+      window_days: 90
+      eligibility_notes: Earn 60,000 bonus points after spending $3,000 on purchases in the first 3 
+        months your account is open.
+    public_url: https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
+    last_verified: '2026-07-25'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: aeroplan_points'
+      - "earn 3.0x 'Purchases made directly with Air Canada': brand/merchant-specific (needs merchant
+        catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/chase/aeroplan.json
+    name: Aeroplan
+    issuer: chase
+    network: mastercard
+    status: available
+    annual_fee_cents: 19500
+    first_year_fee_cents: 19500
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Air Canada'
+        multiplier: '3'
+        note: "limited to: Air Canada; Excludes gift cards, partner hotels and cars on aircanada.com,
+          onboard Wi-Fi, agency tickets. Page's 5X adds 2X from Air Canada for Aeroplan 25K members.;
+          direct bookings only"
+      - label: travel (any)
+        multiplier: '3'
+        targets:
+          - category:travel_general
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+        note: 2X standing rate; 3X on purchases posted through 12/31/2026 is the separate promo row.
+      - label: 'groceries (any): Promo rate, posted through 12/31/2026'
+        multiplier: '3'
+        targets:
+          - category:groceries
+        note: 'limited to: Promo rate, posted through 12/31/2026; 3X on purchases posted by 12/31/2026;
+          2X after (standing row).; ends 2026-12-31'
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: Includes takeout and eligible delivery. 2X standing rate; 3X on purchases posted 
+          through 12/31/2026 is the separate promo row.
+      - label: 'dining (any): Promo rate, posted through 12/31/2026'
+        multiplier: '3'
+        targets:
+          - category:dining
+        note: 'limited to: Promo rate, posted through 12/31/2026; Includes takeout and eligible delivery.
+          3X on purchases posted by 12/31/2026; 2X after (standing row).; ends 2026-12-31'
+      - label: gas (any)
+        multiplier: '2'
+        targets:
+          - category:gas
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 60000
+      min_spend_cents: 300000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        id: air-canada-credit
+        name: Air Canada credit
+        amount_cents: 5000
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - canada
+          categories:
+            - travel_general
+        notes: Up to $50 Jan 1-Jun 30 and up to $50 Jul 1-Dec 31 each calendar year on purchases 
+          made directly with Air Canada (tickets via agencies/third parties, gift cards, car 
+          rentals, hotels and Wi-Fi excluded).
+      - valid_from: '2026-12-01'
+        id: global-entry-credit
+        name: Global Entry / TSA PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - precheck
+            - global
+            - nexus
+        notes: Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application 
+          fee, once every 4 years.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: instacart-credit
+        name: Instacart credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 credit loaded into your Instacart+ account each month; requires an active 
+          Instacart+ membership (3 months complimentary, then paid) and an order paid with the card.
+          Unused credit expires at month end.
+      - valid_from: '2026-12-01'
+        valid_to: '2028-01-01'
+        id: doordash-promo
+        name: DoorDash promo
+        amount_cents: 1000
+        frequency: quarterly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - groceries
+        enrollment_required: true
+        notes: $10 off one non-restaurant DoorDash order each calendar quarter if DashPass was first
+          activated with the card 2/1/2025-8/31/2026; activations 9/1/2026-12/31/2027 get it each 
+          calendar month instead. Runs through 12/31/2027.
+    public_url: https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan
+      - https://upgradedpoints.com/news/refreshed-chase-aeroplan-card-2026/
+      - https://www.instacart.com/p/chase-cobrands
+    unmapped:
+      - 'reward currency: AEROPLAN'
+      - "earn 3x 'brand (direct): Air Canada': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: aeroplan_points'
+  - "[opencard] unmapped: earn 3.0x 'Purchases made directly with Air Canada': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] unmapped: reward currency: AEROPLAN'
+  - "[benefits] unmapped: earn 3x 'brand (direct): Air Canada': brand/merchant-specific (needs merchant
+    catalog)"

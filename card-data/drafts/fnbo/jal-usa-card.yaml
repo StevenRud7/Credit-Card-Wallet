@@ -1,0 +1,64 @@
+slug: jal-usa-card
+name: JAL USA Card
+issuer: fnbo
+network: mastercard
+card_kind: personal
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.site.jalusacardsupport.com/en/application
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 3500
+    first_year_fee_cents: 3500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '0.5'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.site.jalusacardsupport.com/en/application
+  - https://www.firstbankcard.com/lynx/api/v1/lynx/soct/SCYC3VX14X7T8
+  - https://www.card.fnbo.com/content/dam/global/documents/customer-reward-terms/322.pdf
+  - https://www.card.fnbo.com/content/dam/global/documents/customer-reward-terms/323.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/jal-usa-card.json
+    name: JAL USA Card
+    issuer: fnbo
+    network: mastercard
+    status: available
+    annual_fee_cents: 3500
+    first_year_fee_cents: 3500
+    fx_fee_bps: 0
+    base_multiplier: '0.5'
+    public_url: https://www.site.jalusacardsupport.com/en/application
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.site.jalusacardsupport.com/en/application
+      - https://www.firstbankcard.com/lynx/api/v1/lynx/soct/SCYC3VX14X7T8
+      - https://www.card.fnbo.com/content/dam/global/documents/customer-reward-terms/322.pdf
+      - https://www.card.fnbo.com/content/dam/global/documents/customer-reward-terms/323.pdf
+    unmapped:
+      - 'reward currency: jal_mileage_bank'
+draft_notes:
+  - '[opencard] unmapped: reward currency: jal_mileage_bank'

@@ -1,0 +1,81 @@
+slug: amex-cash-magnet
+name: American Express Cash Magnet Card
+issuer: amex
+network: amex
+card_kind: personal
+program: cash
+color: '#7a2e2e'
+status: discontinued
+data_status: needs_review
+priority: normal
+public_url: 
+  https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q1-pdf-cmas/cps-lending/amex-cash-magnet-03-31-2026.pdf
+fees:
+  - valid_from: '2026-12-04'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 270
+earn:
+  - valid_from: '2026-12-04'
+    match:
+      type: base
+    multiplier: '1.5'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q1-pdf-cmas/cps-lending/amex-cash-magnet-03-31-2026.pdf
+  - https://www.americanexpress.com/us/credit-cards/card/cash-magnet/
+  - https://www.americanexpress.com/us/credit-cards/view-all-personal-credit-cards/
+  - https://www.americanexpress.com/us/credit-cards/category/all-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-cash-magnet.json
+    name: American Express Cash Magnet Card
+    issuer: amex
+    network: amex
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 270
+    program: cash
+    base_multiplier: '1.5'
+    public_url: 
+      https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q1-pdf-cmas/cps-lending/amex-cash-magnet-03-31-2026.pdf
+    last_verified: '2026-12-04'
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q1-pdf-cmas/cps-lending/amex-cash-magnet-03-31-2026.pdf
+    unmapped:
+      - 'status: unknown'
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/cash-magnet.json
+    name: Cash Magnet
+    issuer: amex
+    network: amex
+    status: discontinued
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    public_url: https://www.americanexpress.com/us/credit-cards/card/cash-magnet/
+    last_verified: '2026-11-01'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/cash-magnet/
+      - https://www.americanexpress.com/us/credit-cards/view-all-personal-credit-cards/
+      - https://www.americanexpress.com/us/credit-cards/category/all-cards/
+draft_notes:
+  - '[opencard] unmapped: status: unknown'

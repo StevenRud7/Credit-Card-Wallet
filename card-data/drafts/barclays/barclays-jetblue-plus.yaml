@@ -1,0 +1,185 @@
+slug: barclays-jetblue-plus
+name: JetBlue Plus Card
+issuer: barclays
+network: mastercard
+card_kind: personal
+program: jetblue-trueblue
+color: '#2f4858'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: 2X points at restaurants and eligible grocery stores
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: 2X points at restaurants and eligible grocery stores
+credits:
+  - valid_from: '2026-10-20'
+    id: jetblue-vacations-credit
+    name: JetBlue Vacations credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - vacations
+        - jetblue
+      categories:
+        - travel_general
+    notes: $100 statement credit after buying a JetBlue Vacations package of $100 or more with the 
+      card; one per calendar year.
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 60000
+      program: jetblue-trueblue
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
+  - https://www.barclaycardus.com/applycontent/TnCs.jsp
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-jetblue-plus.json
+    name: JetBlue Plus Card
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: 6X points on eligible JetBlue purchases
+        multiplier: '6'
+      - label: 2X points at restaurants and eligible grocery stores
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 60000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: Earn 60,000 bonus points after spending $1,000 on purchases and paying the 
+        annual fee in full, both within the first 90 days.
+    public_url: https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
+    last_verified: '2026-07-25'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: points'
+      - "earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/jetblue-plus.json
+    name: JetBlue Plus
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    program: jetblue-trueblue
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): JetBlue, JetBlue Vacations and TrueBlue Travel (truebluetravel.com)'
+        multiplier: '6'
+        note: 'limited to: JetBlue, JetBlue Vacations and TrueBlue Travel (truebluetravel.com); Billed
+          by JetBlue/JetBlue Vacations via their own channels; buying points excluded. TrueBlue Travel
+          excludes pay-later hotels, insurance and fees.; direct bookings only'
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: Restaurants, bars and fast food.
+      - label: groceries (any)
+        multiplier: '2'
+        targets:
+          - category:groceries
+        note: Grocery stores and supermarkets; Target and Walmart generally don't qualify.
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 60000
+        program: jetblue-trueblue
+      min_spend_cents: 100000
+      window_days: 90
+    credits:
+      - valid_from: '2026-10-20'
+        id: jetblue-vacations-credit
+        name: JetBlue Vacations credit
+        amount_cents: 10000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - vacations
+            - jetblue
+          categories:
+            - travel_general
+        notes: $100 statement credit after buying a JetBlue Vacations package of $100 or more with 
+          the card; one per calendar year.
+    public_url: https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/
+      - https://www.barclaycardus.com/applycontent/TnCs.jsp
+    notes:
+      - 'earn note: Bonus rates may not apply via mobile/wireless card readers, mobile or digital wallets,
+        marketplaces/resellers or third-party payment accounts.'
+    unmapped:
+      - "earn 6x 'brand (direct): JetBlue, JetBlue Vacations and TrueBlue Travel (truebluetravel.com)':
+        brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 6x '6X points on eligible JetBlue purchases': brand/merchant-specific (needs
+    merchant catalog)"
+  - '[benefits] earn note: Bonus rates may not apply via mobile/wireless card readers, mobile or digital
+    wallets, marketplaces/resellers or third-party payment accounts.'
+  - "[benefits] unmapped: earn 6x 'brand (direct): JetBlue, JetBlue Vacations and TrueBlue Travel (truebluetravel.com)':
+    brand/merchant-specific (needs merchant catalog)"

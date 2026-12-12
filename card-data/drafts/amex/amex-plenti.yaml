@@ -1,0 +1,34 @@
+slug: amex-plenti
+name: American Express Plenti Card
+issuer: amex
+network: amex
+card_kind: personal
+color: '#3b5249'
+status: discontinued
+data_status: draft
+priority: normal
+public_url: https://www.americanexpress.com/us/legal/plenti/the-plenti-program.html
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.americanexpress.com/us/legal/plenti/the-plenti-program.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-plenti.json
+    name: American Express Plenti Card
+    issuer: amex
+    network: amex
+    status: discontinued
+    public_url: https://www.americanexpress.com/us/legal/plenti/the-plenti-program.html
+    last_verified: '2026-10-21'
+    sources:
+      - https://www.americanexpress.com/us/legal/plenti/the-plenti-program.html

@@ -1,0 +1,97 @@
+slug: citi-my-best-buy-credit-card
+name: My Best Buy
+issuer: citi
+network: unknown
+card_kind: personal
+program: cash
+color: '#6b4f1d'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.citi.com/credit-cards/citi-best-buy-credit-cards
+fees:
+  - valid_from: '2026-12-01'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.citi.com/credit-cards/citi-best-buy-credit-cards
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-my-best-buy-credit-card.json
+    name: My Best Buy
+    issuer: citi
+    status: available
+    earn:
+      - label: Best Buy purchases when the rewards option is chosen
+        multiplier: '5'
+    public_url: https://www.citi.com/credit-cards/citi-best-buy-credit-cards
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.citi.com/credit-cards/citi-best-buy-credit-cards
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - 'possible duplicate upstream record(s): us-citi-my-best-buy-visa'
+    unmapped:
+      - 'network: other'
+      - 'reward currency: best_buy_rewards'
+      - "earn 5x 'Best Buy purchases when the rewards option is chosen': brand/merchant-specific (needs
+        merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/my-best-buy.json
+    name: My Best Buy
+    issuer: citi
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '0'
+    earn:
+      - label: 'brand (any): Best Buy, BestBuy.com'
+        multiplier: '5'
+        note: 'limited to: Best Buy, BestBuy.com'
+    public_url: https://www.citi.com/credit-cards/citi-best-buy-credit-cards
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/citi-best-buy-credit-cards
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - 'earn note: Store card. Paid as reward certificates for Best Buy (1 point = 2% back). Best Buy
+        purchases earn only when you choose Standard Credit, not financing.'
+      - 'possible duplicate upstream record(s): citi-my-best-buy-visa'
+    unmapped:
+      - 'network: None'
+      - "earn 5x 'brand (any): Best Buy, BestBuy.com': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - no base earn rate upstream; assumed 1x
+  - '[opencard] possible duplicate upstream record(s): us-citi-my-best-buy-visa'
+  - '[opencard] unmapped: network: other'
+  - '[opencard] unmapped: reward currency: best_buy_rewards'
+  - "[opencard] unmapped: earn 5x 'Best Buy purchases when the rewards option is chosen': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] earn note: Store card. Paid as reward certificates for Best Buy (1 point = 2% back). Best
+    Buy purchases earn only when you choose Standard Credit, not financing.'
+  - '[benefits] possible duplicate upstream record(s): citi-my-best-buy-visa'
+  - '[benefits] unmapped: network: None'
+  - "[benefits] unmapped: earn 5x 'brand (any): Best Buy, BestBuy.com': brand/merchant-specific (needs
+    merchant catalog)"

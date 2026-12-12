@@ -1,0 +1,136 @@
+slug: pnc-cash-rewards-visa
+name: PNC Cash Rewards Visa
+issuer: pnc
+network: visa
+card_kind: personal
+program: cash
+color: '#7a2e2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: 
+  https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-rewards-visa-credit-card.html
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '4'
+    cap_group: gas-stations
+    notes: Gas stations (upstream cap period 'year' assumed calendar year; confirm)
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    cap_group: dining-at-restaurants
+    notes: Dining at restaurants (upstream cap period 'year' assumed calendar year; confirm)
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    cap_group: grocery-stores
+    notes: Grocery stores (upstream cap period 'year' assumed calendar year; confirm)
+cap_groups:
+  - valid_from: '2026-10-22'
+    id: gas-stations
+    amount_cents: 800000
+    period: calendar_year
+  - valid_from: '2026-10-22'
+    id: dining-at-restaurants
+    amount_cents: 800000
+    period: calendar_year
+  - valid_from: '2026-10-22'
+    id: grocery-stores
+    amount_cents: 800000
+    period: calendar_year
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      cents: 25000
+    min_spend_cents: 100000
+    window_days: 90
+    eligibility_notes: $250 bonus after $1,000 or more in purchases during the first 3 months 
+      following account opening. One new account opening bonus per customer per product within 24 
+      months.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-rewards-visa-credit-card.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/pnc-cash-rewards-visa.json
+    name: PNC Cash Rewards Visa
+    issuer: pnc
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Gas stations
+        multiplier: '4'
+        targets:
+          - category:gas
+        cap_cents: 800000
+        cap_period: calendar_year
+        note: upstream cap period 'year' assumed calendar year; confirm
+      - label: Dining at restaurants
+        multiplier: '3'
+        targets:
+          - category:dining
+        cap_cents: 800000
+        cap_period: calendar_year
+        note: upstream cap period 'year' assumed calendar year; confirm
+      - label: Grocery stores
+        multiplier: '2'
+        targets:
+          - category:groceries
+        cap_cents: 800000
+        cap_period: calendar_year
+        note: upstream cap period 'year' assumed calendar year; confirm
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        cents: 25000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: $250 bonus after $1,000 or more in purchases during the first 3 months 
+        following account opening. One new account opening bonus per customer per product within 24 
+        months.
+    public_url: 
+      https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-rewards-visa-credit-card.html
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-rewards-visa-credit-card.html
+    notes:
+      - bonus window 3 months converted to 90 days
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'

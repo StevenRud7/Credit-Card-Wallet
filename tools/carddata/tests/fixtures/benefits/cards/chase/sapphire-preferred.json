@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schema/card.schema.json",
+  "id": "chase-sapphire-preferred",
+  "name": "Sapphire Preferred",
+  "issuer": "CHASE",
+  "network": "visa",
+  "isBusiness": false,
+  "currency": "CHASE",
+  "annualFee": 95,
+  "afWaivedFirstYear": false,
+  "discontinued": false,
+  "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+  "imageUrl": "https://creditcards.chase.com/content/dam/jpmc-marketplace/card-art/sapphire-preferredcard2026.png",
+  "signupBonus": {
+    "amount": 75000,
+    "spend": 5000,
+    "days": 90,
+    "asOf": "2026-12-01"
+  },
+  "legacyIds": [
+    "57f8a819c3bb4c6aa494016703281f35"
+  ],
+  "lastVerified": "2026-12-01",
+  "sources": [
+    "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+    "https://www.chase.com/sapphire-cards/personal/preferred"
+  ],
+  "earn": {
+    "unit": "points",
+    "baseRate": 1,
+    "lastVerified": "2026-12-01",
+    "notes": "Purchases covered by the $100 Chase Travel hotel credit earn no points.",
+    "rates": [
+      {
+        "category": "travel",
+        "rate": 5,
+        "channel": "issuer_portal",
+        "note": "Not bookings through FROSCH or Valerie Wilson Travel, which earn 2X."
+      },
+      {
+        "category": "travel",
+        "rate": 2,
+        "channel": "any"
+      },
+      {
+        "category": "travel",
+        "rate": 3,
+        "channel": "any",
+        "merchants": "Vacation homes at select top brands (chase.com/RewardsCategoryFAQs)"
+      },
+      {
+        "category": "gas",
+        "rate": 3,
+        "channel": "any"
+      },
+      {
+        "category": "ev_charging",
+        "rate": 3,
+        "channel": "any"
+      },
+      {
+        "category": "dining",
+        "rate": 3,
+        "channel": "any"
+      },
+      {
+        "category": "streaming",
+        "rate": 3,
+        "channel": "any",
+        "merchants": "Select top streaming services (chase.com/RewardsCategoryFAQs)"
+      },
+      {
+        "category": "groceries",
+        "rate": 3,
+        "channel": "any",
+        "merchants": "Online grocery only",
+        "note": "Excludes Target, Walmart and wholesale clubs."
+      },
+      {
+        "category": "rideshare",
+        "rate": 5,
+        "channel": "direct",
+        "merchants": "Lyft",
+        "endDate": "2027-09-30",
+        "note": "Rides and memberships bought in the Lyft app; gift cards and car rentals excluded."
+      },
+      {
+        "category": "other",
+        "rate": 5,
+        "channel": "direct",
+        "merchants": "Peloton equipment and accessories",
+        "endDate": "2027-12-31",
+        "note": "Purchases over $150 direct from Peloton, U.S. only; $5,000 total limit for the whole offer. No apparel or gift cards."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "id": "hotel-credit",
+      "name": "Chase Travel hotel credit",
+      "type": "credit",
+      "value": 100,
+      "frequency": "annual",
+      "alignment": "anniversary",
+      "category": "hotel",
+      "inApp": false,
+      "enrollmentRequired": false,
+      "matchKeywords": [
+        "hotel"
+      ],
+      "matchVerified": false,
+      "notes": "Statement credit on hotel stays booked through Chase Travel; resets each cardmember year. Was $50 before the June 2026 refresh."
+    },
+    {
+      "id": "global-entry-credit",
+      "name": "Global Entry / TSA PreCheck",
+      "type": "credit",
+      "value": 120,
+      "frequency": "custom",
+      "intervalMonths": 48,
+      "alignment": "anniversary",
+      "category": "security",
+      "inApp": false,
+      "enrollmentRequired": false,
+      "matchKeywords": [
+        "precheck",
+        "global",
+        "nexus"
+      ],
+      "matchVerified": false,
+      "notes": "Up to $120 statement credit for the Global Entry, TSA PreCheck or NEXUS application fee, once every 4 years."
+    },
+    {
+      "id": "doordash-promo",
+      "name": "DoorDash promo",
+      "type": "credit",
+      "value": 10,
+      "frequency": "monthly",
+      "alignment": "calendar",
+      "category": "grocery",
+      "inApp": true,
+      "enrollmentRequired": true,
+      "matchKeywords": [],
+      "matchVerified": false,
+      "notes": "$10 off one non-restaurant DoorDash order each calendar month with DashPass activated via the card.",
+      "endDate": "2029-12-31"
+    },
+    {
+      "id": "dashpass",
+      "name": "DashPass membership",
+      "type": "perk",
+      "value": null,
+      "frequency": "annual",
+      "alignment": "calendar",
+      "category": "dining",
+      "inApp": true,
+      "enrollmentRequired": true,
+      "autoApplied": true,
+      "matchKeywords": [],
+      "matchVerified": false,
+      "notes": "Complimentary DashPass when activated with the card (through 12/31/2029)."
+    },
+    {
+      "id": "apple-tv",
+      "name": "Apple TV",
+      "type": "perk",
+      "value": 15,
+      "frequency": "monthly",
+      "alignment": "calendar",
+      "category": "entertainment",
+      "inApp": true,
+      "enrollmentRequired": true,
+      "autoApplied": true,
+      "matchKeywords": [],
+      "matchVerified": false,
+      "notes": "Complimentary Apple TV for at least 12 months from activation (Chase lists a $180 value); one-time activation on chase.com or the Chase app required by 12/31/2026, primary cardmember only.",
+      "endDate": "2026-12-31"
+    }
+  ]
+}

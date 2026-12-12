@@ -1,0 +1,108 @@
+slug: barclays-priceline-vip-rewards-visa
+name: Priceline VIP Rewards Visa Card
+issuer: barclays
+network: visa
+card_kind: personal
+color: '#3d4451'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.pricelinevisa.com/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: dining
+    multiplier: '2.0'
+    notes: 2X points on gas and restaurant purchases, including delivery services
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: gas
+    multiplier: '2.0'
+    notes: 2X points on gas and restaurant purchases, including delivery services
+signup_bonuses:
+  - valid_from: '2026-07-26'
+    reward:
+      points: 20000
+    min_spend_cents: 50000
+    window_days: 90
+    eligibility_notes: Earn 20,000 Bonus points after spending $500 within the first 90 days after 
+      account opening — enough to redeem for a $200 statement credit.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.pricelinevisa.com/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-priceline-vip-rewards-visa.json
+    name: Priceline VIP Rewards Visa Card
+    issuer: barclays
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: 5X points on Priceline bookings
+        multiplier: '5.0'
+      - label: 10X points on Avis and Budget car rentals booked through Priceline
+        multiplier: '10.0'
+      - label: 2X points on gas and restaurant purchases, including delivery services
+        multiplier: '2.0'
+        targets:
+          - category:dining
+          - category:gas
+    signup_bonus:
+      valid_from: '2026-07-26'
+      reward:
+        points: 20000
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Earn 20,000 Bonus points after spending $500 within the first 90 days after
+        account opening — enough to redeem for a $200 statement credit.
+    public_url: https://www.pricelinevisa.com/
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.pricelinevisa.com/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: points'
+      - "earn 5.0x '5X points on Priceline bookings': brand/merchant-specific (needs merchant catalog)"
+      - "earn 10.0x '10X points on Avis and Budget car rentals booked through Priceline': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 5.0x '5X points on Priceline bookings': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[opencard] unmapped: earn 10.0x '10X points on Avis and Budget car rentals booked through Priceline':
+    brand/merchant-specific (needs merchant catalog)"

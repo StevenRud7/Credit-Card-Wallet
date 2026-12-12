@@ -1,0 +1,40 @@
+# Spending category taxonomy (PROJECT_BRIEF.md 7.1). Starter version; refine together
+# (open question 3). An earn rule on a parent category also matches its children.
+categories:
+  - { slug: dining, name: Dining, description: "Restaurants, takeout and food delivery" }
+  - {
+      slug: groceries,
+      name: Groceries,
+      description: "Supermarkets and grocery stores (not superstores or wholesale clubs unless a card says so)",
+    }
+  - { slug: wholesale_clubs, name: Wholesale clubs, description: "Costco, Sam's Club, BJ's" }
+  - {
+      slug: superstores,
+      name: Superstores,
+      description: "Walmart, Target and similar general merchandise stores",
+    }
+  - { slug: gas, name: Gas stations }
+  - { slug: ev_charging, name: EV charging }
+  - { slug: transit, name: Transit, description: "Trains, buses, subways, tolls, parking" }
+  - { slug: rideshare, name: Rideshare, parent: transit }
+  - {
+      slug: travel_general,
+      name: Travel,
+      description: "General travel; parent of airfare, hotels, car rental",
+    }
+  - { slug: airfare, name: Airfare, parent: travel_general }
+  - { slug: hotels, name: Hotels, parent: travel_general }
+  - { slug: car_rental, name: Car rental, parent: travel_general }
+  - { slug: travel_portal, name: Issuer travel portal bookings, parent: travel_general }
+  - { slug: streaming, name: Streaming services }
+  - { slug: online_retail, name: Online retail }
+  - { slug: drugstores, name: Drugstores }
+  - { slug: home_improvement, name: Home improvement }
+  - { slug: entertainment, name: Entertainment }
+  - { slug: utilities, name: Utilities }
+  - { slug: phone_internet, name: "Phone, internet and cable" }
+  - { slug: insurance, name: Insurance }
+  - { slug: rent_mortgage, name: Rent and mortgage }
+  - { slug: education, name: Education }
+  - { slug: healthcare, name: Healthcare }
+  - { slug: other, name: Other }

@@ -1,0 +1,214 @@
+{
+  "$schema": "../../schema/card.schema.json",
+  "id": "amex-business-gold",
+  "name": "Business Gold",
+  "issuer": "AMERICAN_EXPRESS",
+  "network": "amex",
+  "isBusiness": true,
+  "currency": "AMERICAN_EXPRESS",
+  "annualFee": 375,
+  "afWaivedFirstYear": false,
+  "discontinued": false,
+  "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+  "imageUrl": "https://icm.aexp-static.com/Internet/Acquisition/US_en/AppContent/OneSite/open/category/cardarts/business-gold.png",
+  "signupBonus": {
+    "amount": 200000,
+    "spend": 15000,
+    "days": 90,
+    "details": "As high as 200,000; your offer may be lower.",
+    "asOf": "2026-12-01"
+  },
+  "legacyIds": [
+    "191f603ca5af9306d5db0fb208e9a646"
+  ],
+  "lastVerified": "2026-12-01",
+  "sources": [
+    "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+    "https://www.uscreditcardguide.com/amex-business-gold-rewards-card/",
+    "https://upgradedpoints.com/credit-cards/amex-business-cards-chatgpt-business-credit/",
+    "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/57460-9-0?key=tncBody&rwdFlag=rwd",
+    "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/businessgold-card/45094-9-0"
+  ],
+  "earn": {
+    "unit": "points",
+    "baseRate": 1,
+    "lastVerified": "2026-12-01",
+    "notes": "4X applies automatically to the top 2 of 6 eligible categories each billing cycle, not to all six.",
+    "rates": [
+      {
+        "category": "advertising",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 150000,
+          "period": "year"
+        },
+        "merchants": "U.S. media providers, select media (online, TV, radio)",
+        "note": "Only if among your top 2 of 6 categories that billing cycle. $150,000 combined cap per calendar year, then 1X. From 2027-02-17 only Meta, Google, Amazon, Microsoft, GoDaddy, Yelp."
+      },
+      {
+        "category": "other",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 150000,
+          "period": "year"
+        },
+        "merchants": "U.S. electronic goods retailers and software & cloud system providers",
+        "note": "Only if among your top 2 of 6 categories that billing cycle. $150,000 cap is combined per calendar year, then 1X."
+      },
+      {
+        "category": "dining",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 150000,
+          "period": "year"
+        },
+        "merchants": "U.S. restaurants, including takeout and delivery",
+        "note": "Only if among your top 2 of 6 categories that billing cycle. $150,000 cap is combined per calendar year, then 1X."
+      },
+      {
+        "category": "gas",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 150000,
+          "period": "year"
+        },
+        "merchants": "U.S. gas stations",
+        "note": "Only if among your top 2 of 6 categories that billing cycle. $150,000 cap is combined per calendar year, then 1X."
+      },
+      {
+        "category": "transit",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 150000,
+          "period": "year"
+        },
+        "note": "Trains, taxicabs, rideshare, ferries, tolls, parking, buses, subways. Only if among your top 2 of 6 categories that billing cycle. $150,000 cap is combined per calendar year, then 1X."
+      },
+      {
+        "category": "rideshare",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 150000,
+          "period": "year"
+        },
+        "note": "Part of transit. Only if among your top 2 of 6 categories that billing cycle. $150,000 cap is combined per calendar year, then 1X."
+      },
+      {
+        "category": "phone_internet",
+        "rate": 4,
+        "channel": "any",
+        "cap": {
+          "amount": 150000,
+          "period": "year"
+        },
+        "merchants": "Monthly wireless service bought directly from a U.S. provider",
+        "note": "Only if among your top 2 of 6 categories that billing cycle. $150,000 combined cap per calendar year, then 1X. From 2027-02-17 only Verizon, AT&T, T-Mobile and other listed carriers."
+      },
+      {
+        "category": "flights",
+        "rate": 3,
+        "channel": "issuer_portal",
+        "merchants": "AmexTravel.com or Amex Travel App"
+      },
+      {
+        "category": "hotels",
+        "rate": 3,
+        "channel": "issuer_portal",
+        "merchants": "Prepaid hotels on AmexTravel.com, Amex Travel App or by phone with Amex Travel"
+      },
+      {
+        "category": "car_rental",
+        "rate": 2,
+        "channel": "issuer_portal",
+        "merchants": "Prepaid car rentals on AmexTravel.com or Amex Travel App",
+        "note": "From the Membership Rewards 2X American Express Travel terms."
+      },
+      {
+        "category": "travel",
+        "rate": 2,
+        "channel": "issuer_portal",
+        "merchants": "Cruises (AmexTravel.com) and prepaid Airbnb stays on AmexTravel.com or Amex Travel App",
+        "note": "From the Membership Rewards 2X American Express Travel terms."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "id": "flexible-business-credit",
+      "name": "Flexible business credit",
+      "type": "credit",
+      "value": 20,
+      "frequency": "monthly",
+      "alignment": "calendar",
+      "category": "shopping",
+      "inApp": false,
+      "enrollmentRequired": true,
+      "matchKeywords": [
+        "flexible",
+        "business"
+      ],
+      "matchVerified": true,
+      "descriptorExamples": [
+        "FLEXIBLE BUSINESS CREDIT"
+      ],
+      "notes": "Grubhub, U.S. office supply stores and UPS (UPS replaced FedEx in October 2026)."
+    },
+    {
+      "id": "walmart-plus-credit",
+      "name": "Walmart+ credit",
+      "type": "credit",
+      "value": 12.95,
+      "frequency": "monthly",
+      "alignment": "calendar",
+      "category": "shopping",
+      "inApp": false,
+      "enrollmentRequired": false,
+      "matchKeywords": [
+        "walmart"
+      ],
+      "matchVerified": true,
+      "descriptorExamples": [
+        "Walmart"
+      ],
+      "notes": "Covers one monthly Walmart+ membership ($12.95 plus applicable taxes)."
+    },
+    {
+      "id": "chatgpt-business-credit",
+      "name": "ChatGPT Business credit",
+      "type": "credit",
+      "value": 300,
+      "frequency": "annual",
+      "alignment": "calendar",
+      "category": "shopping",
+      "inApp": false,
+      "enrollmentRequired": true,
+      "matchKeywords": [
+        "chatgpt"
+      ],
+      "matchVerified": false,
+      "notes": "U.S. ChatGPT Business subscriptions, added May 2026."
+    },
+    {
+      "id": "squarespace-credit",
+      "name": "Squarespace credit",
+      "type": "credit",
+      "value": 150,
+      "frequency": "annual",
+      "alignment": "calendar",
+      "category": "shopping",
+      "inApp": false,
+      "enrollmentRequired": true,
+      "matchKeywords": [
+        "squarespace"
+      ],
+      "matchVerified": false,
+      "notes": "U.S. Squarespace purchases, added October 2025."
+    }
+  ]
+}

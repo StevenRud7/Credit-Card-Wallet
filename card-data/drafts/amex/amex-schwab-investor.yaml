@@ -1,0 +1,112 @@
+slug: amex-schwab-investor
+name: Charles Schwab Investor Credit Card from American Express
+issuer: amex
+network: amex
+card_kind: personal
+program: cash
+color: '#5b2a86'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.schwab.com/credit-cards
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 270
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1.5'
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 20000
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/csb/charles-schwab-investor-credit-card/ep-ADAP
+  - https://www.schwab.com/credit-cards
+  - https://www.americanexpress.com/us/credit-cards/features-benefits/policies/car-rental-loss-and-damage-insurance-terms.html
+  - https://www.schwab.com/public/schwab/investing/accounts_products/credit_cards
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/csb/charles-schwab-investor-credit-card/ep-IDAE
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-schwab-investor.json
+    name: Charles Schwab Investor Credit Card from American Express
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 270
+    program: cash
+    base_multiplier: '1.5'
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        cents: 20000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: $200 Statement Credit after making eligible purchases totaling $1,000 or 
+        more within first 3 months of Card Membership. Statement credit applied 8-12 weeks after 
+        Threshold Amount is met.
+    public_url: https://www.schwab.com/credit-cards
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/csb/charles-schwab-investor-credit-card/ep-ADAP
+      - https://www.schwab.com/credit-cards
+      - https://www.americanexpress.com/us/credit-cards/features-benefits/policies/car-rental-loss-and-damage-insurance-terms.html
+    notes:
+      - bonus window 3 months converted to 90 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/schwab-investor.json
+    name: Schwab Investor
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1.5'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 20000
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://www.schwab.com/public/schwab/investing/accounts_products/credit_cards
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.schwab.com/public/schwab/investing/accounts_products/credit_cards
+      - https://www.schwab.com/credit-cards
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/csb/charles-schwab-investor-credit-card/ep-IDAE
+    notes:
+      - 'earn note: 1.5% on eligible purchases, deposited into the linked eligible Schwab account (not
+        a statement credit); Basic Card Member with an eligible Schwab account only.'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[benefits] earn note: 1.5% on eligible purchases, deposited into the linked eligible Schwab account
+    (not a statement credit); Basic Card Member with an eligible Schwab account only.'

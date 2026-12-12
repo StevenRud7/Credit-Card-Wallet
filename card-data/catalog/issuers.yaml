@@ -1,0 +1,94 @@
+# Card issuers. `domains` lists the websites whose pages count as an "issuer source" when
+# a card is verified (carddata validate requires one for every verified card).
+# Issuers not listed here are reported by `carddata import` and added when needed.
+issuers:
+  - { slug: chase, name: Chase, website: https://www.chase.com, domains: [chase.com] }
+  - {
+      slug: amex,
+      name: American Express,
+      website: https://www.americanexpress.com,
+      domains: [americanexpress.com],
+    }
+  - {
+      slug: capital-one,
+      name: Capital One,
+      website: https://www.capitalone.com,
+      domains: [capitalone.com],
+    }
+  - { slug: citi, name: Citi, website: https://www.citi.com, domains: [citi.com, citicards.com] }
+  - {
+      slug: bank-of-america,
+      name: Bank of America,
+      website: https://www.bankofamerica.com,
+      domains: [bankofamerica.com],
+    }
+  - {
+      slug: wells-fargo,
+      name: Wells Fargo,
+      website: https://www.wellsfargo.com,
+      domains: [wellsfargo.com],
+    }
+  - { slug: discover, name: Discover, website: https://www.discover.com, domains: [discover.com] }
+  - { slug: us-bank, name: U.S. Bank, website: https://www.usbank.com, domains: [usbank.com] }
+  - {
+      slug: barclays,
+      name: Barclays,
+      website: https://www.barclaycardus.com,
+      domains: [barclaycardus.com, barclays.com],
+    }
+  - {
+      slug: synchrony,
+      name: Synchrony,
+      website: https://www.synchrony.com,
+      domains: [synchrony.com, mysynchrony.com],
+    }
+  - {
+      slug: comenity,
+      name: Comenity (Bread Financial),
+      website: https://www.comenity.net,
+      domains: [comenity.net, breadfinancial.com],
+    }
+  - { slug: usaa, name: USAA, website: https://www.usaa.com, domains: [usaa.com] }
+  - {
+      slug: navy-federal,
+      name: Navy Federal Credit Union,
+      website: https://www.navyfederal.org,
+      domains: [navyfederal.org],
+    }
+  - {
+      slug: penfed,
+      name: PenFed Credit Union,
+      website: https://www.penfed.org,
+      domains: [penfed.org],
+    }
+  - {
+      slug: fnbo,
+      name: First National Bank of Omaha,
+      website: https://www.fnbo.com,
+      domains: [fnbo.com],
+    }
+  - { slug: td, name: TD Bank, website: https://www.td.com, domains: [td.com, tdbank.com] }
+  - { slug: bmo, name: BMO, website: https://www.bmo.com, domains: [bmo.com] }
+  - { slug: truist, name: Truist, website: https://www.truist.com, domains: [truist.com] }
+  - { slug: pnc, name: PNC, website: https://www.pnc.com, domains: [pnc.com] }
+  - {
+      slug: citizens,
+      name: Citizens,
+      website: https://www.citizensbank.com,
+      domains: [citizensbank.com],
+    }
+  - { slug: sofi, name: SoFi, website: https://www.sofi.com, domains: [sofi.com] }
+  - { slug: fifth-third, name: Fifth Third Bank, website: https://www.53.com, domains: [53.com] }
+  - { slug: regions, name: Regions, website: https://www.regions.com, domains: [regions.com] }
+  - {
+      slug: credit-one-bank,
+      name: Credit One Bank,
+      website: https://www.creditonebank.com,
+      domains: [creditonebank.com],
+    }
+  - {
+      slug: bilt,
+      name: Bilt,
+      website: https://www.biltrewards.com,
+      domains: [biltrewards.com, bilt.com],
+    }

@@ -1,0 +1,129 @@
+slug: barclays-aadvantage-aviator-red-world-elite
+name: AAdvantage Aviator Red World Elite
+issuer: barclays
+network: mastercard
+card_kind: personal
+program: aa-aadvantage
+color: '#5b2a86'
+status: discontinued
+data_status: needs_review
+priority: normal
+public_url: 
+  https://cards.barclaycardus.com/banking/credit-card/american-airlines/child/american-lp-ticketing/
+fees:
+  - valid_from: '2026-12-04'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-12-04'
+    match:
+      type: base
+    multiplier: '1'
+credits:
+  - valid_from: '2026-10-20'
+    id: inflight-wifi-credit
+    name: Inflight Wi-Fi credit
+    amount_cents: 2500
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - wifi
+        - inflight
+      categories:
+        - travel_general
+    notes: Up to $25 back on inflight Wi-Fi purchases on American Airlines-operated flights each 
+      account anniversary year. Card is being converted to the Citi / AAdvantage Platinum Select 
+      from April 24, 2026; this is the last known Barclays benefit set.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://cards.barclaycardus.com/banking/credit-card/american-airlines/child/american-lp-ticketing/
+  - https://cards.barclaycardus.com/credit-card/744a9f7a-4f12-4480-8481-e72155061cd8
+  - https://cards.barclaycardus.com/
+  - https://citicards.citi.com/hc/dwk-pdfs/Platinum-Benefits-Overview.pdf
+  - https://www.cnbc.com/select/aviator-aadvantage-red-world-elite-mastercard-review/
+  - https://thepointsguy.com/credit-cards/barclays-aadvantage-aviator-cards/
+  - https://www.nerdwallet.com/credit-cards/news/aviator-red-cardholders-moving-to-citi-aadvantage-platinum
+  - https://creditcards.aa.com/barclay-credit-card-aviator-business-american-airlines-aadvantage/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-aadvantage-aviator-red-world-elite.json
+    name: AAdvantage Aviator Red World Elite
+    issuer: barclays
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    program: aa-aadvantage
+    base_multiplier: '1'
+    earn:
+      - label: American Airlines purchases
+        multiplier: '2'
+    public_url: 
+      https://cards.barclaycardus.com/banking/credit-card/american-airlines/child/american-lp-ticketing/
+    last_verified: '2026-12-04'
+    sources:
+      - https://cards.barclaycardus.com/banking/credit-card/american-airlines/child/american-lp-ticketing/
+      - https://cards.barclaycardus.com/credit-card/744a9f7a-4f12-4480-8481-e72155061cd8
+      - https://cards.barclaycardus.com/
+      - https://citicards.citi.com/hc/dwk-pdfs/Platinum-Benefits-Overview.pdf
+    unmapped:
+      - "earn 2x 'American Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/aadvantage-aviator-red.json
+    name: AAdvantage Aviator Red World Elite
+    issuer: barclays
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    program: aa-aadvantage
+    credits:
+      - valid_from: '2026-10-20'
+        id: inflight-wifi-credit
+        name: Inflight Wi-Fi credit
+        amount_cents: 2500
+        frequency: annual
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - wifi
+            - inflight
+          categories:
+            - travel_general
+        notes: Up to $25 back on inflight Wi-Fi purchases on American Airlines-operated flights each
+          account anniversary year. Card is being converted to the Citi / AAdvantage Platinum Select
+          from April 24, 2026; this is the last known Barclays benefit set.
+    public_url: 
+      https://cards.barclaycardus.com/banking/cards/aadvantage-aviator-red-world-elite-mastercard/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.cnbc.com/select/aviator-aadvantage-red-world-elite-mastercard-review/
+      - https://thepointsguy.com/credit-cards/barclays-aadvantage-aviator-cards/
+      - https://www.nerdwallet.com/credit-cards/news/aviator-red-cardholders-moving-to-citi-aadvantage-platinum
+      - https://creditcards.aa.com/barclay-credit-card-aviator-business-american-airlines-aadvantage/
+draft_notes:
+  - "[opencard] unmapped: earn 2x 'American Airlines purchases': brand/merchant-specific (needs merchant
+    catalog)"

@@ -1,0 +1,329 @@
+slug: citi-aadvantage-executive
+name: Citi / AAdvantage Executive World Legend Mastercard
+issuer: citi
+network: mastercard
+card_kind: personal
+program: aa-aadvantage
+color: '#0f5257'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://creditcards.aa.com/citi-executive-card-american-airlines-direct/
+fees:
+  - valid_from: '2026-10-19'
+    annual_fee_cents: 69500
+    first_year_fee_cents: 69500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-19'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-19'
+    match:
+      type: category
+      category: hotels
+    multiplier: '12'
+    notes: Eligible hotels (aadvantagehotels.com) and car rentals (aadvantagecars.com)
+  - valid_from: '2026-10-19'
+    match:
+      type: category
+      category: car_rental
+    multiplier: '12'
+    notes: Eligible hotels (aadvantagehotels.com) and car rentals (aadvantagecars.com)
+credits:
+  - valid_from: '2026-12-01'
+    id: lyft-credit
+    name: Lyft credit
+    amount_cents: 1500
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - rideshare
+    notes: Lyft credit after 3 eligible rides in a calendar month (was $10 before the Aug 2026 
+      refresh). Per Citi terms, Wait & Save rides are not eligible starting Feb 1, 2027.
+  - valid_from: '2026-12-01'
+    id: aa-vacations-credit
+    name: AA Vacations credit
+    amount_cents: 25000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - vacations
+        - aavacations
+      categories:
+        - travel_general
+    notes: Up to $250 Jan-Jun and $250 Jul-Dec on American Airlines Vacations packages. Added Aug 
+      2026.
+  - valid_from: '2026-12-01'
+    id: inflight-admirals-credit
+    name: Inflight & Admirals Club credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - inflight
+        - admirals
+      categories:
+        - travel_general
+  - valid_from: '2026-12-01'
+    id: avis-budget-credit
+    name: Avis/Budget credit
+    amount_cents: 12000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - avis
+        - budget
+      categories:
+        - travel_general
+    notes: Prepaid rentals booked directly with Avis or Budget.
+  - valid_from: '2026-12-01'
+    valid_to: '2027-09-01'
+    id: grubhub-credit
+    name: Grubhub credit (legacy)
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - grubhub
+      categories:
+        - dining
+    notes: Per billing statement. Only for accounts opened before Aug 23, 2026; ends Aug 31, 2027.
+  - valid_from: '2026-12-01'
+    id: global-entry-precheck
+    name: Global Entry / PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global
+        - entry
+        - precheck
+  - valid_from: '2026-12-01'
+    id: inkind-dining-credit
+    name: inKind dining credit
+    amount_cents: 10000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - dining
+    enrollment_required: true
+    notes: $100 Jan-Jun and $100 Jul-Dec ($200 per calendar year) in the inKind app; add the card in
+      inKind and pay at inKind restaurants. Combined for primary and authorized users; no carryover.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 80000
+      program: aa-aadvantage
+    min_spend_cents: 800000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://creditcards.aa.com/citi-executive-card-american-airlines-direct/
+  - https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/
+  - https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard
+  - https://thepointsguy.com/news/citi-aadvantage-executive-mastercard-refresh-2026/
+  - https://awardwallet.com/news/american-aadvantage/citi-aadvantage-executive-card-2026-refresh/
+  - https://creditcards.aa.com/exec_standard
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-aadvantage-executive.json
+    name: Citi / AAdvantage Executive World Legend Mastercard
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 69500
+    first_year_fee_cents: 69500
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Eligible hotels (aadvantagehotels.com) and car rentals (aadvantagecars.com)
+        multiplier: '12'
+        targets:
+          - category:hotels
+          - category:car_rental
+      - label: Eligible American Airlines purchases
+        multiplier: '4'
+    public_url: https://creditcards.aa.com/citi-executive-card-american-airlines-direct/
+    last_verified: '2026-10-19'
+    sources:
+      - https://creditcards.aa.com/citi-executive-card-american-airlines-direct/
+      - https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/
+      - https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard
+    notes:
+      - sign-up bonus unit 'AAdvantage® bonus miles' not mapped
+    unmapped:
+      - 'reward currency: miles'
+      - "earn 4x 'Eligible American Airlines purchases': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/aadvantage-executive.json
+    name: AAdvantage Executive
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 69500
+    first_year_fee_cents: 69500
+    program: aa-aadvantage
+    base_multiplier: '1'
+    earn:
+      - label: 'hotels (issuer_portal): Only on aadvantagehotels.com; excludes AA Vacations and Reserve
+          Now, Pay Later'
+        multiplier: '12'
+        targets:
+          - portal:hotels
+        note: 'limited to: Only on aadvantagehotels.com; excludes AA Vacations and Reserve Now, Pay Later'
+      - label: 'car_rental (issuer_portal): Only on aadvantagecars.com; excludes Payless and AA Vacations'
+        multiplier: '12'
+        targets:
+          - portal:car_rental
+        note: 'limited to: Only on aadvantagecars.com; excludes Payless and AA Vacations'
+      - label: 'brand (direct): Purchases billed by American Airlines as merchant of record'
+        multiplier: '4'
+        note: 'limited to: Purchases billed by American Airlines as merchant of record; 5X after $150,000
+          in purchases in a calendar year, for the rest of that year.; direct bookings only'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 80000
+        program: aa-aadvantage
+      min_spend_cents: 800000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        id: lyft-credit
+        name: Lyft credit
+        amount_cents: 1500
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - rideshare
+        notes: Lyft credit after 3 eligible rides in a calendar month (was $10 before the Aug 2026 
+          refresh). Per Citi terms, Wait & Save rides are not eligible starting Feb 1, 2027.
+      - valid_from: '2026-12-01'
+        id: aa-vacations-credit
+        name: AA Vacations credit
+        amount_cents: 25000
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - vacations
+            - aavacations
+          categories:
+            - travel_general
+        notes: Up to $250 Jan-Jun and $250 Jul-Dec on American Airlines Vacations packages. Added 
+          Aug 2026.
+      - valid_from: '2026-12-01'
+        id: inflight-admirals-credit
+        name: Inflight & Admirals Club credit
+        amount_cents: 10000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - inflight
+            - admirals
+          categories:
+            - travel_general
+      - valid_from: '2026-12-01'
+        id: avis-budget-credit
+        name: Avis/Budget credit
+        amount_cents: 12000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - avis
+            - budget
+          categories:
+            - travel_general
+        notes: Prepaid rentals booked directly with Avis or Budget.
+      - valid_from: '2026-12-01'
+        valid_to: '2027-09-01'
+        id: grubhub-credit
+        name: Grubhub credit (legacy)
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - grubhub
+          categories:
+            - dining
+        notes: Per billing statement. Only for accounts opened before Aug 23, 2026; ends Aug 31, 
+          2027.
+      - valid_from: '2026-12-01'
+        id: global-entry-precheck
+        name: Global Entry / PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - global
+            - entry
+            - precheck
+      - valid_from: '2026-12-01'
+        id: inkind-dining-credit
+        name: inKind dining credit
+        amount_cents: 10000
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - dining
+        enrollment_required: true
+        notes: $100 Jan-Jun and $100 Jul-Dec ($200 per calendar year) in the inKind app; add the 
+          card in inKind and pay at inKind restaurants. Combined for primary and authorized users; 
+          no carryover.
+    public_url: https://creditcards.aa.com/citi-executive-card-american-airlines-direct/
+    last_verified: '2026-12-01'
+    sources:
+      - https://creditcards.aa.com/citi-executive-card-american-airlines-direct/
+      - https://thepointsguy.com/news/citi-aadvantage-executive-mastercard-refresh-2026/
+      - https://awardwallet.com/news/american-aadvantage/citi-aadvantage-executive-card-2026-refresh/
+      - https://creditcards.aa.com/exec_standard
+      - https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard
+    unmapped:
+      - "earn 4x 'brand (direct): Purchases billed by American Airlines as merchant of record': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - "[opencard] sign-up bonus unit 'AAdvantage® bonus miles' not mapped"
+  - '[opencard] unmapped: reward currency: miles'
+  - "[opencard] unmapped: earn 4x 'Eligible American Airlines purchases': brand/merchant-specific (needs
+    merchant catalog)"
+  - "[benefits] unmapped: earn 4x 'brand (direct): Purchases billed by American Airlines as merchant of
+    record': brand/merchant-specific (needs merchant catalog)"

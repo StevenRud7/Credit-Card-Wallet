@@ -1,0 +1,272 @@
+slug: citi-strata-elite
+name: Citi Strata Elite
+issuer: citi
+network: mastercard
+card_kind: personal
+program: citi-thankyou
+color: '#7a2e2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 59500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.5'
+  - valid_from: '2026-07-25'
+    match:
+      type: portal
+      category: hotels
+    multiplier: '12'
+    notes: Hotels, Car Rentals & Attractions booked on cititravel.com
+  - valid_from: '2026-07-25'
+    match:
+      type: portal
+      category: car_rental
+    multiplier: '12'
+    notes: Hotels, Car Rentals & Attractions booked on cititravel.com
+  - valid_from: '2026-07-25'
+    match:
+      type: portal
+      category: airfare
+    multiplier: '6'
+    notes: Air Travel booked on cititravel.com
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '3'
+    notes: Restaurants (any other time)
+credits:
+  - valid_from: '2026-12-01'
+    id: hotel-benefit
+    name: Citi Travel hotel benefit
+    amount_cents: 30000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - hotels
+    notes: Hotel stay of 2+ nights booked via cititravel.com; discount applied at booking.
+  - valid_from: '2026-12-01'
+    id: splurge-credit
+    name: Splurge Credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - splurge
+      categories:
+        - online_retail
+    enrollment_required: true
+    notes: 'Choose up to 2 of: 1stDibs, American Airlines, Best Buy, Future Personal Training, Live Nation.
+      Posts as "SPLURGE CREDIT <MERCHANT> Rebate" (e.g. BESTBUY), sometimes split across several credits;
+      match on "splurge".'
+  - valid_from: '2026-12-01'
+    id: blacklane-credit
+    name: Blacklane credit
+    amount_cents: 10000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - blacklane
+      categories:
+        - rideshare
+    notes: Up to $100 Jan-Jun and $100 Jul-Dec.
+  - valid_from: '2026-12-01'
+    id: global-entry-precheck
+    name: Global Entry / PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global
+        - entry
+        - precheck
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 75000
+      program: citi-thankyou
+    min_spend_cents: 600000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+  - https://thepointsguy.com/credit-cards/citi-strata-elite-statement-credits
+  - https://onemileatatime.com/guides/citi-strata-elite-card-blacklane-credit/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/citi-strata-elite.json
+    name: Citi Strata Elite
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 59500
+    fx_fee_bps: 0
+    base_multiplier: '1.5'
+    earn:
+      - label: Hotels, Car Rentals & Attractions booked on cititravel.com
+        multiplier: '12'
+        targets:
+          - portal:hotels
+          - portal:car_rental
+      - label: Air Travel booked on cititravel.com
+        multiplier: '6'
+        targets:
+          - portal:airfare
+      - label: Restaurants on Citi Nights (Friday & Saturday 6 PM - 6 AM ET)
+        multiplier: '6'
+      - label: Restaurants (any other time)
+        multiplier: '3'
+        targets:
+          - category:dining
+    public_url: https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+    unmapped:
+      - 'reward currency: points'
+      - "earn 6x 'Restaurants on Citi Nights (Friday & Saturday 6 PM - 6 AM ET)': brand/merchant-specific
+        (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/strata-elite.json
+    name: Strata Elite
+    issuer: citi
+    network: mastercard
+    status: available
+    annual_fee_cents: 59500
+    first_year_fee_cents: 59500
+    program: citi-thankyou
+    base_multiplier: '1.5'
+    earn:
+      - label: 'hotels (issuer_portal): Booked through Citi Travel (cititravel.com or by phone)'
+        multiplier: '12'
+        targets:
+          - portal:hotels
+        note: 'limited to: Booked through Citi Travel (cititravel.com or by phone)'
+      - label: 'car_rental (issuer_portal): Booked through Citi Travel (cititravel.com or by phone)'
+        multiplier: '12'
+        targets:
+          - portal:car_rental
+        note: 'limited to: Booked through Citi Travel (cititravel.com or by phone)'
+      - label: 'entertainment (issuer_portal): Attractions booked through Citi Travel'
+        multiplier: '12'
+        targets:
+          - portal:entertainment
+        note: 'limited to: Attractions booked through Citi Travel'
+      - label: 'flights (issuer_portal): Booked through Citi Travel (cititravel.com or by phone)'
+        multiplier: '6'
+        targets:
+          - portal:airfare
+        note: 'limited to: Booked through Citi Travel (cititravel.com or by phone)'
+      - label: 'dining (any): Citi Nights: authorized Fri 6 PM-Sat 6 AM or Sat 6 PM-Sun 6 AM ET'
+        multiplier: '6'
+        targets:
+          - category:dining
+        note: 'limited to: Citi Nights: authorized Fri 6 PM-Sat 6 AM or Sat 6 PM-Sun 6 AM ET; Includes
+          delivery; excludes bakeries, caterers, restaurants inside another business.'
+      - label: 'dining (any): Any other time (outside Citi Nights)'
+        multiplier: '3'
+        targets:
+          - category:dining
+        note: 'limited to: Any other time (outside Citi Nights); Includes delivery; excludes bakeries,
+          caterers, restaurants inside another business.'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 75000
+        program: citi-thankyou
+      min_spend_cents: 600000
+      window_days: 90
+    credits:
+      - valid_from: '2026-12-01'
+        id: hotel-benefit
+        name: Citi Travel hotel benefit
+        amount_cents: 30000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - hotels
+        notes: Hotel stay of 2+ nights booked via cititravel.com; discount applied at booking.
+      - valid_from: '2026-12-01'
+        id: splurge-credit
+        name: Splurge Credit
+        amount_cents: 20000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - splurge
+          categories:
+            - online_retail
+        enrollment_required: true
+        notes: 'Choose up to 2 of: 1stDibs, American Airlines, Best Buy, Future Personal Training, Live
+          Nation. Posts as "SPLURGE CREDIT <MERCHANT> Rebate" (e.g. BESTBUY), sometimes split across several
+          credits; match on "splurge".'
+      - valid_from: '2026-12-01'
+        id: blacklane-credit
+        name: Blacklane credit
+        amount_cents: 10000
+        frequency: semiannual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - blacklane
+          categories:
+            - rideshare
+        notes: Up to $100 Jan-Jun and $100 Jul-Dec.
+      - valid_from: '2026-12-01'
+        id: global-entry-precheck
+        name: Global Entry / PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - global
+            - entry
+            - precheck
+    public_url: https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+      - https://thepointsguy.com/credit-cards/citi-strata-elite-statement-credits
+      - https://onemileatatime.com/guides/citi-strata-elite-card-blacklane-credit/
+draft_notes:
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 6x 'Restaurants on Citi Nights (Friday & Saturday 6 PM - 6 AM ET)': brand/merchant-specific
+    (needs merchant catalog)"

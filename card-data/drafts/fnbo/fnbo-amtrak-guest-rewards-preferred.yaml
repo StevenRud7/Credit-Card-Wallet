@@ -1,0 +1,126 @@
+slug: fnbo-amtrak-guest-rewards-preferred
+name: Amtrak Guest Rewards Preferred
+issuer: fnbo
+network: mastercard
+card_kind: personal
+color: '#0f5257'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.card.fnbo.com/amtrakguestrewards/apply
+fees:
+  - valid_from: '2026-07-24'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-24'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Dining, travel, transit and rideshare
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: transit
+    multiplier: '2'
+    notes: Dining, travel, transit and rideshare
+  - valid_from: '2026-07-24'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '2'
+    notes: Dining, travel, transit and rideshare
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 25000
+    min_spend_cents: 150000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.card.fnbo.com/amtrakguestrewards/apply
+  - https://media.amtrak.com/2022/10/amtrak-and-first-national-bank-of-omaha-launch-two-new-amtrak-guest-rewards-mastercards/
+  - https://www.amtrak.com/Apply
+  - https://upgradedpoints.com/credit-cards/reviews/amtrak-guest-rewards-preferred-mastercard/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/fnbo-amtrak-guest-rewards-preferred.json
+    name: Amtrak Guest Rewards Preferred
+    issuer: fnbo
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Amtrak travel (including onboard purchases)
+        multiplier: '3'
+      - label: Dining, travel, transit and rideshare
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:transit
+          - category:travel_general
+    public_url: https://www.card.fnbo.com/amtrakguestrewards/apply
+    last_verified: '2026-07-24'
+    sources:
+      - https://www.card.fnbo.com/amtrakguestrewards/apply
+      - https://media.amtrak.com/2022/10/amtrak-and-first-national-bank-of-omaha-launch-two-new-amtrak-guest-rewards-mastercards/
+    notes:
+      - sign-up bonus unit 'amtrak_guest_rewards_points' not mapped
+    unmapped:
+      - 'reward currency: amtrak_guest_rewards_points'
+      - "earn 3x 'Amtrak travel (including onboard purchases)': brand/merchant-specific (needs merchant
+        catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/fnbo/amtrak-guest-rewards-preferred.json
+    name: Amtrak Guest Rewards Preferred
+    issuer: fnbo
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 25000
+      min_spend_cents: 150000
+      window_days: 90
+    public_url: https://www.amtrak.com/Apply
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.amtrak.com/Apply
+      - https://upgradedpoints.com/credit-cards/reviews/amtrak-guest-rewards-preferred-mastercard/
+    unmapped:
+      - 'reward currency: AMTRAK'
+draft_notes:
+  - "[opencard] sign-up bonus unit 'amtrak_guest_rewards_points' not mapped"
+  - '[opencard] unmapped: reward currency: amtrak_guest_rewards_points'
+  - "[opencard] unmapped: earn 3x 'Amtrak travel (including onboard purchases)': brand/merchant-specific
+    (needs merchant catalog)"
+  - '[benefits] unmapped: reward currency: AMTRAK'

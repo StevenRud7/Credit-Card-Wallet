@@ -1,0 +1,37 @@
+slug: amex-premier-rewards-gold
+name: American Express Premier Rewards Gold Card
+issuer: amex
+network: amex
+card_kind: personal
+color: '#3d4451'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.americanexpress.com/us/campaigns/gold-card/gold-update-faqs.html
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.americanexpress.com/us/credit-cards/features-benefits/calculator/premier-gold/
+  - https://www.americanexpress.com/us/campaigns/gold-card/gold-update-faqs.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-premier-rewards-gold.json
+    name: American Express Premier Rewards Gold Card
+    issuer: amex
+    network: amex
+    public_url: https://www.americanexpress.com/us/campaigns/gold-card/gold-update-faqs.html
+    last_verified: '2026-07-28'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/features-benefits/calculator/premier-gold/
+      - https://www.americanexpress.com/us/campaigns/gold-card/gold-update-faqs.html
+    unmapped:
+      - 'status: unknown'
+draft_notes:
+  - '[opencard] unmapped: status: unknown'

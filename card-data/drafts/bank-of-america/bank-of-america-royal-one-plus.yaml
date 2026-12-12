@@ -1,0 +1,94 @@
+slug: bank-of-america-royal-one-plus
+name: Royal ONE Plus
+issuer: bank-of-america
+network: visa
+card_kind: personal
+color: '#3d4451'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+credits:
+  - valid_from: '2026-10-20'
+    id: global-entry-precheck
+    name: Global Entry / PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - precheck
+        - tsa
+        - global
+    notes: Up to $120 in statement credits toward the Global Entry or TSA PreCheck application fee 
+      once every 4 years.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 60000
+    min_spend_cents: 250000
+    window_days: 90
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/
+  - https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/03/royal-caribbean-group-enhances-travel-loyalty--partners-with-ban.html
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/bank-of-america/royal-one-plus.json
+    name: Royal ONE Plus
+    issuer: bank-of-america
+    network: visa
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 60000
+      min_spend_cents: 250000
+      window_days: 90
+    credits:
+      - valid_from: '2026-10-20'
+        id: global-entry-precheck
+        name: Global Entry / PreCheck
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+        reset_basis: cardmember_year
+        match_hints:
+          keywords:
+            - precheck
+            - tsa
+            - global
+        notes: Up to $120 in statement credits toward the Global Entry or TSA PreCheck application 
+          fee once every 4 years.
+    public_url: https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/
+      - https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/03/royal-caribbean-group-enhances-travel-loyalty--partners-with-ban.html
+    unmapped:
+      - 'reward currency: ROYAL_CARIBBEAN'
+draft_notes:
+  - '[benefits] unmapped: reward currency: ROYAL_CARIBBEAN'

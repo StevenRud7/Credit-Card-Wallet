@@ -1,0 +1,70 @@
+slug: citi-tsc-store-card
+name: TSC Store Card
+issuer: citi
+network: unknown
+card_kind: personal
+program: cash
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.citi.com/credit-cards/citi-tractor-supply-credit-cards
+fees:
+  - valid_from: '2026-12-01'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-01'
+    match:
+      type: base
+    multiplier: '0'
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.citi.com/credit-cards/citi-tractor-supply-credit-cards
+  - https://www.citi.com/credit-cards/view-all-credit-cards
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/citi/tsc-store-card.json
+    name: TSC Store Card
+    issuer: citi
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '0'
+    earn:
+      - label: 'brand (any): Tractor Supply stores, TractorSupply.com'
+        multiplier: '5'
+        note: 'limited to: Tractor Supply stores, TractorSupply.com'
+    public_url: https://www.citi.com/credit-cards/citi-tractor-supply-credit-cards
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.citi.com/credit-cards/citi-tractor-supply-credit-cards
+      - https://www.citi.com/credit-cards/view-all-credit-cards
+    notes:
+      - 'earn note: Store card; also usable at Petsense stores. 5 points per $1 = 5% in Rewards, redeemable
+        at Tractor Supply.'
+    unmapped:
+      - 'network: None'
+      - "earn 5x 'brand (any): Tractor Supply stores, TractorSupply.com': brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - '[benefits] earn note: Store card; also usable at Petsense stores. 5 points per $1 = 5% in Rewards,
+    redeemable at Tractor Supply.'
+  - '[benefits] unmapped: network: None'
+  - "[benefits] unmapped: earn 5x 'brand (any): Tractor Supply stores, TractorSupply.com': brand/merchant-specific
+    (needs merchant catalog)"

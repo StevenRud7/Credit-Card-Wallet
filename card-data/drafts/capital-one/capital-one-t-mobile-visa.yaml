@@ -1,0 +1,102 @@
+slug: capital-one-t-mobile-visa
+name: T-Mobile Visa
+issuer: capital-one
+network: visa
+card_kind: personal
+program: cash
+color: '#3b5249'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/t-mobile/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '2'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.capitalone.com/credit-cards/t-mobile/
+  - https://www.capitalone.com/credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/capital-one-t-mobile-visa.json
+    name: T-Mobile Visa
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '2'
+    earn:
+      - label: Phones, devices and accessories bought at T-Mobile.com, the T-Life app, T-Mobile 
+          stores and authorized retailers
+        multiplier: '5'
+    public_url: https://www.capitalone.com/credit-cards/t-mobile/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.capitalone.com/credit-cards/t-mobile/
+    unmapped:
+      - 'reward currency: t_mobile_rewards'
+      - "earn 5x 'Phones, devices and accessories bought at T-Mobile.com, the T-Life app, T-Mobile stores
+        and authorized retailers': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/capital-one/t-mobile.json
+    name: T-Mobile Visa
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '2'
+    earn:
+      - label: 'brand (any): T-Mobile phones, devices and accessories (T-Mobile.com, T-Life app, stores,
+          Authorized Retailers)'
+        multiplier: '5'
+        note: 'limited to: T-Mobile phones, devices and accessories (T-Mobile.com, T-Life app, stores,
+          Authorized Retailers); Excludes device installment payments, wireless service and fees, which
+          earn 2%.'
+    public_url: https://www.capitalone.com/credit-cards/t-mobile/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.capitalone.com/credit-cards/t-mobile/
+      - https://www.capitalone.com/credit-cards/
+    notes:
+      - 'earn note: Earns T-Mobile Rewards, redeemable only toward the T-Mobile bill or phones, devices
+        and accessories at T-Mobile.'
+    unmapped:
+      - "earn 5x 'brand (any): T-Mobile phones, devices and accessories (T-Mobile.com, T-Life app, stores,
+        Authorized Retailers)': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: t_mobile_rewards'
+  - "[opencard] unmapped: earn 5x 'Phones, devices and accessories bought at T-Mobile.com, the T-Life
+    app, T-Mobile stores and authorized retailers': brand/merchant-specific (needs merchant catalog)"
+  - '[benefits] earn note: Earns T-Mobile Rewards, redeemable only toward the T-Mobile bill or phones,
+    devices and accessories at T-Mobile.'
+  - "[benefits] unmapped: earn 5x 'brand (any): T-Mobile phones, devices and accessories (T-Mobile.com,
+    T-Life app, stores, Authorized Retailers)': brand/merchant-specific (needs merchant catalog)"

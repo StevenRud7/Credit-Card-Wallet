@@ -1,0 +1,55 @@
+slug: city-national-bank-crystal-visa-infinite
+name: City National Bank Crystal Visa Infinite
+issuer: city-national-bank
+network: visa
+card_kind: personal
+color: '#1b3b5f'
+status: closed_to_new_applicants
+data_status: draft
+priority: normal
+public_url: 
+  https://www.cnb.com/content/dam/cnb/personal-banking/lending/credit-cards/crystal-visa-infinite-credit-card/documents/Crystal-Visa-Infinite-Credit-Card-Agreement-65903E.pdf
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 40000
+    first_year_fee_cents: 40000
+    fx_fee_bps: 0
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.cnb.com/content/dam/cnb/personal-banking/lending/credit-cards/crystal-visa-infinite-credit-card/documents/Crystal-Visa-Infinite-Credit-Card-Agreement-65903E.pdf
+  - https://www.cnb.com/personal-banking/lending/credit-cards
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/city-national-bank-crystal-visa-infinite.json
+    name: City National Bank Crystal Visa Infinite
+    issuer: city-national-bank
+    network: visa
+    status: closed_to_new_applicants
+    annual_fee_cents: 40000
+    first_year_fee_cents: 40000
+    fx_fee_bps: 0
+    public_url: 
+      https://www.cnb.com/content/dam/cnb/personal-banking/lending/credit-cards/crystal-visa-infinite-credit-card/documents/Crystal-Visa-Infinite-Credit-Card-Agreement-65903E.pdf
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.cnb.com/content/dam/cnb/personal-banking/lending/credit-cards/crystal-visa-infinite-credit-card/documents/Crystal-Visa-Infinite-Credit-Card-Agreement-65903E.pdf
+      - https://www.cnb.com/personal-banking/lending/credit-cards
+    unmapped:
+      - 'reward currency: city_national_rewards'
+draft_notes:
+  - '[opencard] unmapped: reward currency: city_national_rewards'
+  - issuer 'city-national-bank' is not in catalog/issuers.yaml yet

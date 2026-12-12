@@ -1,0 +1,87 @@
+slug: synchrony-sun-country-visa-signature
+name: Sun Country Visa Signature Card
+issuer: synchrony
+network: visa
+card_kind: personal
+color: '#6b4f1d'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.synchrony.com/partner/sun-country/benefits
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 8900
+    first_year_fee_cents: 8900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas station purchases
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Grocery store purchases
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.synchrony.com/partner/sun-country/benefits
+  - https://www.synchrony.com/partner/sun-country
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/synchrony-sun-country-visa-signature.json
+    name: Sun Country Visa Signature Card
+    issuer: synchrony
+    network: visa
+    status: available
+    annual_fee_cents: 8900
+    first_year_fee_cents: 8900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Sun Country purchases (3x when you buy with your card, plus 2x when you fly)
+        multiplier: '5'
+      - label: Gas station purchases
+        multiplier: '2'
+        targets:
+          - category:gas
+      - label: Grocery store purchases
+        multiplier: '2'
+        targets:
+          - category:groceries
+    public_url: https://www.synchrony.com/partner/sun-country/benefits
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.synchrony.com/partner/sun-country/benefits
+      - https://www.synchrony.com/partner/sun-country
+    unmapped:
+      - 'reward currency: sun_country_points'
+      - "earn 5x 'Sun Country purchases (3x when you buy with your card, plus 2x when you fly)': brand/merchant-specific
+        (needs merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: sun_country_points'
+  - "[opencard] unmapped: earn 5x 'Sun Country purchases (3x when you buy with your card, plus 2x when
+    you fly)': brand/merchant-specific (needs merchant catalog)"

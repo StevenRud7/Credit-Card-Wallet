@@ -1,0 +1,125 @@
+slug: barclays-wyndham-rewards-earner-premier
+name: Wyndham Rewards Earner Premier Card
+issuer: barclays
+network: visa
+card_kind: personal
+program: wyndham-rewards
+color: '#5b2a86'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-premier-card/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '4'
+    notes: "Dining, grocery stores (excluding Target and Walmart) and travel (label mentions exclusions:
+      'Dining, grocery stores (excluding Target and Walmart) and travel')"
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '4'
+    notes: "Dining, grocery stores (excluding Target and Walmart) and travel (label mentions exclusions:
+      'Dining, grocery stores (excluding Target and Walmart) and travel')"
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '4'
+    notes: "Dining, grocery stores (excluding Target and Walmart) and travel (label mentions exclusions:
+      'Dining, grocery stores (excluding Target and Walmart) and travel')"
+exclusions:
+  - category: superstores
+    note: from upstream label
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      points: 120000
+      program: wyndham-rewards
+    min_spend_cents: 600000
+    window_days: 120
+    eligibility_notes: 90,000 bonus points after spending $6,000 and paying the annual fee within 
+      the first 120 days, plus 30,000 bonus points after spending $750 at Hotels by Wyndham in the 
+      first 180 days.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-premier-card/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-wyndham-rewards-earner-premier.json
+    name: Wyndham Rewards Earner Premier Card
+    issuer: barclays
+    network: visa
+    status: available
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+    program: wyndham-rewards
+    base_multiplier: '1'
+    earn:
+      - label: Hotels by Wyndham, including Wyndham Travel Bundles
+        multiplier: '8'
+      - label: Dining, grocery stores (excluding Target and Walmart) and travel
+        multiplier: '4'
+        targets:
+          - category:dining
+          - category:groceries
+          - category:travel_general
+        note: "label mentions exclusions: 'Dining, grocery stores (excluding Target and Walmart) and travel'"
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        points: 120000
+        program: wyndham-rewards
+      min_spend_cents: 600000
+      window_days: 120
+      eligibility_notes: 90,000 bonus points after spending $6,000 and paying the annual fee within 
+        the first 120 days, plus 30,000 bonus points after spending $750 at Hotels by Wyndham in the
+        first 180 days.
+    public_url: https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-premier-card/
+    last_verified: '2026-10-22'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-premier-card/
+    exclusions:
+      - superstores
+    notes:
+      - bonus window 4 months converted to 120 days
+    unmapped:
+      - "earn 8x 'Hotels by Wyndham, including Wyndham Travel Bundles': brand/merchant-specific (needs
+        merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 4 months converted to 120 days'
+  - "[opencard] unmapped: earn 8x 'Hotels by Wyndham, including Wyndham Travel Bundles': brand/merchant-specific
+    (needs merchant catalog)"

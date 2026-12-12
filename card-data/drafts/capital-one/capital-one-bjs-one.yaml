@@ -1,0 +1,75 @@
+slug: capital-one-bjs-one
+name: BJ's One Mastercard
+issuer: capital-one
+network: mastercard
+card_kind: personal
+program: cash
+color: '#5c3d2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/bjs-wholesale-club/
+fees:
+  - valid_from: '2026-12-01'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-12-01'
+    match:
+      type: base
+    multiplier: '1.5'
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: wholesale_clubs
+    multiplier: '3'
+    notes: "wholesale_clubs (any): BJ's in-club registers, BJs.com and the BJ's app (limited to: BJ's
+      in-club registers, BJs.com and the BJ's app; Excludes BJ's Gas, alcohol, tobacco, gift cards, membership
+      fees, BJ's Travel and others.)"
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  issuer:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  earn:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.capitalone.com/credit-cards/bjs-wholesale-club/
+  - https://www.capitalone.com/credit-cards/
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/capital-one/bjs-one.json
+    name: BJ's One Mastercard
+    issuer: capital-one
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1.5'
+    earn:
+      - label: "wholesale_clubs (any): BJ's in-club registers, BJs.com and the BJ's app"
+        multiplier: '3'
+        targets:
+          - category:wholesale_clubs
+        note: "limited to: BJ's in-club registers, BJs.com and the BJ's app; Excludes BJ's Gas, alcohol,
+          tobacco, gift cards, membership fees, BJ's Travel and others."
+    public_url: https://www.capitalone.com/credit-cards/bjs-wholesale-club/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.capitalone.com/credit-cards/bjs-wholesale-club/
+      - https://www.capitalone.com/credit-cards/
+    notes:
+      - "earn note: Rewards redeemable at BJ's ($10 minimum). BJ's Gas does not earn rewards."
+draft_notes:
+  - "[benefits] earn note: Rewards redeemable at BJ's ($10 minimum). BJ's Gas does not earn rewards."

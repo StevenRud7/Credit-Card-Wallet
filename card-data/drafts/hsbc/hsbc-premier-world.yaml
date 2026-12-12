@@ -1,0 +1,90 @@
+slug: hsbc-premier-world
+name: HSBC Premier World Mastercard
+issuer: hsbc
+network: mastercard
+card_kind: personal
+color: '#6b4f1d'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.us.hsbc.com/credit-cards/products/premier/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: groceries
+    multiplier: '3.0'
+    notes: Gas and groceries
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: gas
+    multiplier: '3.0'
+    notes: Gas and groceries
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '2.0'
+    notes: Travel (flights, hotels, car rentals)
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.us.hsbc.com/credit-cards/products/premier/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/hsbc-premier-world.json
+    name: HSBC Premier World Mastercard
+    issuer: hsbc
+    network: mastercard
+    status: available
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: Gas and groceries
+        multiplier: '3.0'
+        targets:
+          - category:groceries
+          - category:gas
+      - label: Travel (flights, hotels, car rentals)
+        multiplier: '2.0'
+        targets:
+          - category:travel_general
+    public_url: https://www.us.hsbc.com/credit-cards/products/premier/
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.us.hsbc.com/credit-cards/products/premier/
+    notes:
+      - sign-up bonus unit 'hsbc_rewards_points' not mapped
+    unmapped:
+      - 'reward currency: hsbc_rewards_points'
+draft_notes:
+  - "[opencard] sign-up bonus unit 'hsbc_rewards_points' not mapped"
+  - '[opencard] unmapped: reward currency: hsbc_rewards_points'
+  - issuer 'hsbc' is not in catalog/issuers.yaml yet

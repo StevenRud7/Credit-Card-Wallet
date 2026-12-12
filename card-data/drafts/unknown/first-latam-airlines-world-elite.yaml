@@ -1,0 +1,61 @@
+slug: first-latam-airlines-world-elite
+name: LATAM Airlines World Elite
+issuer: unknown
+network: mastercard
+card_kind: personal
+color: '#0f5257'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.cardless.com/cards/latam
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+signup_bonuses:
+  - valid_from: '2026-12-07'
+    reward:
+      points: 40000
+    min_spend_cents: 250000
+    window_days: 90
+provenance:
+  name:
+    source: benefits@5c9c341fefb7
+  network:
+    source: benefits@5c9c341fefb7
+  status:
+    source: benefits@5c9c341fefb7
+  public_url:
+    source: benefits@5c9c341fefb7
+  fees[0].annual_fee_cents:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.cardless.com/cards/latam/compare
+  - https://upgradedpoints.com/credit-cards/reviews/latam-airlines-world-elite-mastercard/
+upstream:
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/first/latam-airlines-world-elite.json
+    name: LATAM Airlines World Elite
+    network: mastercard
+    status: available
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    signup_bonus:
+      valid_from: '2026-12-07'
+      reward:
+        points: 40000
+      min_spend_cents: 250000
+      window_days: 90
+    public_url: https://www.cardless.com/cards/latam
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.cardless.com/cards/latam/compare
+      - https://upgradedpoints.com/credit-cards/reviews/latam-airlines-world-elite-mastercard/
+    unmapped:
+      - 'issuer: FIRST'
+      - 'reward currency: LATAM'
+draft_notes:
+  - '[benefits] unmapped: issuer: FIRST'
+  - '[benefits] unmapped: reward currency: LATAM'

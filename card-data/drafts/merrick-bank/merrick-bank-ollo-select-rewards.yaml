@@ -1,0 +1,110 @@
+slug: merrick-bank-ollo-select-rewards
+name: Ollo Select Rewards Mastercard
+issuer: merrick-bank
+network: mastercard
+card_kind: personal
+program: cash
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.ollocard.com/credit-cards/select-rewards/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: gas
+    multiplier: '3'
+    notes: Gas stations and EV chargers
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '3'
+    notes: Gas stations and EV chargers
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Grocery stores
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: dining
+    multiplier: '1'
+    notes: Restaurants
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: drugstores
+    multiplier: '1'
+    notes: Drugstores
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.ollocard.com/credit-cards/select-rewards/
+  - https://www.ollocard.com/resources/cardmember-agreement/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/merrick-bank-ollo-select-rewards.json
+    name: Ollo Select Rewards Mastercard
+    issuer: merrick-bank
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    earn:
+      - label: Gas stations and EV chargers
+        multiplier: '3'
+        targets:
+          - category:gas
+          - category:ev_charging
+      - label: Grocery stores
+        multiplier: '2'
+        targets:
+          - category:groceries
+      - label: Restaurants
+        multiplier: '1'
+        targets:
+          - category:dining
+      - label: Drugstores
+        multiplier: '1'
+        targets:
+          - category:drugstores
+    public_url: https://www.ollocard.com/credit-cards/select-rewards/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.ollocard.com/credit-cards/select-rewards/
+      - https://www.ollocard.com/resources/cardmember-agreement/
+draft_notes:
+  - no base earn rate upstream; assumed 1x
+  - issuer 'merrick-bank' is not in catalog/issuers.yaml yet

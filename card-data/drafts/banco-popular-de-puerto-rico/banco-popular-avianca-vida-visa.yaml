@@ -1,0 +1,48 @@
+slug: banco-popular-avianca-vida-visa
+name: Avianca Vida Visa Card
+issuer: banco-popular-de-puerto-rico
+network: visa
+card_kind: personal
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+fees:
+  - valid_from: '2026-12-04'
+    annual_fee_cents: 5900
+    fx_fee_bps: 100
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+sources:
+  - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/banco-popular-avianca-vida-visa.json
+    name: Avianca Vida Visa Card
+    issuer: banco-popular-de-puerto-rico
+    network: visa
+    annual_fee_cents: 5900
+    fx_fee_bps: 100
+    public_url: https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+    last_verified: '2026-12-04'
+    sources:
+      - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+    unmapped:
+      - 'status: unknown'
+      - 'reward currency: unknown'
+draft_notes:
+  - '[opencard] unmapped: status: unknown'
+  - '[opencard] unmapped: reward currency: unknown'
+  - issuer 'banco-popular-de-puerto-rico' is not in catalog/issuers.yaml yet

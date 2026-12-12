@@ -1,0 +1,115 @@
+slug: capital-one-key-rewards-visa
+name: Key Rewards Visa
+issuer: capital-one
+network: visa
+card_kind: personal
+program: cash
+color: '#1b3b5f'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-12-01'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: groceries
+    multiplier: '4'
+    notes: groceries (any) (Gas stations, convenience stores, warehouse clubs, discount and super 
+      stores earn 1%.)
+  - valid_from: '2026-12-01'
+    match:
+      type: category
+      category: dining
+    multiplier: '4'
+    notes: dining (any) (Restaurants and food delivery services.)
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.capitalone.com/credit-cards/
+  - https://www.capitalone.com/credit-cards/thekeyrewards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/capital-one-key-rewards-visa.json
+    name: Key Rewards Visa
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    public_url: https://www.capitalone.com/credit-cards/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.capitalone.com/credit-cards/
+    unmapped:
+      - 'reward currency: key_rewards'
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/capital-one/key-rewards.json
+    name: The Key Rewards Visa
+    issuer: capital-one
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (any): Williams Sonoma, Pottery Barn (incl. Kids, Teen), West Elm, Rejuvenation,
+          Mark & Graham'
+        multiplier: '5'
+        note: 'limited to: Williams Sonoma, Pottery Barn (incl. Kids, Teen), West Elm, Rejuvenation, Mark
+          & Graham; Excludes GreenRow and Dormify. No rewards on 12-month promotional financing purchases.'
+      - label: groceries (any)
+        multiplier: '4'
+        targets:
+          - category:groceries
+        note: Gas stations, convenience stores, warehouse clubs, discount and super stores earn 1%.
+      - label: dining (any)
+        multiplier: '4'
+        targets:
+          - category:dining
+        note: Restaurants and food delivery services.
+    public_url: https://www.capitalone.com/credit-cards/thekeyrewards/
+    last_verified: '2026-12-01'
+    sources:
+      - https://www.capitalone.com/credit-cards/thekeyrewards/
+      - https://www.capitalone.com/credit-cards/
+    notes:
+      - 'earn note: Earns Key Rewards, redeemable at Williams-Sonoma, Inc. brands. New card members earn
+        10% at the brands for the first 30 days.'
+    unmapped:
+      - "earn 5x 'brand (any): Williams Sonoma, Pottery Barn (incl. Kids, Teen), West Elm, Rejuvenation,
+        Mark & Graham': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: key_rewards'
+  - '[benefits] earn note: Earns Key Rewards, redeemable at Williams-Sonoma, Inc. brands. New card members
+    earn 10% at the brands for the first 30 days.'
+  - "[benefits] unmapped: earn 5x 'brand (any): Williams Sonoma, Pottery Barn (incl. Kids, Teen), West
+    Elm, Rejuvenation, Mark & Graham': brand/merchant-specific (needs merchant catalog)"

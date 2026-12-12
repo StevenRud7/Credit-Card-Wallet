@@ -1,0 +1,103 @@
+slug: barclays-upromise
+name: Upromise World Mastercard
+issuer: barclays
+network: mastercard
+card_kind: personal
+program: cash
+color: '#6b4f1d'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://cards.barclaycardus.com/banking/cards/upromise-world-mastercard/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.25'
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      cents: 10000
+    min_spend_cents: 50000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://cards.barclaycardus.com/banking/cards/upromise-world-mastercard/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-upromise.json
+    name: Upromise World Mastercard
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: cash
+    base_multiplier: '1.25'
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        cents: 10000
+      min_spend_cents: 50000
+      window_days: 90
+      eligibility_notes: Earn $100 Bonus Cash Back Rewards after spending $500 on purchases in the 
+        first 90 days
+    public_url: https://cards.barclaycardus.com/banking/cards/upromise-world-mastercard/
+    last_verified: '2026-07-25'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/upromise-world-mastercard/
+    notes:
+      - bonus window 3 months converted to 90 days
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/upromise.json
+    name: Upromise
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1.25'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        cents: 10000
+      min_spend_cents: 50000
+      window_days: 90
+    public_url: https://cards.barclaycardus.com/banking/cards/upromise-world-mastercard/
+    last_verified: '2026-10-20'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/upromise-world-mastercard/
+    notes:
+      - 'earn note: 1.529% on all purchases when the Upromise account is linked to an eligible College
+        Savings Plan or Trump Account (530A). Separate: up to $250/yr cash back on gift cards at MyGiftCardsPlus.'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[benefits] earn note: 1.529% on all purchases when the Upromise account is linked to an eligible
+    College Savings Plan or Trump Account (530A). Separate: up to $250/yr cash back on gift cards at MyGiftCardsPlus.'

@@ -1,0 +1,95 @@
+slug: barclays-xbox
+name: Xbox Mastercard
+issuer: barclays
+network: mastercard
+card_kind: personal
+color: '#6b4f1d'
+status: available
+data_status: draft
+priority: normal
+public_url: https://cards.barclaycardus.com/banking/cards/xbox-mastercard/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1.0'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://cards.barclaycardus.com/banking/cards/xbox-mastercard/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-xbox.json
+    name: Xbox Mastercard
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    base_multiplier: '1.0'
+    earn:
+      - label: 5X card points on eligible products at the digital Microsoft Store
+        multiplier: '5.0'
+      - label: 3X card points on eligible streaming services (e.g. Netflix, Disney+, Spotify)
+        multiplier: '3.0'
+      - label: 3X card points on eligible dining delivery services (e.g. Grubhub, DoorDash)
+        multiplier: '3.0'
+    public_url: https://cards.barclaycardus.com/banking/cards/xbox-mastercard/
+    last_verified: '2026-07-25'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/xbox-mastercard/
+    notes:
+      - sign-up bonus missing date, spend or months
+    unmapped:
+      - 'reward currency: points'
+      - "earn 5.0x '5X card points on eligible products at the digital Microsoft Store': brand/merchant-specific
+        (needs merchant catalog)"
+      - "earn 3.0x '3X card points on eligible streaming services (e.g. Netflix, Disney+, Spotify)': brand/merchant-specific
+        (needs merchant catalog)"
+      - "earn 3.0x '3X card points on eligible dining delivery services (e.g. Grubhub, DoorDash)': brand/merchant-specific
+        (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/xbox.json
+    name: Xbox
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    public_url: https://cards.barclaycardus.com/banking/cards/xbox-mastercard/
+    last_verified: '2026-10-20'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/xbox-mastercard/
+    unmapped:
+      - 'reward currency: BARCLAYS'
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 5.0x '5X card points on eligible products at the digital Microsoft Store':
+    brand/merchant-specific (needs merchant catalog)"
+  - "[opencard] unmapped: earn 3.0x '3X card points on eligible streaming services (e.g. Netflix, Disney+,
+    Spotify)': brand/merchant-specific (needs merchant catalog)"
+  - "[opencard] unmapped: earn 3.0x '3X card points on eligible dining delivery services (e.g. Grubhub,
+    DoorDash)': brand/merchant-specific (needs merchant catalog)"
+  - '[benefits] unmapped: reward currency: BARCLAYS'

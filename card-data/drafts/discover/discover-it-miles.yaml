@@ -1,0 +1,78 @@
+slug: discover-it-miles
+name: Discover it Miles
+issuer: discover
+network: discover
+card_kind: personal
+program: cash
+color: '#1f4e79'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.discover.com/credit-cards/travel/
+fees:
+  - valid_from: '2026-10-19'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-19'
+    match:
+      type: base
+    multiplier: '1.5'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: benefits@5c9c341fefb7
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.discover.com/credit-cards/travel/
+  - https://www.discover.com/credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/discover-it-miles.json
+    name: Discover it Miles
+    issuer: discover
+    network: discover
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    base_multiplier: '1.5'
+    public_url: https://www.discover.com/credit-cards/travel/
+    last_verified: '2026-10-19'
+    sources:
+      - https://www.discover.com/credit-cards/travel/
+    unmapped:
+      - 'reward currency: miles'
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/discover/discover-it-miles.json
+    name: Discover It Miles
+    issuer: discover
+    network: discover
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1.5'
+    public_url: https://www.discover.com/credit-cards/travel/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.discover.com/credit-cards/
+      - https://www.discover.com/credit-cards/travel/
+    notes:
+      - 'earn note: New cardmembers: Discover Match doubles all miles earned in the first 365 days (one-time
+        promo, may not be offered in future). 100 miles = $1.'
+draft_notes:
+  - '[opencard] unmapped: reward currency: miles'
+  - '[benefits] earn note: New cardmembers: Discover Match doubles all miles earned in the first 365 days
+    (one-time promo, may not be offered in future). 100 miles = $1.'

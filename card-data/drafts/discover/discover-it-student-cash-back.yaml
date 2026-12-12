@@ -1,0 +1,107 @@
+slug: discover-it-student-cash-back
+name: Discover it Student Cash Back Card
+issuer: discover
+network: discover
+card_kind: personal
+program: cash
+color: '#1b3b5f'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.discover.com/credit-cards/student-credit-card/it-card/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: rotating
+    multiplier: '5'
+    cap_group: 5-cash-back-rotating-quarterly-categorie
+    requires_activation: true
+    notes: 5% cash back rotating quarterly categories (activation required)
+cap_groups:
+  - valid_from: '2026-07-25'
+    id: 5-cash-back-rotating-quarterly-categorie
+    amount_cents: 150000
+    period: quarter
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.discover.com/credit-cards/student-credit-card/it-card/
+  - https://www.discover.com/credit-cards/
+  - https://www.discover.com/credit-cards/cash-back/cashback-calendar.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/discover-it-student-cash-back.json
+    name: Discover it Student Cash Back Card
+    issuer: discover
+    network: discover
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: 5% cash back rotating quarterly categories (activation required)
+        multiplier: '5'
+        targets:
+          - rotating
+          - activation
+        cap_cents: 150000
+        cap_period: quarter
+    public_url: https://www.discover.com/credit-cards/student-credit-card/it-card/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.discover.com/credit-cards/student-credit-card/it-card/
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/discover/discover-it-student-cash-back.json
+    name: Discover It Student Cash Back
+    issuer: discover
+    network: discover
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: rotating (any)
+        multiplier: '5'
+        targets:
+          - rotating
+        cap_cents: 150000
+        cap_period: quarter
+        note: Activate each quarter; $1,500 is combined across that quarter's categories (see the 5%
+          calendar), then 1%.
+    public_url: https://www.discover.com/credit-cards/student-credit-card/it-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.discover.com/credit-cards/
+      - https://www.discover.com/credit-cards/student-credit-card/it-card/
+      - https://www.discover.com/credit-cards/cash-back/cashback-calendar.html
+    notes:
+      - 'earn note: New cardmembers: Cashback Match doubles all cash back earned in the first 365 days
+        (one-time promo, may not be offered in future).'
+draft_notes:
+  - '[benefits] earn note: New cardmembers: Cashback Match doubles all cash back earned in the first 365
+    days (one-time promo, may not be offered in future).'

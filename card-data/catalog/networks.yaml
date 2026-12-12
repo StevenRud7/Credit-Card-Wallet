@@ -1,0 +1,5 @@
+networks:
+  - { slug: visa, name: Visa }
+  - { slug: mastercard, name: Mastercard }
+  - { slug: amex, name: American Express }
+  - { slug: discover, name: Discover }

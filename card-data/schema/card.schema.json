@@ -1,0 +1,1077 @@
+{
+  "$defs": {
+    "BonusReward": {
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Points"
+        },
+        "cents": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cents"
+        },
+        "program": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Program"
+        }
+      },
+      "title": "BonusReward",
+      "type": "object"
+    },
+    "CapGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "amount_cents": {
+          "exclusiveMinimum": 0,
+          "title": "Amount Cents",
+          "type": "integer"
+        },
+        "period": {
+          "$ref": "#/$defs/CapPeriod"
+        },
+        "rate_after_cap": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "1",
+          "title": "Rate After Cap"
+        }
+      },
+      "required": [
+        "valid_from",
+        "id",
+        "amount_cents",
+        "period"
+      ],
+      "title": "CapGroup",
+      "type": "object"
+    },
+    "CapPeriod": {
+      "enum": [
+        "month",
+        "quarter",
+        "calendar_year",
+        "cardmember_year"
+      ],
+      "title": "CapPeriod",
+      "type": "string"
+    },
+    "CardKind": {
+      "enum": [
+        "personal",
+        "business"
+      ],
+      "title": "CardKind",
+      "type": "string"
+    },
+    "CardStatus": {
+      "enum": [
+        "available",
+        "closed_to_new_applicants",
+        "discontinued"
+      ],
+      "title": "CardStatus",
+      "type": "string"
+    },
+    "Credit": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "amount_cents": {
+          "exclusiveMinimum": 0,
+          "title": "Amount Cents",
+          "type": "integer"
+        },
+        "frequency": {
+          "$ref": "#/$defs/CreditFrequency"
+        },
+        "every_n_years": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Every N Years"
+        },
+        "reset_basis": {
+          "$ref": "#/$defs/ResetBasis"
+        },
+        "match_hints": {
+          "$ref": "#/$defs/MatchHints"
+        },
+        "enrollment_required": {
+          "default": false,
+          "title": "Enrollment Required",
+          "type": "boolean"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "valid_from",
+        "id",
+        "name",
+        "amount_cents",
+        "frequency",
+        "reset_basis"
+      ],
+      "title": "Credit",
+      "type": "object"
+    },
+    "CreditFrequency": {
+      "enum": [
+        "monthly",
+        "quarterly",
+        "semiannual",
+        "annual",
+        "every_n_years"
+      ],
+      "title": "CreditFrequency",
+      "type": "string"
+    },
+    "DataStatus": {
+      "enum": [
+        "draft",
+        "needs_review",
+        "verified",
+        "retired"
+      ],
+      "title": "DataStatus",
+      "type": "string"
+    },
+    "Earn": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "match": {
+          "$ref": "#/$defs/EarnMatch"
+        },
+        "multiplier": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Multiplier"
+        },
+        "cap_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cap Group"
+        },
+        "requires_activation": {
+          "default": false,
+          "title": "Requires Activation",
+          "type": "boolean"
+        },
+        "portal_only": {
+          "default": false,
+          "title": "Portal Only",
+          "type": "boolean"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "valid_from",
+        "match",
+        "multiplier"
+      ],
+      "title": "Earn",
+      "type": "object"
+    },
+    "EarnMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/MatchType"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "merchant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Merchant"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "EarnMatch",
+      "type": "object"
+    },
+    "Exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "merchant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Merchant"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "Exclusion",
+      "type": "object"
+    },
+    "Fee": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "annual_fee_cents": {
+          "minimum": 0,
+          "title": "Annual Fee Cents",
+          "type": "integer"
+        },
+        "first_year_fee_cents": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Year Fee Cents"
+        },
+        "fx_fee_bps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fx Fee Bps"
+        }
+      },
+      "required": [
+        "valid_from",
+        "annual_fee_cents"
+      ],
+      "title": "Fee",
+      "type": "object"
+    },
+    "MatchHints": {
+      "additionalProperties": false,
+      "properties": {
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "merchants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Merchants",
+          "type": "array"
+        }
+      },
+      "title": "MatchHints",
+      "type": "object"
+    },
+    "MatchType": {
+      "enum": [
+        "base",
+        "category",
+        "merchant",
+        "portal",
+        "rotating",
+        "choice"
+      ],
+      "title": "MatchType",
+      "type": "string"
+    },
+    "Pooling": {
+      "additionalProperties": false,
+      "properties": {
+        "pools_into": {
+          "title": "Pools Into",
+          "type": "string"
+        },
+        "requires_any": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires Any",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pools_into",
+        "requires_any"
+      ],
+      "title": "Pooling",
+      "type": "object"
+    },
+    "Priority": {
+      "enum": [
+        "top",
+        "normal"
+      ],
+      "title": "Priority",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ResetBasis": {
+      "enum": [
+        "calendar",
+        "cardmember_year"
+      ],
+      "title": "ResetBasis",
+      "type": "string"
+    },
+    "SignupBonus": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "reward": {
+          "$ref": "#/$defs/BonusReward"
+        },
+        "min_spend_cents": {
+          "minimum": 0,
+          "title": "Min Spend Cents",
+          "type": "integer"
+        },
+        "window_days": {
+          "exclusiveMinimum": 0,
+          "title": "Window Days",
+          "type": "integer"
+        },
+        "conditions": {
+          "additionalProperties": true,
+          "title": "Conditions",
+          "type": "object"
+        },
+        "eligibility_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eligibility Notes"
+        },
+        "is_public_offer": {
+          "default": true,
+          "title": "Is Public Offer",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "valid_from",
+        "reward",
+        "min_spend_cents",
+        "window_days"
+      ],
+      "title": "SignupBonus",
+      "type": "object"
+    },
+    "UpstreamEarn": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "multiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Multiplier"
+        },
+        "targets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "cap_cents": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cap Cents"
+        },
+        "cap_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cap Period"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "label",
+        "multiplier"
+      ],
+      "title": "UpstreamEarn",
+      "type": "object"
+    },
+    "UpstreamSnapshot": {
+      "additionalProperties": false,
+      "description": "One source's view of a card, normalized to our vocabulary (side-by-side review).",
+      "properties": {
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "issuer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuer"
+        },
+        "network": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network"
+        },
+        "card_kind": {
+          "$ref": "#/$defs/CardKind",
+          "default": "personal"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CardStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "annual_fee_cents": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annual Fee Cents"
+        },
+        "first_year_fee_cents": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Year Fee Cents"
+        },
+        "fx_fee_bps": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fx Fee Bps"
+        },
+        "program": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Program"
+        },
+        "base_multiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Multiplier"
+        },
+        "earn": {
+          "items": {
+            "$ref": "#/$defs/UpstreamEarn"
+          },
+          "title": "Earn",
+          "type": "array"
+        },
+        "signup_bonus": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignupBonus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "credits": {
+          "items": {
+            "$ref": "#/$defs/Credit"
+          },
+          "title": "Credits",
+          "type": "array"
+        },
+        "public_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Url"
+        },
+        "last_verified": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Verified"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "exclusions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "unmapped": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmapped",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ref",
+        "name"
+      ],
+      "title": "UpstreamSnapshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "issuer": {
+      "title": "Issuer",
+      "type": "string"
+    },
+    "network": {
+      "title": "Network",
+      "type": "string"
+    },
+    "card_kind": {
+      "$ref": "#/$defs/CardKind",
+      "default": "personal"
+    },
+    "program": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Program"
+    },
+    "color": {
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Color",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/CardStatus",
+      "default": "available"
+    },
+    "data_status": {
+      "$ref": "#/$defs/DataStatus",
+      "default": "draft"
+    },
+    "last_verified_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Verified On"
+    },
+    "verified_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verified By"
+    },
+    "priority": {
+      "$ref": "#/$defs/Priority",
+      "default": "normal"
+    },
+    "public_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Public Url"
+    },
+    "fees": {
+      "items": {
+        "$ref": "#/$defs/Fee"
+      },
+      "title": "Fees",
+      "type": "array"
+    },
+    "earn": {
+      "items": {
+        "$ref": "#/$defs/Earn"
+      },
+      "title": "Earn",
+      "type": "array"
+    },
+    "cap_groups": {
+      "items": {
+        "$ref": "#/$defs/CapGroup"
+      },
+      "title": "Cap Groups",
+      "type": "array"
+    },
+    "exclusions": {
+      "items": {
+        "$ref": "#/$defs/Exclusion"
+      },
+      "title": "Exclusions",
+      "type": "array"
+    },
+    "credits": {
+      "items": {
+        "$ref": "#/$defs/Credit"
+      },
+      "title": "Credits",
+      "type": "array"
+    },
+    "signup_bonuses": {
+      "items": {
+        "$ref": "#/$defs/SignupBonus"
+      },
+      "title": "Signup Bonuses",
+      "type": "array"
+    },
+    "pooling": {
+      "items": {
+        "$ref": "#/$defs/Pooling"
+      },
+      "title": "Pooling",
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "upstream": {
+      "additionalProperties": {
+        "$ref": "#/$defs/UpstreamSnapshot"
+      },
+      "title": "Upstream",
+      "type": "object"
+    },
+    "draft_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Draft Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "slug",
+    "name",
+    "issuer",
+    "network",
+    "color"
+  ],
+  "title": "CardFile",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "GENERATED by `carddata schema` from tools/carddata models. Do not edit."
+}

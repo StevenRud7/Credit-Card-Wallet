@@ -1,0 +1,80 @@
+slug: td-double-up
+name: TD Double Up
+issuer: td
+network: visa
+card_kind: personal
+program: cash
+color: '#5c3d2e'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.td.com/us/en/personal-banking/credit-cards/double-up
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '2'
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      cents: 20000
+    min_spend_cents: 150000
+    window_days: 90
+    eligibility_notes: $200 cash back (20,000 bonus points) as a statement credit after spending 
+      $1,500 within the first 90 days after account opening.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.td.com/us/en/personal-banking/credit-cards/double-up
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/td-double-up.json
+    name: TD Double Up
+    issuer: td
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+    program: cash
+    base_multiplier: '2'
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        cents: 20000
+      min_spend_cents: 150000
+      window_days: 90
+      eligibility_notes: $200 cash back (20,000 bonus points) as a statement credit after spending 
+        $1,500 within the first 90 days after account opening.
+    public_url: https://www.td.com/us/en/personal-banking/credit-cards/double-up
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.td.com/us/en/personal-banking/credit-cards/double-up
+    notes:
+      - bonus window 3 months converted to 90 days
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'

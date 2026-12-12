@@ -13,8 +13,8 @@
 | 7. API client generation  | ✅ Done                        |
 | 8. Web skeleton           | ✅ Done                        |
 | 9. Mobile skeleton        | ✅ Done (device check pending) |
-| 10. Card data tooling     | ⏳ Next                        |
-| 11. First verified cards  | —                              |
+| 10. Card data tooling     | ✅ Done (checkpoint)           |
+| 11. First verified cards  | ⏳ Next                        |
 | 12. CI                    | —                              |
 | 13. Wrap-up               | —                              |
 
@@ -67,6 +67,21 @@
 - `pnpm dev` runs api, worker and web. `pnpm dev:mobile` runs Expo. `pnpm dev:api:lan` exposes the API on the LAN for phone testing (trusted networks only).
 - **Suggested:** update Node to >= 22.22 (or 24 LTS) when convenient.
 
+### Step 10 decisions (card data tooling)
+
+- `tools/carddata` (Typer) implements fetch, import, reconcile, review (minimal), validate, build, seed, notices, schema, report-stale and sync. See [DATA_PIPELINE.md](DATA_PIPELINE.md).
+- **License re-check at fetch time:** `andenacitelli/credit-card-bonuses-api` is **MIT + Commons Clause** (no selling), not plain MIT as the brief lists. It is **excluded** like a non-commercial license (decision pending; see open questions).
+- **opencard-db:** data is CC BY 4.0 and code is MIT. Card images are explicitly not covered, and they are never fetched (sparse checkout) or read.
+- **Import results (2026-12-12):**
+  - opencard-db: 359 US personal cards.
+  - us-credit-card-benefits: 194 personal cards, of which 158 matched opencard-db records (slug, name or alias).
+  - 393 drafts total: 176 complete enough to verify (`needs_review`), 217 `draft`.
+  - 123 drafts have source conflicts (e.g. Chase Aeroplan annual fee: $195 vs $95).
+- **Unmapped labels are reported, never guessed.** Brand-specific earn rates (United, Marriott, Costco...) wait for the merchant catalog (Phase 1).
+- **Valuations:** all points programs use a **1.0 cpp placeholder** (`needs_review`). REVIEW.md lists published medians from us-credit-card-benefits for comparison (open question 4).
+- **Starter catalog files** (issuers, networks, programs, categories, issuer-rules) are `needs_review`. The categories follow the brief's starter taxonomy, with `travel_general` as the parent of airfare/hotels/car rental and `transit` as the parent of rideshare.
+- `pnpm data:seed` seeds verified cards. `uv run carddata seed --include-drafts` (dev only) seeds the 176 `needs_review` drafts for UI testing.
+
 ### Rewards engine semantics (step 6), confirmed
 
 1. **Precedence is strict:** merchant > portal > rotating/choice > category > base. A matching merchant rule wins even when a category rule has a higher multiplier. Ties at the same level go to the higher multiplier.
@@ -83,6 +98,9 @@
 8. **Values stay unrounded Decimal cents internally.** Rounding happens only in the UI.
 
 ### Open questions
+
+- **credit-card-bonuses-api (Commons Clause):** keep it excluded (recommended), or decide to accept the restriction?
+- **Bilt cards' issuer:** opencard-db says Column N.A.; us-credit-card-benefits says Bilt. Which should `issuer` be (it matters for issuer rules)?
 
 - Category taxonomy tweaks; default cents-per-point sources (step 10).
 - TOTP MFA in Phase 1 or Phase 2.

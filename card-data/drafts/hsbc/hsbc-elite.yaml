@@ -1,0 +1,86 @@
+slug: hsbc-elite
+name: HSBC Elite
+issuer: hsbc
+network: mastercard
+card_kind: personal
+color: '#2e5e4e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.us.hsbc.com/credit-cards/products/elite/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 49500
+    first_year_fee_cents: 49500
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '5.0'
+    notes: Select travel (flights, hotels, car rentals) (only select merchants qualify)
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: dining
+    multiplier: '2.0'
+    notes: Dining out and other travel purchases
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.us.hsbc.com/credit-cards/products/elite/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/hsbc-elite.json
+    name: HSBC Elite
+    issuer: hsbc
+    network: mastercard
+    status: available
+    annual_fee_cents: 49500
+    first_year_fee_cents: 49500
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: Select travel (flights, hotels, car rentals)
+        multiplier: '5.0'
+        targets:
+          - category:travel_general
+        note: only select merchants qualify
+      - label: Dining out and other travel purchases
+        multiplier: '2.0'
+        targets:
+          - category:dining
+          - category:travel_general
+    public_url: https://www.us.hsbc.com/credit-cards/products/elite/
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.us.hsbc.com/credit-cards/products/elite/
+    notes:
+      - sign-up bonus unit 'hsbc_rewards_points' not mapped
+    unmapped:
+      - 'reward currency: hsbc_rewards_points'
+draft_notes:
+  - duplicate category:travel_general rule 2.0x ('Dining out and other travel purchases') dropped
+  - "[opencard] sign-up bonus unit 'hsbc_rewards_points' not mapped"
+  - '[opencard] unmapped: reward currency: hsbc_rewards_points'
+  - issuer 'hsbc' is not in catalog/issuers.yaml yet

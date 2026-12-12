@@ -1,0 +1,104 @@
+slug: truist-enjoy-travel
+name: Truist Enjoy Travel
+issuer: truist
+network: visa
+card_kind: personal
+color: '#7a2e2e'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.truist.com/credit-cards/enjoy-travel
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: airfare
+    multiplier: '2'
+    notes: Airfare, car rentals and hotels
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: hotels
+    multiplier: '2'
+    notes: Airfare, car rentals and hotels
+  - valid_from: '2026-10-22'
+    match:
+      type: category
+      category: car_rental
+    multiplier: '2'
+    notes: Airfare, car rentals and hotels
+signup_bonuses:
+  - valid_from: '2026-10-22'
+    reward:
+      points: 20000
+    min_spend_cents: 150000
+    window_days: 90
+    eligibility_notes: 20,000 bonus miles after spending $1,500 within 90 days of account opening.
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.truist.com/credit-cards/enjoy-travel
+  - https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-travel-credit-card-disclosure.pdf
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/truist-enjoy-travel.json
+    name: Truist Enjoy Travel
+    issuer: truist
+    network: visa
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Airfare, car rentals and hotels
+        multiplier: '2'
+        targets:
+          - category:airfare
+          - category:hotels
+          - category:car_rental
+    signup_bonus:
+      valid_from: '2026-10-22'
+      reward:
+        points: 20000
+      min_spend_cents: 150000
+      window_days: 90
+      eligibility_notes: 20,000 bonus miles after spending $1,500 within 90 days of account opening.
+    public_url: https://www.truist.com/credit-cards/enjoy-travel
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.truist.com/credit-cards/enjoy-travel
+      - https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-travel-credit-card-disclosure.pdf
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: truist_travel_miles'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: truist_travel_miles'

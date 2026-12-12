@@ -1,0 +1,252 @@
+slug: amex-delta-skymiles-gold
+name: Delta SkyMiles Gold American Express Card
+issuer: amex
+network: amex
+card_kind: personal
+program: delta-skymiles
+color: '#264653'
+status: available
+data_status: needs_review
+priority: normal
+public_url: 
+  https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 15000
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Restaurants, including takeout and delivery in the U.S. (U.S. purchases only)
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: U.S. supermarkets (U.S. purchases only)
+credits:
+  - valid_from: '2026-12-01'
+    id: delta-stays-credit
+    name: Delta Stays credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - stays
+      categories:
+        - hotels
+    notes: Prepaid hotels / vacation rentals booked through Delta Stays on delta.com.
+  - valid_from: '2026-12-01'
+    id: rideshare-credit
+    name: Rideshare credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - rideshare
+      categories:
+        - rideshare
+    enrollment_required: true
+    notes: U.S. rideshare purchases with select providers (Uber, Lyft, Curb, Alto). Available 
+      starting 12 months after account opening (immediately for holders who switched from Delta 
+      Platinum or Reserve).
+  - valid_from: '2026-12-01'
+    id: delta-flight-credit
+    name: Delta flight credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - travel_general
+    notes: Issued as a Delta eCredit after $10,000 of purchases in a calendar year; used on 
+      delta.com, no statement credit.
+signup_bonuses:
+  - valid_from: '2026-12-01'
+    reward:
+      points: 80000
+      program: delta-skymiles
+    min_spend_cents: 200000
+    window_days: 180
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  credits:
+    source: benefits@5c9c341fefb7
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/28810-10-0
+  - https://www.americanexpress.com/en-us/account/get-started/deltagold/uncover-your-benefits
+  - https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards
+  - https://www.delta.com/us/en/baggage/checked-baggage/first-checked-bag-free
+  - https://upgradedpoints.com/credit-cards/american-express-delta-credit-cards/
+  - https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/91101-10-0
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/25330-10-0
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/amex-delta-skymiles-gold.json
+    name: Delta SkyMiles Gold American Express Card
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 15000
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: Delta purchases made directly with Delta
+        multiplier: '2'
+      - label: Restaurants, including takeout and delivery in the U.S.
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: U.S. purchases only
+      - label: U.S. supermarkets
+        multiplier: '2'
+        targets:
+          - category:groceries
+        note: U.S. purchases only
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 80000
+        program: delta-skymiles
+      min_spend_cents: 200000
+      window_days: 180
+      eligibility_notes: Welcome offer as high as 80,000 bonus miles after eligible purchases; exact
+        offer is disclosed before accepting the Card and offers vary. Signup bonus not visible on 
+        product page; preserved from prior verification.
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
+    last_verified: '2026-07-25'
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/28810-10-0
+      - https://www.americanexpress.com/en-us/account/get-started/deltagold/uncover-your-benefits
+      - https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards
+      - https://www.delta.com/us/en/baggage/checked-baggage/first-checked-bag-free
+    notes:
+      - bonus window 6 months converted to 180 days
+    unmapped:
+      - "earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific (needs merchant catalog)"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/american-express/delta-skymiles-gold.json
+    name: Delta SkyMiles Gold
+    issuer: amex
+    network: amex
+    status: available
+    annual_fee_cents: 15000
+    first_year_fee_cents: 0
+    program: delta-skymiles
+    base_multiplier: '1'
+    earn:
+      - label: 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations, Delta Stays,
+          in-flight food and drink)'
+        multiplier: '2'
+        note: 'limited to: Purchases made directly with Delta (incl. Delta Vacations, Delta Stays, in-flight
+          food and drink); direct bookings only'
+      - label: dining (any)
+        multiplier: '2'
+        targets:
+          - category:dining
+        note: Restaurants worldwide, including takeout and delivery in the U.S.
+      - label: 'groceries (any): U.S. supermarkets'
+        multiplier: '2'
+        targets:
+          - category:groceries
+        note: 'limited to: U.S. supermarkets; Superstores, warehouse clubs, convenience stores and meal-kit
+          delivery are not supermarkets.'
+    signup_bonus:
+      valid_from: '2026-12-01'
+      reward:
+        points: 80000
+        program: delta-skymiles
+      min_spend_cents: 200000
+      window_days: 180
+    credits:
+      - valid_from: '2026-12-01'
+        id: delta-stays-credit
+        name: Delta Stays credit
+        amount_cents: 10000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - stays
+          categories:
+            - hotels
+        notes: Prepaid hotels / vacation rentals booked through Delta Stays on delta.com.
+      - valid_from: '2026-12-01'
+        id: rideshare-credit
+        name: Rideshare credit
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: calendar
+        match_hints:
+          keywords:
+            - rideshare
+          categories:
+            - rideshare
+        enrollment_required: true
+        notes: U.S. rideshare purchases with select providers (Uber, Lyft, Curb, Alto). Available 
+          starting 12 months after account opening (immediately for holders who switched from Delta 
+          Platinum or Reserve).
+      - valid_from: '2026-12-01'
+        id: delta-flight-credit
+        name: Delta flight credit
+        amount_cents: 20000
+        frequency: annual
+        reset_basis: calendar
+        match_hints:
+          categories:
+            - travel_general
+        notes: Issued as a Delta eCredit after $10,000 of purchases in a calendar year; used on 
+          delta.com, no statement credit.
+    public_url: 
+      https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
+    last_verified: '2026-12-01'
+    sources:
+      - https://upgradedpoints.com/credit-cards/american-express-delta-credit-cards/
+      - https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/91101-10-0
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/25330-10-0
+      - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
+    unmapped:
+      - "earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations, Delta Stays,
+        in-flight food and drink)': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] bonus window 6 months converted to 180 days'
+  - "[opencard] unmapped: earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific
+    (needs merchant catalog)"
+  - "[benefits] unmapped: earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations,
+    Delta Stays, in-flight food and drink)': brand/merchant-specific (needs merchant catalog)"

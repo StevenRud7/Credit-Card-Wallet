@@ -1,0 +1,81 @@
+slug: discover-it-nhl
+name: NHL Discover it
+issuer: discover
+network: discover
+card_kind: personal
+program: cash
+color: '#4a3f6b'
+status: available
+data_status: needs_review
+priority: normal
+public_url: https://www.discover.com/credit-cards/cash-back/nhl-card/
+fees:
+  - valid_from: '2026-10-22'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-22'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-22'
+    match:
+      type: rotating
+    multiplier: '5'
+    requires_activation: true
+    notes: Rotating quarterly categories (activation required)
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.discover.com/credit-cards/cash-back/nhl-card/
+  - https://www.discover.com/credit-cards/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/discover-it-nhl.json
+    name: NHL Discover it
+    issuer: discover
+    network: discover
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    base_multiplier: '1'
+    earn:
+      - label: Rotating quarterly categories (activation required)
+        multiplier: '5'
+        targets:
+          - rotating
+          - activation
+    public_url: https://www.discover.com/credit-cards/cash-back/nhl-card/
+    last_verified: '2026-10-22'
+    sources:
+      - https://www.discover.com/credit-cards/cash-back/nhl-card/
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/discover/nhl-discover-it.json
+    name: NHL Discover It
+    issuer: discover
+    network: discover
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    program: cash
+    public_url: https://www.discover.com/credit-cards/cash-back/nhl-card/
+    last_verified: '2026-10-20'
+    sources:
+      - https://www.discover.com/credit-cards/
+      - https://www.discover.com/credit-cards/cash-back/nhl-card/

@@ -1,0 +1,114 @@
+slug: us-bank-flexperks-travel-rewards
+name: U.S. Bank FlexPerks Travel Rewards Visa Signature Card
+issuer: us-bank
+network: visa
+card_kind: personal
+program: us-bank-rewards
+color: '#3d4451'
+status: discontinued
+data_status: needs_review
+priority: normal
+public_url: 
+  https://web.archive.org/web/20190825232548/https://www.usbank.com/credit-cards/flexperks-travel-rewards-visa-signature-credit-card.html
+fees:
+  - valid_from: '2026-10-21'
+    annual_fee_cents: 4900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-10-21'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-21'
+    match:
+      type: category
+      category: phone_internet
+    multiplier: '2'
+    notes: Most cell phone service providers
+signup_bonuses:
+  - valid_from: '2019-08-25'
+    reward:
+      points: 25000
+      program: us-bank-rewards
+    min_spend_cents: 200000
+    window_days: 120
+    eligibility_notes: 'Archived offer (2019-08-25): 25,000 enrollment FlexPoints after $2,000 in eligible
+      Net Purchases within the first four months of account opening. The card no longer accepts new applications,
+      so this offer is historical.'
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  program:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: opencard@17546ba1d775
+sources:
+  - https://web.archive.org/web/20190825232548/https://www.usbank.com/credit-cards/flexperks-travel-rewards-visa-signature-credit-card.html
+  - https://web.archive.org/web/20190825232548/https://applications.usbank.com/oad/termsSimpleApply.controller
+  - https://www.usbank.com/credit-cards/benefits.html
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/us-bank-flexperks-travel-rewards.json
+    name: U.S. Bank FlexPerks Travel Rewards Visa Signature Card
+    issuer: us-bank
+    network: visa
+    status: discontinued
+    annual_fee_cents: 4900
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    program: us-bank-rewards
+    base_multiplier: '1'
+    earn:
+      - label: Airlines, gas stations or grocery stores, whichever category has the most spend in 
+          each monthly billing cycle
+        multiplier: '2'
+      - label: Most cell phone service providers
+        multiplier: '2'
+        targets:
+          - category:phone_internet
+      - label: Qualifying charitable donations
+        multiplier: '2'
+    signup_bonus:
+      valid_from: '2019-08-25'
+      reward:
+        points: 25000
+        program: us-bank-rewards
+      min_spend_cents: 200000
+      window_days: 120
+      eligibility_notes: 'Archived offer (2019-08-25): 25,000 enrollment FlexPoints after $2,000 in eligible
+        Net Purchases within the first four months of account opening. The card no longer accepts new
+        applications, so this offer is historical.'
+    public_url: 
+      https://web.archive.org/web/20190825232548/https://www.usbank.com/credit-cards/flexperks-travel-rewards-visa-signature-credit-card.html
+    last_verified: '2026-10-21'
+    sources:
+      - https://web.archive.org/web/20190825232548/https://www.usbank.com/credit-cards/flexperks-travel-rewards-visa-signature-credit-card.html
+      - https://web.archive.org/web/20190825232548/https://applications.usbank.com/oad/termsSimpleApply.controller
+      - https://www.usbank.com/credit-cards/benefits.html
+    notes:
+      - bonus window 4 months converted to 120 days
+    unmapped:
+      - "earn 2x 'Airlines, gas stations or grocery stores, whichever category has the most spend in each
+        monthly billing cycle': automatic top-spend category (needs a dedicated rule type)"
+      - "earn 2x 'Qualifying charitable donations': payment-method or program condition (not a spend category)"
+draft_notes:
+  - '[opencard] bonus window 4 months converted to 120 days'
+  - "[opencard] unmapped: earn 2x 'Airlines, gas stations or grocery stores, whichever category has the
+    most spend in each monthly billing cycle': automatic top-spend category (needs a dedicated rule type)"
+  - "[opencard] unmapped: earn 2x 'Qualifying charitable donations': payment-method or program condition
+    (not a spend category)"

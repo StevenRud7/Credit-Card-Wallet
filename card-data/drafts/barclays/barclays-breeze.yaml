@@ -1,0 +1,132 @@
+slug: barclays-breeze
+name: Breeze Easy Visa
+issuer: barclays
+network: visa
+card_kind: personal
+color: '#6b4f1d'
+status: available
+data_status: draft
+priority: normal
+public_url: https://cards.barclaycardus.com/banking/cards/breeze-airways/
+fees:
+  - valid_from: '2026-07-25'
+    annual_fee_cents: 8900
+    first_year_fee_cents: 8900
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-25'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Grocery stores and restaurants
+  - valid_from: '2026-07-25'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Grocery stores and restaurants
+signup_bonuses:
+  - valid_from: '2026-11-14'
+    reward:
+      points: 40000
+    min_spend_cents: 100000
+    window_days: 90
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+  signup_bonuses[0]:
+    source: benefits@5c9c341fefb7
+sources:
+  - https://cards.barclaycardus.com/banking/cards/breeze-airways/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-breeze.json
+    name: Breeze Easy Visa
+    issuer: barclays
+    network: visa
+    status: available
+    annual_fee_cents: 8900
+    first_year_fee_cents: 8900
+    fx_fee_bps: 0
+    base_multiplier: '1'
+    earn:
+      - label: Nicer & Nicest Bundles (5X when you buy + 5X when you fly)
+        multiplier: '10'
+      - label: Nice Bundles (2X when you buy + 2X when you fly)
+        multiplier: '4'
+      - label: No Flex Flares (1X when you buy + 1X when you fly)
+        multiplier: '2'
+      - label: Grocery stores and restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:groceries
+    signup_bonus:
+      valid_from: '2026-07-24'
+      reward:
+        points: 30000
+      min_spend_cents: 100000
+      window_days: 90
+      eligibility_notes: Earn 30,000 bonus BreezePoints - that's a $300 value, plus Breezy 1 
+        benefits, after spending $1,000 on purchases within the first 90 days.
+    public_url: https://cards.barclaycardus.com/banking/cards/breeze-airways/
+    last_verified: '2026-07-25'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/breeze-airways/
+    notes:
+      - bonus window 3 months converted to 90 days
+    unmapped:
+      - 'reward currency: breezepoints'
+      - "earn 10x 'Nicer & Nicest Bundles (5X when you buy + 5X when you fly)': payment-method or program
+        condition (not a spend category)"
+      - "earn 4x 'Nice Bundles (2X when you buy + 2X when you fly)': payment-method or program condition
+        (not a spend category)"
+      - "earn 2x 'No Flex Flares (1X when you buy + 1X when you fly)': no category recognized"
+  benefits:
+    ref: benefits@5c9c341fefb7:cards/barclays/breeze.json
+    name: Breeze
+    issuer: barclays
+    network: visa
+    status: available
+    annual_fee_cents: 8900
+    first_year_fee_cents: 8900
+    signup_bonus:
+      valid_from: '2026-11-14'
+      reward:
+        points: 40000
+      min_spend_cents: 100000
+      window_days: 90
+    public_url: https://cards.barclaycardus.com/banking/cards/breeze-airways/
+    last_verified: '2026-10-20'
+    sources:
+      - https://cards.barclaycardus.com/banking/cards/breeze-airways/
+    unmapped:
+      - 'reward currency: BREEZE'
+draft_notes:
+  - '[opencard] bonus window 3 months converted to 90 days'
+  - '[opencard] unmapped: reward currency: breezepoints'
+  - "[opencard] unmapped: earn 10x 'Nicer & Nicest Bundles (5X when you buy + 5X when you fly)': payment-method
+    or program condition (not a spend category)"
+  - "[opencard] unmapped: earn 4x 'Nice Bundles (2X when you buy + 2X when you fly)': payment-method or
+    program condition (not a spend category)"
+  - "[opencard] unmapped: earn 2x 'No Flex Flares (1X when you buy + 1X when you fly)': no category recognized"
+  - '[benefits] unmapped: reward currency: BREEZE'

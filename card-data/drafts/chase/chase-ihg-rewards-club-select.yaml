@@ -1,0 +1,89 @@
+slug: chase-ihg-rewards-club-select
+name: IHG Rewards Club Select
+issuer: chase
+network: mastercard
+card_kind: personal
+color: '#5c3d2e'
+status: discontinued
+data_status: draft
+priority: normal
+public_url: https://creditcards.chase.com/
+fees:
+  - valid_from: '2026-10-20'
+    annual_fee_cents: 4900
+    first_year_fee_cents: 0
+earn:
+  - valid_from: '2026-10-20'
+    match:
+      type: base
+    multiplier: '1'
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: dining
+    multiplier: '2'
+    notes: Gas stations, grocery stores and restaurants
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: groceries
+    multiplier: '2'
+    notes: Gas stations, grocery stores and restaurants
+  - valid_from: '2026-10-20'
+    match:
+      type: category
+      category: gas
+    multiplier: '2'
+    notes: Gas stations, grocery stores and restaurants
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://creditcards.chase.com/
+  - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select
+  - https://web.archive.org/web/20180127130104/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club
+  - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/chase-ihg-rewards-club-select.json
+    name: IHG Rewards Club Select
+    issuer: chase
+    network: mastercard
+    status: discontinued
+    annual_fee_cents: 4900
+    first_year_fee_cents: 0
+    base_multiplier: '1'
+    earn:
+      - label: Stays at IHG hotels
+        multiplier: '5'
+      - label: Gas stations, grocery stores and restaurants
+        multiplier: '2'
+        targets:
+          - category:dining
+          - category:groceries
+          - category:gas
+    public_url: https://creditcards.chase.com/
+    last_verified: '2026-10-20'
+    sources:
+      - https://creditcards.chase.com/
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select
+      - https://web.archive.org/web/20180127130104/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club
+      - https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip
+    unmapped:
+      - 'reward currency: ihg_rewards_club_points'
+      - "earn 5x 'Stays at IHG hotels': brand/merchant-specific (needs merchant catalog)"
+draft_notes:
+  - '[opencard] unmapped: reward currency: ihg_rewards_club_points'
+  - "[opencard] unmapped: earn 5x 'Stays at IHG hotels': brand/merchant-specific (needs merchant catalog)"

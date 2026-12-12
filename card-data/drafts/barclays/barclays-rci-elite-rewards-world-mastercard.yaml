@@ -1,0 +1,99 @@
+slug: barclays-rci-elite-rewards-world-mastercard
+name: RCI Elite Rewards World Mastercard
+issuer: barclays
+network: mastercard
+card_kind: personal
+color: '#264653'
+status: available
+data_status: draft
+priority: normal
+public_url: https://www.rcimastercard.com/
+fees:
+  - valid_from: '2026-07-26'
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: '2026-07-26'
+    match:
+      type: base
+    multiplier: '1.0'
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: gas
+    multiplier: '2.0'
+    notes: 2X Rewards on all eligible travel including rideshare, gas, and EV charging purchases
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: ev_charging
+    multiplier: '2.0'
+    notes: 2X Rewards on all eligible travel including rideshare, gas, and EV charging purchases
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: rideshare
+    multiplier: '2.0'
+    notes: 2X Rewards on all eligible travel including rideshare, gas, and EV charging purchases
+  - valid_from: '2026-07-26'
+    match:
+      type: category
+      category: travel_general
+    multiplier: '2.0'
+    notes: 2X Rewards on all eligible travel including rideshare, gas, and EV charging purchases
+provenance:
+  name:
+    source: opencard@17546ba1d775
+  issuer:
+    source: opencard@17546ba1d775
+  network:
+    source: opencard@17546ba1d775
+  status:
+    source: opencard@17546ba1d775
+  public_url:
+    source: opencard@17546ba1d775
+  fees[0].annual_fee_cents:
+    source: opencard@17546ba1d775
+  fees[0].fx_fee_bps:
+    source: opencard@17546ba1d775
+  earn:
+    source: opencard@17546ba1d775
+sources:
+  - https://www.rcimastercard.com/
+upstream:
+  opencard:
+    ref: opencard@17546ba1d775:data/us/barclays-rci-elite-rewards-world-mastercard.json
+    name: RCI Elite Rewards World Mastercard
+    issuer: barclays
+    network: mastercard
+    status: available
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+    base_multiplier: '1.0'
+    earn:
+      - label: 5X Rewards on all eligible RCI purchases
+        multiplier: '5.0'
+      - label: 2X Rewards on all eligible travel including rideshare, gas, and EV charging purchases
+        multiplier: '2.0'
+        targets:
+          - category:gas
+          - category:ev_charging
+          - category:rideshare
+          - category:travel_general
+    public_url: https://www.rcimastercard.com/
+    last_verified: '2026-07-26'
+    sources:
+      - https://www.rcimastercard.com/
+    notes:
+      - sign-up bonus missing date, spend or months
+    unmapped:
+      - 'reward currency: points'
+      - "earn 5.0x '5X Rewards on all eligible RCI purchases': brand/merchant-specific (needs merchant
+        catalog)"
+draft_notes:
+  - '[opencard] sign-up bonus missing date, spend or months'
+  - '[opencard] unmapped: reward currency: points'
+  - "[opencard] unmapped: earn 5.0x '5X Rewards on all eligible RCI purchases': brand/merchant-specific
+    (needs merchant catalog)"
