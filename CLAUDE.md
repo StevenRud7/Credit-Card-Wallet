@@ -38,6 +38,8 @@
 
 ## Commands (from the repo root)
 
+Full run/test/device guide: [docs/RUNNING.md](docs/RUNNING.md).
+
 - First run: `pnpm install`, `uv sync --all-packages`, `pnpm env:init`, `pnpm db:up`, `pnpm db:migrate`, `pnpm db:seed`.
 - Daily: `pnpm dev` (api + worker + web), `pnpm dev:mobile` (Expo), `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`.
 - API client: `pnpm gen:client` after any API change; `pnpm gen:client:check` must pass. Design tokens: edit `packages/design-tokens/src/index.ts`, then `pnpm --filter @rp/design-tokens build:css`.

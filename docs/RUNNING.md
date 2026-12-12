@@ -1,0 +1,156 @@
+# Running, testing, and viewing the app
+
+This guide covers how to run everything locally, what you can see and try today, and how to check progress. It reflects the end of **Phase 0, step 9**. Sections are marked when later steps change something.
+
+---
+
+## 1. One-time setup
+
+**Prerequisites:** Node ≥ 22.12 (22.22+ or 24 LTS recommended), pnpm 12, uv, Docker Desktop, git. On iOS: the **Expo Go** app from the App Store (it must support Expo SDK 58).
+
+From the repo root (`Credit Wallet/`):
+
+```powershell
+pnpm install              # JS dependencies for all packages
+uv sync --all-packages    # Python dependencies (installs Python 3.15 if needed)
+pnpm env:init             # creates .env with strong random dev keys (safe to re-run)
+pnpm db:up                # starts Postgres 19, Redis, Mailpit (Docker Desktop must be running)
+pnpm db:migrate           # creates all database tables
+pnpm db:seed              # creates the local dev user ("Local Dev") and their household member
+pre-commit install        # optional: run checks on every commit
+```
+
+---
+
+## 2. Run the web app
+
+```powershell
+pnpm db:up    # if the containers aren't running
+pnpm dev      # starts the API (port 8000), the background worker, and the web app (port 3000)
+```
+
+Stop with `Ctrl+C`. Then open:
+
+| URL                                 | What it is                                                      |
+| ----------------------------------- | --------------------------------------------------------------- |
+| http://localhost:3000               | Web app                                                         |
+| http://localhost:8000/docs          | Interactive API docs (Swagger), available in development only   |
+| http://localhost:8000/api/v1/health | Raw API health JSON                                             |
+| http://localhost:8025               | Mailpit: every email the app sends in dev lands here (none yet) |
+
+### What to look at on the web
+
+| Page                | URL                  | What you should see                                                                                                                                                                                                                 |
+| ------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dashboard           | `/`                  | **API status** card: "ok", version, environment, `auth: dev_local`, plus `database: ok` and `redis: ok` badges. **Earned vs. missed** stacked bar chart with SAMPLE data (green earned, amber missed). Hover a bar for the tooltip. |
+| Card visuals        | `/dev/cards`         | Six generic card visuals (gradient + name/issuer/network as text, no logos), each with a **Last verified** or **Not yet verified** badge. The gold and platinum cards show the readable-text logic on light colors.                 |
+| Data sources        | `/credits`           | The data disclaimer, plus "No third-party data sources are in use yet." This fills in after step 10/11 seeds the attributions.                                                                                                      |
+| Disclaimer          | `/disclaimer`        | The **DRAFT** banner, plus the full disclaimer texts loaded from the API.                                                                                                                                                           |
+| Privacy / Terms     | `/privacy`, `/terms` | Draft legal pages with the **DRAFT — requires legal review before launch** banner.                                                                                                                                                  |
+| Footer (every page) | —                    | "**Not financial advice.**" plus links to Disclaimer, Privacy, Terms, Data sources.                                                                                                                                                 |
+
+**Things to try:**
+
+- **Theme:** use the sun/moon button (top right) and switch between Light, Dark, and System. Every page should stay readable in both themes.
+- **Keyboard:** press `Tab` on a fresh page. The first stop is a "Skip to content" link, and every control has a visible focus ring.
+- **API down:** stop the API (or open the web app with only `pnpm --filter @rp/web dev`). The dashboard shows "Can't reach the API…" instead of crashing.
+- **Security headers:** in browser DevTools → Network → any page → Response headers, you'll see `Content-Security-Policy`, `X-Frame-Options: DENY`, etc.
+
+---
+
+## 3. Run the mobile app on iOS (Expo Go)
+
+Your iPhone and computer must be on the **same Wi-Fi network**. Use a trusted network only: in `dev_local` mode, anyone who can reach the API is signed in as the dev user.
+
+1. **Find your computer's LAN IP:** run `ipconfig` and use the "IPv4 Address" of your Wi-Fi adapter (e.g. `192.168.1.20`).
+2. **Point the app at it:** in the root `.env`, set
+   `EXPO_PUBLIC_API_URL=http://192.168.1.20:8000` (your IP).
+3. **Allow it through Windows Firewall** (first time only). When Windows asks, allow **Python** and **Node.js** on **Private networks**. Or allow inbound TCP **8000** (API) and **8081** (Expo/Metro).
+4. **Start the API on the LAN** (terminal 1):
+   ```powershell
+   pnpm db:up
+   pnpm dev:api:lan
+   ```
+   This replaces the API part of `pnpm dev` (both use port 8000), so don't run `pnpm dev` at the same time. To use the web app alongside it, run only the web app in another terminal: `pnpm --filter @rp/web dev`.
+5. **Start Expo** (terminal 2):
+   ```powershell
+   pnpm dev:mobile
+   ```
+6. **Open on iPhone:** scan the QR code in the terminal with the **Camera** app, then tap the banner to open in Expo Go. The first time, iOS asks for **Local Network** access for Expo Go. Tap **Allow**.
+7. **Reload after changes:** shake the phone, then tap **Reload**. Edits to the code hot-reload automatically.
+
+**If the phone can't connect** (corporate or guest Wi-Fi often blocks device-to-device traffic): run `pnpm --filter @rp/mobile exec expo start --tunnel`. It may ask to install `@expo/ngrok`. The API still needs to be reachable at `EXPO_PUBLIC_API_URL`.
+
+### What to look at on mobile
+
+One screen, titled **Rewards Planner**:
+
+| Section                | What you should see                                                                                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API status             | "Connected" (green), version / environment / `auth: dev_local`, then `database: ok`, `redis: ok`. If it says "Can't reach the API at …", recheck steps 1–4. |
+| Data sources & credits | The data disclaimer plus "No third-party data sources are in use yet." (fills in after step 10/11).                                                         |
+| Earned vs. missed      | Stacked bars with SAMPLE data, drawn with Skia (proves Victory Native + Skia + Reanimated work on device).                                                  |
+| Generic card           | A "Sapphire Preferred / Chase / VISA" card visual with a navy gradient and white text.                                                                      |
+| Footer text            | "Not financial advice. Card terms change. Verify with the issuer before applying."                                                                          |
+
+**Dark mode:** switch iOS to Dark Mode (Settings → Display & Brightness). The screen and header follow the system theme.
+
+---
+
+## 4. Tests and checks
+
+| Command                      | What it runs                                                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test`                  | All tests: API (pytest, incl. Postgres tests), engine + golden scenarios, api-client, design-tokens, web (Vitest), mobile (Jest) |
+| `pnpm lint`                  | ruff + ESLint everywhere                                                                                                         |
+| `pnpm typecheck`             | mypy (strict) + TypeScript everywhere                                                                                            |
+| `pnpm gen:client:check`      | Fails if the generated API client is out of date                                                                                 |
+| `pnpm format`                | Prettier (JS/TS/MD/YAML); ruff formats Python via pre-commit                                                                     |
+| `pre-commit run --all-files` | Every pre-commit hook, including gitleaks secret scanning                                                                        |
+
+Useful focused runs:
+
+```powershell
+pnpm --filter @rp/api test                              # all backend tests
+cd apps/api; uv run pytest tests/golden -v              # just the golden engine scenarios
+cd apps/api; uv run pytest tests/domain -v              # engine unit + property tests
+pnpm --filter @rp/web test                              # web component tests
+pnpm --filter @rp/mobile test                           # mobile component tests
+pnpm --filter @rp/web build                             # production build of the web app
+pnpm --filter @rp/mobile export                         # bundle iOS + Android (no device needed)
+pnpm --filter @rp/mobile doctor                         # Expo's project health check
+```
+
+Postgres tests are **skipped** if the database is down. Set `REQUIRE_DB=1` to make them fail instead (CI does this).
+
+---
+
+## 5. Viewing progress
+
+- **Status:** [docs/PROGRESS.md](PROGRESS.md) has the step table, every decision made, and open questions.
+- **History:** `git log --oneline` gives one Conventional Commit per step.
+- **Decisions:** [docs/adr/](adr/) holds the architecture decision records (stack, data isolation, TypeScript/ESLint versions, mobile stack).
+- **Security:** [docs/SECURITY.md](SECURITY.md) records what is implemented and where.
+- **Engine behavior:** the golden scenarios in `apps/api/tests/golden/*.yaml` are readable examples of exactly what the engine computes.
+- **Database:** `docker exec -it rewards-planner-postgres-1 psql -U rp -d rewards` opens a shell, then `\dt` lists the 51 tables.
+
+---
+
+## 6. Feature inventory (end of step 9)
+
+**Backend (`apps/api`)**
+
+- Health (DB + Redis), attributions, and disclaimers endpoints. RFC 9457 errors, CORS allow-list, security headers, 1 MiB request limit.
+- Auth: `dev_local` (refuses staging/production) and accounts-mode plumbing (hashed opaque sessions). Login endpoints arrive in Phase 1.
+- Security: argon2id passwords + common-password check, AES-256-GCM envelope-encrypted emails with blind index and key rotation, log redaction of emails and card-like numbers.
+- Data isolation: user-scoped repositories, a runtime query guard, and same-user foreign keys in Postgres.
+- Full schema (51 tables) + migration, dev seed, background worker (heartbeat job).
+- **Rewards engine:** earn rules, caps (including cardmember year), rotating categories + activation, exclusions, portal rates, pooling, refunds, earned/optimal/missed scoring, and best-card ranking with reasons. Not wired to endpoints yet; that's Phase 1.
+
+**Shared packages:** generated API client, design tokens (light/dark, chart palette, accessible card colors), shared TS/ESLint config.
+
+**Web:** the pages listed in section 2, generic card visual, last-verified badge, theme switching, draft legal pages.
+
+**Mobile:** the hello screen described in section 3, plus secure token storage (unused until accounts mode).
+
+**Not built yet:** card data tooling and real card data (steps 10–11), CI (step 12), and everything in Phase 1 (wallet, spending entry, dashboard with real numbers, best-card lookup screen, login).
