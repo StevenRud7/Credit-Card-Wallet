@@ -1,27 +1,37 @@
 # Progress
 
-## Phase 0: Foundation (in progress)
+## Phase 0: Foundation (✅ complete, 2026-12-12)
 
-| Step                      | Status                         |
-| ------------------------- | ------------------------------ |
-| 1. Plan                   | ✅ Approved                    |
-| 2. Repo init              | ✅ Done                        |
-| 3. Infra                  | ✅ Done                        |
-| 4. Backend skeleton       | ✅ Done                        |
-| 5. Database schema        | ✅ Done                        |
-| 6. Domain engine scaffold | ✅ Done                        |
-| 7. API client generation  | ✅ Done                        |
-| 8. Web skeleton           | ✅ Done                        |
-| 9. Mobile skeleton        | ✅ Done (device check pending) |
-| 10. Card data tooling     | ✅ Done (checkpoint)           |
-| 11. First verified cards  | ✅ Done                        |
-| 12. CI                    | ✅ Done                        |
-| 13. Wrap-up               | ⏳ Next                        |
+| Step                      | Status               |
+| ------------------------- | -------------------- |
+| 1. Plan                   | ✅ Approved          |
+| 2. Repo init              | ✅ Done              |
+| 3. Infra                  | ✅ Done              |
+| 4. Backend skeleton       | ✅ Done              |
+| 5. Database schema        | ✅ Done              |
+| 6. Domain engine scaffold | ✅ Done              |
+| 7. API client generation  | ✅ Done              |
+| 8. Web skeleton           | ✅ Done              |
+| 9. Mobile skeleton        | ✅ Done              |
+| 10. Card data tooling     | ✅ Done (checkpoint) |
+| 11. First verified cards  | ✅ Done              |
+| 12. CI                    | ✅ Done              |
+| 13. Wrap-up               | ✅ Done              |
+
+### Done criteria (brief Section 15)
+
+| Criterion                                                             | Evidence                                                                                             |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `pnpm dev` runs api + worker + web                                    | Web dashboard shows `ok`, `database: ok`, `redis: ok`; worker heartbeat runs every 5 minutes         |
+| Mobile hello screen reaches the API                                   | Expo Go on iPhone over the LAN (`pnpm dev:api:lan` + `pnpm dev:mobile`); reported OK                 |
+| Migrations apply                                                      | Migration `0001` (51 tables) applies locally and in CI; tests run up/down/up                         |
+| First cards imported to drafts, reconciled, a few verified and seeded | 402 drafts from 3 datasets; `REVIEW.md`; 3 cards verified against issuer pages and shown at `/cards` |
+| CI green                                                              | First run on `main` passed all 4 jobs (run 48998954760)                                              |
 
 ### Decisions made during Phase 0
 
 - LICENSE: All rights reserved (proprietary).
-- Git: commit directly on `main`; no PRs. A GitHub remote will be added when provided.
+- Git: commit directly on `main`; no PRs. Remote: https://github.com/StevenRud7/Credit-Card-Wallet (public).
 - Placeholder name `rewards-planner`, npm scope `@rp/`.
 - Toolchain (pinned at install time): pnpm 12.29.0, turbo 2.11.14, prettier 3.10.2, uv 0.13.14, Python 3.15.2 (all backend dependencies ship 3.15 wheels), gitleaks 8.30.x, pre-commit 4.7.0.
 - Windows note: `corepack enable` needs admin rights, so pnpm was installed with winget instead. The `packageManager` field in `package.json` still pins the version.
@@ -63,19 +73,19 @@
   - Expo SDK 58 (RN 0.88.2) with pnpm isolated installs; no hoisting needed.
   - Victory Native 42.0.1 with `@shopify/react-native-skia` 2.14.0 (the Expo-supported pair; see ADR 0004).
   - Jest via jest-expo, plus React Native Testing Library.
-  - Verified: iOS and Android bundles build, `expo-doctor` passes 20/20, and the API URL is inlined. **Not yet run on a device** (no emulator on this machine).
+  - Verified: iOS and Android bundles build, `expo-doctor` passes 20/20, and the API URL is inlined. Checked on your iPhone with Expo Go after step 11.
 - `pnpm dev` runs api, worker and web. `pnpm dev:mobile` runs Expo. `pnpm dev:api:lan` exposes the API on the LAN for phone testing (trusted networks only).
 - **Suggested:** update Node to >= 22.22 (or 24 LTS) when convenient.
 
 ### Step 10 decisions (card data tooling)
 
 - `tools/carddata` (Typer) implements fetch, import, reconcile, review (minimal), validate, build, seed, notices, schema, report-stale and sync. See [DATA_PIPELINE.md](DATA_PIPELINE.md).
-- **License re-check at fetch time:** `andenacitelli/credit-card-bonuses-api` is **MIT + Commons Clause** (no selling), not plain MIT as the brief lists. It is **excluded** like a non-commercial license (decision pending; see open questions).
+- **License re-check at fetch time:** `andenacitelli/credit-card-bonuses-api` is **MIT + Commons Clause** (no selling), not plain MIT as the brief lists. It is **excluded** like a non-commercial license (confirmed in step 11; us-credit-card-benefits replaces it).
 - **opencard-db:** data is CC BY 4.0 and code is MIT. Card images are explicitly not covered, and they are never fetched (sparse checkout) or read.
 - **Import results (2026-12-12):**
   - opencard-db: 359 US personal cards.
   - us-credit-card-benefits: 194 personal cards, of which 158 matched opencard-db records (slug, name or alias).
-  - 393 drafts total: 176 complete enough to verify (`needs_review`), 217 `draft`.
+  - 393 drafts total: 176 complete enough to verify (`needs_review`), 217 `draft`. (After open-points was added in step 12: 402 drafts.)
   - 123 drafts have source conflicts (e.g. Chase Aeroplan annual fee: $195 vs $95).
 - **Unmapped labels are reported, never guessed.** Brand-specific earn rates (United, Marriott, Costco...) wait for the merchant catalog (Phase 1).
 - **Valuations:** replaced in step 11 by researched values (see below).
@@ -136,9 +146,57 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 7. **Pooling:** points are valued in the pooled program on any date when a qualifying card is open in the same wallet. Household pooling is not modeled (default from 17.5).
 8. **Values stay unrounded Decimal cents internally.** Rounding happens only in the UI.
 
+### Carried over from Phase 0
+
+- **Card data model gaps** (found while verifying; see DATA_DECISIONS.md):
+  - Streaming 3x is applied to the whole category instead of Chase's merchant list.
+  - No rule fields for minimum purchase or lifetime limits (e.g. Peloton's $150 minimum and $5,000 limit).
+  - Exclusions are card-wide.
+  - No cruise category.
+- `carddata seed` adds and updates but never prunes, so the unused local `bilt` issuer row stays (harmless).
+- New issuer to add when those drafts are verified: First Electronic Bank (Cardless co-brands).
+- open-points also has transfer partners and award charts. These are useful for Phase 2 (`transfer-partners.yaml`, ecosystem view).
+- Node: update to >= 22.22 (or 24 LTS) locally and in CI when convenient.
+
 ### Open questions
 
-- **Pre-launch legal:** ODbL share-alike for databases derived from open-points (see DATA_DECISIONS.md).
+- **Pre-launch legal:** ODbL share-alike for databases derived from open-points (see DATA_DECISIONS.md). Nonce-based CSP. Hosting, KMS, email provider.
+- Category taxonomy tweaks (brief 17.3): the starter taxonomy plus `online_groceries` and `vacation_rentals` is in use; open to changes.
+- TOTP MFA in Phase 1 or Phase 2 (brief 17.7).
 
-- Category taxonomy tweaks; default cents-per-point sources (step 10).
-- TOTP MFA in Phase 1 or Phase 2.
+---
+
+## Phase 1: MVP (next)
+
+**Scope (brief Section 15):** 4.1 core tracking (except CSV import), 4.2 point valuations, caps, rotating and best-card, auth accounts mode (built, tested, off by default), legal draft pages, credits page.
+**Done when:** you can track a month of real spending across your cards locally and see earned vs. missed correctly.
+
+Proposed order (a plan for approval comes first, as in Phase 0):
+
+1. **Plan** for Phase 1, plus questions. **[CHECKPOINT]**
+2. **Catalog for your wallet:**
+   - Verify the cards you actually hold first, then the most common ones (about 20–25 in total), with research and a discrepancy log as in step 11.
+   - Rotating calendars for Q1 2027 (Freedom Flex, Discover it).
+   - Grow the merchant catalog toward ~200 merchants (brief 9.5.4), with default categories and confidence.
+3. **Accounts-mode auth endpoints:**
+   - Register, email verification (Mailpit locally), login, logout, sessions, password reset, rate limiting.
+   - Fully tested and off by default (`AUTH_MODE=dev_local` stays the local default).
+4. **Wallet:** API plus web UI to search the catalog and add cards with open date, status, nickname and notes. No numbers of any kind. **[CHECKPOINT]**
+5. **Transactions:**
+   - Manual logging: date, amount, card, merchant autocomplete, category auto-filled from the merchant and overridable.
+   - Quick-add for frequent merchants.
+   - Refunds.
+6. **Recurring bills:** a daily ARQ job that logs each period exactly once, plus the "charged to a base-rate card when a better card exists" flag.
+7. **Rewards engine wired to real data:**
+   - Load effective-dated rules, caps, exclusions and pooling from the database.
+   - Per-user rotating activation and choose-your-category selections.
+   - Per-program cents-per-point overrides.
+   - New golden scenarios for the three verified cards (Amex Gold caps, Sapphire Preferred merchant vs. category precedence, Venture X portal rates). **[CHECKPOINT]**
+8. **Rewards API and dashboard:**
+   - Chart-ready earned vs. missed series by month, category and card (shaped in the backend).
+   - Web dashboard with real data replacing the SAMPLE chart.
+9. **Best-card lookup:** "which card for Costco / dining / gas?", using caps already used this period, activation, merchant coding and exclusions. API plus web page.
+10. **Settings:** point valuations (default vs. your override), timezone, theme.
+11. **Wrap-up:** a month of your real spending tracked end to end, docs and LOCAL_GUIDE updated, CI green. **[CHECKPOINT]**
+
+Mobile core flows are Phase 3. The hello screen stays as is, but the shared API client grows with each step, so Phase 3 starts from a working client.
