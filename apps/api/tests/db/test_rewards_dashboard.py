@@ -177,7 +177,7 @@ async def test_missed_lists_the_biggest_first(client: httpx.AsyncClient) -> None
     assert top["card"]["id"] == ids["flat-card"]
     assert top["best_card"]["id"] == ids["dining-card"]
     assert (top["earned_cents"], top["optimal_cents"]) == (250, 375)
-    assert top["reasons"][0] == "3x on dining"
+    assert top["reasons"][0] == "3x on Dining"
     assert items[2]["card"] is None
     assert items[2]["best_card"]["id"] == ids["flat-card"]
 

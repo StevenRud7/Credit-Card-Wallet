@@ -43,6 +43,7 @@ Stop with `Ctrl+C`. Then open:
 | Page                | URL                  | What you should see                                                                                                                                                                                                                                                                                                                                                                         |
 | ------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Dashboard           | `/`                  | **Earned / Missed / Captured / Spending** totals for a period (last 6 or 12 months, this year, this month). **Earned vs. missed** stacked bars by month, a **breakdown** by card or category, and **Biggest misses** with the better card and why. A note appears when purchases have no card recorded. With no spending: links to Wallet and Spending. The **API status** card sits below. |
+| Best card           | `/best-card`         | Quick picks (Dining, Groceries, Gas, Travel, Costco, Amazon), merchant search, a category override, an amount and a portal checkbox. It ranks your open cards with the value, cents per dollar and reasons, such as cap room left, "then $100 at 1x", exclusions and pooling. It also notes when a merchant's coding varies or you picked a different category.                             |
 | Card visuals        | `/dev/cards`         | Six generic card visuals (gradient + name/issuer/network as text, no logos), each with a **Last verified** or **Not yet verified** badge. The gold and platinum cards show the readable-text logic on light colors.                                                                                                                                                                         |
 | Recurring           | `/recurring`         | Bills that log themselves; better-card note with one-click switch; pause/resume; monthly total. The worker logs due charges hourly.                                                                                                                                                                                                                                                         |
 | Spending            | `/spending`          | Add a purchase or refund (merchant autocomplete, category auto-fill, card used), quick-add buttons, recent entries.                                                                                                                                                                                                                                                                         |
@@ -171,7 +172,7 @@ Postgres tests are **skipped** if the database is down. Set `REQUIRE_DB=1` to ma
 
 ---
 
-## 6. Feature inventory (Phase 1, step 8)
+## 6. Feature inventory (Phase 1, step 9)
 
 **Backend (`apps/api`)**
 
@@ -180,7 +181,7 @@ Postgres tests are **skipped** if the database is down. Set `REQUIRE_DB=1` to ma
 - `/me`: profile, JSON export, account deletion, your point values (`/me/valuations`).
 - Catalog (filters, card detail, programs, categories, merchant search) and your wallet (cards, rotating activations, choice picks).
 - Spending (purchases, refunds, quick-add) and recurring bills that log themselves (worker, hourly).
-- **Rewards:** `/rewards/summary` (by month, category or card) and `/rewards/missed`, scored by the engine.
+- **Rewards:** `/rewards/summary` (by month, category or card), `/rewards/missed` and `/rewards/best-card`, scored by the engine.
 - Security: argon2id passwords + common-password check, AES-256-GCM envelope-encrypted emails with blind index and key rotation, log redaction of emails and card-like numbers. Data isolation: user-scoped repositories, a runtime query guard, and same-user foreign keys.
 - **Rewards engine:**
   - Earn rules with effective dating and conditions: minimum purchase, intro months, spend-ratio tiers.
@@ -191,8 +192,8 @@ Postgres tests are **skipped** if the database is down. Set `REQUIRE_DB=1` to ma
 
 **Card data:** 25 verified cards, rotating calendars, 231 merchants and researched point values, with the `carddata` pipeline (see section 4).
 
-**Web:** dashboard (earned vs. missed), Wallet, Spending, Transactions, Recurring, Cards and card detail, Account, auth pages, Data sources, and the draft legal pages.
+**Web:** dashboard (earned vs. missed), Best card, Wallet, Spending, Transactions, Recurring, Cards and card detail, Account, auth pages, Data sources, and the draft legal pages.
 
 **Mobile:** the hello screen described in section 3, plus secure token storage.
 
-**Not built yet:** the best-card lookup screen (step 9), the Settings page (step 10), and everything from Phase 2 on (see the brief).
+**Not built yet:** the Settings page (step 10), and everything from Phase 2 on (see the brief).

@@ -7,7 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 from app.schemas.catalog import CategoryRef
-from app.schemas.spending import CardRef
+from app.schemas.spending import MAX_AMOUNT_CENTS, CardRef, MerchantRef
 
 
 class RewardsRange(BaseModel):
@@ -77,3 +77,33 @@ class MissedResponse(BaseModel):
     total_missed_cents: int
     missed_count: int = Field(description="All purchases with missed value (items is the top).")
     items: list[MissedItem]
+
+
+class BestCardQuery(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    merchant: str | None = Field(default=None, max_length=150, description="Merchant slug.")
+    category: str | None = Field(
+        default=None, max_length=100, description="Category slug (defaults to the merchant's)."
+    )
+    amount_cents: int = Field(default=10000, gt=0, le=MAX_AMOUNT_CENTS)
+    portal: bool = Field(default=False, description="Booked through the card's travel portal.")
+
+
+class BestCardRanking(BaseModel):
+    card: CardRef
+    program: str = Field(description="Where the points land (after pooling).")
+    value_cents: int = Field(description="Value of the purchase's rewards, in whole cents.")
+    cents_per_dollar: str = Field(description='e.g. "5.0" = 5 cents per dollar (5%).')
+    effective_multiplier: str
+    reasons: list[str]
+
+
+class BestCardResponse(BaseModel):
+    on: date = Field(description="Today in your time zone; caps used so far count.")
+    amount_cents: int
+    portal: bool
+    merchant: MerchantRef | None
+    category: CategoryRef
+    rankings: list[BestCardRanking] = Field(description="Cards open today, best first.")
+    notes: list[str]

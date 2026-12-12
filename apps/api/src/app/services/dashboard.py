@@ -25,6 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.domain.best_card import explain
 from app.domain.scoring import ScoredTransaction
 from app.models import Card, UserCard
+from app.services.lookup import humanize, slug_names
 from app.services.rewards import score_user
 from app.services.spending import CardInfo, SpendingService, TxFilters, TxRow
 
@@ -189,13 +190,18 @@ class DashboardService:
         ]
         misses.sort(key=lambda p: (-p[1].missed_cents, -p[0].tx.occurred_on.toordinal()))
         total = sum((s.missed_cents for _, s in misses), Decimal(0))
+        names = await slug_names(self.session)
         rows = [
             MissedRow(
                 row=row,
                 best=cards.get(scored.best_user_card_id or ""),
                 scored=scored,
-                reasons=explain(scored.best) if scored.best else (),
-                used_notes=scored.earned.notes if scored.earned else (),
+                reasons=tuple(humanize(r, names) for r in explain(scored.best))
+                if scored.best
+                else (),
+                used_notes=tuple(humanize(n, names) for n in scored.earned.notes)
+                if scored.earned
+                else (),
             )
             for row, scored in misses[:limit]
         ]

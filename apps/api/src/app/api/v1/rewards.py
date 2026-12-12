@@ -1,8 +1,9 @@
-"""Rewards dashboard: earned vs. missed summaries and the biggest misses."""
+"""Rewards: earned vs. missed summaries, the biggest misses, and the best card now."""
 
 from __future__ import annotations
 
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Annotated
 
 from fastapi import APIRouter, Query
@@ -14,6 +15,9 @@ from app.errors import ProblemError
 from app.models import User
 from app.schemas.catalog import CategoryRef
 from app.schemas.rewards import (
+    BestCardQuery,
+    BestCardRanking,
+    BestCardResponse,
     MissedItem,
     MissedQuery,
     MissedResponse,
@@ -23,7 +27,9 @@ from app.schemas.rewards import (
     RewardsSummaryResponse,
     SummaryQuery,
 )
+from app.schemas.spending import MerchantRef
 from app.services.dashboard import DashboardError, DashboardService, Tally, cents, default_range
+from app.services.lookup import BestCardError, LookupService
 from app.services.recurring import user_today
 
 router = APIRouter(prefix="/rewards", tags=["rewards"])
@@ -102,4 +108,44 @@ async def get_missed(
             )
             for m in missed.rows
         ],
+    )
+
+
+def _decimal_text(value: Decimal, places: str) -> str:
+    return str(value.quantize(Decimal(places), rounding=ROUND_HALF_UP))
+
+
+@router.get("/best-card", operation_id="getBestCard")
+async def get_best_card(
+    user: CurrentUserDep, session: DbSession, params: Annotated[BestCardQuery, Query()]
+) -> BestCardResponse:
+    """Which card to use for a merchant or category today, best first, with reasons
+    (caps used so far, activation, merchant coding, exclusions)."""
+    try:
+        lookup = await LookupService(session, user.id).best_card(
+            params.merchant, params.category, params.amount_cents, params.portal
+        )
+    except BestCardError as exc:
+        raise ProblemError(exc.status, exc.detail) from exc
+    return BestCardResponse(
+        on=lookup.on,
+        amount_cents=lookup.amount_cents,
+        portal=lookup.via_portal,
+        merchant=MerchantRef(slug=lookup.merchant.slug, name=lookup.merchant.name)
+        if lookup.merchant
+        else None,
+        category=CategoryRef(slug=lookup.category.slug, name=lookup.category.name),
+        rankings=[
+            BestCardRanking(
+                card=card_ref,
+                program=r.program_name,
+                value_cents=cents(r.ranking.value_cents),
+                cents_per_dollar=_decimal_text(r.ranking.cents_per_dollar, "0.1"),
+                effective_multiplier=_decimal_text(r.ranking.effective_multiplier, "0.01"),
+                reasons=list(r.reasons),
+            )
+            for r in lookup.rankings
+            if (card_ref := _card(r.card)) is not None
+        ],
+        notes=lookup.notes,
     )

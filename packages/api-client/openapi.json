@@ -2209,6 +2209,107 @@
           }
         }
       }
+    },
+    "/api/v1/rewards/best-card": {
+      "get": {
+        "tags": [
+          "rewards"
+        ],
+        "summary": "Get Best Card",
+        "description": "Which card to use for a merchant or category today, best first, with reasons\n(caps used so far, activation, merchant coding, exclusions).",
+        "operationId": "getBestCard",
+        "parameters": [
+          {
+            "name": "merchant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 150
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Merchant slug.",
+              "title": "Merchant"
+            },
+            "description": "Merchant slug."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Category slug (defaults to the merchant's).",
+              "title": "Category"
+            },
+            "description": "Category slug (defaults to the merchant's)."
+          },
+          {
+            "name": "amount_cents",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000000,
+              "exclusiveMinimum": 0,
+              "default": 10000,
+              "title": "Amount Cents"
+            }
+          },
+          {
+            "name": "portal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Booked through the card's travel portal.",
+              "default": false,
+              "title": "Portal"
+            },
+            "description": "Booked through the card's travel portal."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestCardResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2332,6 +2433,106 @@
           "disclaimer"
         ],
         "title": "AttributionsResponse"
+      },
+      "BestCardRanking": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "program": {
+            "type": "string",
+            "title": "Program",
+            "description": "Where the points land (after pooling)."
+          },
+          "value_cents": {
+            "type": "integer",
+            "title": "Value Cents",
+            "description": "Value of the purchase's rewards, in whole cents."
+          },
+          "cents_per_dollar": {
+            "type": "string",
+            "title": "Cents Per Dollar",
+            "description": "e.g. \"5.0\" = 5 cents per dollar (5%)."
+          },
+          "effective_multiplier": {
+            "type": "string",
+            "title": "Effective Multiplier"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "program",
+          "value_cents",
+          "cents_per_dollar",
+          "effective_multiplier",
+          "reasons"
+        ],
+        "title": "BestCardRanking"
+      },
+      "BestCardResponse": {
+        "properties": {
+          "on": {
+            "type": "string",
+            "format": "date",
+            "title": "On",
+            "description": "Today in your time zone; caps used so far count."
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents"
+          },
+          "portal": {
+            "type": "boolean",
+            "title": "Portal"
+          },
+          "merchant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MerchantRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "rankings": {
+            "items": {
+              "$ref": "#/components/schemas/BestCardRanking"
+            },
+            "type": "array",
+            "title": "Rankings",
+            "description": "Cards open today, best first."
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on",
+          "amount_cents",
+          "portal",
+          "merchant",
+          "category",
+          "rankings",
+          "notes"
+        ],
+        "title": "BestCardResponse"
       },
       "BillAdvice": {
         "properties": {

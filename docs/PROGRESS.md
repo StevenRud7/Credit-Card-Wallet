@@ -178,8 +178,8 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | 6. Recurring bills                                         | ✅ Done     |
 | 7. Engine on real data                                     | ✅ Done     |
 | 8. Rewards dashboard                                       | ✅ Done     |
-| 9. Best-card lookup                                        | ⏳ Next     |
-| 10. Settings                                               | —           |
+| 9. Best-card lookup                                        | ✅ Done     |
+| 10. Settings                                               | ⏳ Next     |
 | 11. Wrap-up                                                | —           |
 
 ### Step 2 decisions
@@ -366,6 +366,27 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   - an unknown-card notice, and an empty state that links to Wallet and Spending
 
   Its queries sit under the transactions cache key, so logging spending refreshes it.
+
+### Step 9 decisions (best-card lookup)
+
+- **`GET /rewards/best-card?merchant=&category=&amount_cents=&portal=`** (the brief's `/rewards/best-card`):
+  - Needs a merchant or a category. A merchant defaults to its catalog category; a category you pick overrides it, but the merchant's catalog coding still drives exclusions.
+  - The amount defaults to $100.
+  - Ranks the cards open today in your time zone, best first.
+- **Everything logged so far counts:** the lookup scores your spending up to today first, so caps used this period, rotating activations, choice picks, automatic top categories and Bilt housing ratios all apply.
+- **Per card:** the value in whole cents, cents per dollar, the effective multiplier, the program the points land in (after pooling), and reasons, such as "3x on Dining", "$100 of $500 cap left", "then $100 at 1x", exclusions and activation notes.
+- **Notes:**
+  - when your category differs from the merchant's usual coding
+  - when the merchant's coding confidence isn't high
+  - when no open card earns anything
+  - when the wallet is empty
+- **Readable reasons:** engine labels use catalog slugs. Lookups and the dashboard's misses now show names ("3x at Netflix", "on Online groceries").
+- **Web `/best-card`** ("Best card" in the header):
+  - quick picks (Dining, Groceries, Gas, Travel, Costco, Amazon)
+  - merchant autocomplete, a category override, the amount and a portal checkbox
+  - ranked cards with a "Use this" badge and the disclaimers
+
+  It sits under the transactions cache key, so logging spending refreshes cap room.
 
 ### Follow-up research: terms that weren't modelled (2026-12-13)
 

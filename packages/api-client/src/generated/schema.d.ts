@@ -617,6 +617,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/rewards/best-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Best Card
+         * @description Which card to use for a merchant or category today, best first, with reasons
+         *     (caps used so far, activation, merchant coding, exclusions).
+         */
+        get: operations["getBestCard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -655,6 +676,51 @@ export interface components {
             attributions: components["schemas"]["Attribution"][];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /** BestCardRanking */
+        BestCardRanking: {
+            card: components["schemas"]["CardRef"];
+            /**
+             * Program
+             * @description Where the points land (after pooling).
+             */
+            program: string;
+            /**
+             * Value Cents
+             * @description Value of the purchase's rewards, in whole cents.
+             */
+            value_cents: number;
+            /**
+             * Cents Per Dollar
+             * @description e.g. "5.0" = 5 cents per dollar (5%).
+             */
+            cents_per_dollar: string;
+            /** Effective Multiplier */
+            effective_multiplier: string;
+            /** Reasons */
+            reasons: string[];
+        };
+        /** BestCardResponse */
+        BestCardResponse: {
+            /**
+             * On
+             * Format: date
+             * @description Today in your time zone; caps used so far count.
+             */
+            on: string;
+            /** Amount Cents */
+            amount_cents: number;
+            /** Portal */
+            portal: boolean;
+            merchant: components["schemas"]["MerchantRef"] | null;
+            category: components["schemas"]["CategoryRef"];
+            /**
+             * Rankings
+             * @description Cards open today, best first.
+             */
+            rankings: components["schemas"]["BestCardRanking"][];
+            /** Notes */
+            notes: string[];
         };
         /**
          * BillAdvice
@@ -3203,6 +3269,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MissedResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getBestCard: {
+        parameters: {
+            query?: {
+                /** @description Merchant slug. */
+                merchant?: string | null;
+                /** @description Category slug (defaults to the merchant's). */
+                category?: string | null;
+                amount_cents?: number;
+                /** @description Booked through the card's travel portal. */
+                portal?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BestCardResponse"];
                 };
             };
             /** @description Problem details (RFC 9457) */
