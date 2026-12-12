@@ -9,7 +9,7 @@ from typing import Any
 
 from fastapi import APIRouter
 
-from app.api.v1 import auth, catalog, health, me, meta, wallet
+from app.api.v1 import auth, catalog, health, me, meta, spending, wallet
 from app.errors import PROBLEM_JSON, Problem
 
 # Every endpoint may answer with RFC 9457 problem details; declaring it here types the
@@ -29,3 +29,4 @@ api_router.include_router(catalog.router)
 api_router.include_router(auth.router)
 api_router.include_router(me.router)
 api_router.include_router(wallet.router)
+api_router.include_router(spending.router)

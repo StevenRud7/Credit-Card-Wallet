@@ -5,6 +5,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
   { href: "/", label: "Dashboard" },
+  { href: "/spending", label: "Spending" },
+  { href: "/transactions", label: "Transactions" },
   { href: "/wallet", label: "Wallet" },
   { href: "/cards", label: "Cards" },
   { href: "/dev/cards", label: "Card visuals" },

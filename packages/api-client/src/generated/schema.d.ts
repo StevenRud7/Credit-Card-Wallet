@@ -392,6 +392,83 @@ export interface paths {
         patch: operations["updateWalletCard"];
         trace?: never;
     };
+    "/api/v1/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Transactions
+         * @description Your spending, newest first, with totals for the whole filtered set.
+         */
+        get: operations["listTransactions"];
+        put?: never;
+        /** Add Transaction */
+        post: operations["addTransaction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{transaction_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Transaction */
+        delete: operations["deleteTransaction"];
+        options?: never;
+        head?: never;
+        /** Update Transaction */
+        patch: operations["updateTransaction"];
+        trace?: never;
+    };
+    "/api/v1/quick-add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Quick Add
+         * @description Saved quick-add buttons, then suggestions from your most frequent recent merchants.
+         */
+        get: operations["listQuickAdd"];
+        put?: never;
+        /** Save Quick Add */
+        post: operations["saveQuickAdd"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quick-add/{preset_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Quick Add */
+        delete: operations["deleteQuickAdd"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -430,6 +507,21 @@ export interface components {
             attributions: components["schemas"]["Attribution"][];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /** CardRef */
+        CardRef: {
+            /**
+             * Id
+             * Format: uuid
+             * @description Wallet card id
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Nickname */
+            nickname: string | null;
+            /** Color */
+            color: string;
         };
         /** CatalogCard */
         CatalogCard: {
@@ -781,6 +873,13 @@ export interface components {
              */
             confidence: "high" | "medium" | "low";
         };
+        /** MerchantRef */
+        MerchantRef: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+        };
         /** PasswordResetRequest */
         PasswordResetRequest: {
             /** Email */
@@ -857,6 +956,44 @@ export interface components {
              * @description Default value of one point/mile in cents, e.g. '2.0'.
              */
             default_cpp: string;
+        };
+        /** QuickAddIn */
+        QuickAddIn: {
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /** Merchant Text */
+            merchant_text?: string | null;
+            /** Category Slug */
+            category_slug?: string | null;
+            /** User Card Id */
+            user_card_id?: string | null;
+            /** Default Amount Cents */
+            default_amount_cents?: number | null;
+        };
+        /** QuickAddOut */
+        QuickAddOut: {
+            /**
+             * Id
+             * @description None for automatic suggestions (not saved yet).
+             */
+            id: string | null;
+            /** Merchant Text */
+            merchant_text: string;
+            merchant: components["schemas"]["MerchantRef"] | null;
+            category: components["schemas"]["CategoryRef"];
+            card: components["schemas"]["CardRef"] | null;
+            /** Default Amount Cents */
+            default_amount_cents: number | null;
+            /**
+             * Suggested
+             * @description True when derived from your most frequent merchants.
+             */
+            suggested: boolean;
+        };
+        /** QuickAddResponse */
+        QuickAddResponse: {
+            /** Presets */
+            presets: components["schemas"]["QuickAddOut"][];
         };
         /** RegisterRequest */
         RegisterRequest: {
@@ -947,6 +1084,115 @@ export interface components {
         TokenRequest: {
             /** Token */
             token: string;
+        };
+        /** TransactionIn */
+        TransactionIn: {
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /** Amount Cents */
+            amount_cents: number;
+            /**
+             * Kind
+             * @default purchase
+             * @enum {string}
+             */
+            kind: "purchase" | "refund";
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /** Merchant Text */
+            merchant_text?: string | null;
+            /**
+             * Category Slug
+             * @description Defaults to the merchant's category.
+             */
+            category_slug?: string | null;
+            /**
+             * User Card Id
+             * @description None = unknown card.
+             */
+            user_card_id?: string | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Source
+             * @default manual
+             * @enum {string}
+             */
+            source: "manual" | "quick_add";
+        };
+        /** TransactionOut */
+        TransactionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "purchase" | "refund";
+            /**
+             * Amount Cents
+             * @description Always positive; `kind` says purchase or refund.
+             */
+            amount_cents: number;
+            /** Merchant Text */
+            merchant_text: string;
+            merchant: components["schemas"]["MerchantRef"] | null;
+            category: components["schemas"]["CategoryRef"];
+            /**
+             * Category Source
+             * @enum {string}
+             */
+            category_source: "merchant" | "user" | "import_rule";
+            /** @description None = unknown card. */
+            card: components["schemas"]["CardRef"] | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "manual" | "recurring" | "csv" | "receipt" | "quick_add";
+            /** Note */
+            note: string | null;
+        };
+        /** TransactionUpdate */
+        TransactionUpdate: {
+            /** Occurred On */
+            occurred_on?: string | null;
+            /** Amount Cents */
+            amount_cents?: number | null;
+            /** Kind */
+            kind?: ("purchase" | "refund") | null;
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /** Merchant Text */
+            merchant_text?: string | null;
+            /** Category Slug */
+            category_slug?: string | null;
+            /** User Card Id */
+            user_card_id?: string | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** TransactionsResponse */
+        TransactionsResponse: {
+            /** Transactions */
+            transactions: components["schemas"]["TransactionOut"][];
+            /** Total Count */
+            total_count: number;
+            /** Purchases Cents */
+            purchases_cents: number;
+            /** Refunds Cents */
+            refunds_cents: number;
         };
         /** WalletCard */
         WalletCard: {
@@ -1843,6 +2089,239 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["WalletCard"];
                 };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTransactions: {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+                user_card_id?: string | null;
+                category?: string | null;
+                /** @description Merchant contains */
+                q?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransactionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransactionUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listQuickAdd: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuickAddResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveQuickAdd: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuickAddIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuickAddResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteQuickAdd: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                preset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Problem details (RFC 9457) */
             default: {

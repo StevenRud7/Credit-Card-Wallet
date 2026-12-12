@@ -174,8 +174,8 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | 2. Five more verified cards, rotating calendars, merchants | ✅ Done     |
 | 3. Accounts-mode auth endpoints                            | ✅ Done     |
 | 4. Catalog and wallet                                      | ✅ Done     |
-| 5. Spending                                                | ⏳ Next     |
-| 6. Recurring bills                                         | —           |
+| 5. Spending                                                | ✅ Done     |
+| 6. Recurring bills                                         | ⏳ Next     |
 | 7. Engine on real data                                     | —           |
 | 8. Rewards dashboard                                       | —           |
 | 9. Best-card lookup                                        | —           |
@@ -271,6 +271,31 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   - free-night awards
   - spend-unlocked credits
   - partner-restaurant networks
+
+### Step 5 decisions (spending)
+
+- **API:**
+  - `GET /transactions`: filters `from`, `to`, `user_card_id`, `category`, `q` (merchant contains), `limit`/`offset`. Totals (count, spent, refunded) cover the whole filtered set.
+  - `POST`, `PATCH`, `DELETE /transactions/{id}`.
+  - `GET`/`POST /quick-add`, `DELETE /quick-add/{id}`.
+- **A transaction is only:** date, amount, purchase or refund, merchant, category, an optional wallet card, and a note.
+  - Amounts are entered positive; refunds are stored negative so they reverse earnings later.
+  - Up to $1,000,000 per transaction; no future dates.
+- **Merchant and category:**
+  - Pick from the catalog (autocomplete), or type any name. A typed name that matches a catalog name or alias is linked automatically and shown with the catalog name.
+  - The category fills in from the merchant (`category_source: merchant`). Choosing another records `user`, for "my card coded it differently".
+  - An unknown merchant needs a category.
+- **Card checks:** the card must be in your wallet and open on the purchase date. No card means "unknown card". The household member follows the card.
+- **Free text** (merchant, note) rejects 12–19 digit runs (possible card numbers).
+- **Quick-add:**
+  - Up to 8 saved buttons (merchant, category, optional card and default amount).
+  - Suggestions: merchants you used at least twice in the last 180 days that aren't saved yet.
+  - Using one logs `source: quick_add`.
+- **Web:**
+  - **Spending** (`/spending`): quick-add buttons, the add form with an accessible merchant combobox (arrow keys, Enter, Escape), "Also save as a quick-add button", and the 10 most recent entries.
+  - **Transactions** (`/transactions`): month, card, category and merchant filters, totals, paging, inline edit and delete.
+  - Amounts are parsed as dollars into integer cents (`parseDollarsToCents`, tested), never floats.
+- Every query is scoped to the user; another user's transactions, cards and presets return 404/422.
 
 ### Proposed order
 
