@@ -15,8 +15,8 @@
 | 9. Mobile skeleton        | ✅ Done (device check pending) |
 | 10. Card data tooling     | ✅ Done (checkpoint)           |
 | 11. First verified cards  | ✅ Done                        |
-| 12. CI                    | ⏳ Next                        |
-| 13. Wrap-up               | —                              |
+| 12. CI                    | ✅ Done                        |
+| 13. Wrap-up               | ⏳ Next                        |
 
 ### Decisions made during Phase 0
 
@@ -103,6 +103,23 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 - **Web:** new **Cards** page (`/cards`) with generic visuals, a "Last verified" badge on every card, the disclaimer, and a plain link to the issuer page (no tracking).
 - **open-points** (ODbL) added as a third source and credited ("Data: open-points (ODbL)") in the app, README and notices. It cross-checked the three verified cards; the one disagreement (Amex Gold minimum spend) is logged.
 - carddata tests now copy only the reference catalog (not the real verified cards). The real cards are checked by `carddata validate`.
+
+### Step 12 decisions (CI)
+
+- **Remote:** https://github.com/StevenRud7/Credit-Card-Wallet (branch `main`). Pushes go straight to `main`; no pull requests.
+- **Workflow:** `.github/workflows/ci.yml` runs on **push only** (every branch) plus manual dispatch. There is no `pull_request` trigger. Permissions are read-only, and a newer push cancels the older run.
+- **Jobs:**
+  - **Lint, format & types:** Prettier, ruff, ESLint, mypy (strict), tsc.
+  - **Tests:** pytest for the API (incl. golden engine scenarios) and carddata, Vitest and Jest, against a Postgres 19 service container with `REQUIRE_DB=1`, so database tests fail instead of skipping.
+  - **Contracts:** API client drift check, `carddata validate`, web production build.
+  - **Security:**
+    - gitleaks over the full git history (binary pinned by SHA-256).
+    - `pnpm audit --audit-level high` (5 moderate advisories are below this threshold).
+    - `pip-audit` on the locked Python dependencies.
+- **Supply chain:** third-party actions are pinned to full commit SHAs: checkout v7.0.1, setup-node v7.2.0, pnpm/action-setup v6.1.1, setup-uv v10.4.2. Node 22 and Python 3.15 (from `.python-version`) match local development.
+- Checked locally with actionlint 1.7.12.
+- `.gitleaks.toml` adds one narrow allowlist: open-points change-event ids (`"key": "2021-08-earn-dining"`) tripped the generic API-key rule.
+- Redis isn't a CI service: the tests stub the Redis health check, and nothing else needs it yet.
 
 ### Rewards engine semantics (step 6), confirmed
 

@@ -111,7 +111,7 @@ uv run carddata seed --include-drafts   # dev only: load the needs_review drafts
 ```
 
 - Open **card-data/review/REVIEW.md** in VS Code (Ctrl+Shift+V for the preview) to see every conflict, missing field and unmapped value, with the major issuers first.
-- After a seed, the web **Data sources & credits** page (`/credits`) and the mobile app's data sources section list **opencard-db** and **us-credit-card-benefits**, with license, version and a `Modified` badge.
+- After a seed, the web **Data sources & credits** page (`/credits`) and the mobile app's data sources section list **opencard-db**, **open-points** and **us-credit-card-benefits**, with license, version and a `Modified` badge.
 - Full workflow: [DATA_PIPELINE.md](DATA_PIPELINE.md).
 
 ## 4. Tests and checks
