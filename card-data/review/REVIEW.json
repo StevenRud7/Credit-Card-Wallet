@@ -154,18 +154,12 @@
           "opencard": "chase-ur-cash",
           "benefits": "chase-ur"
         }
-      },
-      {
-        "field": "earn category:rideshare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "2x"
-        }
       }
     ],
     "missing": [],
     "unmapped": [
-      "[opencard] earn 2x 'Lyft purchases through September 30, 2027': brand/merchant-specific (needs merchant catalog)"
+      "[opencard] earn 2x 'Lyft purchases through September 30, 2027': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "bonus program 'chase-ur' from benefits@5c9c341fefb7 aligned to the card's program 'chase-ur-cash'",
@@ -191,20 +185,14 @@
           "opencard": "chase-ur-cash",
           "benefits": "chase-ur"
         }
-      },
-      {
-        "field": "earn category:rideshare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "2x"
-        }
       }
     ],
     "missing": [],
     "unmapped": [
       "[opencard] cap period 'first_6_months' on 'Dining at restaurants incl. takeout & eligible delivery (new cardmembers, first 6 months)'",
       "[opencard] earn 3x 'Dining at restaurants incl. takeout & eligible delivery (new cardmembers, first 6 months)': intro or time-limited rate (confirm validity dates)",
-      "[opencard] earn 2x 'Lyft rideshare, bike/scooter, and membership purchased in the Lyft app (through 09/30/2027)': brand/merchant-specific (needs merchant catalog)"
+      "[opencard] earn 2x 'Lyft rideshare, bike/scooter, and membership purchased in the Lyft app (through 09/30/2027)': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] sign-up bonus missing date, spend or months"
@@ -222,18 +210,11 @@
       "opencard"
     ],
     "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn category:rideshare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "2x"
-        }
-      }
-    ],
+    "conflicts": [],
     "missing": [],
     "unmapped": [
-      "[opencard] earn 2x 'Qualifying Lyft purchases through 09/30/2027': brand/merchant-specific (needs merchant catalog)"
+      "[opencard] earn 2x 'Qualifying Lyft purchases through 09/30/2027': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days"
@@ -267,13 +248,6 @@
         }
       },
       {
-        "field": "earn category:rideshare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "5x"
-        }
-      },
-      {
         "field": "earn category:travel_general",
         "values": {
           "opencard": "2x",
@@ -283,7 +257,8 @@
     ],
     "missing": [],
     "unmapped": [
-      "[benefits] earn 5x 'other (direct): Peloton equipment and accessories': uncategorized upstream rate"
+      "[benefits] earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 5x 'other (direct): Peloton equipment and accessories': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
@@ -302,18 +277,11 @@
       "opencard"
     ],
     "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn category:rideshare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "5x"
-        }
-      }
-    ],
+    "conflicts": [],
     "missing": [],
     "unmapped": [
-      "[benefits] earn 10x 'other (direct): Peloton equipment and accessories': uncategorized upstream rate"
+      "[benefits] earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 10x 'other (direct): Peloton equipment and accessories': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
@@ -1357,13 +1325,6 @@
         }
       },
       {
-        "field": "earn category:airfare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "not listed",
@@ -1386,7 +1347,9 @@
       }
     ],
     "missing": [],
-    "unmapped": [],
+    "unmapped": [
+      "[benefits] earn 3x 'flights (direct): Purchased directly from airlines': brand/merchant-specific (needs merchant catalog)"
+    ],
     "notes": [
       "[opencard] bonus window 6 months converted to 180 days"
     ],
@@ -1733,11 +1696,20 @@
       "opencard"
     ],
     "in_catalog": false,
-    "conflicts": [],
+    "conflicts": [
+      {
+        "field": "earn category:hotels",
+        "values": {
+          "opencard": "3x",
+          "benefits": "not listed"
+        }
+      }
+    ],
     "missing": [],
     "unmapped": [
       "[opencard] earn 3x 'Delta purchases made directly with Delta (including Delta flights and Delta Vacations)': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 3x 'brand (direct): Purchases made directly with Delta, including Delta flights, Delta Vacations and in-flight food and drink': brand/merchant-specific (needs merchant catalog)"
+      "[benefits] earn 3x 'brand (direct): Purchases made directly with Delta, including Delta flights, Delta Vacations and in-flight food and drink': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 3x 'hotels (direct): Purchases made directly with hotels worldwide': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [],
     "catalog_diff": [],
@@ -1782,20 +1754,6 @@
         }
       },
       {
-        "field": "earn category:airfare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "7x"
-        }
-      },
-      {
-        "field": "earn category:car_rental",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "7x"
-        }
-      },
-      {
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "7x",
@@ -1806,7 +1764,9 @@
     "missing": [],
     "unmapped": [
       "[opencard] earn 14x 'Hilton hotels and resorts (eligible purchases made directly with hotels and resorts within the Hilton Portfolio)': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 14x 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio': brand/merchant-specific (needs merchant catalog)"
+      "[benefits] earn 14x 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 7x 'flights (direct): Scheduled flights booked directly with passenger airlines': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 7x 'car_rental (direct): Directly from select major car rental companies': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus unit 'hilton_honors_bonus_points' treated as points of hilton-honors",
@@ -1900,12 +1860,21 @@
       "opencard"
     ],
     "in_catalog": false,
-    "conflicts": [],
+    "conflicts": [
+      {
+        "field": "earn category:airfare",
+        "values": {
+          "opencard": "3x",
+          "benefits": "not listed"
+        }
+      }
+    ],
     "missing": [],
     "unmapped": [
       "[opencard] reward currency: marriott_bonvoy_points",
       "[opencard] earn 6x 'Eligible purchases at hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores': brand/merchant-specific (needs merchant catalog)"
+      "[benefits] earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores': brand/merchant-specific (needs merchant catalog)",
+      "[benefits] earn 3x 'flights (direct): Scheduled flights booked directly with passenger airlines': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [],
     "catalog_diff": [],
@@ -1967,13 +1936,6 @@
     "in_catalog": false,
     "conflicts": [
       {
-        "field": "earn category:airfare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "5x"
-        }
-      },
-      {
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "not listed",
@@ -1989,7 +1951,9 @@
       }
     ],
     "missing": [],
-    "unmapped": [],
+    "unmapped": [
+      "[benefits] earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant catalog)"
+    ],
     "notes": [],
     "catalog_diff": [],
     "clean": false
@@ -2013,13 +1977,6 @@
         }
       },
       {
-        "field": "earn category:airfare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "5x"
-        }
-      },
-      {
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "not listed",
@@ -2035,7 +1992,9 @@
       }
     ],
     "missing": [],
-    "unmapped": [],
+    "unmapped": [
+      "[benefits] earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant catalog)"
+    ],
     "notes": [
       "[opencard] bonus unit 'membership_rewards_points' treated as points of amex-mr",
       "[opencard] bonus window 6 months converted to 180 days"
@@ -2062,13 +2021,6 @@
         }
       },
       {
-        "field": "earn category:airfare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "5x"
-        }
-      },
-      {
         "field": "earn portal:car_rental",
         "values": {
           "opencard": "not listed",
@@ -2084,7 +2036,9 @@
       }
     ],
     "missing": [],
-    "unmapped": [],
+    "unmapped": [
+      "[benefits] earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant catalog)"
+    ],
     "notes": [],
     "catalog_diff": [],
     "clean": false

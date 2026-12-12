@@ -310,8 +310,6 @@ upstream:
     earn:
       - label: 'flights (direct): Booked directly with airlines'
         multiplier: '5'
-        targets:
-          - category:airfare
         cap_cents: 50000000
         cap_period: year
         note: 'limited to: Booked directly with airlines; $500,000 cap per calendar year applies to these
@@ -532,6 +530,11 @@ upstream:
       - https://www.americanexpress.com/us/credit-cards/card/platinum/
       - https://upgradedpoints.com/credit-cards/reviews/american-express-platinum-card/benefits/
       - https://www.americanexpress.com/us/cs-platinum-benefit-terms
+    unmapped:
+      - "earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant
+        catalog)"
 draft_notes:
   - "[opencard] bonus unit 'membership_rewards_points' treated as points of amex-mr"
   - '[opencard] bonus window 6 months converted to 180 days'
+  - "[benefits] unmapped: earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific
+    (needs merchant catalog)"

@@ -279,8 +279,6 @@ upstream:
     earn:
       - label: 'flights (direct): Booked directly with airlines'
         multiplier: '5'
-        targets:
-          - category:airfare
         cap_cents: 50000000
         cap_period: year
         note: 'limited to: Booked directly with airlines; $500,000 cap per calendar year applies to these
@@ -487,3 +485,9 @@ upstream:
       - https://frequentmiler.com/amex-removes-saks-benefit-for-new-platinum-cardholders-cardholders-prior-to-3-26-unaffected/
       - https://upgradedpoints.com/news/clear-plus-membership-price-increase-july-2026/
       - https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/platinum-card/25330-10-0/
+    unmapped:
+      - "earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant
+        catalog)"
+draft_notes:
+  - "[benefits] unmapped: earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific
+    (needs merchant catalog)"

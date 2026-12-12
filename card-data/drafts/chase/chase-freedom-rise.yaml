@@ -105,8 +105,6 @@ upstream:
     earn:
       - label: 'rideshare (direct): Lyft'
         multiplier: '2'
-        targets:
-          - category:rideshare
         note: 'limited to: Lyft; Rides and memberships bought in the Lyft app; gift cards and car rentals
           excluded.; direct bookings only; ends 2027-09-30'
     credits:
@@ -128,6 +126,8 @@ upstream:
     last_verified: '2026-12-01'
     sources:
       - https://creditcards.chase.com/cash-back-credit-cards/freedom/rise
+    unmapped:
+      - "earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
 draft_notes:
   - '[opencard] sign-up bonus missing date, spend or months'
   - "[opencard] unmapped: cap period 'first_6_months' on 'Dining at restaurants incl. takeout & eligible
@@ -136,3 +136,5 @@ draft_notes:
     first 6 months)': intro or time-limited rate (confirm validity dates)"
   - "[opencard] unmapped: earn 2x 'Lyft rideshare, bike/scooter, and membership purchased in the Lyft
     app (through 09/30/2027)': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant
+    catalog)"

@@ -273,8 +273,6 @@ upstream:
     earn:
       - label: 'flights (direct): Booked directly with airlines'
         multiplier: '5'
-        targets:
-          - category:airfare
         cap_cents: 50000000
         cap_period: year
         note: 'limited to: Booked directly with airlines; $500,000 cap per calendar year applies to these
@@ -480,3 +478,9 @@ upstream:
       - https://www.americanexpress.com/us/credit-cards/card/platinum/
       - https://upgradedpoints.com/credit-cards/reviews/american-express-platinum-card/benefits/
       - https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/msb/morgan-stanley-platinum-card/ep-msb-mcs-29
+    unmapped:
+      - "earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant
+        catalog)"
+draft_notes:
+  - "[benefits] unmapped: earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific
+    (needs merchant catalog)"

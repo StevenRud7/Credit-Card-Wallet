@@ -185,8 +185,6 @@ upstream:
           and in-flight food and drink; direct bookings only'
       - label: 'hotels (direct): Purchases made directly with hotels worldwide'
         multiplier: '3'
-        targets:
-          - category:hotels
         note: 'limited to: Purchases made directly with hotels worldwide; Paying the hotel directly counts
           even if reserved via an online travel agency; prepaid OTA stays and packages do not.; direct
           bookings only'
@@ -274,8 +272,12 @@ upstream:
     unmapped:
       - "earn 3x 'brand (direct): Purchases made directly with Delta, including Delta flights, Delta Vacations
         and in-flight food and drink': brand/merchant-specific (needs merchant catalog)"
+      - "earn 3x 'hotels (direct): Purchases made directly with hotels worldwide': brand/merchant-specific
+        (needs merchant catalog)"
 draft_notes:
   - "[opencard] unmapped: earn 3x 'Delta purchases made directly with Delta (including Delta flights and
     Delta Vacations)': brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 3x 'brand (direct): Purchases made directly with Delta, including Delta
     flights, Delta Vacations and in-flight food and drink': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 3x 'hotels (direct): Purchases made directly with hotels worldwide': brand/merchant-specific
+    (needs merchant catalog)"

@@ -43,6 +43,14 @@ def test_import_filters_matches_and_merges(imported: DataPaths) -> None:
     assert flex.provenance["credits"].source.startswith("benefits@")
 
 
+def test_direct_merchant_rates_are_reported_not_generalized(imported: DataPaths) -> None:
+    # benefits lists "rideshare (direct): Lyft 5x"; that must NOT become 5x on all rideshare.
+    _, csp = load_drafts(imported)["chase-sapphire-preferred"]
+    snap = csp.upstream["benefits"]
+    assert not any("category:rideshare" in e.targets for e in snap.earn)
+    assert any("Lyft" in u and "merchant-specific" in u for u in snap.unmapped)
+
+
 def test_drafts_never_contain_images_or_card_number_hints(imported: DataPaths) -> None:
     for path in imported.drafts.rglob("*.yaml"):
         text = path.read_text(encoding="utf-8")

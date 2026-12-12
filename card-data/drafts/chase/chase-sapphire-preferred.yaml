@@ -235,8 +235,6 @@ upstream:
         note: 'limited to: Online grocery only; Excludes Target, Walmart and wholesale clubs.'
       - label: 'rideshare (direct): Lyft'
         multiplier: '5'
-        targets:
-          - category:rideshare
         note: 'limited to: Lyft; Rides and memberships bought in the Lyft app; gift cards and car rentals
           excluded.; direct bookings only; ends 2027-09-30'
       - label: 'other (direct): Peloton equipment and accessories'
@@ -300,9 +298,13 @@ upstream:
     notes:
       - 'earn note: Purchases covered by the $100 Chase Travel hotel credit earn no points.'
     unmapped:
-      - "earn 5x 'other (direct): Peloton equipment and accessories': uncategorized upstream rate"
+      - "earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
+      - "earn 5x 'other (direct): Peloton equipment and accessories': brand/merchant-specific (needs merchant
+        catalog)"
 draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
   - '[benefits] earn note: Purchases covered by the $100 Chase Travel hotel credit earn no points.'
-  - "[benefits] unmapped: earn 5x 'other (direct): Peloton equipment and accessories': uncategorized upstream
-    rate"
+  - "[benefits] unmapped: earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant
+    catalog)"
+  - "[benefits] unmapped: earn 5x 'other (direct): Peloton equipment and accessories': brand/merchant-specific
+    (needs merchant catalog)"

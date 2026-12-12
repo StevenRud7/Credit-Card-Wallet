@@ -87,7 +87,12 @@ def _earn(raw: dict[str, Any], mapping: dict[str, Any], unmapped: list[str]) -> 
         if rate.get("endDate"):
             notes.append(f"ends {rate['endDate']}")
         targets: list[str] = []
-        if category in mapping["report_categories"]:
+        if merchants and channel == "direct" and category not in mapping["special_categories"]:
+            # e.g. "rideshare (direct): Lyft" is a merchant rate, not all rideshare.
+            unmapped.append(
+                f"earn {multiplier}x {label!r}: brand/merchant-specific (needs merchant catalog)"
+            )
+        elif category in mapping["report_categories"]:
             unmapped.append(
                 f"earn {multiplier}x {label!r}: {mapping['report_categories'][category]}"
             )

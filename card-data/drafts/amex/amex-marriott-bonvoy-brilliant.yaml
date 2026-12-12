@@ -147,8 +147,6 @@ upstream:
         note: 'limited to: Restaurants worldwide'
       - label: 'flights (direct): Scheduled flights booked directly with passenger airlines'
         multiplier: '3'
-        targets:
-          - category:airfare
         note: 'limited to: Scheduled flights booked directly with passenger airlines; direct bookings
           only'
     signup_bonus:
@@ -196,9 +194,13 @@ upstream:
     unmapped:
       - "earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded stores':
         brand/merchant-specific (needs merchant catalog)"
+      - "earn 3x 'flights (direct): Scheduled flights booked directly with passenger airlines': brand/merchant-specific
+        (needs merchant catalog)"
 draft_notes:
   - '[opencard] unmapped: reward currency: marriott_bonvoy_points'
   - "[opencard] unmapped: earn 6x 'Eligible purchases at hotels participating in Marriott Bonvoy': brand/merchant-specific
     (needs merchant catalog)"
   - "[benefits] unmapped: earn 6x 'brand (direct): Charged directly with Marriott Bonvoy hotels and Marriott-branded
     stores': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 3x 'flights (direct): Scheduled flights booked directly with passenger
+    airlines': brand/merchant-specific (needs merchant catalog)"

@@ -215,8 +215,6 @@ upstream:
         note: 'limited to: AmexTravel.com or Amex Travel App'
       - label: 'flights (direct): Purchased directly from airlines'
         multiplier: '3'
-        targets:
-          - category:airfare
         note: 'limited to: Purchased directly from airlines; direct bookings only'
       - label: 'car_rental (issuer_portal): Prepaid car rentals on AmexTravel.com or Amex Travel App'
         multiplier: '2'
@@ -302,5 +300,10 @@ upstream:
       - https://www.americanexpress.com/us/credit-cards/card/gold-card/
       - https://upgradedpoints.com/news/amex-gold-easier-to-use-benefits-refresh/
       - https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/gold-card/25330-10-0/
+    unmapped:
+      - "earn 3x 'flights (direct): Purchased directly from airlines': brand/merchant-specific (needs
+        merchant catalog)"
 draft_notes:
   - '[opencard] bonus window 6 months converted to 180 days'
+  - "[benefits] unmapped: earn 3x 'flights (direct): Purchased directly from airlines': brand/merchant-specific
+    (needs merchant catalog)"

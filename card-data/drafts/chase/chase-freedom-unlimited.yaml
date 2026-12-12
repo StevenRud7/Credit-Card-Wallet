@@ -156,8 +156,6 @@ upstream:
           - category:drugstores
       - label: 'rideshare (direct): Lyft'
         multiplier: '2'
-        targets:
-          - category:rideshare
         note: 'limited to: Lyft; Rides and memberships bought in the Lyft app; gift cards and car rentals
           excluded.; direct bookings only; ends 2027-09-30'
     signup_bonus:
@@ -186,7 +184,11 @@ upstream:
     last_verified: '2026-12-01'
     sources:
       - https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited
+    unmapped:
+      - "earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
 draft_notes:
   - '[opencard] bonus window 3 months converted to 90 days'
   - "[opencard] unmapped: earn 2x 'Qualifying Lyft purchases through 09/30/2027': brand/merchant-specific
     (needs merchant catalog)"
+  - "[benefits] unmapped: earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant
+    catalog)"

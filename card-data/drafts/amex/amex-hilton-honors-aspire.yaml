@@ -185,8 +185,6 @@ upstream:
           bookings only'
       - label: 'flights (direct): Scheduled flights booked directly with passenger airlines'
         multiplier: '7'
-        targets:
-          - category:airfare
         note: 'limited to: Scheduled flights booked directly with passenger airlines; direct bookings
           only'
       - label: 'flights (issuer_portal): AmexTravel.com or Amex Travel App'
@@ -196,8 +194,6 @@ upstream:
         note: 'limited to: AmexTravel.com or Amex Travel App'
       - label: 'car_rental (direct): Directly from select major car rental companies'
         multiplier: '7'
-        targets:
-          - category:car_rental
         note: 'limited to: Directly from select major car rental companies; direct bookings only'
       - label: 'dining (any): U.S. restaurants, including takeout and delivery'
         multiplier: '7'
@@ -266,6 +262,10 @@ upstream:
     unmapped:
       - "earn 14x 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio':
         brand/merchant-specific (needs merchant catalog)"
+      - "earn 7x 'flights (direct): Scheduled flights booked directly with passenger airlines': brand/merchant-specific
+        (needs merchant catalog)"
+      - "earn 7x 'car_rental (direct): Directly from select major car rental companies': brand/merchant-specific
+        (needs merchant catalog)"
 draft_notes:
   - "[opencard] bonus unit 'hilton_honors_bonus_points' treated as points of hilton-honors"
   - '[opencard] bonus window 6 months converted to 180 days'
@@ -273,3 +273,7 @@ draft_notes:
     and resorts within the Hilton Portfolio)': brand/merchant-specific (needs merchant catalog)"
   - "[benefits] unmapped: earn 14x 'brand (direct): Purchases directly with hotels and resorts in the
     Hilton portfolio': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 7x 'flights (direct): Scheduled flights booked directly with passenger
+    airlines': brand/merchant-specific (needs merchant catalog)"
+  - "[benefits] unmapped: earn 7x 'car_rental (direct): Directly from select major car rental companies':
+    brand/merchant-specific (needs merchant catalog)"
