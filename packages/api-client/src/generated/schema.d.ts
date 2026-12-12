@@ -55,6 +55,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/catalog/cards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Cards
+         * @description Verified cards with the terms in force today. Drafts are never returned.
+         */
+        get: operations["listCatalogCards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -89,6 +109,75 @@ export interface components {
             /** Disclaimer */
             disclaimer: string;
         };
+        /** CatalogCard */
+        CatalogCard: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer: string;
+            /** Network */
+            network: string;
+            program: components["schemas"]["ProgramSummary"];
+            /**
+             * Color
+             * @description Hex color for the generic card visual (never issuer art).
+             */
+            color: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "available" | "closed_to_new_applicants" | "discontinued";
+            /** Public Url */
+            public_url: string | null;
+            /**
+             * Last Verified On
+             * Format: date
+             */
+            last_verified_on: string;
+            /** Annual Fee Cents */
+            annual_fee_cents: number | null;
+            /** First Year Fee Cents */
+            first_year_fee_cents: number | null;
+            /** Fx Fee Bps */
+            fx_fee_bps: number | null;
+            /** Earn */
+            earn: components["schemas"]["EarnSummary"][];
+            /** Credits */
+            credits: components["schemas"]["CreditSummary"][];
+            signup_bonus: components["schemas"]["SignupBonusSummary"] | null;
+        };
+        /** CatalogCardsResponse */
+        CatalogCardsResponse: {
+            /**
+             * As Of
+             * Format: date
+             * @description Terms shown are the ones in force on this date.
+             */
+            as_of: string;
+            /** Cards */
+            cards: components["schemas"]["CatalogCard"][];
+            /** Disclaimer */
+            disclaimer: string;
+        };
+        /** CreditSummary */
+        CreditSummary: {
+            /** Name */
+            name: string;
+            /** Amount Cents */
+            amount_cents: number;
+            /**
+             * Frequency
+             * @enum {string}
+             */
+            frequency: "monthly" | "quarterly" | "semiannual" | "annual" | "every_n_years";
+            /** Every N Years */
+            every_n_years: number | null;
+            /** Enrollment Required */
+            enrollment_required: boolean;
+        };
         /** DisclaimersResponse */
         DisclaimersResponse: {
             /** Not Financial Advice */
@@ -101,6 +190,36 @@ export interface components {
             data_may_differ: string;
             /** No Affiliation */
             no_affiliation: string;
+        };
+        /** EarnSummary */
+        EarnSummary: {
+            /**
+             * Multiplier
+             * @description Points per dollar (or percent back), e.g. '3'.
+             */
+            multiplier: string;
+            /**
+             * Match Type
+             * @enum {string}
+             */
+            match_type: "base" | "category" | "merchant" | "portal" | "rotating" | "choice";
+            /** Category */
+            category: string | null;
+            /** Merchant */
+            merchant: string | null;
+            /**
+             * Cap Cents
+             * @description Spend cap for this rate, if any.
+             */
+            cap_cents: number | null;
+            /** Cap Period */
+            cap_period: ("month" | "quarter" | "calendar_year" | "cardmember_year") | null;
+            /** Rate After Cap */
+            rate_after_cap: string | null;
+            /** Requires Activation */
+            requires_activation: boolean;
+            /** Notes */
+            notes: string | null;
         };
         /** HealthResponse */
         HealthResponse: {
@@ -146,6 +265,36 @@ export interface components {
             instance?: string | null;
         } & {
             [key: string]: unknown;
+        };
+        /** ProgramSummary */
+        ProgramSummary: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cash" | "points" | "miles";
+            /**
+             * Default Cpp
+             * @description Default value of one point/mile in cents, e.g. '2.0'.
+             */
+            default_cpp: string;
+        };
+        /** SignupBonusSummary */
+        SignupBonusSummary: {
+            /** Reward Points */
+            reward_points: number | null;
+            /** Reward Cents */
+            reward_cents: number | null;
+            /** Min Spend Cents */
+            min_spend_cents: number;
+            /** Window Days */
+            window_days: number;
+            /** Eligibility Notes */
+            eligibility_notes: string | null;
         };
     };
     responses: never;
@@ -232,6 +381,36 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DisclaimersResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listCatalogCards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCardsResponse"];
                 };
             };
             /** @description Problem details (RFC 9457) */

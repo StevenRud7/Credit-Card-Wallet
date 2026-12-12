@@ -1,0 +1,110 @@
+slug: capital-one-venture-x
+name: Capital One Venture X Rewards
+issuer: capital-one
+network: visa
+card_kind: personal
+program: capital-one-miles
+color: "#2f4858"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.capitalone.com/credit-cards/venture-x/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 39500
+    first_year_fee_cents: 39500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "2"
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "10"
+    notes: Hotels booked through Capital One Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "10"
+    notes: Rental cars booked through Capital One Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: airfare
+    multiplier: "5"
+    notes: Flights booked through Capital One Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: vacation_rentals
+    multiplier: "5"
+    notes: Vacation rentals booked through Capital One Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: capital-one-entertainment
+    multiplier: "5"
+    notes: Purchases through Capital One Entertainment
+credits:
+  - valid_from: "2026-12-12"
+    id: travel-credit
+    name: Capital One Travel credit
+    amount_cents: 30000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      categories:
+        - travel_portal
+    notes: Up to $300 each account anniversary year for bookings through Capital One Travel; applied
+      at checkout. Each credit expires the day before the next account anniversary.
+  - valid_from: "2026-12-12"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+    notes: Statement credit of up to $120 for the application fee, once every four years.
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 75000
+      program: capital-one-miles
+    min_spend_cents: 400000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: Not available if you received a Venture X new-cardholder bonus in the past 48
+      months. 10,000 bonus miles are also awarded each account anniversary (not modelled as a
+      credit).
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.capitalone.com/credit-cards/venture-x/

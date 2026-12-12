@@ -6,7 +6,7 @@ card_kind: personal
 program: bilt-rewards
 color: '#7a2e2e'
 status: available
-data_status: draft
+data_status: needs_review
 priority: normal
 public_url: https://www.bilt.com/card/blue
 fees:
@@ -122,7 +122,7 @@ upstream:
   benefits:
     ref: benefits@5c9c341fefb7:cards/bilt/blue.json
     name: Blue
-    issuer: bilt
+    issuer: column
     network: mastercard
     status: available
     annual_fee_cents: 0
@@ -172,4 +172,3 @@ draft_notes:
   - '[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25%
     0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible
     Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 4X, varies.'
-  - issuer 'column' is not in catalog/issuers.yaml yet

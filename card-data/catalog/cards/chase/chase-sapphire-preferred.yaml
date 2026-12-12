@@ -1,0 +1,194 @@
+slug: chase-sapphire-preferred
+name: Chase Sapphire Preferred Card
+issuer: chase
+network: visa
+card_kind: personal
+program: chase-ur
+color: "#1f4e79"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: travel_general
+    multiplier: "5"
+    notes: Travel purchased through Chase Travel. Bookings through FROSCH or Valerie Wilson Travel
+      earn 2x. The first $100 of Chase Travel hotel purchases each account anniversary year (covered
+      by the hotel credit) earn no points.
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    notes: Dining, including eligible takeout and delivery
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: gas
+    multiplier: "3"
+    notes: Gas stations (excludes truck stops, boat marinas, oil and propane companies)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: ev_charging
+    multiplier: "3"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: streaming
+    multiplier: "3"
+    notes: Select top streaming services only (Apple Music, Apple TV, Disney+, ESPN+, Fubo, Max,
+      Hulu, Netflix, Pandora, Paramount+, Peacock, Showtime, SiriusXM, Sling, Spotify, YouTube
+      Premium/TV, Vudu; list per chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: online_groceries
+    multiplier: "3"
+    notes: Online grocery purchases; excludes Target, Walmart and wholesale clubs
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: airbnb
+    multiplier: "3"
+    notes: Vacation homes at top brands, booked directly
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: vrbo
+    multiplier: "3"
+    notes: Vacation homes at top brands, booked directly (Vrbo / HomeAway)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: vacasa
+    multiplier: "3"
+    notes: Vacation homes at top brands, booked directly
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: plum-guide
+    multiplier: "3"
+    notes: Vacation homes at top brands, booked directly
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: homestay
+    multiplier: "3"
+    notes: Vacation homes at top brands, booked directly
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: travel_general
+    multiplier: "2"
+    notes: All other travel
+  - valid_from: "2026-12-12"
+    valid_to: "2027-10-01"
+    match:
+      type: merchant
+      merchant: lyft
+    multiplier: "5"
+    notes: Limited-time through 2027-09-30. Rides and memberships bought in the Lyft app; gift cards
+      and car rentals excluded.
+  - valid_from: "2026-12-12"
+    valid_to: "2028-01-01"
+    match:
+      type: merchant
+      merchant: peloton
+    multiplier: "5"
+    notes: Limited-time through 2027-12-31. Equipment and accessory purchases over $150 direct from
+      Peloton (U.S.), $5,000 total purchase limit for the offer; no apparel or gift cards. The $150
+      minimum and $5,000 limit are not modelled by the engine.
+exclusions:
+  - category: superstores
+    note: Online grocery 3x excludes Target and Walmart
+  - category: wholesale_clubs
+    note: Online grocery 3x excludes wholesale clubs
+credits:
+  - valid_from: "2026-12-12"
+    id: hotel-credit
+    name: Chase Travel hotel credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - hotel
+      categories:
+        - hotels
+    notes: Up to $100 in statement credits on hotel stays purchased through Chase Travel, each
+      account anniversary year.
+  - valid_from: "2026-12-12"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck / NEXUS
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - precheck
+        - global entry
+        - nexus
+    notes: Statement credit of up to $120 for the application fee, once every four years.
+  - valid_from: "2026-12-12"
+    valid_to: "2030-01-01"
+    id: doordash-promo
+    name: DoorDash non-restaurant promo
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - doordash
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each calendar month through 2029-12-31;
+      requires the complimentary DashPass activated with the card.
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 75000
+      program: chase-ur
+    min_spend_cents: 500000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: Purchases in the first 3 months from account opening. Chase restricts the
+      bonus for current Sapphire cardmembers and recent Sapphire bonus recipients; see the offer
+      terms.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred
+  - https://www.chase.com/personal/credit-cards/sapphire/preferred

@@ -67,3 +67,17 @@ opencard-db is the base for name, issuer, network, program, fees, FX fee and ear
 ## Draft vs. verified
 
 Drafts carry `upstream:` (each source's normalized view) and `draft_notes:`. Verified cards never do. Imported effective dates start at the upstream `last_verified` date. Review them when verifying.
+
+### Verifying a card
+
+1. Open the issuer's product page, and its terms page if the product page is unclear.
+2. Edit the draft so every field matches the issuer:
+   - Set effective dates to the verification date.
+   - Remove the `upstream:` and `draft_notes:` blocks.
+   - Set `provenance` to `issuer`.
+   - Add any new categories to `catalog/categories.yaml` and merchants to `catalog/merchants/*.yaml`.
+3. Log every disagreement between the sources and the issuer, with your choice, in [DATA_DECISIONS.md](DATA_DECISIONS.md).
+4. Run `uv run carddata review <slug> --source <issuer URL> --verified-by "<name>" --yes`. This moves the card into `catalog/cards/<issuer>/` as `verified` and deletes the draft. Re-verifying a card that is already verified closes old rows and logs the changes to `changelog.yaml`.
+5. Run `carddata validate`, then `build`, then `seed`.
+
+Default point values (`catalog/valuations.yaml`) are the median of three published tables. The method and per-program choices are in DATA_DECISIONS.md.

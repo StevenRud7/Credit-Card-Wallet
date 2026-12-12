@@ -16,6 +16,10 @@ export type Attribution = Schemas["Attribution"];
 export type AttributionsResponse = Schemas["AttributionsResponse"];
 export type DisclaimersResponse = Schemas["DisclaimersResponse"];
 export type Problem = Schemas["Problem"];
+export type CatalogCard = Schemas["CatalogCard"];
+export type CatalogCardsResponse = Schemas["CatalogCardsResponse"];
+export type EarnSummary = Schemas["EarnSummary"];
+export type CreditSummary = Schemas["CreditSummary"];
 
 export type ApiClient = ReturnType<typeof createClient<paths>>;
 

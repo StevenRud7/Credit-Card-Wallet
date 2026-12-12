@@ -112,6 +112,43 @@
           }
         }
       }
+    },
+    "/api/v1/catalog/cards": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List Cards",
+        "description": "Verified cards with the terms in force today. Drafts are never returned.",
+        "operationId": "listCatalogCards",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogCardsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -223,6 +260,210 @@
         ],
         "title": "AttributionsResponse"
       },
+      "CatalogCard": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "issuer": {
+            "type": "string",
+            "title": "Issuer"
+          },
+          "network": {
+            "type": "string",
+            "title": "Network"
+          },
+          "program": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color",
+            "description": "Hex color for the generic card visual (never issuer art)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "closed_to_new_applicants",
+              "discontinued"
+            ],
+            "title": "Status"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Public Url"
+          },
+          "last_verified_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Verified On"
+          },
+          "annual_fee_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Fee Cents"
+          },
+          "first_year_fee_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Year Fee Cents"
+          },
+          "fx_fee_bps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fx Fee Bps"
+          },
+          "earn": {
+            "items": {
+              "$ref": "#/components/schemas/EarnSummary"
+            },
+            "type": "array",
+            "title": "Earn"
+          },
+          "credits": {
+            "items": {
+              "$ref": "#/components/schemas/CreditSummary"
+            },
+            "type": "array",
+            "title": "Credits"
+          },
+          "signup_bonus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignupBonusSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "network",
+          "program",
+          "color",
+          "status",
+          "public_url",
+          "last_verified_on",
+          "annual_fee_cents",
+          "first_year_fee_cents",
+          "fx_fee_bps",
+          "earn",
+          "credits",
+          "signup_bonus"
+        ],
+        "title": "CatalogCard"
+      },
+      "CatalogCardsResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of",
+            "description": "Terms shown are the ones in force on this date."
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogCard"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "cards",
+          "disclaimer"
+        ],
+        "title": "CatalogCardsResponse"
+      },
+      "CreditSummary": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents"
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "monthly",
+              "quarterly",
+              "semiannual",
+              "annual",
+              "every_n_years"
+            ],
+            "title": "Frequency"
+          },
+          "every_n_years": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Every N Years"
+          },
+          "enrollment_required": {
+            "type": "boolean",
+            "title": "Enrollment Required"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "amount_cents",
+          "frequency",
+          "every_n_years",
+          "enrollment_required"
+        ],
+        "title": "CreditSummary"
+      },
       "DisclaimersResponse": {
         "properties": {
           "not_financial_advice": {
@@ -255,6 +496,117 @@
           "no_affiliation"
         ],
         "title": "DisclaimersResponse"
+      },
+      "EarnSummary": {
+        "properties": {
+          "multiplier": {
+            "type": "string",
+            "title": "Multiplier",
+            "description": "Points per dollar (or percent back), e.g. '3'."
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "base",
+              "category",
+              "merchant",
+              "portal",
+              "rotating",
+              "choice"
+            ],
+            "title": "Match Type"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "merchant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant"
+          },
+          "cap_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Cents",
+            "description": "Spend cap for this rate, if any."
+          },
+          "cap_period": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "month",
+                  "quarter",
+                  "calendar_year",
+                  "cardmember_year"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Period"
+          },
+          "rate_after_cap": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate After Cap"
+          },
+          "requires_activation": {
+            "type": "boolean",
+            "title": "Requires Activation"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "multiplier",
+          "match_type",
+          "category",
+          "merchant",
+          "cap_cents",
+          "cap_period",
+          "rate_after_cap",
+          "requires_activation",
+          "notes"
+        ],
+        "title": "EarnSummary"
       },
       "HealthResponse": {
         "properties": {
@@ -351,6 +703,94 @@
         ],
         "title": "Problem",
         "description": "OpenAPI schema for problem details responses."
+      },
+      "ProgramSummary": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "points",
+              "miles"
+            ],
+            "title": "Kind"
+          },
+          "default_cpp": {
+            "type": "string",
+            "title": "Default Cpp",
+            "description": "Default value of one point/mile in cents, e.g. '2.0'."
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "kind",
+          "default_cpp"
+        ],
+        "title": "ProgramSummary"
+      },
+      "SignupBonusSummary": {
+        "properties": {
+          "reward_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reward Points"
+          },
+          "reward_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reward Cents"
+          },
+          "min_spend_cents": {
+            "type": "integer",
+            "title": "Min Spend Cents"
+          },
+          "window_days": {
+            "type": "integer",
+            "title": "Window Days"
+          },
+          "eligibility_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligibility Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reward_points",
+          "reward_cents",
+          "min_spend_cents",
+          "window_days",
+          "eligibility_notes"
+        ],
+        "title": "SignupBonusSummary"
       }
     }
   }

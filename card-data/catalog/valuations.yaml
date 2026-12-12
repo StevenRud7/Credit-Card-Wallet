@@ -1,135 +1,124 @@
 # Default cents-per-point (cpp) per program. Users can override per program in the app.
 #
-# OPEN QUESTION 4: choose the valuation source. Until then every points/miles program
-# uses a conservative PLACEHOLDER of 1.0 cpp (needs_review). REVIEW.md lists the
-# published-median estimates from us-credit-card-benefits (MIT) side by side for comparison.
-# Cash programs are exactly 1 cent per point by definition.
+# Method (2026-12-12): MEDIAN of three independent published valuation tables, read from
+# the publishers' own pages:
+#   TPG  = The Points Guy, "December 2026 monthly valuations" (2026-12-01)
+#          https://thepointsguy.com/loyalty-programs/monthly-valuations/
+#   UP   = Upgraded Points, "December 2026 Points and Miles Valuations" (2026-12-02)
+#          https://upgradedpoints.com/travel/points-and-miles-valuations/
+#   FM   = Frequent Miler, Reasonable Redemption Values (Q4 2026)
+#          https://frequentmiler.com/reasonable-redemption-values-rrvs/
+# Medians are not rounded. Where a publisher doesn't list a program, the median of the
+# remaining sources is used and noted. Details and every per-program choice:
+# docs/DATA_DECISIONS.md. Cash programs are exactly 1 cent per point by definition.
 valuations:
-  - {
-      program: cash,
-      cpp: "1",
-      source: "Definition: 1 point = 1 cent",
-      updated_on: 2026-12-12,
-      data_status: verified,
-    }
-  - {
-      program: chase-ur-cash,
-      cpp: "1",
-      source: "Definition: redeemable at 1 cent each ($1 = 100 points)",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: chase-ur,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0 floor; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: amex-mr,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0 floor; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: citi-thankyou,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0 floor; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: capital-one-miles,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0 floor; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: bilt-rewards,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0 floor; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: wells-fargo-rewards,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0 floor; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: us-bank-rewards,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0 floor; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: boa-points,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0 floor; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: united-mileageplus,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: delta-skymiles,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: aa-aadvantage,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: southwest-rapid-rewards,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: alaska-atmos,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: jetblue-trueblue,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - { program: avios, cpp: "1", source: "PLACEHOLDER 1.0; choose a source", updated_on: 2026-12-12 }
-  - {
-      program: marriott-bonvoy,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; hotel points are often valued lower; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: hilton-honors,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; hotel points are often valued lower; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: ihg-one-rewards,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; hotel points are often valued lower; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: world-of-hyatt,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; choose a source",
-      updated_on: 2026-12-12,
-    }
-  - {
-      program: wyndham-rewards,
-      cpp: "1",
-      source: "PLACEHOLDER 1.0; choose a source",
-      updated_on: 2026-12-12,
-    }
+  - program: cash
+    cpp: "1"
+    source: "Definition: 1 point = 1 cent"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: chase-ur-cash
+    cpp: "1"
+    source: "Definition: cash-back Ultimate Rewards redeem at 1 cent; worth chase-ur when pooled with a Sapphire/Ink card (engine pooling)"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: chase-ur
+    cpp: "2.0"
+    source: "Median of TPG 2.1, UP 2.0, FM 1.5"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: amex-mr
+    cpp: "2.0"
+    source: "Median of TPG 2.0, UP 2.2, FM 1.5"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: citi-thankyou
+    cpp: "1.6"
+    source: "Median of TPG 1.95, UP 1.6 (UP estimate), FM 1.5"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: capital-one-miles
+    cpp: "1.8"
+    source: "Median of TPG 1.85, UP 1.8, FM 1.45"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: bilt-rewards
+    cpp: "2.0"
+    source: "Median of TPG 2.2, UP 2.0, FM 1.55"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: wells-fargo-rewards
+    cpp: "1.5"
+    source: "Median of TPG 1.8, UP 1.5, FM 1.4"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: us-bank-rewards
+    cpp: "1.55"
+    source: "Median of TPG 1.6 (U.S. Bank Rewards), FM 1.5 (FlexPerks); UP not listed. Many U.S. Bank cards redeem at 1 cent; review per card"
+    updated_on: 2026-12-12
+    data_status: needs_review
+  - program: boa-points
+    cpp: "1.0"
+    source: "UP 1.0 (BofA Rewards), FM 1.0 (most other bank points); TPG not listed. Fixed-value points"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: united-mileageplus
+    cpp: "1.2"
+    source: "Median of TPG 1.2, UP 1.2, FM 1.3"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: delta-skymiles
+    cpp: "1.2"
+    source: "Median of TPG 1.2, UP 1.2, FM 1.1"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: aa-aadvantage
+    cpp: "1.4"
+    source: "Median of TPG 1.45, UP 1.4, FM 1.4"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: southwest-rapid-rewards
+    cpp: "1.3"
+    source: "Median of TPG 1.25, UP 1.3, FM 1.3"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: alaska-atmos
+    cpp: "1.6"
+    source: "Median of TPG 1.6, UP 1.6, FM 1.5 (Atmos Rewards, Alaska/Hawaiian)"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: jetblue-trueblue
+    cpp: "1.3"
+    source: "Median of TPG 1.35, UP 1.3, FM 1.3"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: avios
+    cpp: "1.25"
+    source: "Median of TPG 1.35, UP 1.25, FM 1.1"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: marriott-bonvoy
+    cpp: "0.73"
+    source: "Median of TPG 0.7, UP 0.73, FM 0.73"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: hilton-honors
+    cpp: "0.4"
+    source: "Median of TPG 0.4, UP 0.41, FM 0.35"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: ihg-one-rewards
+    cpp: "0.58"
+    source: "Median of TPG 0.55, UP 0.58, FM 0.59"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: world-of-hyatt
+    cpp: "1.55"
+    source: "Median of TPG 1.65, UP 1.55, FM 1.5"
+    updated_on: 2026-12-12
+    data_status: verified
+  - program: wyndham-rewards
+    cpp: "0.57"
+    source: "Median of TPG 0.55, UP 0.9, FM 0.57"
+    updated_on: 2026-12-12
+    data_status: verified

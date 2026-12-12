@@ -14,8 +14,8 @@
 | 8. Web skeleton           | ✅ Done                        |
 | 9. Mobile skeleton        | ✅ Done (device check pending) |
 | 10. Card data tooling     | ✅ Done (checkpoint)           |
-| 11. First verified cards  | ⏳ Next                        |
-| 12. CI                    | —                              |
+| 11. First verified cards  | ✅ Done                        |
+| 12. CI                    | ⏳ Next                        |
 | 13. Wrap-up               | —                              |
 
 ### Decisions made during Phase 0
@@ -78,9 +78,30 @@
   - 393 drafts total: 176 complete enough to verify (`needs_review`), 217 `draft`.
   - 123 drafts have source conflicts (e.g. Chase Aeroplan annual fee: $195 vs $95).
 - **Unmapped labels are reported, never guessed.** Brand-specific earn rates (United, Marriott, Costco...) wait for the merchant catalog (Phase 1).
-- **Valuations:** all points programs use a **1.0 cpp placeholder** (`needs_review`). REVIEW.md lists published medians from us-credit-card-benefits for comparison (open question 4).
+- **Valuations:** replaced in step 11 by researched values (see below).
 - **Starter catalog files** (issuers, networks, programs, categories, issuer-rules) are `needs_review`. The categories follow the brief's starter taxonomy, with `travel_general` as the parent of airfare/hotels/car rental and `transit` as the parent of rideshare.
 - `pnpm data:seed` seeds verified cards. `uv run carddata seed --include-drafts` (dev only) seeds the 176 `needs_review` drafts for UI testing.
+
+### Step 11 decisions (first verified cards)
+
+Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md).
+
+- **Verified against issuer pages (2026-12-12):** Chase Sapphire Preferred, American Express Gold, Capital One Venture X (`priority: top`, re-verified every 30 days).
+- **Discrepancies fixed from the issuer pages:**
+  - Amex Gold foreign transaction fee: opencard-db said 2.7%; the issuer says none.
+  - Amex Gold bonus: opencard-db had an outdated 60k.
+  - Amex Gold dining cap was missing.
+  - Sapphire Preferred was missing gas, EV charging and vacation homes, and listed all groceries instead of online groceries only.
+  - Venture X was missing vacation rentals and Capital One Entertainment.
+- **Bilt cards:** the issuer is **Column N.A.** (Bilt is the rewards program).
+- **Point values:** median of The Points Guy, Upgraded Points and Frequent Miler (December 2026 / Q4 2026) for all 20 points and miles programs.
+- **Sign-up bonus data:** us-credit-card-benefits (MIT, updated weekly) replaces credit-card-bonuses-api (Commons Clause, still excluded). The bonuses matched the issuer pages exactly.
+- **Catalog additions:**
+  - Categories: `online_groceries` (child of groceries) and `vacation_rentals` (child of travel).
+  - First merchants (`catalog/merchants/core.yaml`): Lyft, Peloton, Airbnb, Vrbo, Vacasa, Plum Guide, Homestay.com, Capital One Entertainment.
+- **API:** `GET /api/v1/catalog/cards` returns verified cards only, with the terms in force today: fee, earn rules with caps, credits, sign-up bonus, `last_verified_on`, and the "verify with issuer" disclaimer.
+- **Web:** new **Cards** page (`/cards`) with generic visuals, a "Last verified" badge on every card, the disclaimer, and a plain link to the issuer page (no tracking).
+- carddata tests now copy only the reference catalog (not the real verified cards). The real cards are checked by `carddata validate`.
 
 ### Rewards engine semantics (step 6), confirmed
 
@@ -99,8 +120,7 @@
 
 ### Open questions
 
-- **credit-card-bonuses-api (Commons Clause):** keep it excluded (recommended), or decide to accept the restriction?
-- **Bilt cards' issuer:** opencard-db says Column N.A.; us-credit-card-benefits says Bilt. Which should `issuer` be (it matters for issuer rules)?
+- **momentmaker/open-points** (data under ODbL, share-alike): it has a useful dated bonus and fee history. Should we enable it? ODbL requires sharing derived databases under ODbL. Not enabled until you decide.
 
 - Category taxonomy tweaks; default cents-per-point sources (step 10).
 - TOTP MFA in Phase 1 or Phase 2.

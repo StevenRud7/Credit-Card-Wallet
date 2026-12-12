@@ -1,0 +1,167 @@
+slug: amex-gold
+name: American Express Gold Card
+issuer: amex
+network: amex
+card_kind: personal
+program: amex-mr
+color: "#1b3b5f"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.americanexpress.com/us/credit-cards/card/gold-card/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 32500
+    first_year_fee_cents: 32500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "4"
+    cap_group: dining-50k
+    notes: Restaurants worldwide, on up to $50,000 per calendar year, then 1x
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: groceries
+    multiplier: "4"
+    cap_group: supermarkets-25k
+    notes: U.S. supermarkets, on up to $25,000 per calendar year, then 1x. Superstores, warehouse
+      clubs, convenience stores and specialty food stores don't count.
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "5"
+    notes: Prepaid hotels booked on AmexTravel.com
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: airfare
+    multiplier: "3"
+    notes: Flights booked directly with airlines or on AmexTravel.com
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "2"
+    notes: Prepaid car rentals booked on AmexTravel.com (prepaid cruises on AmexTravel.com also earn
+      2x; there is no cruise category yet)
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: dining-50k
+    amount_cents: 5000000
+    period: calendar_year
+  - valid_from: "2026-12-12"
+    id: supermarkets-25k
+    amount_cents: 2500000
+    period: calendar_year
+exclusions:
+  - category: superstores
+    note: Not U.S. supermarkets for the 4x category
+  - category: wholesale_clubs
+    note: Not U.S. supermarkets for the 4x category
+credits:
+  - valid_from: "2026-12-12"
+    id: uber-cash
+    name: Uber Cash
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - uber
+      categories:
+        - rideshare
+    notes: $10 in Uber Cash each month for U.S. Uber rides or Uber Eats orders; add the card to the
+      Uber app.
+  - valid_from: "2026-12-12"
+    id: dining-credit
+    name: Dining credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - grubhub
+        - seamless
+        - buffalo wild wings
+        - five guys
+        - cheesecake factory
+        - wonder
+      categories:
+        - dining
+    enrollment_required: true
+    notes: Up to $10 in statement credits each month at Grubhub (incl. Seamless), Buffalo Wild
+      Wings, Five Guys, The Cheesecake Factory and Wonder.
+  - valid_from: "2026-12-12"
+    id: resy-credit
+    name: Resy credit
+    amount_cents: 5000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - resy
+        - tock
+      categories:
+        - dining
+    enrollment_required: true
+    notes: Up to $50 January-June and $50 July-December at U.S. Resy restaurants.
+  - valid_from: "2026-12-12"
+    id: dunkin-credit
+    name: Dunkin' credit
+    amount_cents: 700
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - dunkin
+      categories:
+        - dining
+    enrollment_required: true
+    notes: Up to $7 in statement credits each month at U.S. Dunkin' locations.
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 100000
+      program: amex-mr
+    min_spend_cents: 800000
+    window_days: 180
+    conditions:
+      window_months: 6
+    eligibility_notes: Advertised "as high as" 100,000 points; the amount shown can vary by
+      applicant. Amex limits the welcome offer to once per lifetime and may deny it based on card
+      history.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  cap_groups:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/gold-card/

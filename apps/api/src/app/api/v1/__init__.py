@@ -9,7 +9,7 @@ from typing import Any
 
 from fastapi import APIRouter
 
-from app.api.v1 import health, meta
+from app.api.v1 import catalog, health, meta
 from app.errors import PROBLEM_JSON, Problem
 
 # Every endpoint may answer with RFC 9457 problem details; declaring it here types the
@@ -25,3 +25,4 @@ PROBLEM_RESPONSES: dict[int | str, dict[str, Any]] = {
 api_router = APIRouter(responses=PROBLEM_RESPONSES)
 api_router.include_router(health.router)
 api_router.include_router(meta.router)
+api_router.include_router(catalog.router)

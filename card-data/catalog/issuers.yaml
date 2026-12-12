@@ -87,8 +87,10 @@ issuers:
       domains: [creditonebank.com],
     }
   - {
-      slug: bilt,
-      name: Bilt,
-      website: https://www.biltrewards.com,
-      domains: [biltrewards.com, bilt.com],
+      slug: column,
+      name: Column N.A.,
+      website: https://column.com,
+      # Column issues the Bilt cards (2026+); Bilt's own pages and Cardless (servicer)
+      # publish the card terms, so they count as issuer sources.
+      domains: [column.com, bilt.com, biltrewards.com, cardless.com],
     }

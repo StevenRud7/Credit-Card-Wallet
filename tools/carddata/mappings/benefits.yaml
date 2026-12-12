@@ -12,7 +12,7 @@ issuers:
   WELLS_FARGO: wells-fargo
   DISCOVER: discover
   SYNCHRONY: synchrony
-  BILT: bilt
+  BILT: column
   PENFED: penfed
   COMENITY: comenity
   FNBO: fnbo

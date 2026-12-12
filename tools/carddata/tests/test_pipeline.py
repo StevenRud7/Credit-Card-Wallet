@@ -77,7 +77,7 @@ def test_reconcile_writes_review(imported: DataPaths) -> None:
     reviews = reconcile(imported)
     md = (imported.review / "REVIEW.md").read_text(encoding="utf-8")
     assert "# Card data review" in md
-    assert "Valuations: placeholders vs. published medians" in md
+    assert "Valuations: ours vs. us-credit-card-benefits" in md
     data = json.loads((imported.review / "REVIEW.json").read_text(encoding="utf-8"))
     assert {r["slug"] for r in data} == {r.slug for r in reviews}
     # Chase cards are listed before other issuers.

@@ -1,0 +1,38 @@
+# Merchants referenced by verified earn rules or credits. The full ~200-merchant catalog
+# arrives in Phase 1 (PROJECT_BRIEF.md 9.5.4).
+merchants:
+  - slug: lyft
+    name: Lyft
+    default_category: rideshare
+    confidence: high
+  - slug: peloton
+    name: Peloton
+    default_category: other
+    confidence: medium
+    notes: Equipment and accessories bought directly from Peloton
+  - slug: airbnb
+    name: Airbnb
+    default_category: vacation_rentals
+    confidence: high
+  - slug: vrbo
+    name: Vrbo
+    aliases: [HomeAway]
+    default_category: vacation_rentals
+    confidence: high
+  - slug: vacasa
+    name: Vacasa
+    default_category: vacation_rentals
+    confidence: high
+  - slug: plum-guide
+    name: Plum Guide
+    default_category: vacation_rentals
+    confidence: medium
+  - slug: homestay
+    name: Homestay.com
+    default_category: vacation_rentals
+    confidence: medium
+  - slug: capital-one-entertainment
+    name: Capital One Entertainment
+    default_category: entertainment
+    confidence: high
+    notes: Capital One's ticketing platform

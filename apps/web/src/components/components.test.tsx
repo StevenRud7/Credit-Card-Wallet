@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { earnLabel, rate } from "@/components/catalog-cards-list";
 import { DraftBanner } from "@/components/draft-banner";
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
@@ -49,5 +50,29 @@ describe("legal drafts and formatting", () => {
   it("formats cents and calendar dates", () => {
     expect(formatUsd(150000)).toBe("$1,500.00");
     expect(formatDate("2026-01-01")).toBe("Jan 1, 2026");
+  });
+});
+
+describe("catalog card text", () => {
+  const earn = {
+    multiplier: "5",
+    match_type: "portal",
+    category: "Hotels",
+    merchant: null,
+    cap_cents: null,
+    cap_period: null,
+    rate_after_cap: null,
+    requires_activation: false,
+    notes: null,
+  } as const;
+
+  it("labels portal and base earn rules", () => {
+    expect(earnLabel(earn)).toBe("Hotels booked through the issuer's travel portal");
+    expect(earnLabel({ ...earn, match_type: "base", category: null })).toBe("Everything else");
+  });
+
+  it("shows cash back as percent and points as multipliers", () => {
+    expect(rate("2", "cash")).toBe("2%");
+    expect(rate("4", "points")).toBe("4x");
   });
 });

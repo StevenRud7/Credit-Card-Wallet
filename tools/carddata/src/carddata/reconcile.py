@@ -277,10 +277,11 @@ def render_markdown(reviews: list[CardReview], paths: DataPaths, catalog: Catalo
     if rows:
         lines += [
             "",
-            "## Valuations: placeholders vs. published medians (open question 4)",
+            "## Valuations: ours vs. us-credit-card-benefits",
             "",
-            "Medians from us-credit-card-benefits `data/point-values.json` (MIT), "
-            "for comparison only. Choose a source before changing `valuations.yaml`.",
+            "Ours: median of three published tables (see `valuations.yaml` and "
+            "docs/DATA_DECISIONS.md). Upstream: us-credit-card-benefits `data/point-values.json` "
+            "(MIT), shown so large drifts stand out.",
             "",
             "| Program | Ours (cpp) | Upstream median (cpp) |",
             "| --- | ---: | ---: |",

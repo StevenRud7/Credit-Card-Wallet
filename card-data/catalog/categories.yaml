@@ -7,6 +7,12 @@ categories:
       name: Groceries,
       description: "Supermarkets and grocery stores (not superstores or wholesale clubs unless a card says so)",
     }
+  - {
+      slug: online_groceries,
+      name: Online groceries,
+      parent: groceries,
+      description: "Grocery pickup/delivery ordered online from grocery merchants",
+    }
   - { slug: wholesale_clubs, name: Wholesale clubs, description: "Costco, Sam's Club, BJ's" }
   - {
       slug: superstores,
@@ -26,6 +32,7 @@ categories:
   - { slug: hotels, name: Hotels, parent: travel_general }
   - { slug: car_rental, name: Car rental, parent: travel_general }
   - { slug: travel_portal, name: Issuer travel portal bookings, parent: travel_general }
+  - { slug: vacation_rentals, name: Vacation rentals, parent: travel_general }
   - { slug: streaming, name: Streaming services }
   - { slug: online_retail, name: Online retail }
   - { slug: drugstores, name: Drugstores }

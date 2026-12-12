@@ -223,51 +223,6 @@
     "clean": false
   },
   {
-    "slug": "chase-sapphire-preferred",
-    "name": "Chase Sapphire Preferred Card",
-    "issuer": "chase",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn category:ev_charging",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:gas",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:travel_general",
-        "values": {
-          "opencard": "2x",
-          "benefits": "3x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[benefits] earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 5x 'other (direct): Peloton equipment and accessories': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[benefits] earn note: Purchases covered by the $100 Chase Travel hotel credit earn no points."
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "chase-sapphire-reserve",
     "name": "Chase Sapphire Reserve",
     "issuer": "chase",
@@ -1307,56 +1262,6 @@
     "clean": false
   },
   {
-    "slug": "amex-gold",
-    "name": "American Express Gold Card",
-    "issuer": "amex",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "sign-up bonus",
-        "values": {
-          "opencard": "60,000 pts after $6,000.00 in 180 days",
-          "benefits": "100,000 pts after $8,000.00 in 180 days"
-        }
-      },
-      {
-        "field": "earn portal:car_rental",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "2x"
-        }
-      },
-      {
-        "field": "earn portal:hotels",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "5x"
-        }
-      },
-      {
-        "field": "earn portal:travel_general",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "2x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[benefits] earn 3x 'flights (direct): Purchased directly from airlines': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 6 months converted to 180 days"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "amex-green",
     "name": "American Express Green Card",
     "issuer": "amex",
@@ -2205,36 +2110,6 @@
     "unmapped": [],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "capital-one-venture-x",
-    "name": "Capital One Venture X Rewards",
-    "issuer": "capital-one",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn portal:entertainment",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "5x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 5x 'Capital One Entertainment purchases': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[benefits] earn note: Vacation rentals booked through Capital One Travel earn 5X."
     ],
     "catalog_diff": [],
     "clean": false
@@ -7458,7 +7333,7 @@
     "slug": "column-bilt-blue",
     "name": "Bilt Blue Card",
     "issuer": "column",
-    "data_status": "draft",
+    "data_status": "needs_review",
     "sources": [
       "benefits",
       "opencard"
@@ -7470,13 +7345,6 @@
         "values": {
           "opencard": "bilt blue",
           "benefits": "blue"
-        }
-      },
-      {
-        "field": "issuer",
-        "values": {
-          "opencard": "column",
-          "benefits": "bilt"
         }
       },
       {
@@ -7508,17 +7376,14 @@
         }
       }
     ],
-    "missing": [
-      "issuer 'column' not in catalog/issuers.yaml"
-    ],
+    "missing": [],
     "unmapped": [
       "[opencard] earn 4.0x 'Bilt partner restaurants': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 3.0x 'Lyft (linked account, total)': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] sign-up bonus missing date, spend or months",
-      "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 4X, varies.",
-      "issuer 'column' is not in catalog/issuers.yaml yet"
+      "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 4X, varies."
     ],
     "catalog_diff": [],
     "clean": false
@@ -7527,7 +7392,7 @@
     "slug": "column-bilt-obsidian",
     "name": "Bilt Obsidian Card",
     "issuer": "column",
-    "data_status": "draft",
+    "data_status": "needs_review",
     "sources": [
       "benefits",
       "opencard"
@@ -7539,13 +7404,6 @@
         "values": {
           "opencard": "bilt obsidian",
           "benefits": "obsidian"
-        }
-      },
-      {
-        "field": "issuer",
-        "values": {
-          "opencard": "column",
-          "benefits": "bilt"
         }
       },
       {
@@ -7598,17 +7456,14 @@
         }
       }
     ],
-    "missing": [
-      "issuer 'column' not in catalog/issuers.yaml"
-    ],
+    "missing": [],
     "unmapped": [
       "[opencard] earn 6.0x 'Bilt partner restaurants': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 3.0x 'Lyft (linked account, total)': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] sign-up bonus missing date, spend or months",
-      "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 6X, varies.",
-      "issuer 'column' is not in catalog/issuers.yaml yet"
+      "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 6X, varies."
     ],
     "catalog_diff": [],
     "clean": false
@@ -7617,7 +7472,7 @@
     "slug": "column-bilt-palladium",
     "name": "Bilt Palladium Card",
     "issuer": "column",
-    "data_status": "draft",
+    "data_status": "needs_review",
     "sources": [
       "benefits",
       "opencard"
@@ -7629,13 +7484,6 @@
         "values": {
           "opencard": "bilt palladium",
           "benefits": "palladium"
-        }
-      },
-      {
-        "field": "issuer",
-        "values": {
-          "opencard": "column",
-          "benefits": "bilt"
         }
       },
       {
@@ -7667,17 +7515,14 @@
         }
       }
     ],
-    "missing": [
-      "issuer 'column' not in catalog/issuers.yaml"
-    ],
+    "missing": [],
     "unmapped": [
       "[opencard] earn 5.0x 'Bilt partner restaurants': brand/merchant-specific (needs merchant catalog)",
       "[opencard] earn 4.0x 'Lyft (linked account, total)': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
-      "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 5X, varies.",
-      "issuer 'column' is not in catalog/issuers.yaml yet"
+      "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 5X, varies."
     ],
     "catalog_diff": [],
     "clean": false

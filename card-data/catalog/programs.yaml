@@ -35,7 +35,7 @@ programs:
       issuer: capital-one,
       is_transferable: true,
     }
-  - { slug: bilt-rewards, name: Bilt Points, kind: points, issuer: bilt, is_transferable: true }
+  - { slug: bilt-rewards, name: Bilt Points, kind: points, is_transferable: true }
   - { slug: wells-fargo-rewards, name: Wells Fargo Rewards, kind: points, issuer: wells-fargo }
   - { slug: us-bank-rewards, name: U.S. Bank Rewards, kind: points, issuer: us-bank }
   - { slug: boa-points, name: Bank of America Points, kind: points, issuer: bank-of-america }
