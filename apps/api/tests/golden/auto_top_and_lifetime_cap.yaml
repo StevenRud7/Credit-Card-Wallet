@@ -1,0 +1,67 @@
+name: auto-top-and-lifetime-cap
+description: >
+  Two billing-cycle / offer terms. An automatic "top eligible category each billing cycle"
+  card (5% up to $500 per cycle, cycles approximated as calendar months): the category the
+  card spent most on that month gets 5%, others 1%. A what-if only gets the bonus in the
+  card's actual top category (we never assume reshuffled spending). And a promo with a
+  lifetime limit: 10x on up to $5,000 in purchases in total, across years, then 1x.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+  pts: { name: Points, kind: points, cpp: "1" }
+categories:
+  dining: null
+  gas: null
+  groceries: null
+  other: null
+cards:
+  top:
+    name: Top
+    program: cash
+    auto_choice: [dining, gas, groceries]
+    earn:
+      - { type: choice, multiplier: 5, cap_group: cycle }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: cycle, amount_cents: 50000, period: month, rate_after_cap: 1 }
+  promo:
+    name: Promo
+    program: pts
+    earn:
+      - { type: merchant, merchant: peloton, multiplier: 10, cap_group: offer }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: offer, amount_cents: 500000, period: lifetime, rate_after_cap: 1 }
+wallet:
+  - { id: T, card: top, opened_on: 2026-01-01 }
+  - { id: P, card: promo, opened_on: 2026-01-01 }
+transactions:
+  # January on T: gas $700 beats dining $200, so gas is the top category.
+  - { id: t1, date: 2026-01-05, amount_cents: 20000, category: dining, card: T }
+  - { id: t2, date: 2026-01-06, amount_cents: 30000, category: gas, card: T }
+  # Gas on the other card: T still had $200 of its $500 left -> 5% would have been $2.50.
+  - { id: t8, date: 2026-01-07, amount_cents: 5000, category: gas, card: P }
+  # $200 more at 5% fills the $500, the other $200 earns 1%.
+  - { id: t3, date: 2026-01-20, amount_cents: 40000, category: gas, card: T }
+  # February: groceries is T's only (so top) category.
+  - { id: t4, date: 2026-02-03, amount_cents: 10000, category: groceries, card: T }
+  # Dining on P: T's February top is groceries, so T would only have earned 1% too.
+  - { id: t5, date: 2026-02-04, amount_cents: 10000, category: dining, card: P }
+  # Promo: $4,000 at 10x, then a year later $1,000 more at 10x and $1,000 at 1x.
+  - { id: t6, date: 2026-03-01, amount_cents: 400000, category: other, merchant: peloton, card: P }
+  - { id: t7, date: 2027-02-01, amount_cents: 200000, category: other, merchant: peloton, card: P }
+expect:
+  transactions:
+    t1: { earned: "200", optimal: "200", missed: "0" }
+    t2: { earned: "1500", optimal: "1500", missed: "0", best_card: T }
+    t8: { earned: "50", optimal: "250", missed: "200", best_card: T }
+    t3: { earned: "1200", optimal: "1200", missed: "0", best_card: T }
+    t4: { earned: "500", optimal: "500", missed: "0", best_card: T }
+    t5: { earned: "100", optimal: "100", missed: "0" }
+    t6: { earned: "40000", optimal: "40000", missed: "0", best_card: P }
+    t7: { earned: "11000", optimal: "11000", missed: "0", best_card: P }
+  totals: { earned: "54550", optimal: "54750", missed: "200" }
+  best_card:
+    - query: { date: 2026-02-10, category: groceries, amount_cents: 10000 }
+      ranking: [T, P]
+      top_value: "500"
+      reasons_include: ["top category this cycle (groceries)", "$400 of $500 cap left"]

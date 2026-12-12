@@ -10,10 +10,10 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, ForeignKey, Index, String, Text, UniqueConstraint
+from sqlalchemy import CheckConstraint, ForeignKey, Index, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base
+from app.db.base import Base, JSONType
 from app.db.mixins import (
     EffectiveDatedMixin,
     TimestampMixin,
@@ -128,6 +128,11 @@ class EarnRule(UUIDPrimaryKeyMixin, EffectiveDatedMixin, Base):
     min_transaction_cents: Mapped[Cents | None]
     # Only during the first N months after account opening (intro rates).
     intro_months: Mapped[int | None]
+    # Spend-ratio tiers: [{"min_pct": "25", "multiplier": "0.5"}, ...] (e.g. Bilt housing,
+    # set by the card's other spend in the cycle vs. the housing payment). Empty = none.
+    ratio_tiers: Mapped[list[dict[str, str]]] = mapped_column(
+        JSONType, default=list, server_default=text("'[]'")
+    )
 
     __table_args__ = (
         valid_range_check(),
@@ -211,10 +216,16 @@ class CardCredit(UUIDPrimaryKeyMixin, EffectiveDatedMixin, Base):
     # Merchant names / category slugs / keywords used to suggest matching transactions.
     match_hints: Mapped[dict[str, Any]] = mapped_column(default=dict)
     enrollment_required: Mapped[bool] = mapped_column(default=False)
+    # Earned only after spending this much on the card in a calendar year (e.g. United
+    # Explorer's $100 TravelBank cash after $10,000).
+    unlock_spend_cents: Mapped[Cents | None]
 
     __table_args__ = (
         valid_range_check(),
         CheckConstraint("amount_cents > 0", name="amount_positive"),
+        CheckConstraint(
+            "unlock_spend_cents IS NULL OR unlock_spend_cents > 0", name="unlock_positive"
+        ),
         CheckConstraint(
             "frequency <> 'every_n_years' OR every_n_years >= 1", name="every_n_years_set"
         ),

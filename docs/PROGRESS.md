@@ -344,13 +344,26 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   - **`carddata validate` now fails if a real-card scenario no longer matches the verified catalog** (earn rules, caps, rotating quarters, default point values), so a data change can't silently break the engine's expectations.
   - There is also a made-up-card scenario for the intro and minimum-purchase conditions.
 - **Same-day corrections:** `carddata seed` lets rows that start on a card's current verification date be corrected in place (older history stays append-only). `review` and `validate` now include `intro_months` in a rule's identity.
-- **Still not modelled** (recorded in DATA_DECISIONS.md):
-  - automatic top-category cards (Citi Custom Cash, still unverified)
-  - a cap that applies to only one choice (Bilt grocery)
-  - Bilt housing tiers
-  - free-night awards
-  - spend-unlocked credits
-  - partner-restaurant networks
+- **Still not modelled** (recorded in DATA_DECISIONS.md): see the follow-up below.
+
+### Follow-up research: terms that weren't modelled (2026-12-13)
+
+Details and sources are in [DATA_DECISIONS.md](DATA_DECISIONS.md). Migration `0005`.
+
+- **Now modelled:**
+  - **Choice rules limited to one category** (Bilt Obsidian: 3x grocery capped at $25k a year, 3x dining uncapped).
+  - **Spend-ratio tiers** (`ratio_tiers`; Bilt housing 0.5x–1.25x from your other spend this cycle).
+  - **Automatic top category** (`change_frequency: automatic`; engine-ready for Citi Custom Cash, which stays unverified). The wallet shows it as automatic and rejects a manual pick.
+  - **`lifetime` cap period** (Peloton's $5,000 offer limit).
+  - **Spend-unlocked credits** (`unlock_spend_cents`: Sapphire Reserve $75k, United Explorer and Delta Gold $10k).
+- **How cycle-dependent terms work:** `domain/cycles.py` derives each card's cycle state from its own transactions before scoring. A billing cycle is treated as a calendar month, because we don't store statement dates. What-ifs are conservative: an automatic card only pays its bonus on its actual top category.
+- **Seed:** a same-day correction can now drop rows dated on the verification day.
+- **Still not modelled:**
+  - Bilt's 250-point housing floor and the legacy Bilt Cash option
+  - Bilt partner restaurants (no public list)
+  - free-night awards (Phase 2 fee checks)
+  - Amex Platinum 2x car rentals and cruises (unconfirmed)
+- **Golden scenarios:** `real_bilt_obsidian` and `auto_top_and_lifetime_cap`.
 
 ### Proposed order
 

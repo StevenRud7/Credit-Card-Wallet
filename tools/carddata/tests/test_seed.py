@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from app.db.base import Base
 from app.models import Card, CardFee, DataAttribution, EarnRule, RewardProgram
 from carddata.catalog import load_catalog, load_drafts, write_card
+from carddata.models import MatchType
 from carddata.notices import write_notices
 from carddata.paths import REPO_ROOT, DataPaths
 from carddata.review import promote, write_promotion
@@ -127,3 +128,27 @@ def test_closing_a_row_is_allowed_but_in_place_changes_are_not(verified: DataPat
     write_card(card.model_copy(update={"earn": tampered}), path)
     with pytest.raises(SeedError, match="changed in place"):
         asyncio.run(seed(verified, URL))
+
+
+def test_same_day_correction_can_drop_a_row(verified: DataPaths) -> None:
+    asyncio.run(seed(verified, URL))
+    path = verified.cards / "chase" / "chase-freedom-flex.yaml"
+    card = load_catalog(verified).cards["chase-freedom-flex"]
+    assert card.last_verified_on is not None
+    base = next(e for e in card.earn if e.match.type.value == "base")
+    extra = base.model_copy(
+        update={
+            "match": base.match.model_copy(update={"type": MatchType.CATEGORY, "category": "gas"}),
+            "multiplier": Decimal(2),
+            "valid_from": card.last_verified_on,
+        }
+    )
+    write_card(card.model_copy(update={"earn": [*card.earn, extra]}), path)
+    asyncio.run(seed(verified, URL))
+    with_extra = asyncio.run(_count(EarnRule))
+
+    # Fixing the same verification: the row dated on the verification day may be dropped.
+    write_card(card, path)
+    report = asyncio.run(seed(verified, URL))
+    assert asyncio.run(_count(EarnRule)) == with_extra - 1
+    assert report.rows_replaced >= 1

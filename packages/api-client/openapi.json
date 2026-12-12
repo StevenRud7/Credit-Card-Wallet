@@ -2740,9 +2740,11 @@
               "monthly",
               "quarterly",
               "anytime",
-              "annually"
+              "annually",
+              "automatic"
             ],
-            "title": "Change Frequency"
+            "title": "Change Frequency",
+            "description": "'automatic': the card's top eligible category each billing cycle."
           }
         },
         "type": "object",
@@ -2769,9 +2771,11 @@
               "monthly",
               "quarterly",
               "anytime",
-              "annually"
+              "annually",
+              "automatic"
             ],
-            "title": "Change Frequency"
+            "title": "Change Frequency",
+            "description": "'automatic': the card's top eligible category each billing cycle."
           }
         },
         "type": "object",
@@ -2816,6 +2820,18 @@
           "enrollment_required": {
             "type": "boolean",
             "title": "Enrollment Required"
+          },
+          "unlock_spend_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unlock Spend Cents",
+            "description": "Earned only after this much spend on the card in a calendar year."
           }
         },
         "type": "object",
@@ -2824,7 +2840,8 @@
           "amount_cents",
           "frequency",
           "every_n_years",
-          "enrollment_required"
+          "enrollment_required",
+          "unlock_spend_cents"
         ],
         "title": "CreditSummary"
       },

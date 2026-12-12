@@ -24,6 +24,7 @@ from app.services.engine_loader import load_context, load_wallet
 @dataclass(frozen=True, slots=True)
 class UserScore:
     report: ScoreReport
+    # With billing-cycle state derived from the spending (use it for best-card advice).
     wallet: list[d.WalletCard]
     ctx: d.EngineContext
     # Scored transaction ids that fall inside the requested range.
@@ -85,4 +86,4 @@ async def score_user(
     txs = await engine_transactions(session, user_id, until)
     report = score(txs, wallet, ctx)
     in_range = frozenset(t.id for t in txs if since is None or t.spend.occurred_on >= since)
-    return UserScore(report=report, wallet=wallet, ctx=ctx, in_range=in_range)
+    return UserScore(report=report, wallet=list(report.wallet), ctx=ctx, in_range=in_range)

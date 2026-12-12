@@ -74,7 +74,8 @@ credits:
       keywords:
         - global entry
         - precheck
-    notes: Statement credit of up to $120 for the application fee, once every four years.
+    notes: One statement credit per account every 4 years for the Global Entry or TSA PreCheck
+      application fee, up to $120 (Capital One's benefit terms). NEXUS isn't covered.
 signup_bonuses:
   - valid_from: "2026-12-12"
     reward:
@@ -107,4 +108,5 @@ provenance:
     source: issuer
     verified_on: "2026-12-12"
 sources:
+  - https://www.capitalone.com/credit-cards/disclosures/additional-benefit-terms/
   - https://www.capitalone.com/credit-cards/venture-x/

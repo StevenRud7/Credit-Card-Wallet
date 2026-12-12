@@ -239,6 +239,13 @@ async def _sync_rows(
                 row.valid_to = d["valid_to"]
                 report.rows_closed += 1
         out.append(row)
+    if correction_from is not None:
+        # A same-day correction may also drop rows that belong to that verification.
+        kept = {id(r) for r in out}
+        for row in existing:
+            if id(row) not in kept and row.valid_from == correction_from:
+                await session.delete(row)
+                report.rows_replaced += 1
     return out
 
 
@@ -327,6 +334,7 @@ async def _seed_card(
              "cap_group_id": cap_id(e.cap_group, e.valid_from),
              "requires_activation": e.requires_activation, "portal_only": e.portal_only,
              "min_transaction_cents": e.min_transaction_cents, "intro_months": e.intro_months,
+             "ratio_tiers": [t.model_dump(mode="json") for t in e.ratio_tiers],
              "notes": e.notes, "valid_from": e.valid_from, "valid_to": e.valid_to}
             for e in spec.earn
         ],
@@ -350,6 +358,7 @@ async def _seed_card(
              "reset_basis": c.reset_basis.value,
              "match_hints": c.match_hints.model_dump(mode="json"),
              "enrollment_required": c.enrollment_required,
+             "unlock_spend_cents": c.unlock_spend_cents,
              "valid_from": c.valid_from, "valid_to": c.valid_to}
             for c in spec.credits
         ],

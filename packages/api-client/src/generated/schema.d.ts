@@ -822,9 +822,10 @@ export interface components {
             selected: components["schemas"]["CategoryRef"] | null;
             /**
              * Change Frequency
+             * @description 'automatic': the card's top eligible category each billing cycle.
              * @enum {string}
              */
-            change_frequency: "monthly" | "quarterly" | "anytime" | "annually";
+            change_frequency: "monthly" | "quarterly" | "anytime" | "annually" | "automatic";
         };
         /** ChoiceSummary */
         ChoiceSummary: {
@@ -835,9 +836,10 @@ export interface components {
             categories: string[];
             /**
              * Change Frequency
+             * @description 'automatic': the card's top eligible category each billing cycle.
              * @enum {string}
              */
-            change_frequency: "monthly" | "quarterly" | "anytime" | "annually";
+            change_frequency: "monthly" | "quarterly" | "anytime" | "annually" | "automatic";
         };
         /** CreditSummary */
         CreditSummary: {
@@ -854,6 +856,11 @@ export interface components {
             every_n_years: number | null;
             /** Enrollment Required */
             enrollment_required: boolean;
+            /**
+             * Unlock Spend Cents
+             * @description Earned only after this much spend on the card in a calendar year.
+             */
+            unlock_spend_cents: number | null;
         };
         /** DeleteAccountRequest */
         DeleteAccountRequest: {

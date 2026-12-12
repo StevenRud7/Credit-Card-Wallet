@@ -1,4 +1,4 @@
-"""Cap period arithmetic (month, quarter, calendar year, cardmember year)."""
+"""Cap period arithmetic (month, quarter, calendar year, cardmember year, lifetime)."""
 
 from __future__ import annotations
 
@@ -36,6 +36,8 @@ def period_start(period: CapPeriod, on: date, opened_on: date) -> date:
             return date(on.year, (quarter_of(on) - 1) * 3 + 1, 1)
         case CapPeriod.CALENDAR_YEAR:
             return date(on.year, 1, 1)
+        case CapPeriod.LIFETIME:
+            return date.min
         case CapPeriod.CARDMEMBER_YEAR:
             this_year = anniversary(opened_on, on.year)
             return this_year if this_year <= on else anniversary(opened_on, on.year - 1)

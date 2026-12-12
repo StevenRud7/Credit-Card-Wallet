@@ -25,9 +25,17 @@ earn:
     match:
       type: category
       category: rent_mortgage
-    multiplier: "1"
-    notes: Housing payments through Bilt earn 0.5x-1.25x by how much you spend on the card vs. your
-      housing payment (100%+ = 1.25x; under 25% = 250 points). Modelled at 1x, the 75% tier.
+    multiplier: "1.25"
+    ratio_tiers:
+      - { min_pct: "25", multiplier: "0.5" }
+      - { min_pct: "50", multiplier: "0.75" }
+      - { min_pct: "75", multiplier: "1" }
+      - { min_pct: "100", multiplier: "1.25" }
+    notes: "Housing-only option (the default): the rate on rent or mortgage paid through Bilt is set
+      each billing cycle by your other card spend as a share of the housing payment: 25% 0.5x, 50%
+      0.75x, 75% 1x, 100%+ 1.25x. Below 25% there is no multiplier, but Bilt pays a 250-point
+      minimum per billing cycle (not counted here). The legacy Flexible Bilt Cash option (4% Bilt
+      Cash, $30 unlocks 1,000 housing points) isn't modelled."
   - valid_from: "2026-12-12"
     match:
       type: portal
@@ -78,3 +86,4 @@ provenance:
     verified_on: "2026-12-12"
 sources:
   - https://www.bilt.com/card/blue
+  - https://www.bilt.com/terms/bilt-card-offer-terms

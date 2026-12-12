@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable
 from datetime import timedelta
+from decimal import Decimal
 from uuid import UUID
 
 from sqlalchemy import select
@@ -21,6 +22,7 @@ from app.models import (
     Card,
     CardCategoryExclusion,
     Category,
+    ChoiceCategoryOption,
     ChoiceCategorySelection,
     EarnRule,
     Merchant,
@@ -31,6 +33,7 @@ from app.models import (
     UserCard,
     UserProgramValuation,
 )
+from app.models.enums import ChangeFrequency
 
 
 async def load_context(session: AsyncSession, user_id: UUID) -> d.EngineContext:
@@ -95,8 +98,22 @@ async def load_card_terms(
                 note=r.notes,
                 min_transaction_cents=r.min_transaction_cents,
                 intro_months=r.intro_months,
+                ratio_tiers=tuple(
+                    (Decimal(t["min_pct"]), Decimal(t["multiplier"])) for t in r.ratio_tiers
+                ),
             )
         )
+
+    auto_choice: dict[UUID, set[str]] = defaultdict(set)
+    for opt in (
+        await session.execute(
+            select(ChoiceCategoryOption).where(
+                ChoiceCategoryOption.card_id.in_(ids),
+                ChoiceCategoryOption.change_frequency == ChangeFrequency.AUTOMATIC,
+            )
+        )
+    ).scalars():
+        auto_choice[opt.card_id] |= {cat_slug[c] for c in opt.category_ids if c in cat_slug}
 
     exclusions: dict[UUID, list[d.Exclusion]] = defaultdict(list)
     for x in (
@@ -168,6 +185,7 @@ async def load_card_terms(
             exclusions=tuple(exclusions[card.id]),
             rotating=tuple(rotating[card.id]),
             pooling=tuple(pooling[card.id]),
+            auto_choice=frozenset(auto_choice[card.id]),
         )
     return out
 

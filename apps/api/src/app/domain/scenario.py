@@ -72,6 +72,9 @@ def _rule(d: Data) -> EarnRule:
         valid_to=_opt_date(d.get("valid_to")),
         min_transaction_cents=d.get("min_transaction_cents"),
         intro_months=d.get("intro_months"),
+        ratio_tiers=tuple(
+            (_dec(t["min_pct"]), _dec(t["multiplier"])) for t in d.get("ratio_tiers", [])
+        ),
     )
 
 
@@ -110,6 +113,7 @@ def _card(slug: str, d: Data) -> CardTerms:
             PoolingRule(pools_into=p["pools_into"], requires_any=frozenset(p["requires_any"]))
             for p in d.get("pooling", [])
         ),
+        auto_choice=frozenset(d.get("auto_choice", [])),
     )
 
 
@@ -217,8 +221,8 @@ def _reasons_lack(reasons: Sequence[str], needles: object) -> list[str]:
 def _check_best_card(scenario: Scenario, i: int, query: Data, failures: list[str]) -> None:
     spend = _spend(query["query"])
     history = [t for t in scenario.transactions if t.spend.occurred_on <= spend.occurred_on]
-    ledger = score(history, scenario.wallet, scenario.ctx).ledger
-    ranking = rank_cards(spend, scenario.wallet, scenario.ctx, ledger)
+    so_far = score(history, scenario.wallet, scenario.ctx)
+    ranking = rank_cards(spend, list(so_far.wallet), scenario.ctx, so_far.ledger)
     where = f"{scenario.name}/best_card[{i}]"
     order = [r.user_card_id for r in ranking]
     if "ranking" in query and order != list(query["ranking"]):

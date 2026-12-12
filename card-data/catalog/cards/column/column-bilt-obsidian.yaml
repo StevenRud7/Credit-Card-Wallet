@@ -24,17 +24,32 @@ earn:
   - valid_from: "2026-12-12"
     match:
       type: choice
+      category: dining
     multiplier: "3"
-    notes:
-      "Dining (default) or grocery, your pick: switch within 30 days of opening, then once a year
-      in January. Grocery is capped at $25,000 per calendar year (cap not modelled); dining is uncapped."
+    notes: Dining when it's your 3x pick (the default at opening); uncapped.
+  - valid_from: "2026-12-12"
+    match:
+      type: choice
+      category: groceries
+    multiplier: "3"
+    cap_group: grocery-25k
+    notes: Grocery stores and supermarkets when grocery is your 3x pick, up to $25,000 per calendar
+      year, then 1x.
   - valid_from: "2026-12-12"
     match:
       type: category
       category: rent_mortgage
-    multiplier: "1"
-    notes: Housing payments through Bilt earn 0.5x-1.25x by how much you spend on the card vs. your
-      housing payment. Modelled at 1x.
+    multiplier: "1.25"
+    ratio_tiers:
+      - { min_pct: "25", multiplier: "0.5" }
+      - { min_pct: "50", multiplier: "0.75" }
+      - { min_pct: "75", multiplier: "1" }
+      - { min_pct: "100", multiplier: "1.25" }
+    notes: "Housing-only option (the default): the rate on rent or mortgage paid through Bilt is set
+      each billing cycle by your other card spend as a share of the housing payment: 25% 0.5x, 50%
+      0.75x, 75% 1x, 100%+ 1.25x. Below 25% there is no multiplier, but Bilt pays a 250-point
+      minimum per billing cycle (not counted here). The legacy Flexible Bilt Cash option (4% Bilt
+      Cash, $30 unlocks 1,000 housing points) isn't modelled."
   - valid_from: "2026-12-12"
     match:
       type: portal
@@ -59,6 +74,12 @@ earn:
       merchant: lyft
     multiplier: "3"
     notes: Lyft rides after linking Bilt and Lyft accounts
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: grocery-25k
+    amount_cents: 2500000
+    period: calendar_year
+    rate_after_cap: "1"
 credits:
   - valid_from: "2026-12-12"
     id: hotel-credit
@@ -111,3 +132,4 @@ provenance:
     verified_on: "2026-12-12"
 sources:
   - https://www.bilt.com/card/obsidian
+  - https://www.bilt.com/terms/bilt-card-offer-terms

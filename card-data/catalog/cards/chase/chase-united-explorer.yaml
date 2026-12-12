@@ -113,6 +113,19 @@ credits:
         - precheck
         - nexus
     notes: Statement credit of up to $120 for the application fee, once every four years.
+  - valid_from: "2026-12-12"
+    id: travelbank-10k
+    name: United TravelBank cash ($10,000 spend)
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    unlock_spend_cents: 1000000
+    match_hints:
+      merchants:
+        - united
+    notes:
+      $100 in United TravelBank cash after $10,000 in purchases in a calendar year, added to your
+      MileagePlus account 6-8 weeks later (not a statement credit).
 signup_bonuses:
   - valid_from: "2026-12-12"
     reward:

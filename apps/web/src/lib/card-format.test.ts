@@ -1,28 +1,34 @@
 import { describe, expect, it } from "vitest";
 
-import { bonusText, feeText, rotatingText, yearlyCreditCents } from "@/lib/card-format";
+import { bonusText, creditText, feeText, rotatingText, yearlyCreditCents } from "@/lib/card-format";
 
 const credit = (
   frequency: "monthly" | "quarterly" | "semiannual" | "annual" | "every_n_years",
   amount_cents: number,
+  unlock_spend_cents: number | null = null,
 ) => ({
   name: frequency,
   amount_cents,
   frequency,
   every_n_years: frequency === "every_n_years" ? 4 : null,
   enrollment_required: false,
+  unlock_spend_cents,
 });
 
 describe("card text helpers", () => {
-  it("totals a year of recurring credits, skipping multi-year ones", () => {
+  it("totals a year of recurring credits, skipping multi-year and spend-unlocked ones", () => {
     const credits = [
       credit("monthly", 1000),
       credit("quarterly", 7500),
       credit("semiannual", 30000),
       credit("annual", 20000),
       credit("every_n_years", 12000),
+      credit("annual", 10000, 1_000_000),
     ];
     expect(yearlyCreditCents(credits)).toBe(12_000 + 30_000 + 60_000 + 20_000);
+    expect(creditText(credit("annual", 10000, 1_000_000))).toBe(
+      "$100.00 each year after $10,000.00 in purchases in a calendar year",
+    );
   });
 
   it("describes welcome offers, fees and rotating quarters", () => {

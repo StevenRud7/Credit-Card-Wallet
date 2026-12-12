@@ -72,6 +72,18 @@ credits:
     enrollment_required: true
     notes: Up to $10 a month on U.S. rideshare with select providers, starting 12 months after
       account opening (dataset).
+  - valid_from: "2026-12-12"
+    id: delta-flight-credit-10k
+    name: Delta Flight Credit ($10,000 spend)
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: calendar
+    unlock_spend_cents: 1000000
+    match_hints:
+      merchants:
+        - delta
+    notes: A $200 Delta Flight Credit toward future travel after $10,000 in purchases in a calendar
+      year (from Delta's card page; Amex's page renders by script).
 signup_bonuses:
   - valid_from: "2026-12-12"
     reward:
@@ -105,3 +117,4 @@ provenance:
 sources:
   - https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/
   - https://www.americanexpress.com/en-us/account/get-started/deltagold/earn-rewards.html
+  - https://www.delta.com/homeband2

@@ -107,7 +107,8 @@
         "month",
         "quarter",
         "calendar_year",
-        "cardmember_year"
+        "cardmember_year",
+        "lifetime"
       ],
       "title": "CapPeriod",
       "type": "string"
@@ -134,7 +135,8 @@
         "monthly",
         "quarterly",
         "anytime",
-        "annually"
+        "annually",
+        "automatic"
       ],
       "title": "ChangeFrequency",
       "type": "string"
@@ -235,6 +237,19 @@
           "default": false,
           "title": "Enrollment Required",
           "type": "boolean"
+        },
+        "unlock_spend_cents": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unlock Spend Cents"
         },
         "notes": {
           "anyOf": [
@@ -364,6 +379,13 @@
           ],
           "default": null,
           "title": "Intro Months"
+        },
+        "ratio_tiers": {
+          "items": {
+            "$ref": "#/$defs/RatioTier"
+          },
+          "title": "Ratio Tiers",
+          "type": "array"
         },
         "notes": {
           "anyOf": [
@@ -621,6 +643,41 @@
         "source"
       ],
       "title": "Provenance",
+      "type": "object"
+    },
+    "RatioTier": {
+      "additionalProperties": false,
+      "properties": {
+        "min_pct": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Min Pct"
+        },
+        "multiplier": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Multiplier"
+        }
+      },
+      "required": [
+        "min_pct",
+        "multiplier"
+      ],
+      "title": "RatioTier",
       "type": "object"
     },
     "ResetBasis": {

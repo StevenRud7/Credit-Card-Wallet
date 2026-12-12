@@ -56,6 +56,8 @@ class ChangeFrequency(StrEnum):
     QUARTERLY = "quarterly"
     ANYTIME = "anytime"
     ANNUALLY = "annually"
+    # Not picked by the user: the card's top eligible category each billing cycle.
+    AUTOMATIC = "automatic"
 
 
 class IssuerRuleType(StrEnum):

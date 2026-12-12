@@ -199,6 +199,10 @@ class CardStateService:
         ).scalar_one_or_none()
         if option is None:
             raise WalletError(422, "This card doesn't let you choose a category.")
+        if option.change_frequency is ChangeFrequency.AUTOMATIC:
+            raise WalletError(
+                422, "This card picks its bonus category automatically (your top category)."
+            )
         category = (
             await self.session.execute(select(Category).where(Category.slug == category_slug))
         ).scalar_one_or_none()

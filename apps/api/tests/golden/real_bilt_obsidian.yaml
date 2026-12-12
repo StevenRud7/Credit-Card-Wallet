@@ -1,0 +1,75 @@
+name: real-bilt-obsidian
+description: >
+  REAL CARD (catalog: column-bilt-obsidian, verified 2026-12-12; Bilt card offer terms
+  updated 2026-10-27). Grocery as the 3x pick: 3x up to $25,000 per calendar year, then
+  1x; dining earns 1x while grocery is the pick. Housing (Housing-only option): the rate
+  on rent is set by the card's OTHER spend in the cycle (month) as a share of the rent:
+  60% -> 0.75x; 0% -> 0x (Bilt's 250-point floor isn't counted). Rent paid on another
+  card is judged against what the Obsidian would have earned: $2,000 other spend in June
+  vs. a $2,000 rent -> 100% -> 1.25x.
+as_of: 2026-12-12
+programs:
+  bilt-rewards: { name: Bilt Rewards, kind: points, cpp: "2" }
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+  dining: null
+  rent_mortgage: null
+  other: null
+cards:
+  column-bilt-obsidian:
+    catalog: true
+    name: Bilt Obsidian
+    program: bilt-rewards
+    earn:
+      - { type: choice, category: dining, multiplier: 3 }
+      - { type: choice, category: groceries, multiplier: 3, cap_group: grocery-25k }
+      - type: category
+        category: rent_mortgage
+        multiplier: "1.25"
+        ratio_tiers:
+          - { min_pct: "25", multiplier: "0.5" }
+          - { min_pct: "50", multiplier: "0.75" }
+          - { min_pct: "75", multiplier: "1" }
+          - { min_pct: "100", multiplier: "1.25" }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: grocery-25k, amount_cents: 2500000, period: calendar_year, rate_after_cap: 1 }
+  flat:
+    name: Flat 1%
+    program: cash
+    earn:
+      - { type: base, multiplier: 1 }
+wallet:
+  - {
+      id: O,
+      card: column-bilt-obsidian,
+      opened_on: 2025-06-01,
+      choices: [{ category: groceries, valid_from: 2026-01-01 }],
+    }
+  - { id: C, card: flat, opened_on: 2020-01-01 }
+transactions:
+  # $24,000 of groceries at 3x, then $2,000 more: $1,000 at 3x and $1,000 at 1x.
+  - { id: g1, date: 2026-03-10, amount_cents: 2400000, category: groceries, card: O }
+  - { id: g2, date: 2026-03-20, amount_cents: 200000, category: groceries, card: O }
+  # Grocery is the pick, so dining is 1x.
+  - { id: d1, date: 2026-03-21, amount_cents: 10000, category: dining, card: O }
+  # April: $1,200 other spend vs. $2,000 rent = 60% -> 0.75x.
+  - { id: rent-apr, date: 2026-04-01, amount_cents: 200000, category: rent_mortgage, card: O }
+  - { id: e1, date: 2026-04-15, amount_cents: 120000, category: other, card: O }
+  # May: no other spend -> 0x (the flat card would have earned 1%).
+  - { id: rent-may, date: 2026-05-01, amount_cents: 200000, category: rent_mortgage, card: O }
+  # June: rent on the flat card; the Obsidian had $2,000 of other spend -> 1.25x.
+  - { id: rent-jun, date: 2026-06-01, amount_cents: 200000, category: rent_mortgage, card: C }
+  - { id: e2, date: 2026-06-10, amount_cents: 200000, category: other, card: O }
+expect:
+  transactions:
+    g1: { earned: "144000", optimal: "144000", missed: "0", best_card: O }
+    g2: { earned: "8000", optimal: "8000", missed: "0", best_card: O }
+    d1: { earned: "200", optimal: "200", missed: "0", best_card: O }
+    rent-apr: { earned: "3000", optimal: "3000", missed: "0", best_card: O }
+    e1: { earned: "2400", optimal: "2400", missed: "0", best_card: O }
+    rent-may: { earned: "0", optimal: "2000", missed: "2000", best_card: C }
+    rent-jun: { earned: "2000", optimal: "5000", missed: "3000", best_card: O }
+    e2: { earned: "4000", optimal: "4000", missed: "0", best_card: O }
+  totals: { earned: "163600", optimal: "168600", missed: "5000" }

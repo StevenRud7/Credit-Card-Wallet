@@ -194,6 +194,7 @@ def _card(row: CatalogCardRow, today: date) -> CatalogCard:
                 frequency=c.frequency.value,
                 every_n_years=c.every_n_years,
                 enrollment_required=c.enrollment_required,
+                unlock_spend_cents=c.unlock_spend_cents,
             )
             for c in row.credits
         ],

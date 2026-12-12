@@ -41,7 +41,9 @@ class QuarterStatus(BaseModel):
 class ChoiceStatus(BaseModel):
     options: list[CategoryRef]
     selected: CategoryRef | None
-    change_frequency: Literal["monthly", "quarterly", "anytime", "annually"]
+    change_frequency: Literal["monthly", "quarterly", "anytime", "annually", "automatic"] = Field(
+        description="'automatic': the card's top eligible category each billing cycle."
+    )
 
 
 class ChoiceIn(BaseModel):

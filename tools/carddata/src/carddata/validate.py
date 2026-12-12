@@ -139,6 +139,12 @@ def check_card(
                 problems.append(f"choice option uses unknown category {cat!r}")
     if any(e.match.type is MatchType.CHOICE for e in card.earn) and not card.choice_options:
         problems.append("a choice earn rule needs choice_options (which categories can be picked)")
+    choosable = {c for opt in card.choice_options for c in opt.categories}
+    for e in card.earn:
+        if e.match.type is MatchType.CHOICE and e.match.category not in (None, *choosable):
+            problems.append(
+                f"choice rule category {e.match.category!r} isn't one of the choice_options"
+            )
     for p in card.pooling:
         if p.pools_into not in catalog.program_slugs:
             problems.append(f"pooling into unknown program {p.pools_into!r}")
@@ -347,6 +353,9 @@ def _golden_rule_key(rule: dict[str, Any]) -> tuple[Any, ...]:
         rule.get("intro_months"),
         rule.get("min_transaction_cents"),
         rule.get("cap_group"),
+        tuple(
+            sorted((_num(t["min_pct"]), _num(t["multiplier"])) for t in rule.get("ratio_tiers", []))
+        ),
     )
 
 
@@ -360,6 +369,7 @@ def _catalog_rule_keys(card: CardFile, on: date) -> set[tuple[Any, ...]]:
             e.intro_months,
             e.min_transaction_cents,
             e.cap_group,
+            tuple(sorted((_num(t.min_pct), _num(t.multiplier)) for t in e.ratio_tiers)),
         )
         for e in card.earn
         if e.valid_from <= on and (e.valid_to is None or on < e.valid_to)

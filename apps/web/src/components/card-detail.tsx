@@ -145,23 +145,28 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
 
         {card.choice_options.length > 0 ? (
           <Section title="Your choice category">
-            {card.choice_options.map((o) => (
-              <p key={o.categories.join("|")}>
-                Pick one of: {o.categories.join(", ")}. You can change it{" "}
-                {
+            {card.choice_options.map((o) =>
+              o.change_frequency === "automatic" ? (
+                <p key={o.categories.join("|")}>
+                  Automatic: your top eligible category each billing cycle, from{" "}
+                  {o.categories.join(", ")}. We work it out from the spending you log on the card (a
+                  billing cycle is treated as a calendar month).
+                </p>
+              ) : (
+                <p key={o.categories.join("|")}>
+                  Pick one of: {o.categories.join(", ")}. You can change it{" "}
                   {
-                    monthly: "once a month",
-                    quarterly: "once a quarter",
-                    anytime: "any time",
-                    annually: "once a year",
-                  }[o.change_frequency]
-                }{" "}
-                with the issuer.
-              </p>
-            ))}
-            <p className="mt-2 text-muted-foreground">
-              Tell us your pick on your wallet card so best-card results use it (coming soon).
-            </p>
+                    {
+                      monthly: "once a month",
+                      quarterly: "once a quarter",
+                      anytime: "any time",
+                      annually: "once a year",
+                    }[o.change_frequency]
+                  }{" "}
+                  with the issuer. Tell us your pick on the card in your wallet so results use it.
+                </p>
+              ),
+            )}
           </Section>
         ) : null}
 
@@ -196,7 +201,7 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
             </ul>
             <p className="mt-2 text-muted-foreground">
               Up to {formatUsd(yearlyCreditCents(card.credits))} a year if every recurring credit is
-              fully used.
+              fully used (not counting credits you unlock by spending).
             </p>
           </Section>
         ) : null}

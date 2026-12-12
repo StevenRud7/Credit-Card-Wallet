@@ -67,3 +67,27 @@ entries:
   - date: '2026-12-12'
     card: bank-of-america-customized-cash-rewards
     summary: 'earn rate added: 6x choice'
+  - date: '2026-12-13'
+    card: column-bilt-obsidian
+    summary: 'grocery 3x now capped at $25,000 per calendar year (dining stays uncapped)'
+  - date: '2026-12-13'
+    card: column-bilt-obsidian
+    summary: 'housing rate now set by your spend ratio each cycle (0.5x-1.25x)'
+  - date: '2026-12-13'
+    card: column-bilt-blue
+    summary: 'housing rate now set by your spend ratio each cycle (0.5x-1.25x)'
+  - date: '2026-12-13'
+    card: chase-sapphire-preferred
+    summary: 'Peloton 5x now stops after $5,000 in purchases (offer limit)'
+  - date: '2026-12-13'
+    card: chase-sapphire-reserve
+    summary: 'Peloton 10x now stops after $5,000 in purchases (offer limit)'
+  - date: '2026-12-13'
+    card: chase-sapphire-reserve
+    summary: 'credits added: $250 Shops at Chase and $500 Southwest after $75,000 in a calendar year'
+  - date: '2026-12-13'
+    card: chase-united-explorer
+    summary: 'credit added: $100 TravelBank cash after $10,000 in a calendar year'
+  - date: '2026-12-13'
+    card: amex-delta-skymiles-gold
+    summary: 'credit added: $200 Delta Flight Credit after $10,000 in a calendar year'

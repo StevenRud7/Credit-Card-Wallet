@@ -81,16 +81,23 @@ export function creditText(c: CreditSummary): string {
     c.frequency === "every_n_years" && c.every_n_years
       ? `every ${c.every_n_years} years`
       : FREQUENCY[c.frequency];
-  return `${formatUsd(c.amount_cents)} ${every}${c.enrollment_required ? " (enrollment required)" : ""}`;
+  const unlock =
+    c.unlock_spend_cents != null
+      ? ` after ${formatUsd(c.unlock_spend_cents)} in purchases in a calendar year`
+      : "";
+  return `${formatUsd(c.amount_cents)} ${every}${unlock}${c.enrollment_required ? " (enrollment required)" : ""}`;
 }
 
 const PER_YEAR = { monthly: 12, quarterly: 4, semiannual: 2, annual: 1 } as const;
 
-/** Most a year of recurring credits can be worth (multi-year credits excluded). */
+/** Most a year of recurring credits can be worth (multi-year and spend-unlocked credits
+ * excluded). */
 export function yearlyCreditCents(credits: CreditSummary[]): number {
   return credits.reduce(
     (sum, c) =>
-      c.frequency === "every_n_years" ? sum : sum + c.amount_cents * PER_YEAR[c.frequency],
+      c.frequency === "every_n_years" || c.unlock_spend_cents != null
+        ? sum
+        : sum + c.amount_cents * PER_YEAR[c.frequency],
     0,
   );
 }

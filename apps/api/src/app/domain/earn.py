@@ -27,7 +27,7 @@ Pooling (8.4)
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
 
@@ -256,8 +256,14 @@ def _match_choice(rule: EarnRule, m: _MatchInput) -> _Matched:
         if in_effect(sel.valid_from, sel.valid_to, m.spend.occurred_on)
     }
     hit = chosen & m.lineage
+    # A choice rule with a category only applies when that category is the pick (e.g.
+    # Bilt Obsidian: 3x grocery has a $25,000 cap, 3x dining doesn't).
+    if rule.category is not None and rule.category not in m.lineage:
+        return None
     if not hit or m.blocked_by_exclusion():
         return None
+    if m.wallet_card.card.auto_choice:
+        return (f"on top category this cycle ({min(hit)})", None)
     return (f"on chosen category {min(hit)}", None)
 
 
@@ -269,6 +275,25 @@ _MATCHERS: dict[EarnMatchType, Callable[[EarnRule, _MatchInput], _Matched]] = {
     EarnMatchType.ROTATING: _match_rotating,
     EarnMatchType.CHOICE: _match_choice,
 }
+
+
+def ratio_multiplier(rule: EarnRule, wallet_card: WalletCard, spend: Spend) -> tuple[Decimal, str]:
+    """The tier rate for a spend-ratio rule, and a label detail.
+
+    Ratio = the card's other spend this cycle / its spend in the rule's category this
+    cycle. A purchase that isn't on the card yet (a what-if) counts as that category's
+    spend, so `max(recorded, this purchase)`.
+    """
+    start = spend.occurred_on.replace(day=1)
+    other, target = wallet_card.cycle_spend.get((rule.category or "", start), (0, 0))
+    base = max(target, abs(spend.amount_cents))
+    ratio = Decimal(other) * 100 / Decimal(base) if base else Decimal(0)
+    rate = Decimal(0)
+    for min_pct, multiplier in sorted(rule.ratio_tiers):
+        if ratio >= min_pct:
+            rate = multiplier
+    pct = ratio.quantize(Decimal(1))
+    return rate, f"on {rule.category} (other spend this cycle: {pct}% of it)"
 
 
 def candidates_for(
@@ -302,9 +327,13 @@ def candidates_for(
         if matched is None:
             continue
         detail, cap_override = matched
+        applied = rule
+        if rule.ratio_tiers:
+            rate, detail = ratio_multiplier(rule, wallet_card, spend)
+            applied = replace(rule, multiplier=rate)
         cap_key = cap_override or rule.cap_group
         cap = _cap_by_key(card, cap_key, on) if cap_key else None
-        found.append(Candidate(rule, cap, _label(rule, detail)))
+        found.append(Candidate(applied, cap, _label(applied, detail)))
 
     found.sort(key=lambda c: c.sort_key)
     return found, list(dict.fromkeys(m.notes))

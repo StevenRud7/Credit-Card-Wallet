@@ -45,6 +45,9 @@ class CreditSummary(BaseModel):
     frequency: Literal["monthly", "quarterly", "semiannual", "annual", "every_n_years"]
     every_n_years: int | None
     enrollment_required: bool
+    unlock_spend_cents: int | None = Field(
+        description="Earned only after this much spend on the card in a calendar year."
+    )
 
 
 class SignupBonusSummary(BaseModel):
@@ -101,7 +104,9 @@ class SourceSummary(BaseModel):
 
 class ChoiceSummary(BaseModel):
     categories: list[str] = Field(description="Category names you can choose from.")
-    change_frequency: Literal["monthly", "quarterly", "anytime", "annually"]
+    change_frequency: Literal["monthly", "quarterly", "anytime", "annually", "automatic"] = Field(
+        description="'automatic': the card's top eligible category each billing cycle."
+    )
 
 
 class CatalogCardDetail(CatalogCard):

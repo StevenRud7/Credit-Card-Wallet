@@ -119,6 +119,28 @@ async def setup(session: AsyncSession) -> Catalog:
             ),
         ]
     )
+    auto = await _card(session, cat, "auto-card")
+    monthly = CapGroup(
+        card_id=auto.id,
+        key="cycle",
+        cap_amount_cents=50000,
+        period=CapPeriod.MONTH,
+        rate_after_cap=Decimal(1),
+        valid_from=LONG_AGO,
+    )
+    session.add(monthly)
+    await session.flush()
+    session.add_all(
+        [
+            _rule(auto, EarnMatchType.CHOICE, "5", cap_group_id=monthly.id),
+            _rule(auto, EarnMatchType.BASE, "1"),
+            ChoiceCategoryOption(
+                card_id=auto.id,
+                category_ids=[cat.category.id, groceries.id],
+                change_frequency=ChangeFrequency.AUTOMATIC,
+            ),
+        ]
+    )
     portal = await _card(session, cat, "portal-card")
     session.add_all(
         [
@@ -273,3 +295,36 @@ async def test_scoring_uses_activations_choices_portal_and_overrides(
     # Activated (5x) and every point now worth 2¢.
     assert earned(after.report) == [Decimal(400), Decimal(600), Decimal(1000), Decimal(2000)]
     assert after.report.missed_cents >= 0
+
+
+async def test_automatic_top_category(client: httpx.AsyncClient, session: AsyncSession) -> None:
+    card = await add_card(client, "auto-card")
+    assert card["choice"]["change_frequency"] == "automatic"  # type: ignore[index]
+    pick = await client.put(
+        f"/api/v1/wallet/cards/{card['id']}/choice", json={"category_slug": "dining"}
+    )
+    assert pick.status_code == 422
+    assert "automatically" in pick.json()["detail"]
+
+    for category, cents in [("dining", 2000), ("groceries", 6000), ("dining", 1000)]:
+        resp = await client.post(
+            "/api/v1/transactions",
+            json={
+                "occurred_on": TODAY.replace(day=1).isoformat(),
+                "amount_cents": cents,
+                "merchant_text": f"Shop {category}",
+                "category_slug": category,
+                "user_card_id": card["id"],
+            },
+        )
+        assert resp.status_code == 201, resp.text
+    user_id = (await session.execute(select(User.id))).scalar_one()
+    scored = await score_user(session, user_id, TODAY)
+    # Groceries ($60) beat dining ($30) this month: 5x groceries, 1x dining (1.25 cpp).
+    assert sorted(t.earned_cents for t in scored.report.transactions) == [
+        Decimal("12.5"),
+        Decimal(25),
+        Decimal(375),
+    ]
+    auto = next(w for w in scored.wallet if w.id == card["id"])
+    assert [s.category for s in auto.choice_selections] == ["groceries"]

@@ -60,9 +60,17 @@ earn:
       merchant: peloton
     multiplier: "10"
     min_transaction_cents: 15001
+    cap_group: peloton-offer
     notes:
       "Limited-time through 2027-12-31: equipment and accessories over $150 direct from Peloton,
-      up to $5,000 total ($5,000 limit not modelled)"
+      up to $5,000 in purchases in total for the offer, then 1x"
+cap_groups:
+  - valid_from: "2026-12-12"
+    valid_to: "2028-01-01"
+    id: peloton-offer
+    amount_cents: 500000
+    period: lifetime
+    rate_after_cap: "1"
 credits:
   - valid_from: "2026-12-12"
     id: travel-credit
@@ -176,6 +184,34 @@ credits:
         - precheck
         - nexus
     notes: Statement credit of up to $120 for the application fee, once every four years.
+  - valid_from: "2026-12-12"
+    id: shops-at-chase-75k
+    name: The Shops at Chase credit ($75,000 spend)
+    amount_cents: 25000
+    frequency: annual
+    reset_basis: calendar
+    unlock_spend_cents: 7500000
+    match_hints:
+      keywords:
+        - shops at chase
+    notes: Unlocked by $75,000 in purchases in a calendar year; available for the rest of that year
+      and all of the next. Applied automatically.
+  - valid_from: "2026-12-12"
+    id: southwest-75k
+    name: Southwest Airlines Chase Travel credit ($75,000 spend)
+    amount_cents: 50000
+    frequency: annual
+    reset_basis: calendar
+    unlock_spend_cents: 7500000
+    match_hints:
+      keywords:
+        - southwest
+      categories:
+        - airfare
+    notes:
+      Unlocked by $75,000 in purchases in a calendar year, for Southwest purchases on Chase Travel;
+      available for the rest of that year and all of the next. The same threshold also unlocks
+      Southwest A-List, IHG One Rewards Diamond Elite and World of Hyatt Explorist status.
 signup_bonuses:
   - valid_from: "2026-12-12"
     reward:

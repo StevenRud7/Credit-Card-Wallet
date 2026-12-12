@@ -11,6 +11,7 @@ Units:
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
@@ -37,6 +38,9 @@ class CapPeriod(StrEnum):
     QUARTER = "quarter"
     CALENDAR_YEAR = "calendar_year"
     CARDMEMBER_YEAR = "cardmember_year"
+    # One bucket for the life of the account (e.g. a promo's "up to $5,000 in purchases";
+    # the rule's own end date ends the offer).
+    LIFETIME = "lifetime"
 
 
 def in_effect(valid_from: date, valid_to: date | None, on: date) -> bool:
@@ -78,6 +82,12 @@ class EarnRule:
     min_transaction_cents: int | None = None
     # Only during the first N months after the card was opened (intro rates).
     intro_months: int | None = None
+    # Spend-ratio tiers, highest first or in any order: (min %, multiplier). The rate on
+    # this rule's category is set by the card's OTHER spend in the same billing cycle as
+    # a percentage of the spend in this category (e.g. Bilt housing: 25% -> 0.5x ...
+    # 100% -> 1.25x). Below the lowest tier the rule earns 0x. `multiplier` is the top
+    # rate (used for display).
+    ratio_tiers: tuple[tuple[Decimal, Decimal], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -123,6 +133,10 @@ class CardTerms:
     exclusions: tuple[Exclusion, ...] = ()
     rotating: tuple[RotatingQuarter, ...] = ()
     pooling: tuple[PoolingRule, ...] = ()
+    # "Top eligible category each billing cycle" cards (e.g. Citi Custom Cash): the
+    # choice rules apply to whichever of these categories the card spent most on that
+    # cycle. Empty for user-picked choice cards.
+    auto_choice: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,6 +158,9 @@ class WalletCard:
     activations: frozenset[tuple[int, int]] = frozenset()
     choice_selections: tuple[ChoiceSelection, ...] = ()
     nickname: str | None = None
+    # Derived from the card's own transactions (see cycles.py), never set by hand:
+    # (rule category, cycle start) -> (other spend cents, spend in that category cents).
+    cycle_spend: Mapping[tuple[str, date], tuple[int, int]] = field(default_factory=dict)
 
     def is_open_on(self, on: date) -> bool:
         return self.opened_on <= on and (self.closed_on is None or on < self.closed_on)

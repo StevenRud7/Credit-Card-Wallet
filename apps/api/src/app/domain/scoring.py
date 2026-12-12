@@ -12,6 +12,9 @@ Refunds reverse the earning of the card used; their optimal equals earned (misse
 
 Transactions are processed in (date, id) order, so the result never depends on the
 order they were passed in.
+
+Billing-cycle state (automatic top categories, spend-ratio tiers) is derived from all
+the transactions first (cycles.py); the report carries that wallet for later lookups.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 
+from app.domain.cycles import derive_cycle_state
 from app.domain.earn import CapLedger, EarnResult, earn
 from app.domain.types import EngineContext, Transaction, WalletCard
 
@@ -44,6 +48,8 @@ class ScoreReport:
     missed_cents: Decimal
     # Actual cap usage after all transactions (used by best-card lookups).
     ledger: CapLedger
+    # The wallet with billing-cycle state filled in (use it for best-card lookups).
+    wallet: tuple[WalletCard, ...] = ()
 
 
 def order(transactions: Iterable[Transaction]) -> list[Transaction]:
@@ -56,11 +62,13 @@ def score(
     ctx: EngineContext,
     ledger: CapLedger | None = None,
 ) -> ScoreReport:
+    transactions = order(transactions)
+    wallet = derive_cycle_state(wallet, transactions, ctx)
     by_id = {w.id: w for w in wallet}
     actual = ledger.copy() if ledger is not None else CapLedger()
     scored: list[ScoredTransaction] = []
 
-    for txn in order(transactions):
+    for txn in transactions:
         on = txn.spend.occurred_on
         used_card = by_id.get(txn.user_card_id) if txn.user_card_id else None
         earned = earn(txn.spend, used_card, wallet, ctx, actual) if used_card else None
@@ -98,4 +106,5 @@ def score(
         optimal_cents=sum((s.optimal_cents for s in scored), Decimal(0)),
         missed_cents=sum((s.missed_cents for s in scored), Decimal(0)),
         ledger=actual,
+        wallet=tuple(wallet),
     )

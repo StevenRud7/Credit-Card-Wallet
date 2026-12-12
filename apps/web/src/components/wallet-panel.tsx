@@ -273,6 +273,7 @@ const CHANGE_LABEL = {
   quarterly: "once a quarter",
   anytime: "any time",
   annually: "once a year",
+  automatic: "automatically",
 } as const;
 
 /** Rotating-category activation toggles and the choose-your-category pick. */
@@ -330,7 +331,15 @@ function CardStateControls({ item }: { item: WalletCard }) {
           </span>
         </label>
       ))}
-      {item.choice ? (
+      {item.choice?.change_frequency === "automatic" ? (
+        <p>
+          <span className="font-medium">Bonus category:</span> automatic, your top eligible category
+          each billing cycle ({item.choice.options.map((o) => o.name).join(", ")}).{" "}
+          <span className="text-muted-foreground">
+            We work it out from the spending you log on this card each month.
+          </span>
+        </p>
+      ) : item.choice ? (
         <div className="flex flex-col gap-1.5">
           <Label htmlFor={`choice-${item.id}`}>Your choice category</Label>
           <select

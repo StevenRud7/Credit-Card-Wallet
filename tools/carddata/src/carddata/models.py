@@ -61,6 +61,7 @@ class CapPeriod(StrEnum):
     QUARTER = "quarter"
     CALENDAR_YEAR = "calendar_year"
     CARDMEMBER_YEAR = "cardmember_year"
+    LIFETIME = "lifetime"  # one bucket for the account's life (a promo's total limit)
 
 
 class MatchType(StrEnum):
@@ -274,6 +275,11 @@ class EarnMatch(Strict):
         return self
 
 
+class RatioTier(Strict):
+    min_pct: Decimal = Field(ge=0)
+    multiplier: Decimal = Field(ge=0)
+
+
 class Earn(Effective):
     match: EarnMatch
     multiplier: Decimal = Field(ge=0)
@@ -284,7 +290,19 @@ class Earn(Effective):
     min_transaction_cents: int | None = Field(default=None, gt=0)
     # Only during the first N months after account opening (intro rates).
     intro_months: int | None = Field(default=None, gt=0)
+    # The rate is set by the card's other spend in the billing cycle as a % of this
+    # category's spend (Bilt housing). Below the lowest tier: 0x.
+    ratio_tiers: list[RatioTier] = Field(default_factory=list)
     notes: str | None = None
+
+    @model_validator(mode="after")
+    def _tiers(self) -> Earn:
+        if self.ratio_tiers:
+            if self.match.type is not MatchType.CATEGORY:
+                raise ValueError("ratio_tiers need a category rule")
+            if self.multiplier != max(t.multiplier for t in self.ratio_tiers):
+                raise ValueError("a tiered rule's multiplier must be its top tier's")
+        return self
 
 
 class CapGroup(Effective):
@@ -321,6 +339,8 @@ class Credit(Effective):
     reset_basis: ResetBasis
     match_hints: MatchHints = Field(default_factory=MatchHints)
     enrollment_required: bool = False
+    # Earned only after this much spend on the card in a calendar year.
+    unlock_spend_cents: int | None = Field(default=None, gt=0)
     notes: str | None = None
 
 
@@ -350,6 +370,7 @@ class ChangeFrequency(StrEnum):
     QUARTERLY = "quarterly"
     ANYTIME = "anytime"
     ANNUALLY = "annually"
+    AUTOMATIC = "automatic"  # the card's top eligible category each billing cycle
 
 
 class ChoiceOptions(Strict):
