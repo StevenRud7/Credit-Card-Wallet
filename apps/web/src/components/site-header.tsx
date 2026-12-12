@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AccountMenu } from "@/components/account-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
@@ -27,6 +28,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <AccountMenu />
         <ThemeToggle />
       </div>
     </header>

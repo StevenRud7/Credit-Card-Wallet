@@ -59,6 +59,19 @@ Stop with `Ctrl+C`. Then open:
 
 ---
 
+## 2b. Try accounts mode (real sign-in, off by default)
+
+The default is `AUTH_MODE=dev_local`: every request is the local dev user and there is nothing to sign in to. To try real accounts locally:
+
+1. In the root `.env`, set `AUTH_MODE=accounts`. `pnpm env:init` already generated the keys it needs.
+2. Restart `pnpm dev`, with `pnpm db:up` running (Postgres, Redis and Mailpit).
+3. Open http://localhost:3000/register and create an account. The header now shows **Sign in** / **Create account**.
+4. Open **Mailpit**, the local inbox, at http://localhost:8025. Click the **Confirm your email** link; it opens `/verify-email` on the web app.
+5. Sign in at `/login`. Your name appears in the header; **Account** (`/account`) shows your profile, email, data export and delete.
+6. Try **Forgot password?**: the reset email arrives in Mailpit, and changing the password signs you out everywhere.
+
+Set `AUTH_MODE=dev_local` again to go back. Accounts you create stay in the local database (`pnpm db:reset --yes` clears everything).
+
 ## 3. Run the mobile app on iOS (Expo Go)
 
 Your iPhone and computer must be on the **same Wi-Fi network**. Use a trusted network only: in `dev_local` mode, anyone who can reach the API is signed in as the dev user.

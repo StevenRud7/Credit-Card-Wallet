@@ -129,7 +129,7 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 - **Supply chain:** third-party actions are pinned to full commit SHAs: checkout v7.0.1, setup-node v7.2.0, pnpm/action-setup v6.1.1, setup-uv v10.4.2. Node 22 and Python 3.15 (from `.python-version`) match local development.
 - Checked locally with actionlint 1.7.12.
 - `.gitleaks.toml` adds one narrow allowlist: open-points change-event ids (`"key": "2021-08-earn-dining"`) tripped the generic API-key rule.
-- Redis isn't a CI service: the tests stub the Redis health check, and nothing else needs it yet.
+- Redis became a CI service in Phase 1 step 3 (rate-limit tests).
 
 ### Rewards engine semantics (step 6), confirmed
 
@@ -172,8 +172,8 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | ---------------------------------------------------------- | ----------- |
 | 1. Plan                                                    | ✅ Approved |
 | 2. Five more verified cards, rotating calendars, merchants | ✅ Done     |
-| 3. Accounts-mode auth endpoints                            | ⏳ Next     |
-| 4. Catalog and wallet                                      | —           |
+| 3. Accounts-mode auth endpoints                            | ✅ Done     |
+| 4. Catalog and wallet                                      | ⏳ Next     |
 | 5. Spending                                                | —           |
 | 6. Recurring bills                                         | —           |
 | 7. Engine on real data                                     | —           |
@@ -207,6 +207,29 @@ Every discrepancy and choice is in [DATA_DECISIONS.md](DATA_DECISIONS.md).
 - **`GET /catalog/cards`** now includes the current quarter's rotating categories and activation dates.
 - **The web Cards page** groups same-rate merchant rules into one line and shows the quarter's categories.
 - Earn-rule minimum purchase amounts are deferred to step 7 (needs a column and engine support).
+
+### Step 3 decisions (accounts-mode auth)
+
+Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
+
+- **Endpoints**, all 404 in `dev_local`:
+  - `register`, `verify-email`, `resend-verification`, `login` (web cookie or mobile bearer token), `logout`, `logout-all`, `request-password-reset`, `reset-password`, `GET /auth/session`.
+  - `resend-verification` is an addition to the brief's list, so unverified users can get a new link.
+- **`/me`** works in both modes: `GET`/`PATCH /me`, `GET /me/export` (JSON download), `DELETE /me` (password required; the dev user can't be deleted). `/me/valuations` comes in step 7 with the engine work.
+- **Security behavior:**
+  - CSRF uses a double-submit cookie.
+  - Rate limits are Redis-backed. Redis is now a CI service.
+  - Register, reset and login are enumeration-resistant.
+  - Sessions rotate on login; a reset revokes every session.
+  - Emails are decrypted only to send mail or show your own settings.
+  - `rotate-email-keys` re-wraps data keys under a new master key.
+- **Email** goes over SMTP (Mailpit locally); the provider is a pre-launch decision. A real register → verify → login → delete flow was checked against Mailpit and the dev database.
+- **New settings:** `WEB_BASE_URL` (links in emails), `VERIFY_EMAIL_TTL_HOURS`, `RESET_PASSWORD_TTL_MINUTES`, `EMAIL_ENC_PREVIOUS_KEYS` (rotation only).
+- **New dependencies:**
+  - `tzdata` (API): Windows has no system time-zone database, so `zoneinfo` couldn't validate time zones.
+  - `zod` 4 (web): form validation, as the brief specifies.
+- **Web pages:** `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, `/account`. The header shows sign-in state in accounts mode and the dev user's name in `dev_local`. Forms validate with zod, and the API stays the source of truth.
+- The OpenAPI export uses fixed all-zero placeholder keys, so the accounts-mode schema can be generated without secrets.
 
 ### Proposed order
 

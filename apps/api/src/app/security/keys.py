@@ -12,6 +12,8 @@ import binascii
 from collections.abc import Mapping
 from typing import Protocol
 
+from pydantic import SecretStr
+
 from app.config import Settings
 
 MASTER_KEY_BYTES = 32  # AES-256
@@ -49,8 +51,22 @@ class EnvKeyProvider:
     def from_settings(cls, settings: Settings) -> EnvKeyProvider:
         if settings.email_enc_master_key is None:
             raise RuntimeError("EMAIL_ENC_MASTER_KEY is not set (run `pnpm env:init`)")
-        key = decode_key(settings.email_enc_master_key.get_secret_value())
-        return cls({settings.email_enc_key_version: key}, settings.email_enc_key_version)
+        keys = parse_previous_keys(settings.email_enc_previous_keys)
+        current = settings.email_enc_key_version
+        keys[current] = decode_key(settings.email_enc_master_key.get_secret_value())
+        return cls(keys, current)
+
+
+def parse_previous_keys(value: SecretStr | None) -> dict[int, bytes]:
+    """Parse "1:<key>,2:<key>" (older master keys kept while rotating)."""
+    text = value.get_secret_value().strip() if value is not None else ""
+    keys: dict[int, bytes] = {}
+    for item in filter(None, (part.strip() for part in text.split(","))):
+        version, sep, key = item.partition(":")
+        if not sep or not version.strip().isdigit():
+            raise ValueError("EMAIL_ENC_PREVIOUS_KEYS must look like '1:<key>,2:<key>'")
+        keys[int(version)] = decode_key(key)
+    return keys
 
 
 def decode_key(value: str) -> bytes:

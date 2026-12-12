@@ -8,15 +8,76 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
 
 ## Authentication (`apps/api/src/app/auth/`)
 
-| Piece                                                                                                    | Status      | Where                      |
-| -------------------------------------------------------------------------------------------------------- | ----------- | -------------------------- |
-| `AuthProvider` interface + `CurrentUser`                                                                 | ✅          | `auth/base.py`             |
-| `dev_local` provider (every request = the seeded dev user)                                               | ✅          | `auth/dev_local.py`        |
-| Startup guard: `dev_local` refuses `APP_ENV=staging\|production`                                         | ✅ tested   | `assert_dev_local_allowed` |
-| Loud startup warning while `dev_local` is active                                                         | ✅          | `warn_dev_local_active`    |
-| `accounts` provider: Bearer header or `rp_session`/`__Host-rp_session` cookie → SHA-256 → `SessionStore` | ✅ skeleton | `auth/accounts.py`         |
-| SQL `SessionStore` (live sessions only: not revoked/expired, user active)                                | ✅ tested   | `auth/session_store.py`    |
-| Register/login/logout/reset endpoints, CSRF, rate limits                                                 | ⏳ Phase 1  |                            |
+| Piece                                                                                                      | Status               | Where                                         |
+| ---------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------- |
+| `AuthProvider` interface + `CurrentUser`                                                                   | ✅                   | `auth/base.py`                                |
+| `dev_local` provider (every request = the seeded dev user)                                                 | ✅                   | `auth/dev_local.py`                           |
+| Startup guard: `dev_local` refuses `APP_ENV=staging\|production`                                           | ✅ tested            | `assert_dev_local_allowed`                    |
+| Loud startup warning while `dev_local` is active                                                           | ✅                   | `warn_dev_local_active`                       |
+| `accounts` provider: Bearer header or `rp_session`/`__Host-rp_session` cookie → SHA-256 → `SessionStore`   | ✅ tested            | `auth/accounts.py`                            |
+| SQL `SessionStore` (live sessions only: not revoked/expired, user active)                                  | ✅ tested            | `auth/session_store.py`                       |
+| Endpoints: register, verify-email, resend-verification, login, logout, logout-all, password reset, session | ✅ tested            | `api/v1/auth.py`, `services/accounts.py`      |
+| CSRF (double-submit `rp_csrf` cookie ↔ `X-CSRF-Token` on cookie-authenticated unsafe requests)             | ✅ tested            | `auth/csrf.py`, checked in `get_current_user` |
+| Redis rate limits (fixed window, per client address and per account)                                       | ✅ tested            | `services/rate_limit.py`                      |
+| `/me`: profile, edit, JSON export, delete (password required)                                              | ✅ tested            | `api/v1/me.py`, `services/profile.py`         |
+| `rotate-email-keys` maintenance command                                                                    | ✅ tested            | `scripts/rotate_email_keys.py`                |
+| TOTP MFA                                                                                                   | ⏳ Phase 2 (decided) | table `mfa_totp` exists                       |
+
+### Accounts-mode behavior
+
+- **Mode:** the endpoints exist only with `AUTH_MODE=accounts`; in `dev_local` they return 404. The startup check refuses accounts mode without `EMAIL_ENC_MASTER_KEY` and `EMAIL_INDEX_KEY`.
+- **Registration and reset don't reveal accounts:**
+  - Register and request-password-reset answer `202` with the same body whether or not the email exists.
+  - Register always hashes the password.
+  - If the email is taken, nothing is created; the owner gets an "already have an account" email.
+- **Login doesn't reveal accounts:**
+  - Unknown emails run a dummy argon2 verify.
+  - Wrong password and unknown email return the same `401` detail.
+  - Failed logins are audited without the email.
+- **Sessions:**
+  - Opaque 256-bit tokens, stored as SHA-256 and revocable.
+  - A login replaces the session it was made from (rotation).
+  - A password reset revokes every session.
+  - `logout-all` signs out everywhere.
+  - Only a coarse "Browser on OS" label is kept; never the raw User-Agent or the IP address.
+- **Cookies (web):**
+  - Session: `rp_session` (`__Host-rp_session` in staging/production), `HttpOnly` and `SameSite=Lax`.
+  - `Secure` in staging/production.
+  - The readable `rp_csrf` cookie carries the CSRF token.
+  - The web client echoes it automatically (`apps/web/src/lib/api.ts`).
+- **Mobile:** `client: "mobile"` returns a bearer token in the body (no cookie). Bearer requests need no CSRF token.
+- **One-time links:**
+  - Verification links last 24 h and reset links 60 min (configurable).
+  - Single-use, stored hashed; issuing a new link voids the older ones.
+  - A completed reset also marks the email verified, because the link proved control of the mailbox.
+- **Rate limits:**
+
+  | Action        | Limit                                              |
+  | ------------- | -------------------------------------------------- |
+  | Register      | 5 per hour per client                              |
+  | Login         | 20 per 15 min per client, 8 per 15 min per account |
+  | Reset request | 10 per hour per client, 3 per hour per account     |
+  | Verification  | 20 per hour per client                             |
+  - Redis keys hold only a SHA-256 of the identifier and expire with the window.
+  - Exceeding a limit returns `429` with `Retry-After`.
+
+- **Email sending:**
+  - Over SMTP (`services/mailer.py`; Mailpit locally, a provider pre-launch).
+  - The address is decrypted only inside `send_to_user` (sending purpose) and is never logged.
+  - Delivery failures are logged without it.
+- **Export:**
+  - `GET /me/export` returns the profile, your own email, and every table with a `user_id`.
+  - Excluded: sessions, tokens, password hashes, email ciphertext and blind index, MFA secrets.
+  - Binary values are never exported.
+- **Deletion:**
+  - `DELETE /me` requires the password.
+  - It deletes the `user_emails` row first, then the user; everything else cascades.
+  - The local dev user can't be deleted.
+- **Key rotation:**
+  - Set `EMAIL_ENC_PREVIOUS_KEYS="1:<old>"`, a new `EMAIL_ENC_MASTER_KEY`, and `EMAIL_ENC_KEY_VERSION=2`.
+  - Run `uv run python -m app.scripts.rotate_email_keys`, then drop the old key.
+  - Only data keys are re-wrapped.
+- **Pre-launch:** the API and web must share a site (e.g. `app.example.com` + `api.example.com`) so `SameSite=Lax` cookies and the readable CSRF cookie work. Locally both are `localhost`.
 
 ## Cryptographic primitives (`apps/api/src/app/security/`)
 

@@ -1,0 +1,73 @@
+"""Re-wrap every stored email's data key under the current master key version.
+
+Usage (from apps/api), after adding a new key:
+  1. Set EMAIL_ENC_PREVIOUS_KEYS="<old version>:<old key>" (old keys stay readable).
+  2. Set EMAIL_ENC_MASTER_KEY=<new key> and EMAIL_ENC_KEY_VERSION=<new version>.
+  3. uv run python -m app.scripts.rotate_email_keys
+  4. When it reports 0 remaining, remove the old key from EMAIL_ENC_PREVIOUS_KEYS.
+
+Email plaintext is never produced: only data keys are unwrapped and re-wrapped.
+"""
+
+from __future__ import annotations
+
+import asyncio
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.config import get_settings
+from app.db.engine import make_engine, make_sessionmaker
+from app.models import UserEmail
+from app.security.email_crypto import EncryptedEmail, rewrap_email_key
+from app.security.keys import EnvKeyProvider, KeyProvider
+
+BATCH = 500
+
+
+async def rotate_email_keys(session: AsyncSession, keys: KeyProvider) -> int:
+    """Re-wrap rows not on the current key version. Returns the number re-wrapped."""
+    target = keys.current_version()
+    rotated = 0
+    while True:
+        rows = (
+            (
+                await session.execute(
+                    select(UserEmail).where(UserEmail.email_key_version != target).limit(BATCH)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        if not rows:
+            return rotated
+        for row in rows:
+            new = rewrap_email_key(
+                EncryptedEmail(
+                    ciphertext=row.email_ciphertext,
+                    nonce=row.email_nonce,
+                    wrapped_key=row.email_wrapped_key,
+                    key_version=row.email_key_version,
+                ),
+                row.user_id,
+                keys,
+            )
+            row.email_wrapped_key = new.wrapped_key
+            row.email_key_version = new.key_version
+            rotated += 1
+        await session.commit()
+
+
+async def _main() -> None:
+    settings = get_settings()
+    engine = make_engine(settings.database_url)
+    try:
+        async with make_sessionmaker(engine)() as session:
+            count = await rotate_email_keys(session, EnvKeyProvider.from_settings(settings))
+        print(f"re-wrapped {count} email key(s) to version {settings.email_enc_key_version}")
+    finally:
+        await engine.dispose()
+
+
+if __name__ == "__main__":
+    asyncio.run(_main())

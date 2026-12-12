@@ -40,11 +40,18 @@ class Settings(BaseSettings):
     # ---- Email protection ----
     email_enc_master_key: SecretStr | None = None
     email_enc_key_version: int = Field(default=1, ge=1)
+    # Older master keys kept for decryption during key rotation: "1:<key>,2:<key>".
+    email_enc_previous_keys: SecretStr | None = None
     email_index_key: SecretStr | None = None
 
     # ---- Sessions ----
     session_secret: SecretStr | None = None
     session_ttl_days: int = Field(default=30, ge=1, le=365)
+    verify_email_ttl_hours: int = Field(default=24, ge=1, le=168)
+    reset_password_ttl_minutes: int = Field(default=60, ge=5, le=1440)
+
+    # ---- Web app (links in emails) ----
+    web_base_url: str = "http://localhost:3000"
 
     # ---- HTTP ----
     cors_origins: Annotated[list[str], NoDecode] = Field(

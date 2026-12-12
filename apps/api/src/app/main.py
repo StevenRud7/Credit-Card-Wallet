@@ -22,9 +22,23 @@ from app.db.engine import make_engine, make_sessionmaker
 from app.errors import install_error_handlers
 from app.logging_config import configure_logging
 from app.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
+from app.security.keys import EnvKeyProvider, KeyProvider
 from app.services.health import HealthChecker, database_check, redis_check
+from app.services.mailer import SmtpMailer
+from app.services.rate_limit import RedisRateLimiter
 
 API_PREFIX = "/api/v1"
+
+
+def _key_provider(settings: Settings) -> KeyProvider | None:
+    """Email-encryption keys. Required in accounts mode; optional for dev_local."""
+    if settings.email_enc_master_key is None:
+        if settings.auth_mode == "accounts":
+            raise RuntimeError("AUTH_MODE=accounts needs EMAIL_ENC_MASTER_KEY (pnpm env:init)")
+        return None
+    if settings.auth_mode == "accounts" and settings.email_index_key is None:
+        raise RuntimeError("AUTH_MODE=accounts needs EMAIL_INDEX_KEY (pnpm env:init)")
+    return EnvKeyProvider.from_settings(settings)
 
 
 @asynccontextmanager
@@ -57,6 +71,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.engine = engine
     app.state.sessionmaker = make_sessionmaker(engine)
     app.state.redis = redis
+    app.state.keys = _key_provider(settings)
+    app.state.mailer = SmtpMailer(settings)
+    app.state.rate_limiter = RedisRateLimiter(redis)
     app.state.health_checker = HealthChecker(
         {"database": database_check(engine), "redis": redis_check(redis)}
     )

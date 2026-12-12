@@ -13,15 +13,26 @@ import logging
 import sys
 from pathlib import Path
 
+from pydantic import SecretStr
+
 from app.config import REPO_ROOT, Settings
 from app.main import create_app
 
 OUTPUT = REPO_ROOT / "packages" / "api-client" / "openapi.json"
+# Accounts mode refuses to start without keys. These all-zero placeholders only let the
+# app be constructed for schema export; nothing is ever encrypted with them.
+_PLACEHOLDER_KEY = SecretStr("A" * 43)
 
 
 def render() -> str:
     logging.disable(logging.WARNING)
-    settings = Settings(_env_file=None, app_env="test", auth_mode="accounts")
+    settings = Settings(
+        _env_file=None,
+        app_env="test",
+        auth_mode="accounts",
+        email_enc_master_key=_PLACEHOLDER_KEY,
+        email_index_key=_PLACEHOLDER_KEY,
+    )
     schema = create_app(settings).openapi()
     return json.dumps(schema, indent=2, ensure_ascii=False) + "\n"
 

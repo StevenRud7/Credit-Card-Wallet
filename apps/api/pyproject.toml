@@ -15,6 +15,7 @@ dependencies = [
   "redis",
   "argon2-cffi",
   "cryptography",
+  "tzdata>=2026.6",
 ]
 
 [dependency-groups]
