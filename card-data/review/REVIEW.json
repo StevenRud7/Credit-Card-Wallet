@@ -199,49 +199,6 @@
     "clean": false
   },
   {
-    "slug": "chase-freedom-flex",
-    "name": "Chase Freedom Flex",
-    "issuer": "chase",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "program",
-        "values": {
-          "opencard": "chase-ur-cash",
-          "openpoints": "chase-ur-cash",
-          "benefits": "chase-ur"
-        }
-      },
-      {
-        "field": "foreign transaction fee",
-        "values": {
-          "opencard": "3%",
-          "openpoints": "0%",
-          "benefits": "\u2014"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 2x 'Lyft purchases through September 30, 2027': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "bonus program 'chase-ur' from openpoints@70c07ceac88e aligned to the card's program 'chase-ur-cash'",
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 1 dated changes since 2020-09-28; latest 2026-09-21 (2026-10-fx-fee-bps)"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "chase-freedom-rise",
     "name": "Chase Freedom Rise",
     "issuer": "chase",
@@ -305,83 +262,6 @@
       "[openpoints] history: 4 dated changes since 2016-10-14; latest 2020-09-15 (2020-09-earn-dining)"
     ],
     "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "chase-sapphire-preferred",
-    "name": "Chase Sapphire Preferred Card",
-    "issuer": "chase",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": true,
-    "conflicts": [
-      {
-        "field": "earn category:ev_charging",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:gas",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "3x",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:groceries",
-        "values": {
-          "opencard": "3x",
-          "openpoints": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:online_groceries",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "3x",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn category:travel_general",
-        "values": {
-          "opencard": "2x",
-          "openpoints": "2x",
-          "benefits": "3x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[benefits] earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 5x 'other (direct): Peloton equipment and accessories': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 10 dated changes since 2016-07-10; latest 2026-06-16 (2026-06-earn-gas)",
-      "[benefits] earn note: Purchases covered by the $100 Chase Travel hotel credit earn no points."
-    ],
-    "catalog_diff": [
-      "earn category:ev_charging: catalog 3 vs upstream \u2014",
-      "earn category:gas: catalog 3 vs upstream \u2014",
-      "earn category:groceries: catalog \u2014 vs upstream 3",
-      "earn category:online_groceries: catalog 3 vs upstream \u2014",
-      "earn merchant:airbnb: catalog 3 vs upstream \u2014",
-      "earn merchant:homestay: catalog 3 vs upstream \u2014",
-      "earn merchant:plum-guide: catalog 3 vs upstream \u2014",
-      "earn merchant:vacasa: catalog 3 vs upstream \u2014",
-      "earn merchant:vrbo: catalog 3 vs upstream \u2014"
-    ],
     "clean": false
   },
   {
@@ -2408,62 +2288,6 @@
     "clean": false
   },
   {
-    "slug": "amex-platinum",
-    "name": "The Platinum Card",
-    "issuer": "amex",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn category:airfare",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "5x",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn portal:airfare",
-        "values": {
-          "opencard": "5x",
-          "openpoints": "not listed",
-          "benefits": "5x"
-        }
-      },
-      {
-        "field": "earn portal:car_rental",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "2x"
-        }
-      },
-      {
-        "field": "earn portal:travel_general",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "2x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[benefits] earn 5x 'flights (direct): Booked directly with airlines': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[openpoints] bonus window 6 months converted to 180 days",
-      "[openpoints] history: 11 dated changes since 2019-10-01; latest 2026-02-05 (2026-02-offers-public)"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "amex-platinum-schwab",
     "name": "The Platinum Card from American Express Exclusively for Charles Schwab",
     "issuer": "amex",
@@ -2641,42 +2465,6 @@
     ],
     "unmapped": [],
     "notes": [],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "capital-one-savor",
-    "name": "Capital One Savor Cash Rewards",
-    "issuer": "capital-one",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "network",
-        "values": {
-          "opencard": "mastercard",
-          "benefits": "visa"
-        }
-      },
-      {
-        "field": "earn portal:entertainment",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "8x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 8x 'Eligible purchases through Capital One Entertainment': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
-    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -3740,68 +3528,6 @@
       "[opencard] earn 6x 'Restaurants on Citi Nights (Friday & Saturday 6 PM - 6 AM ET)': brand/merchant-specific (needs merchant catalog)"
     ],
     "notes": [],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "citi-strata-premier",
-    "name": "Citi Strata Premier Card",
-    "issuer": "citi",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn category:airfare",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "3x",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:ev_charging",
-        "values": {
-          "opencard": "3x",
-          "openpoints": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:hotels",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "3x",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:travel_general",
-        "values": {
-          "opencard": "3x",
-          "openpoints": "not listed",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn portal:entertainment",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "10x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [],
-    "notes": [
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 6 dated changes since 2021-03-02; latest 2024-05-13 (2024-05-earn-hotels-portal)"
-    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -5383,25 +5109,6 @@
     ],
     "catalog_diff": [],
     "clean": false
-  },
-  {
-    "slug": "discover-it-cash-back",
-    "name": "Discover it Cash Back",
-    "issuer": "discover",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [],
-    "missing": [],
-    "unmapped": [],
-    "notes": [
-      "[benefits] earn note: New cardmembers: Cashback Match doubles all cash back earned in the first 365 days (one-time promo, may not be offered in future)."
-    ],
-    "catalog_diff": [],
-    "clean": true
   },
   {
     "slug": "discover-it-chrome",

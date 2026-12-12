@@ -49,14 +49,6 @@ earn:
   - valid_from: "2026-12-12"
     match:
       type: category
-      category: streaming
-    multiplier: "3"
-    notes: Select top streaming services only (Apple Music, Apple TV, Disney+, ESPN+, Fubo, Max,
-      Hulu, Netflix, Pandora, Paramount+, Peacock, Showtime, SiriusXM, Sling, Spotify, YouTube
-      Premium/TV, Vudu; list per chase.com/RewardsCategoryFAQs)
-  - valid_from: "2026-12-12"
-    match:
-      type: category
       category: online_groceries
     multiplier: "3"
     notes: Online grocery purchases; excludes Target, Walmart and wholesale clubs
@@ -113,6 +105,108 @@ earn:
     notes: Limited-time through 2027-12-31. Equipment and accessory purchases over $150 direct from
       Peloton (U.S.), $5,000 total purchase limit for the offer; no apparel or gift cards. The $150
       minimum and $5,000 limit are not modelled by the engine.
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: apple-music
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: apple-tv
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: disney-plus
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: espn-plus
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: fubo
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: hbo-max
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: hulu
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: netflix
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: pandora
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: paramount-plus
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: peacock
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: siriusxm
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: sling
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: spotify
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: youtube-premium
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: youtube-tv
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: fandango-at-home
+    multiplier: "3"
+    notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
 exclusions:
   - category: superstores
     note: Online grocery 3x excludes Target and Walmart

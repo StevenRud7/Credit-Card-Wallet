@@ -20,12 +20,12 @@ SHAS = {"opencard": "a" * 40, "benefits": "b" * 40, "openpoints": "c" * 40}
 @pytest.fixture
 def paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[DataPaths]:
     root = tmp_path / "card-data"
-    # Reference data only: the real verified cards would make card counts test-dependent
-    # (they are checked by `carddata validate` instead).
+    # Reference data only: the real verified cards (and rotating calendars, which name them)
+    # would make results test-dependent; `carddata validate` checks them instead.
     shutil.copytree(
         REPO_ROOT / "card-data" / "catalog",
         root / "catalog",
-        ignore=lambda d, names: ["cards"] if Path(d).name == "catalog" else [],
+        ignore=lambda d, names: ["cards", "rotating"] if Path(d).name == "catalog" else [],
     )
     shutil.copy(REPO_ROOT / "card-data" / "changelog.yaml", root / "changelog.yaml")
     manifest: dict[str, dict[str, object]] = {"sources": {}}

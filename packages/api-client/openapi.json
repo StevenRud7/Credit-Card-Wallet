@@ -367,6 +367,17 @@
                 "type": "null"
               }
             ]
+          },
+          "rotating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RotatingSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "This quarter's rotating bonus categories, for cards that have them."
           }
         },
         "type": "object",
@@ -385,7 +396,8 @@
           "fx_fee_bps",
           "earn",
           "credits",
-          "signup_bonus"
+          "signup_bonus",
+          "rotating"
         ],
         "title": "CatalogCard"
       },
@@ -737,6 +749,70 @@
           "default_cpp"
         ],
         "title": "ProgramSummary"
+      },
+      "RotatingSummary": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "quarter": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 1.0,
+            "title": "Quarter"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories",
+            "description": "Category names for this quarter."
+          },
+          "merchants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Merchants",
+            "description": "Individual merchants for this quarter."
+          },
+          "activation_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activation Start"
+          },
+          "activation_deadline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activation Deadline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year",
+          "quarter",
+          "categories",
+          "merchants",
+          "activation_start",
+          "activation_deadline"
+        ],
+        "title": "RotatingSummary"
       },
       "SignupBonusSummary": {
         "properties": {

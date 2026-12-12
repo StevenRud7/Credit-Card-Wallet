@@ -1,0 +1,74 @@
+slug: discover-it-cash-back
+name: Discover it Cash Back
+issuer: capital-one
+network: discover
+card_kind: personal
+program: cash
+color: "#264653"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.discover.com/credit-cards/cash-back/it-card.html
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: rotating
+    multiplier: "5"
+    cap_group: rotating-5-quarterly
+    requires_activation: true
+    notes: 5% on up to $1,500 in combined purchases in each quarter's categories when you activate,
+      then 1%. Categories are in catalog/rotating/.
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: rotating-5-quarterly
+    amount_cents: 150000
+    period: quarter
+exclusions:
+  - category: superstores
+    note: Grocery-store quarters exclude Walmart and Target
+  - category: wholesale_clubs
+    note: Grocery-store quarters exclude wholesale clubs
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 20000
+    min_spend_cents: 50000
+    window_days: 90
+    conditions:
+      window_months: 3
+      cashback_match: first_year
+    eligibility_notes: $200 statement credit after $500 in the first 3 months, plus Cashback Match
+      (all cash back earned in the first 365 days is matched dollar-for-dollar at the end of the
+      first year). Not available if you received a new cardmember bonus for this card in the past 48
+      months.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.discover.com/credit-cards/cash-back/it-card.html
+  - https://www.discover.com/credit-cards/cash-back/cashback-calendar.html
+  - https://www.discover.com/credit-cards/card-smarts/foreign-transaction-fee/

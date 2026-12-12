@@ -7,7 +7,7 @@ import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
-import { formatUsd } from "@/lib/format";
+import { formatDate, formatUsd } from "@/lib/format";
 
 type Earn = EarnSummary;
 type Credit = CreditSummary;
@@ -38,9 +38,41 @@ export function earnLabel(e: Earn): string {
       return "Everything else";
     case "portal":
       return `${target} booked through the issuer's travel portal`;
+    case "rotating":
+      return "Rotating quarterly categories (activate each quarter)";
+    case "choice":
+      return "A category you choose";
     default:
       return target;
   }
+}
+
+export interface EarnLine {
+  key: string;
+  earn: Earn;
+  label: string;
+}
+
+/** Merchant rules with the same rate and terms read as one line ("3x Netflix, Hulu, ..."). */
+export function earnLines(earn: Earn[]): EarnLine[] {
+  const lines: EarnLine[] = [];
+  const merged = new Map<string, EarnLine>();
+  earn.forEach((e, i) => {
+    if (e.match_type === "merchant" && e.merchant) {
+      const key = `${e.multiplier}|${e.notes ?? ""}|${e.cap_cents ?? ""}`;
+      const line = merged.get(key);
+      if (line) {
+        line.label = `${line.label}, ${e.merchant}`;
+        return;
+      }
+      const created = { key: `m${i}`, earn: e, label: e.merchant };
+      merged.set(key, created);
+      lines.push(created);
+      return;
+    }
+    lines.push({ key: `e${i}`, earn: e, label: earnLabel(e) });
+  });
+  return lines;
 }
 
 function capText(e: Earn, kind: CatalogCard["program"]["kind"]): string | null {
@@ -84,17 +116,30 @@ function CatalogCardItem({ card }: { card: CatalogCard }) {
       <div>
         <h3 className="text-sm font-medium">Earning</h3>
         <ul className="mt-1 flex flex-col gap-1 text-sm">
-          {card.earn.map((e, i) => {
+          {earnLines(card.earn).map(({ key, earn: e, label }) => {
             const cap = capText(e, kind);
             return (
-              <li key={i} title={e.notes ?? undefined}>
-                <span className="font-medium tabular-nums">{rate(e.multiplier, kind)}</span>{" "}
-                {earnLabel(e)}
+              <li key={key} title={e.notes ?? undefined}>
+                <span className="font-medium tabular-nums">{rate(e.multiplier, kind)}</span> {label}
                 {cap ? <span className="text-muted-foreground"> {cap}</span> : null}
               </li>
             );
           })}
         </ul>
+        {card.rotating ? (
+          <p className="mt-2 text-sm">
+            <span className="font-medium">
+              Q{card.rotating.quarter} {card.rotating.year} categories:
+            </span>{" "}
+            {[...card.rotating.categories, ...card.rotating.merchants].join(", ")}
+            {card.rotating.activation_deadline ? (
+              <span className="text-muted-foreground">
+                {" "}
+                (activate by {formatDate(card.rotating.activation_deadline)})
+              </span>
+            ) : null}
+          </p>
+        ) : null}
       </div>
       {card.credits.length > 0 ? (
         <div>

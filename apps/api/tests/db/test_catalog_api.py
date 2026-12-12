@@ -10,7 +10,15 @@ import httpx
 from fastapi import FastAPI
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.models import CapGroup, Card, CardCredit, CardFee, EarnRule, SignupBonus
+from app.models import (
+    CapGroup,
+    Card,
+    CardCredit,
+    CardFee,
+    EarnRule,
+    RotatingCalendar,
+    SignupBonus,
+)
 from app.models.enums import (
     BaseOrBonus,
     CapPeriod,
@@ -91,6 +99,14 @@ async def test_lists_only_verified_cards_with_current_terms(
                 enrollment_required=True,
                 valid_from=past,
             ),
+            RotatingCalendar(
+                card_id=card.id,
+                year=today.year,
+                quarter=(today.month - 1) // 3 + 1,
+                category_ids=[cat.category.id],
+                merchant_ids=[],
+                activation_deadline=today + timedelta(days=30),
+            ),
             SignupBonus(
                 card_id=card.id,
                 reward_points=100_000,
@@ -127,5 +143,7 @@ async def test_lists_only_verified_cards_with_current_terms(
     assert got["earn"][0]["cap_period"] == "calendar_year"
     assert got["credits"][0]["name"] == "Dining credit"
     assert got["signup_bonus"]["reward_points"] == 100_000
+    assert got["rotating"]["categories"] == ["Dining"]
+    assert got["rotating"]["activation_deadline"] == (today + timedelta(days=30)).isoformat()
     # Never anything that could identify an account.
     assert not {"number", "last4", "cvv", "expiration"} & set(got)

@@ -23,6 +23,7 @@ from app.models import (
     Merchant,
     Network,
     RewardProgram,
+    RotatingCalendar,
     SignupBonus,
 )
 from app.models.enums import DataStatus
@@ -54,6 +55,17 @@ class CatalogCardRow:
     earn: list[EarnRow] = field(default_factory=list)
     credits: list[CardCredit] = field(default_factory=list)
     bonus: SignupBonus | None = None
+    rotating: RotatingRow | None = None
+
+
+@dataclass
+class RotatingRow:
+    year: int
+    quarter: int
+    categories: list[str]
+    merchants: list[str]
+    activation_start: date | None
+    activation_deadline: date | None
 
 
 class CatalogRepository:
@@ -99,7 +111,39 @@ class CatalogRepository:
             by_card[rule.card_id].append(EarnRow(rule, category, merchant, cap))
         for card_id, earn_rows in by_card.items():
             rows[card_id].earn = earn_rows
+        await self._rotating(rows, on)
         return list(rows.values())
+
+    async def _rotating(self, rows: dict[UUID, CatalogCardRow], on: date) -> None:
+        """Attach this quarter's rotating categories (with names) to each card."""
+        quarter = (on.month - 1) // 3 + 1
+        result = await self.session.execute(
+            select(RotatingCalendar).where(
+                RotatingCalendar.card_id.in_(list(rows)),
+                RotatingCalendar.year == on.year,
+                RotatingCalendar.quarter == quarter,
+            )
+        )
+        calendars = result.scalars().all()
+        cats = await self._names(Category, {c for cal in calendars for c in cal.category_ids})
+        merchants = await self._names(Merchant, {m for cal in calendars for m in cal.merchant_ids})
+        for cal in calendars:
+            rows[cal.card_id].rotating = RotatingRow(
+                year=cal.year,
+                quarter=cal.quarter,
+                categories=[cats[c] for c in cal.category_ids if c in cats],
+                merchants=[merchants[m] for m in cal.merchant_ids if m in merchants],
+                activation_start=cal.activation_start,
+                activation_deadline=cal.activation_deadline,
+            )
+
+    async def _names(
+        self, model: type[Category] | type[Merchant], ids: set[UUID]
+    ) -> dict[UUID, str]:
+        if not ids:
+            return {}
+        result = await self.session.execute(select(model.id, model.name).where(model.id.in_(ids)))
+        return {row_id: name for row_id, name in result}
 
     async def _scalars[T](
         self, model: type[T], ids: list[UUID], on: date, *order_by: Any

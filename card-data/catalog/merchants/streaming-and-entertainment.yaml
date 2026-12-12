@@ -1,0 +1,96 @@
+# Streaming services (incl. the services named in issuers' "select streaming" lists) and
+# entertainment. Bundles billed through Apple, Google or Amazon code as the app store.
+merchants:
+  - { slug: netflix, name: Netflix, default_category: streaming, confidence: high }
+  - { slug: hulu, name: Hulu, default_category: streaming, confidence: high }
+  - { slug: disney-plus, name: Disney+, default_category: streaming, confidence: high }
+  - { slug: espn-plus, name: ESPN+, aliases: [ESPN], default_category: streaming, confidence: high }
+  - { slug: hbo-max, name: HBO Max, aliases: [Max], default_category: streaming, confidence: high }
+  - {
+      slug: paramount-plus,
+      name: Paramount+,
+      aliases: [Showtime],
+      default_category: streaming,
+      confidence: high,
+    }
+  - { slug: peacock, name: Peacock, default_category: streaming, confidence: high }
+  - {
+      slug: apple-tv,
+      name: Apple TV,
+      aliases: [Apple TV+],
+      default_category: streaming,
+      confidence: medium,
+      notes: "Billed by Apple; may code with other Apple services",
+    }
+  - {
+      slug: apple-music,
+      name: Apple Music,
+      default_category: streaming,
+      confidence: medium,
+      notes: "Billed by Apple; may code with other Apple services",
+    }
+  - { slug: spotify, name: Spotify, default_category: streaming, confidence: high }
+  - { slug: pandora, name: Pandora, default_category: streaming, confidence: high }
+  - { slug: siriusxm, name: SiriusXM, default_category: streaming, confidence: high }
+  - {
+      slug: youtube-premium,
+      name: YouTube Premium,
+      aliases: [YouTube Music],
+      default_category: streaming,
+      confidence: high,
+    }
+  - { slug: youtube-tv, name: YouTube TV, default_category: streaming, confidence: high }
+  - { slug: sling, name: Sling TV, aliases: [Sling], default_category: streaming, confidence: high }
+  - { slug: fubo, name: Fubo, default_category: streaming, confidence: high }
+  - {
+      slug: fandango-at-home,
+      name: Fandango at Home,
+      aliases: [Vudu],
+      default_category: streaming,
+      confidence: medium,
+    }
+  - {
+      slug: amazon-prime-video,
+      name: Prime Video,
+      default_category: streaming,
+      confidence: low,
+      notes: "Often billed as Amazon Prime (online retail)",
+    }
+  - {
+      slug: audible,
+      name: Audible,
+      default_category: streaming,
+      confidence: low,
+      notes: "Often codes as online retail",
+    }
+  - { slug: tidal, name: Tidal, default_category: streaming, confidence: medium }
+  - { slug: crunchyroll, name: Crunchyroll, default_category: streaming, confidence: medium }
+  # Entertainment
+  - {
+      slug: ticketmaster,
+      name: Ticketmaster,
+      aliases: [Live Nation],
+      default_category: entertainment,
+      confidence: high,
+    }
+  - { slug: stubhub, name: StubHub, default_category: entertainment, confidence: high }
+  - { slug: seatgeek, name: SeatGeek, default_category: entertainment, confidence: high }
+  - { slug: amc-theatres, name: AMC Theatres, default_category: entertainment, confidence: high }
+  - { slug: regal, name: Regal Cinemas, default_category: entertainment, confidence: high }
+  - { slug: fandango, name: Fandango, default_category: entertainment, confidence: medium }
+  - {
+      slug: disney-parks,
+      name: Disney Parks,
+      aliases: [Walt Disney World, Disneyland],
+      default_category: entertainment,
+      confidence: medium,
+    }
+  - { slug: six-flags, name: Six Flags, default_category: entertainment, confidence: high }
+  - { slug: topgolf, name: Topgolf, default_category: entertainment, confidence: medium }
+  - {
+      slug: dave-and-busters,
+      name: "Dave & Buster's",
+      default_category: entertainment,
+      confidence: medium,
+      notes: "Food and drink may code as dining",
+    }

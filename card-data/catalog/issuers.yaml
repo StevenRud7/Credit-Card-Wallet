@@ -13,7 +13,8 @@ issuers:
       slug: capital-one,
       name: Capital One,
       website: https://www.capitalone.com,
-      domains: [capitalone.com],
+      # Discover is a division of Capital One, N.A. since Discover Bank merged into it.
+      domains: [capitalone.com, discover.com],
     }
   - { slug: citi, name: Citi, website: https://www.citi.com, domains: [citi.com, citicards.com] }
   - {

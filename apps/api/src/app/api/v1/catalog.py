@@ -13,6 +13,7 @@ from app.schemas.catalog import (
     CreditSummary,
     EarnSummary,
     ProgramSummary,
+    RotatingSummary,
     SignupBonusSummary,
 )
 
@@ -85,6 +86,18 @@ def _card(row: CatalogCardRow) -> CatalogCard:
                 eligibility_notes=bonus.eligibility_notes,
             )
             if bonus
+            else None
+        ),
+        rotating=(
+            RotatingSummary(
+                year=row.rotating.year,
+                quarter=row.rotating.quarter,
+                categories=row.rotating.categories,
+                merchants=row.rotating.merchants,
+                activation_start=row.rotating.activation_start,
+                activation_deadline=row.rotating.activation_deadline,
+            )
+            if row.rotating
             else None
         ),
     )

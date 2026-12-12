@@ -1,0 +1,242 @@
+# Online retail, drugstores, home improvement, department stores, and bills/services.
+merchants:
+  # Online retail
+  - {
+      slug: amazon,
+      name: Amazon,
+      aliases: [Amazon.com, Amazon Prime],
+      default_category: online_retail,
+      confidence: high,
+      notes: "Whole Foods and Amazon Fresh are separate merchants",
+    }
+  - { slug: ebay, name: eBay, default_category: online_retail, confidence: high }
+  - { slug: etsy, name: Etsy, default_category: online_retail, confidence: high }
+  - { slug: wayfair, name: Wayfair, default_category: online_retail, confidence: high }
+  - { slug: chewy, name: Chewy, default_category: online_retail, confidence: high }
+  - { slug: temu, name: Temu, default_category: online_retail, confidence: medium }
+  - { slug: shein, name: Shein, default_category: online_retail, confidence: medium }
+  - {
+      slug: apple,
+      name: Apple,
+      aliases: [Apple Store, App Store, iCloud],
+      default_category: online_retail,
+      confidence: low,
+      notes: "Apple Store purchases code as electronics; App Store and iCloud code as digital goods",
+    }
+  - {
+      slug: best-buy,
+      name: Best Buy,
+      default_category: other,
+      confidence: medium,
+      notes: "Codes as an electronics store",
+    }
+  - {
+      slug: paypal,
+      name: PayPal,
+      default_category: other,
+      confidence: low,
+      notes: "Coding depends on the merchant behind the payment",
+    }
+  # Drugstores
+  - {
+      slug: cvs,
+      name: CVS Pharmacy,
+      aliases: [CVS],
+      default_category: drugstores,
+      confidence: high,
+    }
+  - { slug: walgreens, name: Walgreens, default_category: drugstores, confidence: high }
+  - { slug: rite-aid, name: Rite Aid, default_category: drugstores, confidence: high }
+  - { slug: duane-reade, name: Duane Reade, default_category: drugstores, confidence: high }
+  # Home improvement
+  - {
+      slug: home-depot,
+      name: The Home Depot,
+      aliases: [Home Depot],
+      default_category: home_improvement,
+      confidence: high,
+    }
+  - { slug: lowes, name: "Lowe's", default_category: home_improvement, confidence: high }
+  - { slug: menards, name: Menards, default_category: home_improvement, confidence: high }
+  - { slug: ace-hardware, name: Ace Hardware, default_category: home_improvement, confidence: high }
+  - { slug: true-value, name: True Value, default_category: home_improvement, confidence: high }
+  - {
+      slug: harbor-freight,
+      name: Harbor Freight,
+      default_category: home_improvement,
+      confidence: medium,
+    }
+  - {
+      slug: tractor-supply,
+      name: Tractor Supply,
+      default_category: home_improvement,
+      confidence: medium,
+    }
+  - {
+      slug: ikea,
+      name: IKEA,
+      default_category: home_improvement,
+      confidence: medium,
+      notes: "Codes as home furnishings",
+    }
+  # Department stores and apparel
+  - { slug: macys, name: "Macy's", default_category: department_stores, confidence: high }
+  - {
+      slug: nordstrom,
+      name: Nordstrom,
+      aliases: [Nordstrom Rack],
+      default_category: department_stores,
+      confidence: high,
+    }
+  - { slug: kohls, name: "Kohl's", default_category: department_stores, confidence: high }
+  - { slug: jcpenney, name: JCPenney, default_category: department_stores, confidence: high }
+  - { slug: dillards, name: "Dillard's", default_category: department_stores, confidence: high }
+  - {
+      slug: tj-maxx,
+      name: TJ Maxx,
+      aliases: [Marshalls, HomeGoods],
+      default_category: department_stores,
+      confidence: medium,
+      notes: "Off-price stores; some issuers code them as clothing stores",
+    }
+  - {
+      slug: ross,
+      name: Ross Dress for Less,
+      aliases: [Ross],
+      default_category: department_stores,
+      confidence: medium,
+    }
+  - { slug: saks, name: Saks Fifth Avenue, default_category: department_stores, confidence: high }
+  - {
+      slug: bloomingdales,
+      name: "Bloomingdale's",
+      default_category: department_stores,
+      confidence: high,
+    }
+  - {
+      slug: old-navy,
+      name: Old Navy,
+      aliases: [Gap, Banana Republic],
+      default_category: other,
+      confidence: medium,
+      notes: "Codes as a clothing store",
+    }
+  - {
+      slug: lululemon,
+      name: lululemon,
+      default_category: other,
+      confidence: medium,
+      notes: "Codes as a clothing store",
+    }
+  - { slug: nike, name: Nike, default_category: other, confidence: medium }
+  # Phone, internet and cable
+  - {
+      slug: verizon,
+      name: Verizon,
+      aliases: [Fios],
+      default_category: phone_internet,
+      confidence: high,
+    }
+  - { slug: att, name: "AT&T", default_category: phone_internet, confidence: high }
+  - { slug: t-mobile, name: T-Mobile, default_category: phone_internet, confidence: high }
+  - {
+      slug: comcast-xfinity,
+      name: Xfinity,
+      aliases: [Comcast],
+      default_category: phone_internet,
+      confidence: high,
+    }
+  - {
+      slug: spectrum,
+      name: Spectrum,
+      aliases: [Charter],
+      default_category: phone_internet,
+      confidence: high,
+    }
+  - { slug: cox, name: Cox, default_category: phone_internet, confidence: high }
+  - { slug: optimum, name: Optimum, default_category: phone_internet, confidence: high }
+  - { slug: mint-mobile, name: Mint Mobile, default_category: phone_internet, confidence: high }
+  - { slug: google-fi, name: Google Fi, default_category: phone_internet, confidence: medium }
+  # Utilities
+  - { slug: con-edison, name: Con Edison, default_category: utilities, confidence: high }
+  - { slug: pge, name: "PG&E", default_category: utilities, confidence: high }
+  - { slug: duke-energy, name: Duke Energy, default_category: utilities, confidence: high }
+  - { slug: national-grid, name: National Grid, default_category: utilities, confidence: high }
+  - { slug: dominion-energy, name: Dominion Energy, default_category: utilities, confidence: high }
+  - {
+      slug: southern-california-edison,
+      name: Southern California Edison,
+      aliases: [SCE],
+      default_category: utilities,
+      confidence: high,
+    }
+  - {
+      slug: fpl,
+      name: Florida Power & Light,
+      aliases: [FPL],
+      default_category: utilities,
+      confidence: high,
+    }
+  # Insurance, rent, education, healthcare
+  - { slug: geico, name: GEICO, default_category: insurance, confidence: high }
+  - { slug: progressive, name: Progressive, default_category: insurance, confidence: high }
+  - { slug: state-farm, name: State Farm, default_category: insurance, confidence: high }
+  - { slug: allstate, name: Allstate, default_category: insurance, confidence: high }
+  - { slug: lemonade, name: Lemonade, default_category: insurance, confidence: high }
+  - {
+      slug: bilt-rent,
+      name: Bilt Rent,
+      default_category: rent_mortgage,
+      confidence: medium,
+      notes: "Rent paid through Bilt; most other cards can't pay rent without a fee",
+    }
+  - {
+      slug: american-red-cross,
+      name: American Red Cross,
+      default_category: other,
+      confidence: high,
+      notes: "Donations; a Chase Freedom Q4 2026 5% merchant",
+    }
+  - { slug: coursera, name: Coursera, default_category: education, confidence: medium }
+  - { slug: one-medical, name: One Medical, default_category: healthcare, confidence: medium }
+  # Subscriptions and memberships
+  - {
+      slug: amazon-prime,
+      name: Amazon Prime membership,
+      default_category: online_retail,
+      confidence: medium,
+    }
+  - {
+      slug: costco-membership,
+      name: Costco membership,
+      default_category: wholesale_clubs,
+      confidence: medium,
+    }
+  - {
+      slug: planet-fitness,
+      name: Planet Fitness,
+      default_category: other,
+      confidence: medium,
+      notes: "Gyms code as fitness clubs",
+    }
+  - {
+      slug: equinox,
+      name: Equinox,
+      default_category: other,
+      confidence: medium,
+      notes: "Gyms code as fitness clubs",
+    }
+  - {
+      slug: microsoft,
+      name: Microsoft,
+      aliases: [Xbox, Microsoft 365],
+      default_category: other,
+      confidence: low,
+    }
+  - {
+      slug: google,
+      name: Google,
+      aliases: [Google Play, Google One],
+      default_category: other,
+      confidence: low,
+    }

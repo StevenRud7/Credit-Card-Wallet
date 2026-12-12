@@ -1,0 +1,92 @@
+# Restaurants, coffee and delivery apps. Delivery apps usually code as dining.
+merchants:
+  - {
+      slug: starbucks,
+      name: Starbucks,
+      default_category: dining,
+      confidence: high,
+      notes: "Reloading the Starbucks app may code differently from in-store purchases",
+    }
+  - {
+      slug: dunkin,
+      name: "Dunkin'",
+      aliases: [Dunkin Donuts],
+      default_category: dining,
+      confidence: high,
+    }
+  - { slug: mcdonalds, name: "McDonald's", default_category: dining, confidence: high }
+  - { slug: chipotle, name: Chipotle, default_category: dining, confidence: high }
+  - { slug: chick-fil-a, name: Chick-fil-A, default_category: dining, confidence: high }
+  - {
+      slug: panera,
+      name: Panera Bread,
+      aliases: [Panera],
+      default_category: dining,
+      confidence: high,
+    }
+  - { slug: taco-bell, name: Taco Bell, default_category: dining, confidence: high }
+  - { slug: subway-restaurants, name: Subway, default_category: dining, confidence: high }
+  - { slug: wendys, name: "Wendy's", default_category: dining, confidence: high }
+  - { slug: burger-king, name: Burger King, default_category: dining, confidence: high }
+  - { slug: dominos, name: "Domino's", default_category: dining, confidence: high }
+  - { slug: pizza-hut, name: Pizza Hut, default_category: dining, confidence: high }
+  - { slug: papa-johns, name: "Papa John's", default_category: dining, confidence: high }
+  - { slug: sweetgreen, name: Sweetgreen, default_category: dining, confidence: high }
+  - { slug: shake-shack, name: Shake Shack, default_category: dining, confidence: high }
+  - { slug: five-guys, name: Five Guys, default_category: dining, confidence: high }
+  - {
+      slug: buffalo-wild-wings,
+      name: Buffalo Wild Wings,
+      default_category: dining,
+      confidence: high,
+    }
+  - {
+      slug: cheesecake-factory,
+      name: The Cheesecake Factory,
+      default_category: dining,
+      confidence: high,
+    }
+  - { slug: olive-garden, name: Olive Garden, default_category: dining, confidence: high }
+  - { slug: applebees, name: "Applebee's", default_category: dining, confidence: high }
+  - { slug: chilis, name: "Chili's", default_category: dining, confidence: high }
+  - { slug: panda-express, name: Panda Express, default_category: dining, confidence: high }
+  - { slug: wingstop, name: Wingstop, default_category: dining, confidence: high }
+  - { slug: popeyes, name: Popeyes, default_category: dining, confidence: high }
+  - { slug: wonder, name: Wonder, default_category: dining, confidence: medium }
+  - {
+      slug: doordash,
+      name: DoorDash,
+      default_category: dining,
+      confidence: medium,
+      notes: "Restaurant orders code as dining; DoorDash grocery and convenience orders may code differently; DashPass is a subscription",
+    }
+  - {
+      slug: uber-eats,
+      name: Uber Eats,
+      default_category: dining,
+      confidence: medium,
+      notes: "Grocery orders through Uber Eats may code differently",
+    }
+  - {
+      slug: grubhub,
+      name: Grubhub,
+      aliases: [Seamless],
+      default_category: dining,
+      confidence: high,
+    }
+  - {
+      slug: resy,
+      name: Resy,
+      default_category: dining,
+      confidence: medium,
+      notes: "Purchases are made at the restaurant; Resy itself rarely charges the card",
+    }
+  - { slug: opentable, name: OpenTable, default_category: dining, confidence: medium }
+  - {
+      slug: toast-tab,
+      name: Toast (restaurant orders),
+      aliases: [ToastTab],
+      default_category: dining,
+      confidence: medium,
+      notes: "Restaurant point-of-sale; the charge shows the restaurant's name",
+    }

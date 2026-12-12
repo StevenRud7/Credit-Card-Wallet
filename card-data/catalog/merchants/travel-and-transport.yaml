@@ -1,0 +1,240 @@
+# Airlines, hotels, car rental, online travel agencies, transit and gas.
+# Co-brand cards earn bonus rates only at their own brand, so brands are separate merchants.
+merchants:
+  # Airlines
+  - {
+      slug: united,
+      name: United Airlines,
+      aliases: [United],
+      default_category: airfare,
+      confidence: high,
+    }
+  - {
+      slug: delta,
+      name: Delta Air Lines,
+      aliases: [Delta],
+      default_category: airfare,
+      confidence: high,
+    }
+  - {
+      slug: american-airlines,
+      name: American Airlines,
+      default_category: airfare,
+      confidence: high,
+    }
+  - {
+      slug: southwest,
+      name: Southwest Airlines,
+      aliases: [Southwest],
+      default_category: airfare,
+      confidence: high,
+    }
+  - { slug: alaska-airlines, name: Alaska Airlines, default_category: airfare, confidence: high }
+  - {
+      slug: hawaiian-airlines,
+      name: Hawaiian Airlines,
+      default_category: airfare,
+      confidence: high,
+    }
+  - { slug: jetblue, name: JetBlue, default_category: airfare, confidence: high }
+  - { slug: spirit-airlines, name: Spirit Airlines, default_category: airfare, confidence: high }
+  - {
+      slug: frontier-airlines,
+      name: Frontier Airlines,
+      default_category: airfare,
+      confidence: high,
+    }
+  - { slug: british-airways, name: British Airways, default_category: airfare, confidence: high }
+  - { slug: air-canada, name: Air Canada, default_category: airfare, confidence: high }
+  - { slug: air-france, name: Air France, default_category: airfare, confidence: high }
+  - { slug: lufthansa, name: Lufthansa, default_category: airfare, confidence: high }
+  - { slug: emirates, name: Emirates, default_category: airfare, confidence: high }
+  # Hotels
+  - {
+      slug: marriott,
+      name: Marriott,
+      aliases: [Marriott Bonvoy, Sheraton, Westin, Ritz-Carlton, Courtyard],
+      default_category: hotels,
+      confidence: high,
+    }
+  - {
+      slug: hilton,
+      name: Hilton,
+      aliases: [Hilton Honors, Hampton Inn, DoubleTree, Embassy Suites, Waldorf Astoria],
+      default_category: hotels,
+      confidence: high,
+    }
+  - {
+      slug: hyatt,
+      name: Hyatt,
+      aliases: [World of Hyatt, Park Hyatt, Andaz],
+      default_category: hotels,
+      confidence: high,
+    }
+  - {
+      slug: ihg,
+      name: IHG Hotels & Resorts,
+      aliases: [Holiday Inn, InterContinental, Kimpton, Crowne Plaza],
+      default_category: hotels,
+      confidence: high,
+    }
+  - {
+      slug: wyndham,
+      name: Wyndham,
+      aliases: [Days Inn, Super 8, La Quinta, Ramada],
+      default_category: hotels,
+      confidence: high,
+    }
+  - {
+      slug: choice-hotels,
+      name: Choice Hotels,
+      aliases: [Comfort Inn, Quality Inn, Cambria],
+      default_category: hotels,
+      confidence: high,
+    }
+  - { slug: best-western, name: Best Western, default_category: hotels, confidence: high }
+  # Online travel agencies (usually code as travel; NOT an issuer portal)
+  - {
+      slug: expedia,
+      name: Expedia,
+      default_category: travel_general,
+      confidence: medium,
+      notes: "Codes as travel agency; hotel-only or airline-only rates may not apply",
+    }
+  - {
+      slug: booking-com,
+      name: Booking.com,
+      default_category: travel_general,
+      confidence: medium,
+      notes: "Pay-at-property bookings are charged by the hotel and code as hotels",
+    }
+  - { slug: hotels-com, name: Hotels.com, default_category: travel_general, confidence: medium }
+  - { slug: priceline, name: Priceline, default_category: travel_general, confidence: medium }
+  - {
+      slug: kayak,
+      name: Kayak,
+      default_category: travel_general,
+      confidence: low,
+      notes: "Usually redirects to the airline/hotel, which charges the card",
+    }
+  # Car rental
+  - { slug: hertz, name: Hertz, default_category: car_rental, confidence: high }
+  - {
+      slug: enterprise,
+      name: Enterprise Rent-A-Car,
+      aliases: [Enterprise],
+      default_category: car_rental,
+      confidence: high,
+    }
+  - { slug: avis, name: Avis, default_category: car_rental, confidence: high }
+  - {
+      slug: budget,
+      name: Budget Car Rental,
+      aliases: [Budget],
+      default_category: car_rental,
+      confidence: high,
+    }
+  - { slug: national, name: National Car Rental, default_category: car_rental, confidence: high }
+  - { slug: sixt, name: Sixt, default_category: car_rental, confidence: high }
+  - {
+      slug: turo,
+      name: Turo,
+      default_category: car_rental,
+      confidence: low,
+      notes: "Peer-to-peer; often codes as other rather than car rental",
+    }
+  # Transit and rideshare
+  - {
+      slug: uber,
+      name: Uber,
+      default_category: rideshare,
+      confidence: high,
+      notes: "Uber Eats is a separate merchant (dining)",
+    }
+  - { slug: amtrak, name: Amtrak, default_category: transit, confidence: high }
+  - {
+      slug: mta,
+      name: MTA (New York),
+      aliases: [OMNY, MetroCard, LIRR, Metro-North],
+      default_category: transit,
+      confidence: high,
+    }
+  - { slug: bart, name: BART, default_category: transit, confidence: high }
+  - {
+      slug: wmata,
+      name: WMATA (Washington Metro),
+      aliases: [SmarTrip],
+      default_category: transit,
+      confidence: high,
+    }
+  - { slug: ez-pass, name: E-ZPass, default_category: transit, confidence: high }
+  - { slug: spothero, name: SpotHero, default_category: transit, confidence: medium }
+  - { slug: parkmobile, name: ParkMobile, default_category: transit, confidence: medium }
+  - { slug: citi-bike, name: Citi Bike, default_category: transit, confidence: medium }
+  # Gas and EV charging
+  - { slug: shell, name: Shell, default_category: gas, confidence: high }
+  - {
+      slug: exxon,
+      name: Exxon,
+      aliases: [ExxonMobil, Mobil],
+      default_category: gas,
+      confidence: high,
+    }
+  - { slug: chevron, name: Chevron, aliases: [Texaco], default_category: gas, confidence: high }
+  - { slug: bp, name: BP, aliases: [Amoco], default_category: gas, confidence: high }
+  - { slug: speedway, name: Speedway, default_category: gas, confidence: high }
+  - { slug: sunoco, name: Sunoco, default_category: gas, confidence: high }
+  - { slug: marathon, name: Marathon, default_category: gas, confidence: high }
+  - { slug: valero, name: Valero, default_category: gas, confidence: high }
+  - { slug: citgo, name: Citgo, default_category: gas, confidence: high }
+  - {
+      slug: phillips-66,
+      name: Phillips 66,
+      aliases: [Conoco, "76"],
+      default_category: gas,
+      confidence: high,
+    }
+  - {
+      slug: circle-k,
+      name: Circle K,
+      default_category: gas,
+      confidence: medium,
+      notes: "Inside-store purchases may code as convenience store",
+    }
+  - {
+      slug: wawa,
+      name: Wawa,
+      default_category: gas,
+      confidence: medium,
+      notes: "Inside-store purchases may code as convenience store",
+    }
+  - {
+      slug: sheetz,
+      name: Sheetz,
+      default_category: gas,
+      confidence: medium,
+      notes: "Inside-store purchases may code as convenience store",
+    }
+  - { slug: quiktrip, name: QuikTrip, default_category: gas, confidence: medium }
+  - { slug: racetrac, name: RaceTrac, default_category: gas, confidence: medium }
+  - {
+      slug: buc-ees,
+      name: "Buc-ee's",
+      default_category: gas,
+      confidence: medium,
+      notes: "Inside-store purchases may code as convenience store",
+    }
+  - {
+      slug: tesla-supercharger,
+      name: Tesla Supercharger,
+      default_category: ev_charging,
+      confidence: high,
+    }
+  - { slug: chargepoint, name: ChargePoint, default_category: ev_charging, confidence: high }
+  - {
+      slug: electrify-america,
+      name: Electrify America,
+      default_category: ev_charging,
+      confidence: high,
+    }
+  - { slug: evgo, name: EVgo, default_category: ev_charging, confidence: high }

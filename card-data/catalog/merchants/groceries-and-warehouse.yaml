@@ -1,0 +1,121 @@
+# Grocers, wholesale clubs and superstores (PROJECT_BRIEF.md 9.5.4).
+# Coding quirks matter most here: most cards' "groceries" exclude superstores and wholesale
+# clubs, and in-store pharmacies or gas stations may code differently from the store.
+# default_category = how the merchant usually codes; confidence = how sure we are.
+merchants:
+  - {
+      slug: kroger,
+      name: Kroger,
+      aliases: [Kroger Fuel],
+      default_category: groceries,
+      confidence: high,
+      notes: "Kroger-branded fuel centers code as gas",
+    }
+  - { slug: albertsons, name: Albertsons, default_category: groceries, confidence: high }
+  - { slug: safeway, name: Safeway, default_category: groceries, confidence: high }
+  - { slug: publix, name: Publix, default_category: groceries, confidence: high }
+  - { slug: heb, name: H-E-B, aliases: [HEB], default_category: groceries, confidence: high }
+  - {
+      slug: whole-foods,
+      name: Whole Foods Market,
+      aliases: [Whole Foods],
+      default_category: groceries,
+      confidence: high,
+    }
+  - { slug: trader-joes, name: "Trader Joe's", default_category: groceries, confidence: high }
+  - { slug: aldi, name: Aldi, default_category: groceries, confidence: high }
+  - { slug: lidl, name: Lidl, default_category: groceries, confidence: high }
+  - { slug: wegmans, name: Wegmans, default_category: groceries, confidence: high }
+  - {
+      slug: sprouts,
+      name: Sprouts Farmers Market,
+      aliases: [Sprouts],
+      default_category: groceries,
+      confidence: high,
+    }
+  - { slug: food-lion, name: Food Lion, default_category: groceries, confidence: high }
+  - { slug: stop-and-shop, name: Stop & Shop, default_category: groceries, confidence: high }
+  - {
+      slug: giant-food,
+      name: Giant Food,
+      aliases: [Giant],
+      default_category: groceries,
+      confidence: high,
+    }
+  - { slug: harris-teeter, name: Harris Teeter, default_category: groceries, confidence: high }
+  - { slug: hy-vee, name: Hy-Vee, default_category: groceries, confidence: high }
+  - {
+      slug: meijer,
+      name: Meijer,
+      default_category: superstores,
+      confidence: medium,
+      notes: "Supercenter format; some issuers code it as groceries",
+    }
+  - { slug: shoprite, name: ShopRite, default_category: groceries, confidence: high }
+  - { slug: winn-dixie, name: Winn-Dixie, default_category: groceries, confidence: high }
+  - { slug: vons, name: Vons, default_category: groceries, confidence: high }
+  - { slug: ralphs, name: Ralphs, default_category: groceries, confidence: high }
+  - {
+      slug: fred-meyer,
+      name: Fred Meyer,
+      default_category: superstores,
+      confidence: medium,
+      notes: "Kroger-owned one-stop shop; usually codes as a superstore, sometimes as groceries",
+    }
+  - { slug: jewel-osco, name: Jewel-Osco, default_category: groceries, confidence: high }
+  - { slug: market-basket, name: Market Basket, default_category: groceries, confidence: high }
+  - { slug: food-4-less, name: Food 4 Less, default_category: groceries, confidence: high }
+  - {
+      slug: instacart,
+      name: Instacart,
+      default_category: online_groceries,
+      confidence: medium,
+      notes: "Codes as groceries or online groceries depending on the card; Instacart+ membership may code differently",
+    }
+  - {
+      slug: amazon-fresh,
+      name: Amazon Fresh,
+      default_category: online_groceries,
+      confidence: medium,
+      notes: "Online orders; physical Amazon Fresh stores code as groceries",
+    }
+  - { slug: freshdirect, name: FreshDirect, default_category: online_groceries, confidence: high }
+  - { slug: shipt, name: Shipt, default_category: online_groceries, confidence: medium }
+  - {
+      slug: costco,
+      name: Costco,
+      aliases: [Costco Wholesale],
+      default_category: wholesale_clubs,
+      confidence: high,
+      notes: "Costco Gas codes as gas at most issuers; costco.com purchases may code as online retail",
+    }
+  - {
+      slug: sams-club,
+      name: "Sam's Club",
+      default_category: wholesale_clubs,
+      confidence: high,
+      notes: "Sam's Club fuel codes as gas at most issuers",
+    }
+  - {
+      slug: bjs,
+      name: "BJ's Wholesale Club",
+      aliases: ["BJ's"],
+      default_category: wholesale_clubs,
+      confidence: high,
+      notes: "BJ's Gas codes as gas at most issuers",
+    }
+  - {
+      slug: walmart,
+      name: Walmart,
+      aliases: [Walmart Supercenter],
+      default_category: superstores,
+      confidence: high,
+      notes: "Excluded from most groceries categories; walmart.com may code as online retail; Walmart fuel codes as gas",
+    }
+  - {
+      slug: target,
+      name: Target,
+      default_category: superstores,
+      confidence: high,
+      notes: "Excluded from most groceries categories; target.com may code as online retail",
+    }

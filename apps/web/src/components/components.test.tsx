@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { earnLabel, rate } from "@/components/catalog-cards-list";
+import { earnLabel, earnLines, rate } from "@/components/catalog-cards-list";
 import { DraftBanner } from "@/components/draft-banner";
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
@@ -69,6 +69,26 @@ describe("catalog card text", () => {
   it("labels portal and base earn rules", () => {
     expect(earnLabel(earn)).toBe("Hotels booked through the issuer's travel portal");
     expect(earnLabel({ ...earn, match_type: "base", category: null })).toBe("Everything else");
+  });
+
+  it("groups same-rate merchant rules and labels rotating rules", () => {
+    const merchant = (name: string) => ({
+      ...earn,
+      match_type: "merchant" as const,
+      category: null,
+      merchant: name,
+      multiplier: "3",
+      notes: "Top streaming",
+    });
+    const lines = earnLines([
+      merchant("Netflix"),
+      merchant("Hulu"),
+      { ...earn, match_type: "rotating", category: null },
+    ]);
+    expect(lines.map((l) => l.label)).toEqual([
+      "Netflix, Hulu",
+      "Rotating quarterly categories (activate each quarter)",
+    ]);
   });
 
   it("shows cash back as percent and points as multipliers", () => {

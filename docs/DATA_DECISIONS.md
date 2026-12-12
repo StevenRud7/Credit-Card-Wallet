@@ -9,6 +9,101 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-12 · Five more verified cards, rotating calendars, merchant catalog (Phase 1, step 2)
+
+Cards chosen from entry level to highest level, one per major issuer. Each was checked on the issuer's own page, cross-checked against all three datasets, and verified by Steven Rud.
+
+### Discover it Cash Back (`discover-it-cash-back`)
+
+Source: <https://www.discover.com/credit-cards/cash-back/it-card.html>
+
+| Field                   | Datasets                                      | Issuer / research (chosen)                                                                                                                                                                                                                                                           |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Issuer                  | `discover` (all sources)                      | **`capital-one`**. Discover is "a division of Capital One, N.A." since Discover Bank merged into it. The site footer says © Capital One, and applications go through capitalone.com. The network stays **Discover**. `discover.com` now counts as a Capital One issuer domain        |
+| Open to new applicants? | —                                             | **Yes**: the page has live "Apply Now" buttons. Only the Discover it Secured was paused in 2026, and it has reopened                                                                                                                                                                 |
+| Foreign transaction fee | opencard 0; benefits unknown                  | **None** (Discover's foreign-transaction-fee page)                                                                                                                                                                                                                                   |
+| Welcome offer           | opencard none; benefits $200 / $500 / 90 days | **$200 after $500 in 3 months, plus Cashback Match** (first-year cash back matched). Stored as `conditions.cashback_match: first_year`                                                                                                                                               |
+| Q4 2026 categories      | —                                             | The issuer calendar widget didn't load. NerdWallet, TPG and Forbes agree on **restaurants, entertainment and utilities**. Utilities includes internet and phone, so it's mapped to `utilities` + `phone_internet`. One outlier page listed Chase's categories (Red Cross, groceries) |
+| Q1 2027 categories      | —                                             | **Grocery stores, home improvement, department stores**, per most sources and Capital One's December 1 announcement. Grocery excludes Walmart and Target, and wholesale clubs. One outlier listed Chase's grocery + streaming                                                        |
+| Activation dates        | —                                             | Discover publishes no activation window (activate any time; 5% isn't backdated), so **no dates were guessed**                                                                                                                                                                        |
+
+### Capital One Savor (`capital-one-savor`)
+
+Source: <https://www.capitalone.com/credit-cards/savor/>
+
+| Field                        | Datasets                                     | Issuer / research (chosen)                                                                                                                             |
+| ---------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Name                         | "Capital One Savor Cash Rewards" / "Savor"   | **"Capital One Savor Rewards"** (the issuer page's name)                                                                                               |
+| Network                      | opencard **Mastercard**; benefits **Visa**   | **Mastercard.** New accounts are World Elite Mastercard. Accounts product-changed from other cards keep their old network, which explains Visa reports |
+| 5% via Capital One Travel    | hotels + rental cars                         | **Hotels, vacation rentals and rental cars**: vacation rentals were missing                                                                            |
+| 8% Capital One Entertainment | opencard unmapped; benefits as a portal rate | **Merchant rule** (`capital-one-entertainment`)                                                                                                        |
+| Grocery exclusions           | superstores                                  | **Superstores like Walmart and Target** (issuer FAQ). The issuer page says nothing about warehouse clubs, so no exclusion is invented                  |
+| Welcome offer                | $200 / $500 / 90 days                        | **$200 after $500 in 3 months** (match)                                                                                                                |
+
+The `capital-one-savorone` draft ($39 fee, likely the fair-credit version) is a different product and stays a draft.
+
+### Chase Freedom Flex (`chase-freedom-flex`)
+
+Source: <https://creditcards.chase.com/cash-back-credit-cards/freedom/flex>
+
+| Field                   | Datasets                                      | Issuer (chosen)                                                                                                                                                                   |
+| ----------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foreign transaction fee | opencard **3%**; open-points 0                | **None.** The issuer marks "no foreign transaction fees" as NEW, so opencard-db is outdated                                                                                       |
+| Lyft                    | opencard unmapped; benefits merchant-specific | **2% Lyft merchant rule through 2027-09-30**                                                                                                                                      |
+| Welcome offer           | 20,000 points / $500 / 3 months               | **$200 (20,000 points) after $500 in 3 months** (match). Not available if a bonus for this card was received in the last 24 months                                                |
+| DoorDash                | $10 per quarter                               | **$10 per quarter on one non-restaurant order with DashPass** (match), through 2029                                                                                               |
+| Pooling                 | —                                             | **Pools into Ultimate Rewards (`chase-ur`) when you hold a Sapphire Preferred**                                                                                                   |
+| Q4 2026                 | —                                             | Issuer calendar: **grocery stores (excl. Walmart and Target), dining, American Red Cross**. Activation opened 2026-09-15; the deadline of 2026-12-14 comes from secondary sources |
+| Q1 2027                 | —                                             | Issuer calendar: **grocery stores (excl. Walmart and Target), top streaming services**. Activation opens 2026-12-15; the deadline of 2027-03-14 comes from secondary sources      |
+
+### Citi Strata Premier (`citi-strata-premier`)
+
+Source: <https://www.citi.com/credit-cards/citi-strata-premier-credit-card>
+
+| Field           | Datasets                                             | Issuer / research (chosen)                                                                                                                                                                                                                                                |
+| --------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Welcome offer   | open-points and benefits: 60,000 / $4,000 / 3 months | The issuer page fills in the numbers by script, so they weren't readable. **60,000 points after $4,000 in 3 months**: two datasets dated December plus most current sources. Outliers: 70k (June 2026) and 75k (a stale CNBC banner). Provenance is marked as open-points |
+| 3x travel       | opencard: **all travel**                             | **Air travel and other hotel purchases only** → `airfare` + `hotels`, not all of travel                                                                                                                                                                                   |
+| 3x EV charging  | missing in open-points                               | **3x gas and EV charging** (issuer)                                                                                                                                                                                                                                       |
+| 10x Citi Travel | hotels + car rentals                                 | **Hotels, car rentals and attractions** (attractions → portal entertainment)                                                                                                                                                                                              |
+| Hotel benefit   | $100 per year                                        | **$100 off one $500+ hotel stay (before taxes and fees) per calendar year**, booked through Citi Travel. It's applied at booking, but is modelled as an annual credit                                                                                                     |
+
+### The Platinum Card from American Express (`amex-platinum`)
+
+Source: <https://www.americanexpress.com/us/credit-cards/card/platinum/> plus Amex's benefit pages.
+
+| Field                            | Datasets                                               | Issuer / research (chosen)                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Annual fee                       | $895 (all three)                                       | The fetched issuer page was cut off before the fee. **$895**: all three datasets and current reviews agree                                                                                                                                                                                                                                                                                                    |
+| Welcome offer                    | open-points and benefits: 175,000 / $12,000 / 6 months | **"As high as" 175,000 after $12,000 in 6 months.** Amex shows the exact amount during the application, so it can vary. This is not printed on the fetched page                                                                                                                                                                                                                                               |
+| 5x flights                       | opencard: portal only                                  | **Category rule (airfare)**: the issuer says booked directly with airlines _or_ through Amex Travel. Capped at **$500,000 per calendar year**, then 1x                                                                                                                                                                                                                                                        |
+| 2x prepaid car rentals / cruises | benefits: 2x                                           | **Not modelled.** The issuer's earn summary lists only 5x flights and 5x prepaid hotels. Flagged for the next re-verification                                                                                                                                                                                                                                                                                 |
+| Credits                          | benefits: 13 credits                                   | **13 credits**, each confirmed on Amex pages: hotel $300 twice a year, Resy $100 per quarter, digital entertainment $25 per month, Uber Cash $15 per month + $20 in December (two credits), Uber One $120, airline fee $200, CLEAR+ $219, lululemon $75 per quarter, Walmart+ $12.95 per month, Equinox $300, Oura $200 per calendar year, Global Entry $120 every 4 years (TSA PreCheck $85 every 4.5 years) |
+| SoulCycle                        | —                                                      | It ends 2027-02-01 per Amex, so it isn't modelled                                                                                                                                                                                                                                                                                                                                                             |
+
+### Sapphire Preferred: streaming
+
+- The 3x streaming rate was a rule on the whole `streaming` category.
+- It's now **17 merchant rules** for Chase's named services: Apple Music, Apple TV, Disney+, ESPN+, Fubo, HBO Max, Hulu, Netflix, Pandora, Paramount+ (incl. Showtime), Peacock, SiriusXM, Sling, Spotify, YouTube Premium, YouTube TV, Fandango at Home (formerly Vudu).
+- Re-verified the same day, and logged in `changelog.yaml`.
+
+### Category added (reported per your instruction)
+
+- **`department_stores`**, needed for Discover's Q1 2027 5% category.
+- The 9 department and off-price store merchants use it: Macy's, Nordstrom, Kohl's, JCPenney, Dillard's, TJ Maxx, Ross, Saks, Bloomingdale's.
+
+### Merchant catalog
+
+- **231 merchants** in `catalog/merchants/`: grocers, wholesale clubs, superstores, online grocery, dining and delivery, airlines, hotels, online travel agencies, car rental, transit, gas, EV charging, streaming, entertainment, online retail, drugstores, home improvement, department stores, phone/internet, utilities, insurance, plus subscriptions.
+- Each has a default category and a confidence level (high / medium / low).
+- Known coding quirks are noted. For example, warehouse-club and grocery fuel codes as gas, and Walmart and Target code as superstores.
+
+### Deferred
+
+- **Minimum-purchase field on earn rules** (Peloton's $150 minimum) moves to step 7, where the engine loads rules from the database. It needs a database column and engine support.
+
+---
+
 ## 2026-12-12 · open-points added as a source (ODbL)
 
 - **Decision (yours):** use momentmaker/open-points. Code is MIT; data is under the **Open Database License (ODbL) v1.0**.

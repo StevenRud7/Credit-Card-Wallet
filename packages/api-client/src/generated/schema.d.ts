@@ -148,6 +148,8 @@ export interface components {
             /** Credits */
             credits: components["schemas"]["CreditSummary"][];
             signup_bonus: components["schemas"]["SignupBonusSummary"] | null;
+            /** @description This quarter's rotating bonus categories, for cards that have them. */
+            rotating: components["schemas"]["RotatingSummary"] | null;
         };
         /** CatalogCardsResponse */
         CatalogCardsResponse: {
@@ -282,6 +284,27 @@ export interface components {
              * @description Default value of one point/mile in cents, e.g. '2.0'.
              */
             default_cpp: string;
+        };
+        /** RotatingSummary */
+        RotatingSummary: {
+            /** Year */
+            year: number;
+            /** Quarter */
+            quarter: number;
+            /**
+             * Categories
+             * @description Category names for this quarter.
+             */
+            categories: string[];
+            /**
+             * Merchants
+             * @description Individual merchants for this quarter.
+             */
+            merchants: string[];
+            /** Activation Start */
+            activation_start: string | null;
+            /** Activation Deadline */
+            activation_deadline: string | null;
         };
         /** SignupBonusSummary */
         SignupBonusSummary: {

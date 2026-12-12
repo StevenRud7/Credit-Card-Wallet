@@ -1,0 +1,22 @@
+# Rotating 5% categories, January 1 - March 31, 2027 (announced; verified 2026-12-12).
+year: 2027
+quarter: 1
+cards:
+  - card: chase-freedom-flex
+    # Grocery stores exclude Walmart and Target; "top streaming services" is Chase's list.
+    categories: [groceries, streaming]
+    cap_group: rotating-5-quarterly
+    activation_start: 2026-12-15
+    activation_deadline: 2027-03-14
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+  - card: discover-it-cash-back
+    # Grocery stores exclude Walmart and Target (and wholesale clubs); home improvement
+    # includes building supply, furnishing, appliance, flooring and garden stores.
+    categories: [groceries, home_improvement, department_stores]
+    cap_group: rotating-5-quarterly
+    # Discover publishes no activation window: activate any time in the quarter (5% applies
+    # from the later of the quarter start or the activation date, never backdated).
+    sources:
+      - https://www.discover.com/credit-cards/cash-back/cashback-calendar.html
+      - https://www.doctorofcredit.com/discover-q1-2027-5-categories-grocery-stores-home-improvement-department-stores/

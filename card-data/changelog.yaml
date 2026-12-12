@@ -1,3 +1,57 @@
 # User-facing data changelog ("Amex Gold dining rate changed on <date>"). `carddata review`
 # appends entries when a verified field changes.
-entries: []
+entries:
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate removed: 3x streaming'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x apple-music'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x apple-tv'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x disney-plus'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x espn-plus'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x fubo'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x hbo-max'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x hulu'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x netflix'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x pandora'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x paramount-plus'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x peacock'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x siriusxm'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x sling'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x spotify'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x youtube-premium'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x youtube-tv'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate added: 3x fandango-at-home'

@@ -1,0 +1,24 @@
+# Rotating 5% categories, October 1 - December 31, 2026 (verified 2026-12-12).
+# Activation is per user and per quarter; purchases before activation earn the base rate.
+year: 2026
+quarter: 4
+cards:
+  - card: chase-freedom-flex
+    # Grocery stores exclude Walmart and Target (card exclusions: superstores, wholesale clubs).
+    categories: [groceries, dining]
+    merchants: [american-red-cross]
+    cap_group: rotating-5-quarterly
+    activation_start: 2026-09-15
+    activation_deadline: 2026-12-14
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+  - card: discover-it-cash-back
+    # Restaurants (incl. takeout and delivery), entertainment (movies, concerts, live
+    # sports) and utilities (electricity, water, internet and phone).
+    categories: [dining, entertainment, utilities, phone_internet]
+    cap_group: rotating-5-quarterly
+    # Discover publishes no activation window: activate any time in the quarter (5% applies
+    # from the later of the quarter start or the activation date, never backdated).
+    sources:
+      - https://www.discover.com/credit-cards/cash-back/cashback-calendar.html
+      - https://www.nerdwallet.com/credit-cards/news/discover-bonus-categories-q4-2026

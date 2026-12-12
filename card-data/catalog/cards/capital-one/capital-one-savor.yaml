@@ -1,0 +1,104 @@
+slug: capital-one-savor
+name: Capital One Savor Rewards
+issuer: capital-one
+network: mastercard
+card_kind: personal
+program: cash
+color: "#7a2e2e"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.capitalone.com/credit-cards/savor/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: capital-one-entertainment
+    multiplier: "8"
+    notes: Unlimited 8% on Capital One Entertainment purchases
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "5"
+    notes: Hotels booked through Capital One Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: vacation_rentals
+    multiplier: "5"
+    notes: Vacation rentals booked through Capital One Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "5"
+    notes: Rental cars booked through Capital One Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: groceries
+    multiplier: "3"
+    notes: Grocery stores (supermarkets, specialty markets); superstores like Walmart and Target are
+      excluded
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    notes: Restaurants, cafes, bars, lounges, fast-food chains and bakeries
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: entertainment
+    multiplier: "3"
+    notes: Movie theaters, live professional events, theater, amusement parks, attractions, zoos,
+      bowling; golf courses, collegiate sports, cable and memberships are excluded
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: streaming
+    multiplier: "3"
+    notes: Popular streaming services
+exclusions:
+  - category: superstores
+    note: Grocery 3% excludes superstores like Walmart and Target
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 20000
+    min_spend_cents: 50000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: One-time $200 cash bonus after $500 in purchases within the first 3 months
+      from account opening.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.capitalone.com/credit-cards/savor/

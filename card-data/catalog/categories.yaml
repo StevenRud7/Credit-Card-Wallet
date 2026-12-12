@@ -37,6 +37,11 @@ categories:
   - { slug: online_retail, name: Online retail }
   - { slug: drugstores, name: Drugstores }
   - { slug: home_improvement, name: Home improvement }
+  - {
+      slug: department_stores,
+      name: Department stores,
+      description: "Department and off-price stores (added 2026-12-12 for Discover's Q1 2027 5% category)",
+    }
   - { slug: entertainment, name: Entertainment }
   - { slug: utilities, name: Utilities }
   - { slug: phone_internet, name: "Phone, internet and cable" }

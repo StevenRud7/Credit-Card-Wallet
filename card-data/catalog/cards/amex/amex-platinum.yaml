@@ -1,0 +1,236 @@
+slug: amex-platinum
+name: The Platinum Card from American Express
+issuer: amex
+network: amex
+card_kind: personal
+program: amex-mr
+color: "#3d4451"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.americanexpress.com/us/credit-cards/card/platinum/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 89500
+    first_year_fee_cents: 89500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: airfare
+    multiplier: "5"
+    cap_group: flights-500k
+    notes: Flights booked directly with airlines or through American Express Travel, on up to
+      $500,000 per calendar year, then 1x
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "5"
+    notes: Prepaid hotels booked on American Express Travel
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: flights-500k
+    amount_cents: 50000000
+    period: calendar_year
+credits:
+  - valid_from: "2026-12-12"
+    id: hotel-credit
+    name: Hotel credit (Fine Hotels + Resorts / The Hotel Collection)
+    amount_cents: 30000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - fine hotels
+        - hotel collection
+        - amex travel
+      categories:
+        - hotels
+    notes: Up to $300 back semi-annually (up to $600 per calendar year) on prepaid Fine Hotels +
+      Resorts or The Hotel Collection bookings through American Express Travel. The Hotel Collection
+      requires a 2-night minimum; Fine Hotels + Resorts also requires 2 nights from 2027-01-01.
+  - valid_from: "2026-12-12"
+    id: resy-credit
+    name: Resy credit
+    amount_cents: 10000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - resy
+      categories:
+        - dining
+    enrollment_required: true
+    notes: Up to $100 per quarter at qualifying U.S. Resy restaurants.
+  - valid_from: "2026-12-12"
+    id: digital-entertainment-credit
+    name: Digital entertainment credit
+    amount_cents: 2500
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - streaming
+    enrollment_required: true
+    notes: Up to $25 each month at participating digital entertainment partners.
+  - valid_from: "2026-12-12"
+    id: uber-cash
+    name: Uber Cash
+    amount_cents: 1500
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - uber
+      categories:
+        - rideshare
+    notes: $15 in Uber Cash each month for U.S. rides and orders, plus a bonus $20 in December (up
+      to $200 per year; the December bonus is a separate credit). Add the card to your Uber account.
+  - valid_from: "2026-12-12"
+    id: uber-cash-december
+    name: Uber Cash December bonus
+    amount_cents: 2000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - uber
+    notes: Extra $20 in Uber Cash each December.
+  - valid_from: "2026-12-12"
+    id: uber-one-credit
+    name: Uber One credit
+    amount_cents: 12000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - uber one
+    notes: Up to $120 per calendar year for an auto-renewing Uber One membership paid with the card.
+  - valid_from: "2026-12-12"
+    id: airline-fee-credit
+    name: Airline fee credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - airfare
+    enrollment_required: true
+    notes: Up to $200 per calendar year in incidental fees (checked bags, seat and change fees,
+      lounge day passes...) at one selected qualifying airline. Select the airline first.
+  - valid_from: "2026-12-12"
+    id: clear-plus-credit
+    name: CLEAR+ credit
+    amount_cents: 21900
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - clear
+    notes: Up to $219 per calendar year for a CLEAR+ membership (excluding taxes and fees).
+  - valid_from: "2026-12-12"
+    id: lululemon-credit
+    name: lululemon credit
+    amount_cents: 7500
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - lululemon
+    enrollment_required: true
+    notes: Up to $75 per quarter at U.S. lululemon stores (excluding outlets) and lululemon.com.
+  - valid_from: "2026-12-12"
+    id: walmart-plus-credit
+    name: Walmart+ credit
+    amount_cents: 1295
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - walmart+
+    notes: Covers one auto-renewing monthly Walmart+ membership (up to $12.95 plus applicable
+      taxes).
+  - valid_from: "2026-12-12"
+    id: equinox-credit
+    name: Equinox credit
+    amount_cents: 30000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - equinox
+    enrollment_required: true
+    notes: Up to $300 per calendar year for U.S. Equinox club memberships or a standalone Equinox+
+      subscription (not bought in the Equinox+ app or through a third party).
+  - valid_from: "2026-12-12"
+    id: oura-credit
+    name: Oura Ring credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - oura
+    enrollment_required: true
+    notes: Up to $200 per calendar year on Oura Ring hardware bought at ouraring.com (not
+      memberships, accessories or third-party retailers).
+  - valid_from: "2026-12-12"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+    notes: $120 for Global Entry every 4 years, or up to $85 for TSA PreCheck every 4.5 years (via
+      an official enrollment provider), charged to the card.
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 175000
+      program: amex-mr
+    min_spend_cents: 1200000
+    window_days: 180
+    conditions:
+      window_months: 6
+    eligibility_notes: Advertised "as high as" 175,000 points after $12,000 in 6 months; Amex shows
+      the exact offer during the application and it can vary. Welcome offers are limited by Amex's
+      card history rules.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: openpoints@70c07ceac88e
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  cap_groups:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: openpoints@70c07ceac88e
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/platinum/
+  - https://global.americanexpress.com/card-benefits/detail/credit-equinox/platinum
+  - https://global.americanexpress.com/card-benefits/detail/oura-credit/platinum
+  - https://www.americanexpress.com/content/dam/amex/en-us/company/press-kits/platinum-refresh/U-S-Consumer-Platinum-Card-Fact-Sheet.pdf

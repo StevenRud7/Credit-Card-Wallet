@@ -161,17 +161,59 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 ### Open questions
 
 - **Pre-launch legal:** ODbL share-alike for databases derived from open-points (see DATA_DECISIONS.md). Nonce-based CSP. Hosting, KMS, email provider.
-- Category taxonomy tweaks (brief 17.3): the starter taxonomy plus `online_groceries` and `vacation_rentals` is in use; open to changes.
-- TOTP MFA in Phase 1 or Phase 2 (brief 17.7).
+- ~~Category taxonomy (17.3)~~ **Decided:** no changes. The starter taxonomy plus `online_groceries` and `vacation_rentals` is final. Worthwhile additions may be made during development and are always reported and logged in DATA_DECISIONS.md.
+- ~~TOTP MFA (17.7)~~ **Decided:** Phase 2.
 
 ---
 
-## Phase 1: MVP (next)
+## Phase 1: MVP (in progress)
+
+| Step                                                       | Status      |
+| ---------------------------------------------------------- | ----------- |
+| 1. Plan                                                    | ✅ Approved |
+| 2. Five more verified cards, rotating calendars, merchants | ✅ Done     |
+| 3. Accounts-mode auth endpoints                            | ⏳ Next     |
+| 4. Catalog and wallet                                      | —           |
+| 5. Spending                                                | —           |
+| 6. Recurring bills                                         | —           |
+| 7. Engine on real data                                     | —           |
+| 8. Rewards dashboard                                       | —           |
+| 9. Best-card lookup                                        | —           |
+| 10. Settings                                               | —           |
+| 11. Wrap-up                                                | —           |
+
+### Step 2 decisions
+
+Every discrepancy and choice is in [DATA_DECISIONS.md](DATA_DECISIONS.md).
+
+- **8 verified cards**, from entry level to highest level:
+
+  | Card                  | Fee  |
+  | --------------------- | ---- |
+  | Discover it Cash Back | $0   |
+  | Capital One Savor     | $0   |
+  | Chase Freedom Flex    | $0   |
+  | Sapphire Preferred    | $95  |
+  | Citi Strata Premier   | $95  |
+  | Amex Gold             | $325 |
+  | Venture X             | $395 |
+  | Amex Platinum         | $895 |
+
+- **Discover cards are issued by Capital One** (Discover is a division of Capital One, N.A.), so their issuer is `capital-one` with the Discover network.
+- **Rotating calendars:** `catalog/rotating/2026-Q4.yaml` and `2027-Q1.yaml` (Freedom Flex, Discover it).
+- **Merchant catalog:** 231 merchants, each with a default category, confidence and coding-quirk notes.
+- **Sapphire Preferred streaming** is now 17 merchant rules for Chase's named services.
+- **New category `department_stores`**, for Discover Q1 2027.
+- **`GET /catalog/cards`** now includes the current quarter's rotating categories and activation dates.
+- **The web Cards page** groups same-rate merchant rules into one line and shows the quarter's categories.
+- Earn-rule minimum purchase amounts are deferred to step 7 (needs a column and engine support).
+
+### Proposed order
 
 **Scope (brief Section 15):** 4.1 core tracking (except CSV import), 4.2 point valuations, caps, rotating and best-card, auth accounts mode (built, tested, off by default), legal draft pages, credits page.
 **Done when:** you can track a month of real spending across your cards locally and see earned vs. missed correctly.
 
-Proposed order (a plan for approval comes first, as in Phase 0):
+Approved plan order:
 
 1. **Plan** for Phase 1, plus questions. **[CHECKPOINT]**
 2. **Catalog for your wallet:**

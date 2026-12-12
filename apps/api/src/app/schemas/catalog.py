@@ -41,6 +41,15 @@ class SignupBonusSummary(BaseModel):
     eligibility_notes: str | None
 
 
+class RotatingSummary(BaseModel):
+    year: int
+    quarter: int = Field(ge=1, le=4)
+    categories: list[str] = Field(description="Category names for this quarter.")
+    merchants: list[str] = Field(description="Individual merchants for this quarter.")
+    activation_start: date | None
+    activation_deadline: date | None
+
+
 class CatalogCard(BaseModel):
     slug: str
     name: str
@@ -57,6 +66,9 @@ class CatalogCard(BaseModel):
     earn: list[EarnSummary]
     credits: list[CreditSummary]
     signup_bonus: SignupBonusSummary | None
+    rotating: RotatingSummary | None = Field(
+        description="This quarter's rotating bonus categories, for cards that have them."
+    )
 
 
 class CatalogCardsResponse(BaseModel):
