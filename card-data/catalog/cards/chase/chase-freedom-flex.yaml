@@ -94,6 +94,7 @@ pooling:
   - pools_into: chase-ur
     requires_any:
       - chase-sapphire-preferred
+      - chase-sapphire-reserve
 provenance:
   name:
     source: issuer

@@ -1,0 +1,93 @@
+slug: bank-of-america-customized-cash-rewards
+name: Bank of America Customized Cash Rewards
+issuer: bank-of-america
+network: visa
+card_kind: personal
+program: cash
+color: "#264653"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: choice
+    multiplier: "3"
+    cap_group: combined-2500-quarter
+    notes: Your choice category (change once a calendar month). 6% (3% + 3% bonus) in the first year
+      from account opening is not modelled yet.
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: groceries
+    multiplier: "2"
+    cap_group: combined-2500-quarter
+    notes: Grocery stores
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: wholesale_clubs
+    multiplier: "2"
+    cap_group: combined-2500-quarter
+    notes: Wholesale clubs
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: combined-2500-quarter
+    amount_cents: 250000
+    period: quarter
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 20000
+    min_spend_cents: 100000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: Online $200 cash rewards bonus after $1,000 in the first 90 days.
+choice_options:
+  - categories:
+      - gas
+      - online_retail
+      - dining
+      - travel_general
+      - drugstores
+      - home_improvement
+    change_frequency: monthly
+    notes:
+      "Groups: gas + EV charging; online shopping incl. cable, internet, phone plans, streaming;
+      dining; travel; drug stores and pharmacies; home improvement and furnishings. Only each group's
+      main category is modelled."
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/
+  - https://www.consumerfinance.gov/consumer-tools/credit-cards/explore-cards/cards/bank-of-america-national-association-bank-of-america-customized-cash-rewards

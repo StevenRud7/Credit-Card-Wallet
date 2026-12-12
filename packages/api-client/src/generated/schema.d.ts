@@ -534,6 +534,8 @@ export interface components {
             exclusions: string[];
             /** Pooling */
             pooling: components["schemas"]["PoolingSummary"][];
+            /** Choice Options */
+            choice_options: components["schemas"]["ChoiceSummary"][];
             /**
              * Sources
              * @description Pages the card was verified against.
@@ -586,6 +588,19 @@ export interface components {
             slug: string;
             /** Name */
             name: string;
+        };
+        /** ChoiceSummary */
+        ChoiceSummary: {
+            /**
+             * Categories
+             * @description Category names you can choose from.
+             */
+            categories: string[];
+            /**
+             * Change Frequency
+             * @enum {string}
+             */
+            change_frequency: "monthly" | "quarterly" | "anytime" | "annually";
         };
         /** CreditSummary */
         CreditSummary: {

@@ -1,0 +1,96 @@
+slug: wells-fargo-autograph
+name: Wells Fargo Autograph Card
+issuer: wells-fargo
+network: visa
+card_kind: personal
+program: wells-fargo-rewards
+color: "#2e5e4e"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    notes: Restaurants, bars, fast food, caterers
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: travel_general
+    multiplier: "3"
+    notes: Airlines, hotels, timeshares, car rentals, cruises, travel agencies, campgrounds
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: gas
+    multiplier: "3"
+    notes: Gas stations and fuel dispensers
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: ev_charging
+    multiplier: "3"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: transit
+    multiplier: "3"
+    notes: Rail, taxis, ferries, tolls, parking
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: streaming
+    multiplier: "3"
+    notes: Popular streaming services (Wells Fargo's list at wellsfargo.com/autographstreaming)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: phone_internet
+    multiplier: "3"
+    notes: Landline and cell phone plans
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 20000
+      program: wells-fargo-rewards
+    min_spend_cents: 100000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 20,000 points ($200 cash value) after $1,000 in 3 months. Same 4-month /
+      48-month rules as other Wells Fargo cards.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://creditcards.wellsfargo.com/autograph-visa-credit-card/

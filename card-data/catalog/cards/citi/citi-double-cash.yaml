@@ -1,0 +1,79 @@
+slug: citi-double-cash
+name: Citi Double Cash Card
+issuer: citi
+network: mastercard
+card_kind: personal
+program: cash
+color: "#4a3f6b"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.citi.com/credit-cards/citi-double-cash-credit-card
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "2"
+    notes: 1% when you buy plus 1% as you pay (pay at least the minimum on time)
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "5"
+    notes: Hotels booked through Citi Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "5"
+    notes: Car rentals booked through Citi Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: entertainment
+    multiplier: "5"
+    notes: Attractions booked through Citi Travel
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 20000
+    min_spend_cents: 150000
+    window_days: 180
+    conditions:
+      window_months: 6
+    eligibility_notes: $200 after $1,500 in 6 months (the issuer page fills the amounts in by
+      script; figures from current reviews; one report says $750 in 3 months). Not if you got this
+      card's bonus in the past 48 months.
+pooling:
+  - pools_into: citi-thankyou
+    requires_any:
+      - citi-strata-premier
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.citi.com/credit-cards/citi-double-cash-credit-card
+  - https://bestusepoints.com/cards/citi-double-cash/

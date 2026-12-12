@@ -231,66 +231,6 @@
     "clean": false
   },
   {
-    "slug": "chase-freedom-unlimited",
-    "name": "Chase Freedom Unlimited",
-    "issuer": "chase",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "program",
-        "values": {
-          "opencard": "chase-ur",
-          "openpoints": "chase-ur-cash",
-          "benefits": "chase-ur"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 2x 'Qualifying Lyft purchases through 09/30/2027': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 2x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 4 dated changes since 2016-10-14; latest 2020-09-15 (2020-09-earn-dining)"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "chase-sapphire-reserve",
-    "name": "Chase Sapphire Reserve",
-    "issuer": "chase",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [],
-    "missing": [],
-    "unmapped": [
-      "[benefits] earn 5x 'rideshare (direct): Lyft': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 10x 'other (direct): Peloton equipment and accessories': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 20 dated changes since 2016-10-14; latest 2026-06-16 (2026-06-offers-public)",
-      "[benefits] earn note: Purchases covered by the $300 travel credit or The Edit credit earn no points."
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "chase-disney-inspire",
     "name": "Disney Inspire Visa Card",
     "issuer": "chase",
@@ -859,33 +799,6 @@
     "clean": false
   },
   {
-    "slug": "chase-marriott-bonvoy-boundless",
-    "name": "Marriott Bonvoy Boundless",
-    "issuer": "chase",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 6x 'Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)",
-      "[openpoints] earn 6x '6X points at participating Marriott Bonvoy hotels': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 6x 'brand (any): Hotels participating in Marriott Bonvoy': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus unit 'Marriott Bonvoy points' treated as points of marriott-bonvoy",
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 5 dated changes since 2020-01-14; latest 2025-09-25 (2025-10-offers-public)"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "chase-marriott-bonvoy-bountiful",
     "name": "Marriott Bonvoy Bountiful Travel",
     "issuer": "chase",
@@ -1256,51 +1169,6 @@
       "[opencard] bonus window 3 months converted to 90 days",
       "[openpoints] bonus window 3 months converted to 90 days",
       "[openpoints] history: 7 dated changes since 2020-09-20; latest 2026-10-01 (2026-10-offers-public)"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "chase-united-explorer",
-    "name": "United Explorer",
-    "issuer": "chase",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "sign-up bonus",
-        "values": {
-          "opencard": "60,000 pts after $3,000.00 in 90 days",
-          "openpoints": "70,000 pts after $3,000.00 in 90 days",
-          "benefits": "70,000 pts after $3,000.00 in 90 days"
-        }
-      },
-      {
-        "field": "earn category:hotels",
-        "values": {
-          "opencard": "2x",
-          "openpoints": "not listed",
-          "benefits": "2x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 9x 'Eligible United flights': brand/merchant-specific (needs merchant catalog)",
-      "[opencard] earn 3x 'All other eligible United purchases': brand/merchant-specific (needs merchant catalog)",
-      "[openpoints] earn 3x '3 miles total for each $1 spent on airline tickets purchased from United': brand/merchant-specific (needs merchant catalog)",
-      "[openpoints] earn 2x '2 miles per $1 spent on hotel accommodations when purchased directly with the hotel': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 3x 'brand (direct): United tickets, upgrades, Economy Plus, inflight, bag fees': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 6 dated changes since 2020-01-14; latest 2026-04-02 (2026-05-earn-flights)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -1809,25 +1677,6 @@
     "clean": false
   },
   {
-    "slug": "amex-blue-cash-everyday",
-    "name": "Blue Cash Everyday Card",
-    "issuer": "amex",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [],
-    "missing": [],
-    "unmapped": [
-      "[opencard] reward currency: reward_dollars"
-    ],
-    "notes": [],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "amex-blue-cash-preferred-morgan-stanley",
     "name": "Blue Cash Preferred (Morgan Stanley)",
     "issuer": "amex",
@@ -1842,35 +1691,6 @@
     ],
     "unmapped": [],
     "notes": [],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "amex-blue-cash-preferred",
-    "name": "Blue Cash Preferred Card",
-    "issuer": "amex",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn category:rideshare",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "3x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] reward currency: reward_dollars"
-    ],
-    "notes": [
-      "[opencard] sign-up bonus unit 'reward_dollars' not mapped"
-    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -1922,32 +1742,6 @@
     ],
     "notes": [
       "[openpoints] bonus window 6 months converted to 180 days"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "amex-delta-skymiles-gold",
-    "name": "Delta SkyMiles Gold American Express Card",
-    "issuer": "amex",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 2x 'Delta purchases made directly with Delta': brand/merchant-specific (needs merchant catalog)",
-      "[openpoints] earn 2x '2X Miles on Delta Purchases': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 2x 'brand (direct): Purchases made directly with Delta (incl. Delta Vacations, Delta Stays, in-flight food and drink)': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 6 months converted to 180 days",
-      "[openpoints] bonus window 6 months converted to 180 days",
-      "[openpoints] history: 3 dated changes since 2020-04-27; latest 2026-12-05 (2026-12-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -2116,51 +1910,6 @@
       "[openpoints] public offer includes extra rewards beyond the first",
       "[openpoints] bonus window 6 months converted to 180 days",
       "[openpoints] history: 5 dated changes since 2019-10-01; latest 2026-09-10 (2026-09-offers-public)"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "amex-hilton-honors-surpass",
-    "name": "Hilton Honors American Express Surpass Card",
-    "issuer": "amex",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "first-year fee",
-        "values": {
-          "opencard": "$0.00",
-          "openpoints": "$150.00",
-          "benefits": "$0.00"
-        }
-      },
-      {
-        "field": "earn category:online_retail",
-        "values": {
-          "opencard": "4x",
-          "openpoints": "not listed",
-          "benefits": "4x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 12x 'Hilton hotels and resorts (eligible purchases made directly with hotels and resorts within the Hilton portfolio)': brand/merchant-specific (needs merchant catalog)",
-      "[openpoints] earn 12x 'Earn 12X Points on Hilton Purchases': brand/merchant-specific (needs merchant catalog)",
-      "[benefits] earn 12x 'brand (direct): Purchases directly with hotels and resorts in the Hilton portfolio': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus unit 'hilton_honors_bonus_points' treated as points of hilton-honors",
-      "[opencard] bonus window 6 months converted to 180 days",
-      "[openpoints] public offer includes extra rewards beyond the first",
-      "[openpoints] bonus window 6 months converted to 180 days",
-      "[openpoints] history: 7 dated changes since 2019-07-18; latest 2026-09-10 (2026-09-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -2469,45 +2218,6 @@
     "clean": false
   },
   {
-    "slug": "capital-one-venture",
-    "name": "Capital One Venture Rewards",
-    "issuer": "capital-one",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "first-year fee",
-        "values": {
-          "opencard": "$0.00",
-          "openpoints": "$95.00",
-          "benefits": "$95.00"
-        }
-      },
-      {
-        "field": "earn portal:entertainment",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "5x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 17 dated changes since 2012-09-08; latest 2023-07-16 (2023-07-earn-hotels-portal)"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "capital-one-venture-x",
     "name": "Capital One Venture X Rewards",
     "issuer": "capital-one",
@@ -2751,36 +2461,6 @@
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days",
       "[opencard] possible duplicate upstream record(s): us-capital-one-quicksilver"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "capital-one-quicksilver",
-    "name": "Quicksilver from Capital One",
-    "issuer": "capital-one",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn portal:entertainment",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "5x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 5x 'Capital One Entertainment purchases': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[opencard] possible duplicate upstream record(s): us-capital-one-quicksilver-cash-rewards"
     ],
     "catalog_diff": [],
     "clean": false
@@ -3379,44 +3059,6 @@
     ],
     "unmapped": [],
     "notes": [],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "citi-double-cash",
-    "name": "Citi Double Cash Card",
-    "issuer": "citi",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "program",
-        "values": {
-          "opencard": "cash",
-          "openpoints": "citi-thankyou",
-          "benefits": "cash"
-        }
-      },
-      {
-        "field": "earn portal:entertainment",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "5x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [],
-    "notes": [
-      "[openpoints] history: 2 dated changes since 2021-02-27; latest 2025-05-18 (2025-07-earn-car-rentals-portal)",
-      "[benefits] earn note: 1% when you buy + 1% as you pay for those purchases, paid as ThankYou Points. Citi Travel bookings earn 3% more, 5% in total. No caps or categories to enroll in."
-    ],
     "catalog_diff": [],
     "clean": false
   },
@@ -4207,37 +3849,6 @@
     "clean": false
   },
   {
-    "slug": "bank-of-america-customized-cash-rewards",
-    "name": "Bank of America Customized Cash Rewards",
-    "issuer": "bank-of-america",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn choice",
-        "values": {
-          "opencard": "not listed",
-          "benefits": "3x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 6x 'Choice category for the first year': intro or time-limited rate (confirm validity dates)",
-      "[opencard] earn 3x 'Choice category after the first year': intro or time-limited rate (confirm validity dates)"
-    ],
-    "notes": [
-      "[opencard] sign-up bonus unit 'cash_rewards' not mapped",
-      "[benefits] earn note: 3% choice and 2% grocery/wholesale share one $2,500 quarterly cap, then 1%. New accounts: extra 3% on the choice category for 365 days (6% total, same cap). BofA Rewards members earn a 10%\u201375% bonus (not on the first-year bonus)."
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "bank-of-america-premium-rewards",
     "name": "Bank of America Premium Rewards",
     "issuer": "bank-of-america",
@@ -4693,43 +4304,6 @@
     "clean": false
   },
   {
-    "slug": "wells-fargo-active-cash",
-    "name": "Wells Fargo Active Cash",
-    "issuer": "wells-fargo",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "program",
-        "values": {
-          "opencard": "cash",
-          "openpoints": "wells-fargo-rewards",
-          "benefits": "cash"
-        }
-      },
-      {
-        "field": "sign-up bonus",
-        "values": {
-          "opencard": "$200.00 after $500.00 in 90 days",
-          "openpoints": "\u2014",
-          "benefits": "$100.00 after $500.00 in 90 days"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
     "slug": "wells-fargo-attune",
     "name": "Wells Fargo Attune Card",
     "issuer": "wells-fargo",
@@ -4775,37 +4349,6 @@
     ],
     "notes": [
       "[opencard] sign-up bonus unit 'USD cash rewards' not mapped"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "wells-fargo-autograph",
-    "name": "Wells Fargo Autograph Card",
-    "issuer": "wells-fargo",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "earn category:ev_charging",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "3x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days",
-      "[openpoints] bonus window 3 months converted to 90 days",
-      "[openpoints] history: 5 dated changes since 2022-07-13; latest 2024-01-16 (2024-01-offers-public)"
     ],
     "catalog_diff": [],
     "clean": false
@@ -5785,27 +5328,6 @@
       }
     ],
     "missing": [],
-    "unmapped": [],
-    "notes": [
-      "[opencard] bonus window 3 months converted to 90 days"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "us-bank-altitude-go",
-    "name": "U.S. Bank Altitude Go Visa Signature Card",
-    "issuer": "us-bank",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard"
-    ],
-    "in_catalog": false,
-    "conflicts": [],
-    "missing": [
-      "foreign transaction fee"
-    ],
     "unmapped": [],
     "notes": [
       "[opencard] bonus window 3 months converted to 90 days"
@@ -7894,184 +7416,6 @@
     ],
     "notes": [
       "issuer 'coastal-community-bank' is not in catalog/issuers.yaml yet"
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "column-bilt-blue",
-    "name": "Bilt Blue Card",
-    "issuer": "column",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "name (normalized)",
-        "values": {
-          "opencard": "bilt blue",
-          "openpoints": "bilt blue",
-          "benefits": "blue"
-        }
-      },
-      {
-        "field": "earn category:rent_mortgage",
-        "values": {
-          "opencard": "1.25x",
-          "openpoints": "not listed",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn category:rideshare",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:travel_general",
-        "values": {
-          "opencard": "1x",
-          "openpoints": "not listed",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn portal:rent_mortgage",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "0.5x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 4.0x 'Bilt partner restaurants': brand/merchant-specific (needs merchant catalog)",
-      "[opencard] earn 3.0x 'Lyft (linked account, total)': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] sign-up bonus missing date, spend or months",
-      "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 4X, varies."
-    ],
-    "catalog_diff": [],
-    "clean": false
-  },
-  {
-    "slug": "column-bilt-obsidian",
-    "name": "Bilt Obsidian Card",
-    "issuer": "column",
-    "data_status": "needs_review",
-    "sources": [
-      "benefits",
-      "opencard",
-      "openpoints"
-    ],
-    "in_catalog": false,
-    "conflicts": [
-      {
-        "field": "name (normalized)",
-        "values": {
-          "opencard": "bilt obsidian",
-          "openpoints": "bilt obsidian",
-          "benefits": "obsidian"
-        }
-      },
-      {
-        "field": "earn category:airfare",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "2x"
-        }
-      },
-      {
-        "field": "earn category:car_rental",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "2x"
-        }
-      },
-      {
-        "field": "earn category:dining",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "3x",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn category:groceries",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "3x",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn category:hotels",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "2x"
-        }
-      },
-      {
-        "field": "earn category:rent_mortgage",
-        "values": {
-          "opencard": "1.25x",
-          "openpoints": "not listed",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn category:rideshare",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn category:travel_general",
-        "values": {
-          "opencard": "2x",
-          "openpoints": "2x",
-          "benefits": "not listed"
-        }
-      },
-      {
-        "field": "earn choice",
-        "values": {
-          "opencard": "3x",
-          "openpoints": "not listed",
-          "benefits": "3x"
-        }
-      },
-      {
-        "field": "earn portal:rent_mortgage",
-        "values": {
-          "opencard": "not listed",
-          "openpoints": "not listed",
-          "benefits": "0.5x"
-        }
-      }
-    ],
-    "missing": [],
-    "unmapped": [
-      "[opencard] earn 6.0x 'Bilt partner restaurants': brand/merchant-specific (needs merchant catalog)",
-      "[opencard] earn 3.0x 'Lyft (linked account, total)': brand/merchant-specific (needs merchant catalog)"
-    ],
-    "notes": [
-      "[opencard] sign-up bonus missing date, spend or months",
-      "[benefits] earn note: Housing rate depends on non-housing spend vs housing each billing cycle: 25% 0.5X, 50% 0.75X, 75% 1X, 100%+ 1.25X; under 25%, flat 250 points. Pre-2027 accounts may elect Flexible Bilt Cash: 4% Bilt Cash, housing max 1X. Bilt Dining partners: up to 6X, varies."
     ],
     "catalog_diff": [],
     "clean": false

@@ -132,6 +132,12 @@ def check_card(
     for b in card.signup_bonuses:
         if b.reward.program and b.reward.program not in catalog.program_slugs:
             problems.append(f"sign-up bonus uses unknown program {b.reward.program!r}")
+    for opt in card.choice_options:
+        for cat in opt.categories:
+            if cat not in catalog.category_slugs:
+                problems.append(f"choice option uses unknown category {cat!r}")
+    if any(e.match.type is MatchType.CHOICE for e in card.earn) and not card.choice_options:
+        problems.append("a choice earn rule needs choice_options (which categories can be picked)")
     for p in card.pooling:
         if p.pools_into not in catalog.program_slugs:
             problems.append(f"pooling into unknown program {p.pools_into!r}")

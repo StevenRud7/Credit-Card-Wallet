@@ -19,6 +19,7 @@ from app.models import (
     CardCredit,
     CardFee,
     Category,
+    ChoiceCategoryOption,
     DataSource,
     EarnRule,
     FieldProvenance,
@@ -72,6 +73,12 @@ class PoolingRow:
 
 
 @dataclass
+class ChoiceRow:
+    categories: list[str]  # names
+    change_frequency: str
+
+
+@dataclass
 class SourceRow:
     url: str
     kind: str
@@ -94,6 +101,7 @@ class CatalogCardRow:
     pooling: list[PoolingRow] = field(default_factory=list)
     sources: list[SourceRow] = field(default_factory=list)
     verified_by: str | None = None
+    choice_options: list[ChoiceRow] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
@@ -227,6 +235,24 @@ class CatalogRepository:
             )
             if program is not None:
                 row.pooling.append(PoolingRow(program=program, requires_any=list(names)))
+
+        options = (
+            (
+                await self.session.execute(
+                    select(ChoiceCategoryOption).where(ChoiceCategoryOption.card_id == card_id)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        for opt in options:
+            category_names = await self._names(Category, set(opt.category_ids))
+            row.choice_options.append(
+                ChoiceRow(
+                    categories=[category_names[c] for c in opt.category_ids if c in category_names],
+                    change_frequency=opt.change_frequency.value,
+                )
+            )
 
         sources = await self.session.execute(
             select(DataSource.url, DataSource.kind, FieldProvenance.verified_by)

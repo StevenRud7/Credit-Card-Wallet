@@ -1,0 +1,113 @@
+slug: column-bilt-obsidian
+name: Bilt Obsidian Card
+issuer: column
+network: mastercard
+card_kind: personal
+program: bilt-rewards
+color: "#3d4451"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.bilt.com/card/obsidian
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: choice
+    multiplier: "3"
+    notes:
+      "Dining (default) or grocery, your pick: switch within 30 days of opening, then once a year
+      in January. Grocery is capped at $25,000 per calendar year (cap not modelled); dining is uncapped."
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: rent_mortgage
+    multiplier: "1"
+    notes: Housing payments through Bilt earn 0.5x-1.25x by how much you spend on the card vs. your
+      housing payment. Modelled at 1x.
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "4"
+    notes: Hotels on the Bilt Travel portal
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: airfare
+    multiplier: "3"
+    notes: Flights on the Bilt Travel portal
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: travel_general
+    multiplier: "2"
+    notes: Other travel
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: lyft
+    multiplier: "3"
+    notes: Lyft rides after linking Bilt and Lyft accounts
+credits:
+  - valid_from: "2026-12-12"
+    id: hotel-credit
+    name: Bilt Travel hotel credit
+    amount_cents: 5000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - bilt travel
+      categories:
+        - hotels
+    notes: $50 January-June and $50 July-December on Bilt Travel portal hotel bookings (2-night
+      minimum).
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 20000
+    min_spend_cents: 0
+    window_days: 30
+    conditions:
+      window_months: 1
+      bilt_cash: true
+    eligibility_notes: $200 in Bilt Cash on approval, no spend required (Bilt Cash, not a statement
+      credit).
+choice_options:
+  - categories:
+      - dining
+      - groceries
+    change_frequency: annually
+    notes: Change once a year in January (or within 30 days of opening).
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.bilt.com/card/obsidian

@@ -82,4 +82,6 @@ Drafts carry `upstream:` (each source's normalized view) and `draft_notes:`. Ver
 4. Run `uv run carddata review <slug> --source <issuer URL> --verified-by "<name>" --yes`. This moves the card into `catalog/cards/<issuer>/` as `verified` and deletes the draft. Re-verifying a card that is already verified closes old rows and logs the changes to `changelog.yaml`.
 5. Run `carddata validate`, then `build`, then `seed`.
 
+**"Choose your category" cards** use a `choice` earn rule plus `choice_options` (the categories that can be picked, and `change_frequency`: monthly, quarterly, anytime or annually). `validate` rejects a choice rule without options. Users record their pick per wallet card.
+
 Default point values (`catalog/valuations.yaml`) are the median of three published tables. The method and per-program choices are in DATA_DECISIONS.md.

@@ -1,0 +1,104 @@
+slug: chase-marriott-bonvoy-boundless
+name: Marriott Bonvoy Boundless
+issuer: chase
+network: visa
+card_kind: personal
+program: marriott-bonvoy
+color: "#2f4858"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "2"
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: marriott
+    multiplier: "6"
+    notes: Hotels participating in Marriott Bonvoy (the 'up to 17x' headline adds points Marriott
+      awards to members)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: groceries
+    multiplier: "3"
+    cap_group: combined-6k
+    notes: "Combined grocery, gas and dining: first $6,000 each year, then 2x"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: gas
+    multiplier: "3"
+    cap_group: combined-6k
+    notes: "Combined grocery, gas and dining: first $6,000 each year, then 2x"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    cap_group: combined-6k
+    notes: "Combined grocery, gas and dining: first $6,000 each year, then 2x"
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: combined-6k
+    amount_cents: 600000
+    period: calendar_year
+    rate_after_cap: "2"
+credits:
+  - valid_from: "2026-12-12"
+    valid_to: "2027-07-01"
+    id: airline-credit
+    name: Airline credit (limited time)
+    amount_cents: 5000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - airfare
+    notes:
+      "Special offer through 2027-06-30: $50 after $250 spent directly with airlines in each period.
+      Registration automatic for new cardmembers."
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 150000
+      program: marriott-bonvoy
+    min_spend_cents: 300000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 3 Free Night Awards (each up to 50,000 points) after $3,000 in 3 months;
+      modelled at their maximum point value. Not if you hold, or got a bonus in 24 months on,
+      several other Marriott cards.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless

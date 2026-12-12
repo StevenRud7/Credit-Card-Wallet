@@ -1590,6 +1590,13 @@
             "type": "array",
             "title": "Pooling"
           },
+          "choice_options": {
+            "items": {
+              "$ref": "#/components/schemas/ChoiceSummary"
+            },
+            "type": "array",
+            "title": "Choice Options"
+          },
           "sources": {
             "items": {
               "$ref": "#/components/schemas/SourceSummary"
@@ -1633,6 +1640,7 @@
           "upcoming_rotating",
           "exclusions",
           "pooling",
+          "choice_options",
           "sources",
           "verified_by"
         ],
@@ -1749,6 +1757,34 @@
           "name"
         ],
         "title": "CategoryRef"
+      },
+      "ChoiceSummary": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories",
+            "description": "Category names you can choose from."
+          },
+          "change_frequency": {
+            "type": "string",
+            "enum": [
+              "monthly",
+              "quarterly",
+              "anytime",
+              "annually"
+            ],
+            "title": "Change Frequency"
+          }
+        },
+        "type": "object",
+        "required": [
+          "categories",
+          "change_frequency"
+        ],
+        "title": "ChoiceSummary"
       },
       "CreditSummary": {
         "properties": {

@@ -143,6 +143,28 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
           ) : null}
         </Section>
 
+        {card.choice_options.length > 0 ? (
+          <Section title="Your choice category">
+            {card.choice_options.map((o) => (
+              <p key={o.categories.join("|")}>
+                Pick one of: {o.categories.join(", ")}. You can change it{" "}
+                {
+                  {
+                    monthly: "once a month",
+                    quarterly: "once a quarter",
+                    anytime: "any time",
+                    annually: "once a year",
+                  }[o.change_frequency]
+                }{" "}
+                with the issuer.
+              </p>
+            ))}
+            <p className="mt-2 text-muted-foreground">
+              Tell us your pick on your wallet card so best-card results use it (coming soon).
+            </p>
+          </Section>
+        ) : null}
+
         {card.rotating || card.upcoming_rotating.length > 0 ? (
           <Section title="Rotating 5% categories">
             <ul className="flex flex-col gap-1">

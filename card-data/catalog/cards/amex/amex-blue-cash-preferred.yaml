@@ -1,0 +1,108 @@
+slug: amex-blue-cash-preferred
+name: Blue Cash Preferred Card from American Express
+issuer: amex
+network: amex
+card_kind: personal
+program: cash
+color: "#7a2e2e"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 9500
+    first_year_fee_cents: 0
+    fx_fee_bps: 270
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: groceries
+    multiplier: "6"
+    cap_group: supermarkets-6k
+    notes:
+      "U.S. supermarkets: first $6,000 per calendar year, then 1% (superstores, convenience stores,
+      warehouse clubs and meal kits don't count)"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: streaming
+    multiplier: "6"
+    notes: Select U.S. streaming subscriptions (Amex's provider list)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: gas
+    multiplier: "3"
+    notes: U.S. gas stations (superstores, supermarkets and warehouse clubs selling gas don't count)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: transit
+    multiplier: "3"
+    notes: Trains, taxis, rideshare, ferries, tolls, parking, buses, subways (not airfare, car
+      rental or cruises)
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: supermarkets-6k
+    amount_cents: 600000
+    period: calendar_year
+exclusions:
+  - category: superstores
+    note: Not supermarkets or gas stations for the bonus rates
+  - category: wholesale_clubs
+    note: Not supermarkets or gas stations for the bonus rates
+credits:
+  - valid_from: "2026-12-12"
+    id: disney-streaming-credit
+    name: Disney streaming credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - disney-plus
+        - hulu
+        - espn-plus
+    enrollment_required: true
+    notes: Up to $10 a month on Disney+, Hulu or ESPN subscriptions bought directly (dataset; issuer
+      page renders by script).
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 30000
+    min_spend_cents: 300000
+    window_days: 180
+    conditions:
+      window_months: 6
+    eligibility_notes: $300 statement credit after $3,000 in 6 months (datasets dated December 2026;
+      the issuer page renders by script). $0 intro annual fee the first year, then $95.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/
+  - https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-adhoc-2025-10-08/cps-lending/blue-cash-preferred-10-08-2025.pdf

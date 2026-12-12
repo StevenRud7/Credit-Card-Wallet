@@ -1,0 +1,150 @@
+slug: chase-united-explorer
+name: United Explorer Card
+issuer: chase
+network: visa
+card_kind: personal
+program: united-mileageplus
+color: "#3b5249"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://creditcards.chase.com/travel-credit-cards/united/united-explorer
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 15000
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: united
+    multiplier: "3"
+    notes: All eligible United purchases (tickets, upgrades, Economy Plus, inflight, bag fees). The
+      '9x on United flights' headline adds 6x MileagePlus member miles, which United awards, not the
+      card.
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: hotels
+    multiplier: "2"
+    notes: Hotel stays booked directly with the hotel
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "2"
+    notes: Dining, incl. eligible delivery
+credits:
+  - valid_from: "2026-12-12"
+    id: united-hotels-credit
+    name: United Hotels credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - united hotels
+      categories:
+        - hotels
+    notes: $50 back on each of the 1st and 2nd prepaid United Hotels stays, up to $100 each
+      anniversary year.
+  - valid_from: "2026-12-12"
+    id: rideshare-credit
+    name: Rideshare credit
+    amount_cents: 500
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - rideshare
+    enrollment_required: true
+    notes: Up to $5 each month on rideshare; opt in every year.
+  - valid_from: "2026-12-12"
+    valid_to: "2028-01-01"
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - instacart
+    enrollment_required: true
+    notes: $10 Instacart credit each month with Instacart+ through 2027-12-31.
+  - valid_from: "2026-12-12"
+    id: avis-budget-credit
+    name: Avis/Budget TravelBank cash
+    amount_cents: 5000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      merchants:
+        - avis
+        - budget
+    notes: $25 United TravelBank cash on each of the first two Avis/Budget rentals booked through
+      mileageplustravel.united.com, up to $50 each anniversary year.
+  - valid_from: "2026-12-12"
+    id: jsx-credit
+    name: JSX credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - jsx
+    notes: Up to $100 back each anniversary year on flights booked directly with JSX.
+  - valid_from: "2026-12-12"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck / NEXUS
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+        - nexus
+    notes: Statement credit of up to $120 for the application fee, once every four years.
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 70000
+      program: united-mileageplus
+    min_spend_cents: 300000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 70,000 miles after $3,000 in 3 months, plus 10,000 miles for adding an
+      authorized user in the first 3 months (not modelled). The page headline shows 'up to 60,000'
+      with 80,000 struck through, which doesn't match its own terms. Not for current cardmembers or
+      anyone with this bonus in the last 24 months.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/united/united-explorer
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63218.html

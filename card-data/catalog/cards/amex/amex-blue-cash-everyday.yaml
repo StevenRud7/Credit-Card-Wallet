@@ -1,0 +1,124 @@
+slug: amex-blue-cash-everyday
+name: Blue Cash Everyday Card from American Express
+issuer: amex
+network: amex
+card_kind: personal
+program: cash
+color: "#0f5257"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 270
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: groceries
+    multiplier: "3"
+    cap_group: supermarkets-6k
+    notes:
+      "U.S. supermarkets: first $6,000 per calendar year, then 1% (superstores, convenience stores,
+      warehouse clubs and meal kits don't count)"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: online_retail
+    multiplier: "3"
+    cap_group: online-retail-6k
+    notes: "U.S. online retail: first $6,000 per calendar year, then 1%"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: gas
+    multiplier: "3"
+    cap_group: gas-6k
+    notes:
+      "U.S. gas stations: first $6,000 per calendar year, then 1% (superstores, supermarkets and
+      warehouse clubs selling gas don't count)"
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: supermarkets-6k
+    amount_cents: 600000
+    period: calendar_year
+  - valid_from: "2026-12-12"
+    id: online-retail-6k
+    amount_cents: 600000
+    period: calendar_year
+  - valid_from: "2026-12-12"
+    id: gas-6k
+    amount_cents: 600000
+    period: calendar_year
+exclusions:
+  - category: superstores
+    note: Not supermarkets or gas stations for the 3% rates
+  - category: wholesale_clubs
+    note: Not supermarkets or gas stations for the 3% rates
+credits:
+  - valid_from: "2026-12-12"
+    id: disney-streaming-credit
+    name: Disney streaming credit
+    amount_cents: 700
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - disney-plus
+        - hulu
+        - espn-plus
+    enrollment_required: true
+    notes: Up to $7 a month on Disney+, Hulu or ESPN subscriptions bought directly (from the
+      us-credit-card-benefits dataset; the issuer page renders by script).
+  - valid_from: "2026-12-12"
+    id: home-chef-credit
+    name: Home Chef credit
+    amount_cents: 1500
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - home chef
+    enrollment_required: true
+    notes: Up to $15 a month on a Home Chef subscription (dataset; issuer page renders by script).
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 20000
+    min_spend_cents: 200000
+    window_days: 180
+    conditions:
+      window_months: 6
+    eligibility_notes: $200 statement credit after $2,000 in 6 months (datasets dated December 2026;
+      the issuer page renders by script). Amex welcome offers are once per lifetime.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/
+  - https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2025-q2-pdf-cmas/cps-lending/blue-cash-everyday-06-30-2025.pdf

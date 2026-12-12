@@ -15,6 +15,7 @@ from app.models import (
     CardCategoryExclusion,
     CardFee,
     Category,
+    ChoiceCategoryOption,
     DataSource,
     FieldProvenance,
     Issuer,
@@ -23,7 +24,13 @@ from app.models import (
     RewardProgram,
     UserCard,
 )
-from app.models.enums import DataSourceKind, DataStatus, MerchantConfidence, ProgramKind
+from app.models.enums import (
+    ChangeFrequency,
+    DataSourceKind,
+    DataStatus,
+    MerchantConfidence,
+    ProgramKind,
+)
 from app.services.dev_seed import seed_dev_user
 from tests.db.conftest import Catalog, make_catalog, make_user
 
@@ -139,6 +146,11 @@ async def test_catalog_filters_detail_and_reference_lists(
         [
             source,
             CardCategoryExclusion(card_id=catalog.card.id, category_id=superstores.id),
+            ChoiceCategoryOption(
+                card_id=catalog.card.id,
+                category_ids=[catalog.category.id, superstores.id],
+                change_frequency=ChangeFrequency.MONTHLY,
+            ),
             PointPoolingRule(
                 card_id=catalog.card.id,
                 pools_into_program_id=cash_program.id,
@@ -189,6 +201,9 @@ async def test_catalog_filters_detail_and_reference_lists(
     assert card["pooling"][0]["requires_any"] == ["Test Card"]
     assert card["sources"] == [{"url": "https://test-bank.example/card", "kind": "issuer_page"}]
     assert card["verified_by"] == "Tester"
+    assert card["choice_options"] == [
+        {"categories": ["Dining", "Superstores"], "change_frequency": "monthly"}
+    ]
     assert (await client.get("/api/v1/catalog/cards/nope")).status_code == 404
 
     programs = (await client.get("/api/v1/catalog/programs")).json()

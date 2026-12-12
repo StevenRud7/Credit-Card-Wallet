@@ -1,0 +1,106 @@
+slug: us-bank-altitude-go
+name: U.S. Bank Altitude Go Visa Signature Card
+issuer: us-bank
+network: visa
+card_kind: personal
+program: us-bank-rewards
+color: "#5b2a86"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "4"
+    cap_group: dining-2k-quarter
+    notes: "Restaurants, fast food and bars: first $2,000 each quarter, then 1x"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: groceries
+    multiplier: "2"
+    notes: Grocery stores and supermarkets (not wholesale clubs or superstores)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: gas
+    multiplier: "2"
+    notes: Gas stations
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: ev_charging
+    multiplier: "2"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: streaming
+    multiplier: "2"
+    notes: Qualifying streaming subscriptions (U.S. Bank's list)
+cap_groups:
+  - valid_from: "2026-12-12"
+    id: dining-2k-quarter
+    amount_cents: 200000
+    period: quarter
+exclusions:
+  - category: superstores
+    note: Wholesale clubs and discount stores/supercenters earn 1x
+  - category: wholesale_clubs
+    note: Wholesale clubs and discount stores/supercenters earn 1x
+credits:
+  - valid_from: "2026-12-12"
+    id: streaming-credit
+    name: Streaming credit
+    amount_cents: 1500
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      categories:
+        - streaming
+    notes: $15 per 12-month period after 11 consecutive months of eligible streaming purchases.
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 20000
+      program: us-bank-rewards
+    min_spend_cents: 100000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 20,000 points after $1,000 in 90 days. Not if you got this card's bonus in
+      the last 5 years.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html

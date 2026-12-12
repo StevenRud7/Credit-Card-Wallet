@@ -341,6 +341,22 @@ class SignupBonus(Effective):
     is_public_offer: bool = True
 
 
+class ChangeFrequency(StrEnum):
+    MONTHLY = "monthly"
+    QUARTERLY = "quarterly"
+    ANYTIME = "anytime"
+    ANNUALLY = "annually"
+
+
+class ChoiceOptions(Strict):
+    """Categories a "choose your category" card lets the user pick from (a `choice` earn
+    rule applies to the user's current pick)."""
+
+    categories: list[str] = Field(min_length=1)
+    change_frequency: ChangeFrequency
+    notes: str | None = None
+
+
 class Pooling(Strict):
     pools_into: str
     requires_any: list[str]
@@ -408,6 +424,7 @@ class CardFile(Strict):
     credits: list[Credit] = Field(default_factory=list)
     signup_bonuses: list[SignupBonus] = Field(default_factory=list)
     pooling: list[Pooling] = Field(default_factory=list)
+    choice_options: list[ChoiceOptions] = Field(default_factory=list)
     provenance: dict[str, Provenance] = Field(default_factory=dict)
     sources: list[str] = Field(default_factory=list)
     # Drafts only: per-source normalized values and things the importer couldn't map.

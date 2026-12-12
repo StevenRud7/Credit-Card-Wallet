@@ -99,12 +99,18 @@ class SourceSummary(BaseModel):
     ]
 
 
+class ChoiceSummary(BaseModel):
+    categories: list[str] = Field(description="Category names you can choose from.")
+    change_frequency: Literal["monthly", "quarterly", "anytime", "annually"]
+
+
 class CatalogCardDetail(CatalogCard):
     upcoming_rotating: list[RotatingSummary] = Field(
         description="Announced rotating categories for later quarters."
     )
     exclusions: list[str] = Field(description="Categories/merchants that never earn bonus rates.")
     pooling: list[PoolingSummary]
+    choice_options: list[ChoiceSummary]
     sources: list[SourceSummary] = Field(description="Pages the card was verified against.")
     verified_by: str | None
 

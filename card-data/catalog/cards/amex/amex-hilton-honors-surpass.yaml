@@ -1,0 +1,106 @@
+slug: amex-hilton-honors-surpass
+name: Hilton Honors American Express Surpass Card
+issuer: amex
+network: amex
+card_kind: personal
+program: hilton-honors
+color: "#2f4858"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 15000
+    first_year_fee_cents: 15000
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "3"
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: hilton
+    multiplier: "12"
+    notes: Purchases directly with Hilton-portfolio properties (bookings through Hilton channels;
+      incidentals charged to the room)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "6"
+    notes: U.S. restaurants
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: groceries
+    multiplier: "6"
+    notes: U.S. supermarkets (not superstores or warehouse clubs)
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: gas
+    multiplier: "6"
+    notes: U.S. gas stations
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: online_retail
+    multiplier: "4"
+    notes: U.S. online retail of physical goods
+exclusions:
+  - category: superstores
+    note: Not supermarkets for the 6x rate
+  - category: wholesale_clubs
+    note: Not supermarkets for the 6x rate
+credits:
+  - valid_from: "2026-12-12"
+    id: hilton-credit
+    name: Hilton credit
+    amount_cents: 5000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - hotels
+      merchants:
+        - hilton
+    notes: Up to $50 each calendar quarter ($200 a year) on purchases directly with Hilton
+      properties.
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 130000
+      program: hilton-honors
+    min_spend_cents: 300000
+    window_days: 180
+    conditions:
+      window_months: 6
+    eligibility_notes: 130,000 points plus 1 Free Night Reward (not modelled) after $3,000 in 6
+      months; offer ends 2027-01-13. Not if you have or had this card or the Hilton Ascend.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/
+  - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/hilton-honors-surpass-credit-card/26129-10-0

@@ -30,6 +30,7 @@ from app.models import (
     CardCredit,
     CardFee,
     Category,
+    ChoiceCategoryOption,
     DataAttribution,
     DataSource,
     EarnRule,
@@ -379,6 +380,18 @@ async def _seed_links(
     for spec in specs:
         card_id = cards[spec.slug]
         await session.execute(delete(PointPoolingRule).where(PointPoolingRule.card_id == card_id))
+        await session.execute(
+            delete(ChoiceCategoryOption).where(ChoiceCategoryOption.card_id == card_id)
+        )
+        for opt in spec.choice_options:
+            session.add(
+                ChoiceCategoryOption(
+                    id=new_id(),
+                    card_id=card_id,
+                    category_ids=[ids["category"][c] for c in opt.categories],
+                    change_frequency=opt.change_frequency.value,
+                )
+            )
         for p in spec.pooling:
             session.add(
                 PointPoolingRule(

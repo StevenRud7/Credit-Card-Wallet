@@ -1,0 +1,55 @@
+slug: wells-fargo-active-cash
+name: Wells Fargo Active Cash Card
+issuer: wells-fargo
+network: visa
+card_kind: personal
+program: cash
+color: "#3b5249"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://creditcards.wellsfargo.com/active-cash-credit-card/
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "2"
+    notes: Unlimited 2% cash rewards on net purchases
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 10000
+    min_spend_cents: 50000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: $100 cash rewards bonus after $500 in 3 months. You may not qualify if you
+      opened a Wells Fargo card in the last 4 months or had this card in the last 48 months.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://creditcards.wellsfargo.com/active-cash-credit-card/

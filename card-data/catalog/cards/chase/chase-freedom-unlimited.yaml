@@ -1,0 +1,99 @@
+slug: chase-freedom-unlimited
+name: Chase Freedom Unlimited
+issuer: chase
+network: visa
+card_kind: personal
+program: chase-ur-cash
+color: "#3b5249"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1.5"
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: travel_general
+    multiplier: "5"
+    notes: Travel purchased through Chase Travel
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    notes: Dining at restaurants, incl. takeout and eligible delivery
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: drugstores
+    multiplier: "3"
+  - valid_from: "2026-12-12"
+    valid_to: "2027-10-01"
+    match:
+      type: merchant
+      merchant: lyft
+    multiplier: "2"
+    notes: "Limited-time through 2027-09-30: Lyft app purchases"
+credits:
+  - valid_from: "2026-12-12"
+    valid_to: "2030-01-01"
+    id: doordash-promo
+    name: DoorDash non-restaurant promo
+    amount_cents: 1000
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - doordash
+    enrollment_required: true
+    notes: $10 off one non-restaurant DoorDash order each quarter with DashPass (6 months free when
+      activated by 2029-12-31).
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      points: 20000
+      program: chase-ur-cash
+    min_spend_cents: 50000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: $200 (20,000 points). Not for current cardmembers or anyone who got this
+      card's bonus in the last 24 months.
+pooling:
+  - pools_into: chase-ur
+    requires_any:
+      - chase-sapphire-preferred
+      - chase-sapphire-reserve
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65873.html

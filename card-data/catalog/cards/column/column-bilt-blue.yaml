@@ -1,0 +1,80 @@
+slug: column-bilt-blue
+name: Bilt Blue Card
+issuer: column
+network: mastercard
+card_kind: personal
+program: bilt-rewards
+color: "#7a2e2e"
+status: available
+data_status: verified
+last_verified_on: "2026-12-12"
+verified_by: Steven Rud
+priority: top
+public_url: https://www.bilt.com/card/blue
+fees:
+  - valid_from: "2026-12-12"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-12"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-12"
+    match:
+      type: category
+      category: rent_mortgage
+    multiplier: "1"
+    notes: Housing payments through Bilt earn 0.5x-1.25x by how much you spend on the card vs. your
+      housing payment (100%+ = 1.25x; under 25% = 250 points). Modelled at 1x, the 75% tier.
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "3"
+    notes: Hotels on the Bilt Travel portal
+  - valid_from: "2026-12-12"
+    match:
+      type: portal
+      category: airfare
+    multiplier: "2"
+    notes: Flights on the Bilt Travel portal
+  - valid_from: "2026-12-12"
+    match:
+      type: merchant
+      merchant: lyft
+    multiplier: "3"
+    notes: Lyft rides after linking Bilt and Lyft accounts
+signup_bonuses:
+  - valid_from: "2026-12-12"
+    reward:
+      cents: 10000
+    min_spend_cents: 0
+    window_days: 30
+    conditions:
+      window_months: 1
+      bilt_cash: true
+    eligibility_notes: $100 in Bilt Cash on approval, no spend required (Bilt Cash, not a statement
+      credit).
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-12"
+  fees:
+    source: issuer
+    verified_on: "2026-12-12"
+  earn:
+    source: issuer
+    verified_on: "2026-12-12"
+  credits:
+    source: issuer
+    verified_on: "2026-12-12"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-12"
+  verification:
+    source: issuer
+    verified_on: "2026-12-12"
+sources:
+  - https://www.bilt.com/card/blue

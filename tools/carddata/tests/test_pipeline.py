@@ -206,3 +206,22 @@ def test_card_file_rules() -> None:
         CardFile.model_validate(base | {"public_url": "http://chase.com"})
     with pytest.raises(ValueError, match="Extra inputs"):
         CardFile.model_validate(base | {"last4": "1234"})
+
+
+def test_choice_rules_need_choice_options(imported: DataPaths) -> None:
+    from carddata.models import ChangeFrequency, ChoiceOptions, Earn, EarnMatch
+    from carddata.validate import check_card
+
+    _, card = load_drafts(imported)["chase-freedom-flex"]
+    catalog = load_catalog(imported)
+    choice = Earn(match=EarnMatch(type=MatchType.CHOICE), multiplier=Decimal(3), valid_from=TODAY)
+    missing = card.model_copy(update={"earn": [*card.earn, choice]})
+    errors, _ = check_card(missing, catalog, {card.slug}, strict=True)
+    assert any("needs choice_options" in e for e in errors)
+
+    options = ChoiceOptions(
+        categories=["dining", "no_such_category"], change_frequency=ChangeFrequency.MONTHLY
+    )
+    unknown = missing.model_copy(update={"choice_options": [options]})
+    errors, _ = check_card(unknown, catalog, {card.slug}, strict=True)
+    assert any("unknown category 'no_such_category'" in e for e in errors)

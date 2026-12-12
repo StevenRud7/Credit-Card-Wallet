@@ -129,6 +129,51 @@
       "title": "CardStatus",
       "type": "string"
     },
+    "ChangeFrequency": {
+      "enum": [
+        "monthly",
+        "quarterly",
+        "anytime",
+        "annually"
+      ],
+      "title": "ChangeFrequency",
+      "type": "string"
+    },
+    "ChoiceOptions": {
+      "additionalProperties": false,
+      "description": "Categories a \"choose your category\" card lets the user pick from (a `choice` earn\nrule applies to the user's current pick).",
+      "properties": {
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Categories",
+          "type": "array"
+        },
+        "change_frequency": {
+          "$ref": "#/$defs/ChangeFrequency"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "categories",
+        "change_frequency"
+      ],
+      "title": "ChoiceOptions",
+      "type": "object"
+    },
     "Credit": {
       "additionalProperties": false,
       "properties": {
@@ -1032,6 +1077,13 @@
         "$ref": "#/$defs/Pooling"
       },
       "title": "Pooling",
+      "type": "array"
+    },
+    "choice_options": {
+      "items": {
+        "$ref": "#/$defs/ChoiceOptions"
+      },
+      "title": "Choice Options",
       "type": "array"
     },
     "provenance": {

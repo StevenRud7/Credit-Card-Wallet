@@ -25,6 +25,7 @@ from app.schemas.catalog import (
     CatalogCardsResponse,
     CategoryInfo,
     CategoryRef,
+    ChoiceSummary,
     CreditSummary,
     EarnSummary,
     MerchantInfo,
@@ -81,6 +82,9 @@ async def get_card(slug: str, session: DbSession) -> CatalogCardResponse:
         pooling=[
             PoolingSummary(pools_into=_program(p.program), requires_any=p.requires_any)
             for p in row.pooling
+        ],
+        choice_options=[
+            ChoiceSummary.model_validate(c, from_attributes=True) for c in row.choice_options
         ],
         sources=[SourceSummary.model_validate(s, from_attributes=True) for s in row.sources],
         verified_by=row.verified_by,

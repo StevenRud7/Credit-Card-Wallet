@@ -251,6 +251,27 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   - New **Wallet** page `/wallet`: add from the catalog, inline edit, remove with confirmation, and open vs. closed/changed sections.
 - Shared card-text helpers moved to `apps/web/src/lib/card-format.ts` (tested).
 
+### Card batch 2 (between steps 4 and 5)
+
+- **25 verified cards** (17 added). Per-card discrepancies are in [DATA_DECISIONS.md](DATA_DECISIONS.md).
+  - **Chase:** Sapphire Reserve, Freedom Unlimited, United Explorer, Marriott Bonvoy Boundless.
+  - **Amex:** Blue Cash Everyday, Blue Cash Preferred, Delta SkyMiles Gold, Hilton Honors Surpass.
+  - **Capital One:** Venture, Quicksilver.
+  - **Citi:** Double Cash.
+  - **Wells Fargo:** Active Cash, Autograph.
+  - **Others:** Bank of America Customized Cash Rewards, U.S. Bank Altitude Go, Bilt Blue, Bilt Obsidian.
+- **Not verified: Citi Custom Cash.** Citi closed it to new applicants on 2026-05-28. Its "top category" rule needs an engine rule type (planned with step 7).
+- **Amex product pages render by script.** Their fees and earn rates were read from Amex's cardmember agreements and terms pages instead; welcome offers and credits come from the December datasets and are marked as such.
+- **New card-data field `choice_options`:** the categories a "choose your category" card allows and how often you can change them. It is seeded to the existing `choice_category_options` table, and validated: a choice earn rule needs it. `GET /catalog/cards/{slug}` returns it, and the detail page shows "Your choice category".
+- **Pooling:** Freedom Unlimited and Freedom Flex pool into Ultimate Rewards with a Sapphire Preferred or Reserve. Double Cash pools into ThankYou with a Strata Premier.
+- **Not modelled yet (for step 7):**
+  - first-year-only rates (BofA's 6%)
+  - per-choice caps (Bilt grocery)
+  - housing tiers (Bilt rent)
+  - free-night awards
+  - spend-unlocked credits
+  - partner-restaurant networks
+
 ### Proposed order
 
 **Scope (brief Section 15):** 4.1 core tracking (except CSV import), 4.2 point valuations, caps, rotating and best-card, auth accounts mode (built, tested, off by default), legal draft pages, credits page.
