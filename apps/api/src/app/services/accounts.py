@@ -24,10 +24,12 @@ from app.config import Settings
 from app.models import (
     AuditEvent,
     AuthSession,
+    HouseholdMember,
     OneTimeToken,
     PasswordCredential,
     User,
     UserEmail,
+    UserSettings,
     UserStatus,
 )
 from app.models.enums import SessionClientKind, TokenPurpose
@@ -268,6 +270,9 @@ class AccountService:
                     email_blind_index=index,
                 ),
                 PasswordCredential(user_id=user.id, password_hash=password_hash),
+                # Every account has one primary household member (it owns the cards).
+                HouseholdMember(user_id=user.id, name="Me", is_primary=True),
+                UserSettings(user_id=user.id),
             ]
         )
         token = await self._issue_token(

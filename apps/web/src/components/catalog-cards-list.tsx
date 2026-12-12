@@ -1,111 +1,59 @@
 "use client";
 
-import { unwrap, type CatalogCard, type CreditSummary, type EarnSummary } from "@rp/api-client";
-import { useQuery } from "@tanstack/react-query";
+import { unwrap, type CatalogCard } from "@rp/api-client";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import Link from "next/link";
+import { useDeferredValue, useMemo, useState } from "react";
 
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
-import { formatDate, formatUsd } from "@/lib/format";
+import {
+  bonusText,
+  capText,
+  creditText,
+  earnLines,
+  feeText,
+  rate,
+  rotatingText,
+} from "@/lib/card-format";
 
-type Earn = EarnSummary;
-type Credit = CreditSummary;
+// Re-exported for existing imports/tests.
+export { earnLabel, earnLines, rate } from "@/lib/card-format";
 
-const CAP_PERIOD: Record<NonNullable<Earn["cap_period"]>, string> = {
-  month: "month",
-  quarter: "quarter",
-  calendar_year: "calendar year",
-  cardmember_year: "cardmember year",
-};
+const FEE_RANGES = {
+  any: {},
+  none: { max_fee_cents: 0 },
+  under100: { max_fee_cents: 10_000 },
+  "100to400": { min_fee_cents: 10_000, max_fee_cents: 40_000 },
+  over400: { min_fee_cents: 40_001 },
+} as const;
+type FeeRange = keyof typeof FEE_RANGES;
 
-const FREQUENCY: Record<Credit["frequency"], string> = {
-  monthly: "each month",
-  quarterly: "each quarter",
-  semiannual: "every 6 months",
-  annual: "each year",
-  every_n_years: "every few years",
-};
-
-export function rate(multiplier: string, kind: CatalogCard["program"]["kind"]): string {
-  return kind === "cash" ? `${multiplier}%` : `${multiplier}x`;
-}
-
-export function earnLabel(e: Earn): string {
-  const target = e.category ?? e.merchant ?? "Purchases";
-  switch (e.match_type) {
-    case "base":
-      return "Everything else";
-    case "portal":
-      return `${target} booked through the issuer's travel portal`;
-    case "rotating":
-      return "Rotating quarterly categories (activate each quarter)";
-    case "choice":
-      return "A category you choose";
-    default:
-      return target;
-  }
-}
-
-export interface EarnLine {
-  key: string;
-  earn: Earn;
-  label: string;
-}
-
-/** Merchant rules with the same rate and terms read as one line ("3x Netflix, Hulu, ..."). */
-export function earnLines(earn: Earn[]): EarnLine[] {
-  const lines: EarnLine[] = [];
-  const merged = new Map<string, EarnLine>();
-  earn.forEach((e, i) => {
-    if (e.match_type === "merchant" && e.merchant) {
-      const key = `${e.multiplier}|${e.notes ?? ""}|${e.cap_cents ?? ""}`;
-      const line = merged.get(key);
-      if (line) {
-        line.label = `${line.label}, ${e.merchant}`;
-        return;
-      }
-      const created = { key: `m${i}`, earn: e, label: e.merchant };
-      merged.set(key, created);
-      lines.push(created);
-      return;
-    }
-    lines.push({ key: `e${i}`, earn: e, label: earnLabel(e) });
-  });
-  return lines;
-}
-
-function capText(e: Earn, kind: CatalogCard["program"]["kind"]): string | null {
-  if (e.cap_cents == null || e.cap_period == null) return null;
-  const after = e.rate_after_cap == null ? "" : `, then ${rate(e.rate_after_cap, kind)}`;
-  return `on up to ${formatUsd(e.cap_cents)} per ${CAP_PERIOD[e.cap_period]}${after}`;
-}
-
-function creditText(c: Credit): string {
-  const every =
-    c.frequency === "every_n_years" && c.every_n_years
-      ? `every ${c.every_n_years} years`
-      : FREQUENCY[c.frequency];
-  return `${formatUsd(c.amount_cents)} ${every}${c.enrollment_required ? " (enrollment required)" : ""}`;
-}
+const SELECT_CLASS =
+  "h-9 rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30";
 
 function CatalogCardItem({ card }: { card: CatalogCard }) {
   const kind = card.program.kind;
-  const bonus = card.signup_bonus;
   return (
     <li className="flex flex-col gap-3 rounded-xl border p-4">
-      <GenericCard
-        name={card.name}
-        issuer={card.issuer}
-        network={card.network}
-        color={card.color}
-      />
+      <Link href={`/cards/${card.slug}`} className="rounded-xl focus-visible:ring-3">
+        <GenericCard
+          name={card.name}
+          issuer={card.issuer}
+          network={card.network}
+          color={card.color}
+        />
+      </Link>
       <div className="flex flex-wrap items-center gap-2">
         <LastVerifiedBadge date={card.last_verified_on} />
       </div>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
         <dt className="text-muted-foreground">Annual fee</dt>
-        <dd>{card.annual_fee_cents == null ? "Unknown" : formatUsd(card.annual_fee_cents)}</dd>
+        <dd>{feeText(card.annual_fee_cents)}</dd>
         <dt className="text-muted-foreground">Foreign fee</dt>
         <dd>{card.fx_fee_bps == null ? "Unknown" : `${card.fx_fee_bps / 100}%`}</dd>
         <dt className="text-muted-foreground">Rewards</dt>
@@ -128,16 +76,7 @@ function CatalogCardItem({ card }: { card: CatalogCard }) {
         </ul>
         {card.rotating ? (
           <p className="mt-2 text-sm">
-            <span className="font-medium">
-              Q{card.rotating.quarter} {card.rotating.year} categories:
-            </span>{" "}
-            {[...card.rotating.categories, ...card.rotating.merchants].join(", ")}
-            {card.rotating.activation_deadline ? (
-              <span className="text-muted-foreground">
-                {" "}
-                (activate by {formatDate(card.rotating.activation_deadline)})
-              </span>
-            ) : null}
+            <span className="font-medium">This quarter:</span> {rotatingText(card.rotating)}
           </p>
         ) : null}
       </div>
@@ -153,29 +92,52 @@ function CatalogCardItem({ card }: { card: CatalogCard }) {
           </ul>
         </div>
       ) : null}
-      {bonus ? (
+      {card.signup_bonus ? (
         <p className="text-sm">
-          <span className="font-medium">Welcome offer:</span>{" "}
-          {bonus.reward_points != null
-            ? `${bonus.reward_points.toLocaleString("en-US")} points`
-            : formatUsd(bonus.reward_cents ?? 0)}{" "}
-          after {formatUsd(bonus.min_spend_cents)} in {bonus.window_days} days
+          <span className="font-medium">Welcome offer:</span> {bonusText(card.signup_bonus)}
         </p>
       ) : null}
-      {card.public_url ? (
-        <a href={card.public_url} rel="noopener noreferrer" className="mt-auto text-sm underline">
-          Issuer&apos;s card page
-        </a>
-      ) : null}
+      <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <Link href={`/cards/${card.slug}`} className="underline">
+          Full details
+        </Link>
+        {card.public_url ? (
+          <a href={card.public_url} rel="noopener noreferrer" className="underline">
+            Issuer&apos;s card page
+          </a>
+        ) : null}
+      </div>
     </li>
   );
 }
 
 export function CatalogCardsList() {
-  const query = useQuery({
-    queryKey: ["catalog", "cards"],
+  const [search, setSearch] = useState("");
+  const [issuer, setIssuer] = useState("");
+  const [fee, setFee] = useState<FeeRange>("any");
+  // Typing updates the box at once; the (re)fetch follows the deferred value.
+  const deferredSearch = useDeferredValue(search);
+
+  // All verified cards, for the issuer menu (unfiltered).
+  const all = useQuery({
+    queryKey: ["catalog", "cards", {}],
     queryFn: () => unwrap(api.GET("/api/v1/catalog/cards")),
   });
+  const filters = {
+    ...(deferredSearch.trim() ? { q: deferredSearch.trim() } : {}),
+    ...(issuer ? { issuer } : {}),
+    ...FEE_RANGES[fee],
+  };
+  const query = useQuery({
+    queryKey: ["catalog", "cards", filters],
+    queryFn: () => unwrap(api.GET("/api/v1/catalog/cards", { params: { query: filters } })),
+    placeholderData: keepPreviousData,
+  });
+  const issuers = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const c of all.data?.cards ?? []) map.set(c.issuer_slug, c.issuer);
+    return [...map.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  }, [all.data]);
 
   if (query.isPending) return <Skeleton className="h-64 w-full" />;
   if (query.isError) {
@@ -186,8 +148,70 @@ export function CatalogCardsList() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground">{disclaimer}</p>
+      <form
+        role="search"
+        className="flex flex-wrap items-end gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+        }}
+      >
+        <div className="flex min-w-48 flex-1 flex-col gap-1.5">
+          <Label htmlFor="card-search">Search</Label>
+          <Input
+            id="card-search"
+            type="search"
+            placeholder="Card or issuer name"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+            }}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="card-issuer">Issuer</Label>
+          <select
+            id="card-issuer"
+            className={SELECT_CLASS}
+            value={issuer}
+            onChange={(e) => {
+              setIssuer(e.target.value);
+            }}
+          >
+            <option value="">All issuers</option>
+            {issuers.map(([slug, name]) => (
+              <option key={slug} value={slug}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="card-fee">Annual fee</Label>
+          <select
+            id="card-fee"
+            className={SELECT_CLASS}
+            value={fee}
+            onChange={(e) => {
+              setFee(e.target.value as FeeRange);
+            }}
+          >
+            <option value="any">Any fee</option>
+            <option value="none">No annual fee</option>
+            <option value="under100">Up to $100</option>
+            <option value="100to400">$100 to $400</option>
+            <option value="over400">Over $400</option>
+          </select>
+        </div>
+      </form>
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        {cards.length} {cards.length === 1 ? "card" : "cards"}
+      </p>
       {cards.length === 0 ? (
-        <p className="text-sm">No verified cards yet. Run `carddata seed` to load them.</p>
+        <p className="text-sm">
+          {all.data?.cards.length === 0
+            ? "No verified cards yet. Run `carddata seed` to load them."
+            : "No cards match these filters."}
+        </p>
       ) : (
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => (

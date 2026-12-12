@@ -1,0 +1,245 @@
+"use client";
+
+import { ApiError, unwrap, type components } from "@rp/api-client";
+import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+
+import { GenericCard } from "@/components/generic-card";
+import { LastVerifiedBadge } from "@/components/last-verified-badge";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { api } from "@/lib/api";
+import {
+  bonusText,
+  capText,
+  creditText,
+  earnLines,
+  feeText,
+  rate,
+  rotatingText,
+  yearlyCreditCents,
+} from "@/lib/card-format";
+import { formatUsd } from "@/lib/format";
+
+type Detail = components["schemas"]["CatalogCardDetail"];
+type Source = Detail["sources"][number];
+
+const SOURCE_KIND: Record<Source["kind"], string> = {
+  issuer_page: "Issuer page",
+  reference_page: "Reference page",
+  upstream_dataset: "Open dataset",
+  press_release: "Press release",
+  user_report: "User report",
+};
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2 className="text-base font-semibold">{title}</h2>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="text-sm">{children}</CardContent>
+    </Card>
+  );
+}
+
+function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) {
+  const kind = card.program.kind;
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-6 md:flex-row md:items-start">
+        <div className="w-full max-w-sm shrink-0">
+          <GenericCard
+            name={card.name}
+            issuer={card.issuer}
+            network={card.network}
+            color={card.color}
+          />
+        </div>
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight">{card.name}</h1>
+          <p className="text-muted-foreground">
+            {card.issuer} · {card.network} · {card.program.name}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <LastVerifiedBadge date={card.last_verified_on} />
+            {card.status !== "available" ? (
+              <Badge variant="outline">
+                {card.status === "discontinued" ? "Discontinued" : "Closed to new applicants"}
+              </Badge>
+            ) : null}
+          </div>
+          <p className="text-sm text-muted-foreground">{disclaimer}</p>
+          <div className="flex flex-wrap gap-3 text-sm">
+            <Link
+              href={`/wallet?add=${card.slug}`}
+              className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground hover:bg-primary/80"
+            >
+              Add to my wallet
+            </Link>
+            {card.public_url ? (
+              <a href={card.public_url} rel="noopener noreferrer" className="self-center underline">
+                Issuer&apos;s card page
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Section title="Fees">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+            <dt className="text-muted-foreground">Annual fee</dt>
+            <dd>{feeText(card.annual_fee_cents)}</dd>
+            {card.first_year_fee_cents != null &&
+            card.first_year_fee_cents !== card.annual_fee_cents ? (
+              <>
+                <dt className="text-muted-foreground">First year</dt>
+                <dd>{feeText(card.first_year_fee_cents)}</dd>
+              </>
+            ) : null}
+            <dt className="text-muted-foreground">Foreign transactions</dt>
+            <dd>{card.fx_fee_bps == null ? "Unknown" : `${card.fx_fee_bps / 100}%`}</dd>
+            <dt className="text-muted-foreground">Point value (default)</dt>
+            <dd>
+              {card.program.default_cpp}¢ per point{" "}
+              <span className="text-muted-foreground">(you&apos;ll be able to set your own)</span>
+            </dd>
+          </dl>
+        </Section>
+
+        <Section title="Earning">
+          <ul className="flex flex-col gap-2">
+            {earnLines(card.earn).map(({ key, earn: e, label }) => {
+              const cap = capText(e, kind);
+              return (
+                <li key={key}>
+                  <span className="font-medium tabular-nums">{rate(e.multiplier, kind)}</span>{" "}
+                  {label}
+                  {cap ? <span className="text-muted-foreground"> {cap}</span> : null}
+                  {e.notes ? (
+                    <span className="block text-xs text-muted-foreground">{e.notes}</span>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+          {card.exclusions.length > 0 ? (
+            <p className="mt-3 text-muted-foreground">
+              Never bonus categories: {card.exclusions.join(", ")}.
+            </p>
+          ) : null}
+        </Section>
+
+        {card.rotating || card.upcoming_rotating.length > 0 ? (
+          <Section title="Rotating 5% categories">
+            <ul className="flex flex-col gap-1">
+              {card.rotating ? (
+                <li>
+                  <span className="font-medium">This quarter</span> — {rotatingText(card.rotating)}
+                </li>
+              ) : null}
+              {card.upcoming_rotating.map((r) => (
+                <li key={`${r.year}-${r.quarter}`}>
+                  <span className="font-medium">Next</span> — {rotatingText(r)}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-muted-foreground">
+              Activate each quarter with the issuer; until then purchases earn the base rate.
+            </p>
+          </Section>
+        ) : null}
+
+        {card.credits.length > 0 ? (
+          <Section title="Credits and benefits">
+            <ul className="flex flex-col gap-1">
+              {card.credits.map((c) => (
+                <li key={c.name}>
+                  {c.name}: <span className="text-muted-foreground">{creditText(c)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-muted-foreground">
+              Up to {formatUsd(yearlyCreditCents(card.credits))} a year if every recurring credit is
+              fully used.
+            </p>
+          </Section>
+        ) : null}
+
+        {card.signup_bonus ? (
+          <Section title="Welcome offer">
+            <p>{bonusText(card.signup_bonus)}</p>
+            {card.signup_bonus.eligibility_notes ? (
+              <p className="mt-2 text-muted-foreground">{card.signup_bonus.eligibility_notes}</p>
+            ) : null}
+          </Section>
+        ) : null}
+
+        {card.pooling.length > 0 ? (
+          <Section title="Point pooling">
+            {card.pooling.map((p) => (
+              <p key={p.pools_into.slug}>
+                Points become {p.pools_into.name} (valued at {p.pools_into.default_cpp}¢) when you
+                also hold {p.requires_any.join(" or ")}.
+              </p>
+            ))}
+          </Section>
+        ) : null}
+
+        <Section title="Sources">
+          <p className="mb-2 text-muted-foreground">
+            Verified{card.verified_by ? ` by ${card.verified_by}` : ""} against:
+          </p>
+          <ul className="flex flex-col gap-1">
+            {card.sources.map((s) => (
+              <li key={s.url}>
+                <Badge variant="secondary" className="mr-2">
+                  {SOURCE_KIND[s.kind]}
+                </Badge>
+                <a href={s.url} rel="noopener noreferrer" className="break-all underline">
+                  {hostOf(s.url)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </div>
+    </div>
+  );
+}
+
+export function CardDetail() {
+  const { slug } = useParams<{ slug: string }>();
+  const query = useQuery({
+    queryKey: ["catalog", "card", slug],
+    queryFn: () => unwrap(api.GET("/api/v1/catalog/cards/{slug}", { params: { path: { slug } } })),
+  });
+  if (query.isPending) return <Skeleton className="h-96 w-full" />;
+  if (query.isError) {
+    const missing = query.error instanceof ApiError && query.error.status === 404;
+    return (
+      <div className="flex flex-col gap-2">
+        <p className="text-sm">
+          {missing ? "We don't have a verified card by that name." : "Couldn't load this card."}
+        </p>
+        <Link href="/cards" className="text-sm underline">
+          Back to cards
+        </Link>
+      </div>
+    );
+  }
+  return <DetailBody card={query.data.card} disclaimer={query.data.disclaimer} />;
+}

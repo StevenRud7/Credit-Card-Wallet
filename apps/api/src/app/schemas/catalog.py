@@ -6,6 +6,20 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
+class CardQuery(BaseModel):
+    """Filters for GET /catalog/cards (query parameters)."""
+
+    model_config = {"extra": "forbid"}
+
+    issuer: str | None = Field(default=None, max_length=100, description="Issuer slug")
+    network: str | None = Field(default=None, max_length=100, description="Network slug")
+    status: Literal["available", "closed_to_new_applicants", "discontinued"] | None = None
+    card_kind: Literal["personal", "business"] = "personal"
+    min_fee_cents: int | None = Field(default=None, ge=0)
+    max_fee_cents: int | None = Field(default=None, ge=0)
+    q: str | None = Field(default=None, max_length=100, description="Card or issuer name contains")
+
+
 class ProgramSummary(BaseModel):
     slug: str
     name: str
@@ -54,7 +68,9 @@ class CatalogCard(BaseModel):
     slug: str
     name: str
     issuer: str
+    issuer_slug: str
     network: str
+    network_slug: str
     program: ProgramSummary
     color: str = Field(description="Hex color for the generic card visual (never issuer art).")
     status: Literal["available", "closed_to_new_applicants", "discontinued"]
@@ -71,7 +87,62 @@ class CatalogCard(BaseModel):
     )
 
 
+class PoolingSummary(BaseModel):
+    pools_into: ProgramSummary
+    requires_any: list[str] = Field(description="Card names; holding any one unlocks pooling.")
+
+
+class SourceSummary(BaseModel):
+    url: str
+    kind: Literal[
+        "issuer_page", "upstream_dataset", "press_release", "user_report", "reference_page"
+    ]
+
+
+class CatalogCardDetail(CatalogCard):
+    upcoming_rotating: list[RotatingSummary] = Field(
+        description="Announced rotating categories for later quarters."
+    )
+    exclusions: list[str] = Field(description="Categories/merchants that never earn bonus rates.")
+    pooling: list[PoolingSummary]
+    sources: list[SourceSummary] = Field(description="Pages the card was verified against.")
+    verified_by: str | None
+
+
 class CatalogCardsResponse(BaseModel):
     as_of: date = Field(description="Terms shown are the ones in force on this date.")
     cards: list[CatalogCard]
     disclaimer: str
+
+
+class CatalogCardResponse(BaseModel):
+    as_of: date
+    card: CatalogCardDetail
+    disclaimer: str
+
+
+class ProgramInfo(ProgramSummary):
+    issuer: str | None
+    is_transferable: bool
+    cpp_source: str | None
+    cpp_updated_on: date | None
+
+
+class CategoryInfo(BaseModel):
+    slug: str
+    name: str
+    parent: str | None = Field(description="Parent category slug; a parent's rules cover it.")
+    description: str | None
+
+
+class MerchantInfo(BaseModel):
+    slug: str
+    name: str
+    aliases: list[str]
+    default_category: CategoryRef
+    confidence: Literal["high", "medium", "low"]
+
+
+class CategoryRef(BaseModel):
+    slug: str
+    name: str

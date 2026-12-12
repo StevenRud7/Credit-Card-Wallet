@@ -121,6 +121,134 @@
         "summary": "List Cards",
         "description": "Verified cards with the terms in force today. Drafts are never returned.",
         "operationId": "listCatalogCards",
+        "parameters": [
+          {
+            "name": "issuer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Issuer slug",
+              "title": "Issuer"
+            },
+            "description": "Issuer slug"
+          },
+          {
+            "name": "network",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Network slug",
+              "title": "Network"
+            },
+            "description": "Network slug"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "available",
+                    "closed_to_new_applicants",
+                    "discontinued"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "card_kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "personal",
+                "business"
+              ],
+              "type": "string",
+              "default": "personal",
+              "title": "Card Kind"
+            }
+          },
+          {
+            "name": "min_fee_cents",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Fee Cents"
+            }
+          },
+          {
+            "name": "max_fee_cents",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Fee Cents"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Card or issuer name contains",
+              "title": "Q"
+            },
+            "description": "Card or issuer name contains"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -128,6 +256,201 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CatalogCardsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/cards/{slug}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Card",
+        "description": "One verified card: full terms, exclusions, pooling, rotating calendar and sources.",
+        "operationId": "getCatalogCard",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogCardResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/programs": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List Programs",
+        "description": "Reward programs with their default point values and where those come from.",
+        "operationId": "listPrograms",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProgramInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Listprograms"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/categories": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List Categories",
+        "operationId": "listCategories",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Listcategories"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/merchants": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Search Merchants",
+        "description": "Merchant autocomplete: name-prefix matches first, then alias matches.",
+        "operationId": "searchMerchants",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "title": "Query"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MerchantInfo"
+                  },
+                  "title": "Response Searchmerchants"
                 }
               }
             }
@@ -665,6 +988,183 @@
           }
         }
       }
+    },
+    "/api/v1/wallet/cards": {
+      "get": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "List Wallet Cards",
+        "operationId": "listWalletCards",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalletCardsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Add Wallet Card",
+        "operationId": "addWalletCard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalletCardCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalletCard"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wallet/cards/{user_card_id}": {
+      "patch": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Update Wallet Card",
+        "operationId": "updateWalletCard",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalletCardUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalletCard"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Remove Wallet Card",
+        "operationId": "removeWalletCard",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -803,9 +1303,17 @@
             "type": "string",
             "title": "Issuer"
           },
+          "issuer_slug": {
+            "type": "string",
+            "title": "Issuer Slug"
+          },
           "network": {
             "type": "string",
             "title": "Network"
+          },
+          "network_slug": {
+            "type": "string",
+            "title": "Network Slug"
           },
           "program": {
             "$ref": "#/components/schemas/ProgramSummary"
@@ -914,7 +1422,9 @@
           "slug",
           "name",
           "issuer",
+          "issuer_slug",
           "network",
+          "network_slug",
           "program",
           "color",
           "status",
@@ -929,6 +1439,227 @@
           "rotating"
         ],
         "title": "CatalogCard"
+      },
+      "CatalogCardDetail": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "issuer": {
+            "type": "string",
+            "title": "Issuer"
+          },
+          "issuer_slug": {
+            "type": "string",
+            "title": "Issuer Slug"
+          },
+          "network": {
+            "type": "string",
+            "title": "Network"
+          },
+          "network_slug": {
+            "type": "string",
+            "title": "Network Slug"
+          },
+          "program": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color",
+            "description": "Hex color for the generic card visual (never issuer art)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "closed_to_new_applicants",
+              "discontinued"
+            ],
+            "title": "Status"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Public Url"
+          },
+          "last_verified_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Verified On"
+          },
+          "annual_fee_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Fee Cents"
+          },
+          "first_year_fee_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Year Fee Cents"
+          },
+          "fx_fee_bps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fx Fee Bps"
+          },
+          "earn": {
+            "items": {
+              "$ref": "#/components/schemas/EarnSummary"
+            },
+            "type": "array",
+            "title": "Earn"
+          },
+          "credits": {
+            "items": {
+              "$ref": "#/components/schemas/CreditSummary"
+            },
+            "type": "array",
+            "title": "Credits"
+          },
+          "signup_bonus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignupBonusSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rotating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RotatingSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "This quarter's rotating bonus categories, for cards that have them."
+          },
+          "upcoming_rotating": {
+            "items": {
+              "$ref": "#/components/schemas/RotatingSummary"
+            },
+            "type": "array",
+            "title": "Upcoming Rotating",
+            "description": "Announced rotating categories for later quarters."
+          },
+          "exclusions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exclusions",
+            "description": "Categories/merchants that never earn bonus rates."
+          },
+          "pooling": {
+            "items": {
+              "$ref": "#/components/schemas/PoolingSummary"
+            },
+            "type": "array",
+            "title": "Pooling"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceSummary"
+            },
+            "type": "array",
+            "title": "Sources",
+            "description": "Pages the card was verified against."
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "issuer_slug",
+          "network",
+          "network_slug",
+          "program",
+          "color",
+          "status",
+          "public_url",
+          "last_verified_on",
+          "annual_fee_cents",
+          "first_year_fee_cents",
+          "fx_fee_bps",
+          "earn",
+          "credits",
+          "signup_bonus",
+          "rotating",
+          "upcoming_rotating",
+          "exclusions",
+          "pooling",
+          "sources",
+          "verified_by"
+        ],
+        "title": "CatalogCardDetail"
+      },
+      "CatalogCardResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "card": {
+            "$ref": "#/components/schemas/CatalogCardDetail"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "card",
+          "disclaimer"
+        ],
+        "title": "CatalogCardResponse"
       },
       "CatalogCardsResponse": {
         "properties": {
@@ -957,6 +1688,67 @@
           "disclaimer"
         ],
         "title": "CatalogCardsResponse"
+      },
+      "CategoryInfo": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent",
+            "description": "Parent category slug; a parent's rules cover it."
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "parent",
+          "description"
+        ],
+        "title": "CategoryInfo"
+      },
+      "CategoryRef": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name"
+        ],
+        "title": "CategoryRef"
       },
       "CreditSummary": {
         "properties": {
@@ -1365,6 +2157,65 @@
         "type": "object",
         "title": "MeUpdate"
       },
+      "MemberRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "MemberRef"
+      },
+      "MerchantInfo": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases"
+          },
+          "default_category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "aliases",
+          "default_category",
+          "confidence"
+        ],
+        "title": "MerchantInfo"
+      },
       "PasswordResetRequest": {
         "properties": {
           "email": {
@@ -1378,6 +2229,27 @@
           "email"
         ],
         "title": "PasswordResetRequest"
+      },
+      "PoolingSummary": {
+        "properties": {
+          "pools_into": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "requires_any": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Requires Any",
+            "description": "Card names; holding any one unlocks pooling."
+          }
+        },
+        "type": "object",
+        "required": [
+          "pools_into",
+          "requires_any"
+        ],
+        "title": "PoolingSummary"
       },
       "Problem": {
         "properties": {
@@ -1425,6 +2297,82 @@
         ],
         "title": "Problem",
         "description": "OpenAPI schema for problem details responses."
+      },
+      "ProgramInfo": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "points",
+              "miles"
+            ],
+            "title": "Kind"
+          },
+          "default_cpp": {
+            "type": "string",
+            "title": "Default Cpp",
+            "description": "Default value of one point/mile in cents, e.g. '2.0'."
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "is_transferable": {
+            "type": "boolean",
+            "title": "Is Transferable"
+          },
+          "cpp_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cpp Source"
+          },
+          "cpp_updated_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cpp Updated On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "kind",
+          "default_cpp",
+          "issuer",
+          "is_transferable",
+          "cpp_source",
+          "cpp_updated_on"
+        ],
+        "title": "ProgramInfo"
       },
       "ProgramSummary": {
         "properties": {
@@ -1686,6 +2634,31 @@
         ],
         "title": "SignupBonusSummary"
       },
+      "SourceSummary": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "issuer_page",
+              "upstream_dataset",
+              "press_release",
+              "user_report",
+              "reference_page"
+            ],
+            "title": "Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "kind"
+        ],
+        "title": "SourceSummary"
+      },
       "TokenRequest": {
         "properties": {
           "token": {
@@ -1700,6 +2673,330 @@
           "token"
         ],
         "title": "TokenRequest"
+      },
+      "WalletCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "card": {
+            "$ref": "#/components/schemas/WalletCatalogCard"
+          },
+          "member": {
+            "$ref": "#/components/schemas/MemberRef"
+          },
+          "opened_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Opened On"
+          },
+          "closed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed On"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "product_changed"
+            ],
+            "title": "Status"
+          },
+          "nickname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nickname"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "counts_toward_524": {
+            "type": "boolean",
+            "title": "Counts Toward 524"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "card",
+          "member",
+          "opened_on",
+          "closed_on",
+          "status",
+          "nickname",
+          "notes",
+          "counts_toward_524"
+        ],
+        "title": "WalletCard"
+      },
+      "WalletCardCreate": {
+        "properties": {
+          "card_slug": {
+            "type": "string",
+            "maxLength": 150,
+            "title": "Card Slug"
+          },
+          "opened_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Opened On"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "product_changed"
+            ],
+            "title": "Status",
+            "default": "open"
+          },
+          "closed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed On"
+          },
+          "nickname": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nickname"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "member_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Member Id",
+            "description": "Defaults to your primary member."
+          },
+          "counts_toward_524": {
+            "type": "boolean",
+            "title": "Counts Toward 524",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_slug",
+          "opened_on"
+        ],
+        "title": "WalletCardCreate"
+      },
+      "WalletCardUpdate": {
+        "properties": {
+          "opened_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened On"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "closed",
+                  "product_changed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "closed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed On"
+          },
+          "nickname": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nickname"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "counts_toward_524": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counts Toward 524"
+          }
+        },
+        "type": "object",
+        "title": "WalletCardUpdate"
+      },
+      "WalletCardsResponse": {
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/WalletCard"
+            },
+            "type": "array",
+            "title": "Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cards"
+        ],
+        "title": "WalletCardsResponse"
+      },
+      "WalletCatalogCard": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "issuer": {
+            "type": "string",
+            "title": "Issuer"
+          },
+          "network": {
+            "type": "string",
+            "title": "Network"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "program": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "annual_fee_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Fee Cents"
+          },
+          "last_verified_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "network",
+          "color",
+          "program",
+          "annual_fee_cents",
+          "last_verified_on"
+        ],
+        "title": "WalletCatalogCard",
+        "description": "The catalog product behind a wallet card (never an account: no numbers of any kind)."
       }
     }
   }

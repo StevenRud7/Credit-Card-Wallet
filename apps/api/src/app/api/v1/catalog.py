@@ -1,50 +1,166 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
+from typing import Annotated
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
 from app.content import disclaimers
 from app.db.session import DbSession
-from app.repositories.catalog import CatalogCardRow, CatalogRepository
+from app.errors import ProblemError
+from app.models import RewardProgram
+from app.models.enums import CardKind, CardStatus
+from app.repositories.catalog import (
+    CardFilters,
+    CatalogCardRow,
+    CatalogRepository,
+    RotatingRow,
+    quarter_of,
+)
 from app.schemas.catalog import (
+    CardQuery,
     CatalogCard,
+    CatalogCardDetail,
+    CatalogCardResponse,
     CatalogCardsResponse,
+    CategoryInfo,
+    CategoryRef,
     CreditSummary,
     EarnSummary,
+    MerchantInfo,
+    PoolingSummary,
+    ProgramInfo,
     ProgramSummary,
     RotatingSummary,
     SignupBonusSummary,
+    SourceSummary,
 )
 
 router = APIRouter(prefix="/catalog", tags=["catalog"])
 
 
+def _today() -> date:
+    return datetime.now(UTC).date()
+
+
 @router.get("/cards", operation_id="listCatalogCards")
-async def list_cards(session: DbSession) -> CatalogCardsResponse:
+async def list_cards(
+    session: DbSession, params: Annotated[CardQuery, Query()]
+) -> CatalogCardsResponse:
     """Verified cards with the terms in force today. Drafts are never returned."""
-    today = datetime.now(UTC).date()
-    rows = await CatalogRepository(session).verified_cards(today)
+    today = _today()
+    filters = CardFilters(
+        issuer=params.issuer,
+        network=params.network,
+        status=CardStatus(params.status) if params.status else None,
+        card_kind=CardKind(params.card_kind),
+        min_fee_cents=params.min_fee_cents,
+        max_fee_cents=params.max_fee_cents,
+        query=params.q,
+    )
+    rows = await CatalogRepository(session).verified_cards(today, filters)
     return CatalogCardsResponse(
         as_of=today,
-        cards=[_card(row) for row in rows],
+        cards=[_card(row, today) for row in rows],
         disclaimer=disclaimers.VERIFY_WITH_ISSUER,
     )
 
 
-def _card(row: CatalogCardRow) -> CatalogCard:
+@router.get("/cards/{slug}", operation_id="getCatalogCard")
+async def get_card(slug: str, session: DbSession) -> CatalogCardResponse:
+    """One verified card: full terms, exclusions, pooling, rotating calendar and sources."""
+    today = _today()
+    row = await CatalogRepository(session).card_detail(slug, today)
+    if row is None:
+        raise ProblemError(404, "No verified card with that name.")
+    later = [r for r in row.rotating if (r.year, r.quarter) > quarter_of(today)]
+    detail = CatalogCardDetail(
+        **_card(row, today).model_dump(),
+        upcoming_rotating=[_rotating(r) for r in later],
+        exclusions=row.exclusions,
+        pooling=[
+            PoolingSummary(pools_into=_program(p.program), requires_any=p.requires_any)
+            for p in row.pooling
+        ],
+        sources=[SourceSummary.model_validate(s, from_attributes=True) for s in row.sources],
+        verified_by=row.verified_by,
+    )
+    return CatalogCardResponse(as_of=today, card=detail, disclaimer=disclaimers.VERIFY_WITH_ISSUER)
+
+
+@router.get("/programs", operation_id="listPrograms")
+async def list_programs(session: DbSession) -> list[ProgramInfo]:
+    """Reward programs with their default point values and where those come from."""
+    return [
+        ProgramInfo(
+            **_program(program).model_dump(),
+            issuer=issuer,
+            is_transferable=program.is_transferable,
+            cpp_source=program.cpp_source,
+            cpp_updated_on=program.cpp_updated_on,
+        )
+        for program, issuer in await CatalogRepository(session).programs()
+    ]
+
+
+@router.get("/categories", operation_id="listCategories")
+async def list_categories(session: DbSession) -> list[CategoryInfo]:
+    return [
+        CategoryInfo(slug=c.slug, name=c.name, parent=parent, description=c.description)
+        for c, parent in await CatalogRepository(session).categories()
+    ]
+
+
+@router.get("/merchants", operation_id="searchMerchants")
+async def search_merchants(
+    session: DbSession,
+    query: Annotated[str, Query(min_length=1, max_length=100)],
+    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+) -> list[MerchantInfo]:
+    """Merchant autocomplete: name-prefix matches first, then alias matches."""
+    return [
+        MerchantInfo(
+            slug=m.slug,
+            name=m.name,
+            aliases=list(m.aliases or []),
+            default_category=CategoryRef(slug=c.slug, name=c.name),
+            confidence=m.confidence.value,
+        )
+        for m, c in await CatalogRepository(session).merchants(query, limit)
+    ]
+
+
+def _program(program: RewardProgram) -> ProgramSummary:
+    return ProgramSummary(
+        slug=program.slug,
+        name=program.name,
+        kind=program.kind.value,
+        default_cpp=_num(program.default_cpp),
+    )
+
+
+def _rotating(r: RotatingRow) -> RotatingSummary:
+    return RotatingSummary(
+        year=r.year,
+        quarter=r.quarter,
+        categories=r.categories,
+        merchants=r.merchants,
+        activation_start=r.activation_start,
+        activation_deadline=r.activation_deadline,
+    )
+
+
+def _card(row: CatalogCardRow, today: date) -> CatalogCard:
     card, fee, bonus = row.card, row.fee, row.bonus
+    current = next((r for r in row.rotating if (r.year, r.quarter) == quarter_of(today)), None)
     return CatalogCard(
         slug=card.slug,
         name=card.name,
         issuer=row.issuer.name,
+        issuer_slug=row.issuer.slug,
         network=row.network.name,
-        program=ProgramSummary(
-            slug=row.program.slug,
-            name=row.program.name,
-            kind=row.program.kind.value,
-            default_cpp=_num(row.program.default_cpp),
-        ),
+        network_slug=row.network.slug,
+        program=_program(row.program),
         color=card.color,
         status=card.status.value,
         public_url=card.public_url,
@@ -88,18 +204,7 @@ def _card(row: CatalogCardRow) -> CatalogCard:
             if bonus
             else None
         ),
-        rotating=(
-            RotatingSummary(
-                year=row.rotating.year,
-                quarter=row.rotating.quarter,
-                categories=row.rotating.categories,
-                merchants=row.rotating.merchants,
-                activation_start=row.rotating.activation_start,
-                activation_deadline=row.rotating.activation_deadline,
-            )
-            if row.rotating
-            else None
-        ),
+        rotating=_rotating(current) if current else None,
     )
 
 

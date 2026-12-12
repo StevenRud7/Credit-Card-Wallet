@@ -14,7 +14,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.auth.csrf import CSRF_COOKIE
-from app.models import AuthSession, OneTimeToken, User, UserEmail
+from app.models import AuthSession, HouseholdMember, OneTimeToken, User, UserEmail
 from app.security.keys import EnvKeyProvider
 from app.services.mailer import MemoryMailer
 from app.services.rate_limit import MemoryRateLimiter
@@ -91,6 +91,12 @@ async def test_register_is_enumeration_resistant_and_encrypts_email(
     assert first.json() == second.json()
     # One account; the second attempt only notifies the owner.
     assert await session.scalar(select(func.count()).select_from(User)) == 1
+    # New accounts get their primary household member (owner of wallet cards).
+    user_id = (await session.execute(select(User.id))).scalar_one()
+    member = (
+        await session.execute(select(HouseholdMember).where(HouseholdMember.user_id == user_id))
+    ).scalar_one()
+    assert member.is_primary
     subjects = [m.subject for m in mails(accounts_app).sent]
     assert subjects == ["Confirm your email", "You already have an account"]
     assert all(m.to == EMAIL for m in mails(accounts_app).sent)

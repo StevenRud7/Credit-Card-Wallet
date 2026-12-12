@@ -90,6 +90,8 @@ class DataSourceKind(StrEnum):
     UPSTREAM_DATASET = "upstream_dataset"
     PRESS_RELEASE = "press_release"
     USER_REPORT = "user_report"
+    # Non-issuer pages that confirmed a detail the issuer page didn't render.
+    REFERENCE_PAGE = "reference_page"
 
 
 # ---- Auth ----

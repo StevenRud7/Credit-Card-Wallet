@@ -15,6 +15,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
+from urllib.parse import urlsplit
 from uuid import UUID
 
 from sqlalchemy import delete, select
@@ -30,7 +31,9 @@ from app.models import (
     CardFee,
     Category,
     DataAttribution,
+    DataSource,
     EarnRule,
+    FieldProvenance,
     Issuer,
     IssuerRule,
     Merchant,
@@ -41,6 +44,7 @@ from app.models import (
     RotatingCalendar,
     SignupBonus,
 )
+from app.models.enums import DataSourceKind
 from carddata.catalog import Catalog, load_catalog, load_drafts
 from carddata.models import CardFile, DataStatus
 from carddata.notices import attributions
@@ -429,6 +433,51 @@ async def _seed_links(
                     setattr(row, k, v)
 
 
+SOURCES_FIELD = "sources"
+
+
+async def _seed_sources(
+    session: AsyncSession, card: Card, spec: CardFile, catalog: Catalog
+) -> None:
+    """Store the card's source URLs (shown on the card detail page with their kind)."""
+    issuer = next((i for i in catalog.issuers.issuers if i.slug == spec.issuer), None)
+    domains = tuple(issuer.domains) if issuer else ()
+    await session.execute(
+        delete(FieldProvenance).where(
+            FieldProvenance.entity_type == "card",
+            FieldProvenance.entity_id == card.id,
+            FieldProvenance.field == SOURCES_FIELD,
+        )
+    )
+    for url in dict.fromkeys(spec.sources):
+        host = urlsplit(url).hostname or ""
+        kind = (
+            DataSourceKind.ISSUER_PAGE
+            if domains and host.endswith(domains)
+            else DataSourceKind.REFERENCE_PAGE
+        )
+        source = (
+            await session.execute(
+                select(DataSource).where(DataSource.url == url, DataSource.kind == kind)
+            )
+        ).scalar_one_or_none()
+        if source is None:
+            source = DataSource(id=new_id(), kind=kind, url=url)
+            session.add(source)
+            await session.flush()
+        session.add(
+            FieldProvenance(
+                id=new_id(),
+                entity_type="card",
+                entity_id=card.id,
+                field=SOURCES_FIELD,
+                source_id=source.id,
+                verified_on=spec.last_verified_on,
+                verified_by=spec.verified_by,
+            )
+        )
+
+
 async def seed(
     paths: DataPaths,
     database_url: str,
@@ -458,7 +507,8 @@ async def seed(
                     continue
                 if include_drafts and spec.data_status is DataStatus.DRAFT:
                     continue  # incomplete drafts (unknown issuer/program) can't be stored
-                await _seed_card(session, spec, ids, report)
+                card = await _seed_card(session, spec, ids, report)
+                await _seed_sources(session, card, spec, catalog)
                 seedable.append(spec)
             await session.flush()
             await _seed_links(session, catalog, seedable, ids)

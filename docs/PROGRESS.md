@@ -173,8 +173,8 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | 1. Plan                                                    | ✅ Approved |
 | 2. Five more verified cards, rotating calendars, merchants | ✅ Done     |
 | 3. Accounts-mode auth endpoints                            | ✅ Done     |
-| 4. Catalog and wallet                                      | ⏳ Next     |
-| 5. Spending                                                | —           |
+| 4. Catalog and wallet                                      | ✅ Done     |
+| 5. Spending                                                | ⏳ Next     |
 | 6. Recurring bills                                         | —           |
 | 7. Engine on real data                                     | —           |
 | 8. Rewards dashboard                                       | —           |
@@ -230,6 +230,26 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   - `zod` 4 (web): form validation, as the brief specifies.
 - **Web pages:** `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, `/account`. The header shows sign-in state in accounts mode and the dev user's name in `dev_local`. Forms validate with zod, and the API stays the source of truth.
 - The OpenAPI export uses fixed all-zero placeholder keys, so the accounts-mode schema can be generated without secrets.
+
+### Step 4 decisions (catalog and wallet)
+
+- **Catalog API:**
+  - `GET /catalog/cards` gains filters as a validated query model: `issuer`, `network`, `status`, `card_kind` (personal by default), `min_fee_cents`/`max_fee_cents` (checked on today's fee row), and `q` (card or issuer name). Unknown parameters return 422.
+  - New: `GET /catalog/cards/{slug}`, `/catalog/programs` (default value and source), `/catalog/categories` (with parent) and `/catalog/merchants?query=` (name prefix first, then alias matches, so "max" finds HBO Max).
+  - The detail adds exclusions, pooling ("becomes Ultimate Rewards when you also hold ..."), the current and announced rotating quarters, verified-by, and the **source pages**.
+- **Card sources are now stored in the database:**
+  - `carddata seed` writes them to `data_sources` + `field_provenance`.
+  - Issuer-domain URLs are `issuer_page`; other URLs (e.g. a review used for a figure the issuer page didn't render) are the new `reference_page` kind. That needed migration `0002`, which widens the `data_sources.kind` check.
+- **Wallet API:** `GET/POST/PATCH/DELETE /wallet/cards`.
+  - A wallet card is a verified catalog product plus open date, status (open / closed / product changed), closed date, nickname and notes. No numbers of any kind; nicknames and notes that contain a 12–19 digit run are rejected.
+  - Date rules: open date not in the future; a closed or changed card needs a closed date on or after the open date; reopening clears it.
+  - Every query is scoped to the signed-in user, and another user's cards and household members return 404/422.
+- **Registration** now also creates the account's primary household member ("Me") and its settings row, like the dev user.
+- **Web:**
+  - Cards page: search, issuer and annual-fee filters, plus "Full details" links.
+  - New card detail page `/cards/[slug]`: fees, every earn rule with its fine print, exclusions, rotating quarters, credits with a yearly total, welcome offer with eligibility, pooling, sources with their kind, and **Add to my wallet**.
+  - New **Wallet** page `/wallet`: add from the catalog, inline edit, remove with confirmation, and open vs. closed/changed sections.
+- Shared card-text helpers moved to `apps/web/src/lib/card-format.ts` (tested).
 
 ### Proposed order
 

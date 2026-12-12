@@ -75,6 +75,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/catalog/cards/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Card
+         * @description One verified card: full terms, exclusions, pooling, rotating calendar and sources.
+         */
+        get: operations["getCatalogCard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/programs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Programs
+         * @description Reward programs with their default point values and where those come from.
+         */
+        get: operations["listPrograms"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Categories */
+        get: operations["listCategories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/merchants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search Merchants
+         * @description Merchant autocomplete: name-prefix matches first, then alias matches.
+         */
+        get: operations["searchMerchants"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/register": {
         parameters: {
             query?: never;
@@ -279,6 +356,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/wallet/cards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Wallet Cards */
+        get: operations["listWalletCards"];
+        put?: never;
+        /** Add Wallet Card */
+        post: operations["addWalletCard"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/wallet/cards/{user_card_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Wallet Card */
+        delete: operations["removeWalletCard"];
+        options?: never;
+        head?: never;
+        /** Update Wallet Card */
+        patch: operations["updateWalletCard"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -326,8 +439,12 @@ export interface components {
             name: string;
             /** Issuer */
             issuer: string;
+            /** Issuer Slug */
+            issuer_slug: string;
             /** Network */
             network: string;
+            /** Network Slug */
+            network_slug: string;
             program: components["schemas"]["ProgramSummary"];
             /**
              * Color
@@ -360,6 +477,82 @@ export interface components {
             /** @description This quarter's rotating bonus categories, for cards that have them. */
             rotating: components["schemas"]["RotatingSummary"] | null;
         };
+        /** CatalogCardDetail */
+        CatalogCardDetail: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer: string;
+            /** Issuer Slug */
+            issuer_slug: string;
+            /** Network */
+            network: string;
+            /** Network Slug */
+            network_slug: string;
+            program: components["schemas"]["ProgramSummary"];
+            /**
+             * Color
+             * @description Hex color for the generic card visual (never issuer art).
+             */
+            color: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "available" | "closed_to_new_applicants" | "discontinued";
+            /** Public Url */
+            public_url: string | null;
+            /**
+             * Last Verified On
+             * Format: date
+             */
+            last_verified_on: string;
+            /** Annual Fee Cents */
+            annual_fee_cents: number | null;
+            /** First Year Fee Cents */
+            first_year_fee_cents: number | null;
+            /** Fx Fee Bps */
+            fx_fee_bps: number | null;
+            /** Earn */
+            earn: components["schemas"]["EarnSummary"][];
+            /** Credits */
+            credits: components["schemas"]["CreditSummary"][];
+            signup_bonus: components["schemas"]["SignupBonusSummary"] | null;
+            /** @description This quarter's rotating bonus categories, for cards that have them. */
+            rotating: components["schemas"]["RotatingSummary"] | null;
+            /**
+             * Upcoming Rotating
+             * @description Announced rotating categories for later quarters.
+             */
+            upcoming_rotating: components["schemas"]["RotatingSummary"][];
+            /**
+             * Exclusions
+             * @description Categories/merchants that never earn bonus rates.
+             */
+            exclusions: string[];
+            /** Pooling */
+            pooling: components["schemas"]["PoolingSummary"][];
+            /**
+             * Sources
+             * @description Pages the card was verified against.
+             */
+            sources: components["schemas"]["SourceSummary"][];
+            /** Verified By */
+            verified_by: string | null;
+        };
+        /** CatalogCardResponse */
+        CatalogCardResponse: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            card: components["schemas"]["CatalogCardDetail"];
+            /** Disclaimer */
+            disclaimer: string;
+        };
         /** CatalogCardsResponse */
         CatalogCardsResponse: {
             /**
@@ -372,6 +565,27 @@ export interface components {
             cards: components["schemas"]["CatalogCard"][];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /** CategoryInfo */
+        CategoryInfo: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * Parent
+             * @description Parent category slug; a parent's rules cover it.
+             */
+            parent: string | null;
+            /** Description */
+            description: string | null;
+        };
+        /** CategoryRef */
+        CategoryRef: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
         };
         /** CreditSummary */
         CreditSummary: {
@@ -527,10 +741,44 @@ export interface components {
             /** Timezone */
             timezone?: string | null;
         };
+        /** MemberRef */
+        MemberRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** MerchantInfo */
+        MerchantInfo: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases: string[];
+            default_category: components["schemas"]["CategoryRef"];
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "high" | "medium" | "low";
+        };
         /** PasswordResetRequest */
         PasswordResetRequest: {
             /** Email */
             email: string;
+        };
+        /** PoolingSummary */
+        PoolingSummary: {
+            pools_into: components["schemas"]["ProgramSummary"];
+            /**
+             * Requires Any
+             * @description Card names; holding any one unlocks pooling.
+             */
+            requires_any: string[];
         };
         /**
          * Problem
@@ -552,6 +800,31 @@ export interface components {
             instance?: string | null;
         } & {
             [key: string]: unknown;
+        };
+        /** ProgramInfo */
+        ProgramInfo: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cash" | "points" | "miles";
+            /**
+             * Default Cpp
+             * @description Default value of one point/mile in cents, e.g. '2.0'.
+             */
+            default_cpp: string;
+            /** Issuer */
+            issuer: string | null;
+            /** Is Transferable */
+            is_transferable: boolean;
+            /** Cpp Source */
+            cpp_source: string | null;
+            /** Cpp Updated On */
+            cpp_updated_on: string | null;
         };
         /** ProgramSummary */
         ProgramSummary: {
@@ -645,10 +918,121 @@ export interface components {
             /** Eligibility Notes */
             eligibility_notes: string | null;
         };
+        /** SourceSummary */
+        SourceSummary: {
+            /** Url */
+            url: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "issuer_page" | "upstream_dataset" | "press_release" | "user_report" | "reference_page";
+        };
         /** TokenRequest */
         TokenRequest: {
             /** Token */
             token: string;
+        };
+        /** WalletCard */
+        WalletCard: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            card: components["schemas"]["WalletCatalogCard"];
+            member: components["schemas"]["MemberRef"];
+            /**
+             * Opened On
+             * Format: date
+             */
+            opened_on: string;
+            /** Closed On */
+            closed_on: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "closed" | "product_changed";
+            /** Nickname */
+            nickname: string | null;
+            /** Notes */
+            notes: string | null;
+            /** Counts Toward 524 */
+            counts_toward_524: boolean;
+        };
+        /** WalletCardCreate */
+        WalletCardCreate: {
+            /** Card Slug */
+            card_slug: string;
+            /**
+             * Opened On
+             * Format: date
+             */
+            opened_on: string;
+            /**
+             * Status
+             * @default open
+             * @enum {string}
+             */
+            status: "open" | "closed" | "product_changed";
+            /** Closed On */
+            closed_on?: string | null;
+            /** Nickname */
+            nickname?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /**
+             * Member Id
+             * @description Defaults to your primary member.
+             */
+            member_id?: string | null;
+            /**
+             * Counts Toward 524
+             * @default true
+             */
+            counts_toward_524: boolean;
+        };
+        /** WalletCardUpdate */
+        WalletCardUpdate: {
+            /** Opened On */
+            opened_on?: string | null;
+            /** Status */
+            status?: ("open" | "closed" | "product_changed") | null;
+            /** Closed On */
+            closed_on?: string | null;
+            /** Nickname */
+            nickname?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Counts Toward 524 */
+            counts_toward_524?: boolean | null;
+        };
+        /** WalletCardsResponse */
+        WalletCardsResponse: {
+            /** Cards */
+            cards: components["schemas"]["WalletCard"][];
+        };
+        /**
+         * WalletCatalogCard
+         * @description The catalog product behind a wallet card (never an account: no numbers of any kind).
+         */
+        WalletCatalogCard: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer: string;
+            /** Network */
+            network: string;
+            /** Color */
+            color: string;
+            program: components["schemas"]["ProgramSummary"];
+            /** Annual Fee Cents */
+            annual_fee_cents: number | null;
+            /** Last Verified On */
+            last_verified_on: string | null;
         };
     };
     responses: never;
@@ -751,7 +1135,18 @@ export interface operations {
     };
     listCatalogCards: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Issuer slug */
+                issuer?: string | null;
+                /** @description Network slug */
+                network?: string | null;
+                status?: ("available" | "closed_to_new_applicants" | "discontinued") | null;
+                card_kind?: "personal" | "business";
+                min_fee_cents?: number | null;
+                max_fee_cents?: number | null;
+                /** @description Card or issuer name contains */
+                q?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -765,6 +1160,131 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CatalogCardsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getCatalogCard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCardResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPrograms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramInfo"][];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryInfo"][];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchMerchants: {
+        parameters: {
+            query: {
+                query: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantInfo"][];
                 };
             };
             /** @description Problem details (RFC 9457) */
@@ -1177,6 +1697,136 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listWalletCards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletCardsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addWalletCard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WalletCardCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletCard"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeWalletCard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateWalletCard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WalletCardUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletCard"];
                 };
             };
             /** @description Problem details (RFC 9457) */
