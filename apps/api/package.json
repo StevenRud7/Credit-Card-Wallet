@@ -7,6 +7,7 @@
     "dev": "concurrently -k -n api,worker -c blue,magenta \"pnpm:dev:api\" \"pnpm:dev:worker\"",
     "dev:api": "uv run uvicorn app.main:create_app --factory --reload --reload-dir src --host 127.0.0.1 --port 8000",
     "dev:worker": "uv run arq app.workers.settings.WorkerSettings --watch src",
+    "export:openapi": "uv run python -m app.scripts.export_openapi",
     "db:migrate": "uv run alembic upgrade head",
     "db:seed": "uv run python -m app.scripts.seed_dev",
     "db:revision": "uv run alembic revision --autogenerate -m",

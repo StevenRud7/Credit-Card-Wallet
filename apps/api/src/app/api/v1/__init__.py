@@ -5,10 +5,23 @@ auth, me, catalog, wallet, transactions, recurring, rewards, recommendations,
 planner, household, merchants, reports, admin.
 """
 
+from typing import Any
+
 from fastapi import APIRouter
 
 from app.api.v1 import health, meta
+from app.errors import PROBLEM_JSON, Problem
 
-api_router = APIRouter()
+# Every endpoint may answer with RFC 9457 problem details; declaring it here types the
+# error branch of the generated client.
+PROBLEM_RESPONSES: dict[int | str, dict[str, Any]] = {
+    "default": {
+        "description": "Problem details (RFC 9457)",
+        "content": {PROBLEM_JSON: {"schema": {"$ref": "#/components/schemas/Problem"}}},
+        "model": Problem,
+    }
+}
+
+api_router = APIRouter(responses=PROBLEM_RESPONSES)
 api_router.include_router(health.router)
 api_router.include_router(meta.router)

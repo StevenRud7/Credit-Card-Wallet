@@ -16,6 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "env:init": "node scripts/env-init.mjs",
+    "gen:client": "pnpm --filter @rp/api export:openapi && pnpm --filter @rp/api-client generate",
+    "gen:client:check": "node scripts/check-client-drift.mjs",
     "db:up": "node scripts/compose.mjs up",
     "db:down": "node scripts/compose.mjs down",
     "db:reset": "node scripts/compose.mjs reset",
@@ -25,6 +27,7 @@
   },
   "devDependencies": {
     "prettier": "^3.10.2",
-    "turbo": "^2.11.14"
+    "turbo": "^2.11.14",
+    "typescript": "6.0.3"
   }
 }

@@ -2,3 +2,8 @@ packages:
   - "apps/*"
   - "packages/*"
   - "tools/*"
+
+overrides:
+  # openapi-typescript 7 declares typescript ^5 but generates correctly with 6.x
+  # (verified by `pnpm gen:client:check` in CI). See docs/adr/0003-typescript-version.md.
+  "openapi-typescript>typescript:peer": "^5 || ^6"
