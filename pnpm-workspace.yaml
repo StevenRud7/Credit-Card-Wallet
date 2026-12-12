@@ -5,6 +5,10 @@ packages:
 
 # pnpm 12 blocks dependency build scripts unless allowed here.
 allowBuilds:
+  # esbuild (via tsx) postinstall only verifies its platform binary.
+  esbuild: true
+  # Ships prebuilt binaries via optional deps; its script is only a native-compile fallback.
+  "@parcel/watcher": false
   # Next.js image optimization; not needed in dev (we render no remote images).
   sharp: false
   unrs-resolver: false
@@ -13,8 +17,8 @@ overrides:
   # openapi-typescript 7 declares typescript ^5 but generates correctly with 6.x
   # (verified by `pnpm gen:client:check` in CI). See docs/adr/0003-typescript-version.md.
   "openapi-typescript>typescript:peer": "^5 || ^6"
-  # Next.js lint plugins declare eslint <=9 but run correctly on 10 (verified by linting
-  # a probe file; CI lint keeps verifying). See docs/adr/0003-typescript-version.md.
+  # Next.js/Expo lint plugins declare eslint <=9; on ESLint 10 they run through the official
+  # @eslint/compat shim (see @rp/config createConfig and docs/adr/0003-typescript-version.md).
   "eslint-plugin-react>eslint:peer": "^9 || ^10"
   "eslint-plugin-jsx-a11y>eslint:peer": "^9 || ^10"
   "eslint-plugin-import>eslint:peer": "^9 || ^10"

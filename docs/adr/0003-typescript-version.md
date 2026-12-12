@@ -25,7 +25,9 @@ The latest TypeScript is 7.0.x, the native compiler port. As of today the lint t
 
 ## Addendum: ESLint 10 (2026-12-12)
 
-- ESLint 9 is deprecated; ESLint 10 is current. Next.js's lint plugins (`eslint-plugin-react`, `eslint-plugin-jsx-a11y`, `eslint-plugin-import`) still declare `eslint <=9` as a peer.
-- We tested them on ESLint 10 by linting a probe file that triggers react, a11y and Next rules. All reported correctly.
-- So we use **ESLint 10**, with scoped `:peer` overrides in `pnpm-workspace.yaml`. CI lint keeps verifying that this works.
+- ESLint 9 is deprecated; ESLint 10 is current. Next.js's and Expo's lint presets bundle plugins (`eslint-plugin-react`, `eslint-plugin-jsx-a11y`, `eslint-plugin-import`) that still declare `eslint <=9` as a peer.
+- **Most rules work on ESLint 10, but not all.** `react/display-name` crashed with `context.getFilename is not a function`, because ESLint 10 removed that API.
+- We use **ESLint 10** and wrap every framework-preset plugin (except the already-native `@typescript-eslint`) with the official `@eslint/compat` `fixupPluginRules` shim. This is done in `@rp/config`'s `createConfig`.
+- Verified by linting a probe file: `react/display-name`, `react/jsx-key`, a11y and Next rules all report correctly.
+- Scoped `:peer` overrides in `pnpm-workspace.yaml` record the widened peer ranges.
 - Web component tests use **happy-dom** instead of jsdom 31, which requires Node >= 22.22.2 (this machine has 22.17.0).

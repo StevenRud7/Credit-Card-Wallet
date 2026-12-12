@@ -2,21 +2,21 @@
 
 ## Phase 0: Foundation (in progress)
 
-| Step                      | Status      |
-| ------------------------- | ----------- |
-| 1. Plan                   | ✅ Approved |
-| 2. Repo init              | ✅ Done     |
-| 3. Infra                  | ✅ Done     |
-| 4. Backend skeleton       | ✅ Done     |
-| 5. Database schema        | ✅ Done     |
-| 6. Domain engine scaffold | ✅ Done     |
-| 7. API client generation  | ⏳ Next     |
-| 8. Web skeleton           | —           |
-| 9. Mobile skeleton        | —           |
-| 10. Card data tooling     | —           |
-| 11. First verified cards  | —           |
-| 12. CI                    | —           |
-| 13. Wrap-up               | —           |
+| Step                      | Status                         |
+| ------------------------- | ------------------------------ |
+| 1. Plan                   | ✅ Approved                    |
+| 2. Repo init              | ✅ Done                        |
+| 3. Infra                  | ✅ Done                        |
+| 4. Backend skeleton       | ✅ Done                        |
+| 5. Database schema        | ✅ Done                        |
+| 6. Domain engine scaffold | ✅ Done                        |
+| 7. API client generation  | ✅ Done                        |
+| 8. Web skeleton           | ✅ Done                        |
+| 9. Mobile skeleton        | ✅ Done (device check pending) |
+| 10. Card data tooling     | ⏳ Next                        |
+| 11. First verified cards  | —                              |
+| 12. CI                    | —                              |
+| 13. Wrap-up               | —                              |
 
 ### Decisions made during Phase 0
 
@@ -50,7 +50,24 @@
 - **Effective dating** is enforced in the database: every effective-dated table has `CHECK (valid_to IS NULL OR valid_to > valid_from)`. Overlapping ranges are checked by `carddata validate` (step 10).
 - `pnpm db:migrate` runs Alembic; `pnpm db:seed` creates the dev-local user. The dev user is an admin, with timezone America/New_York.
 
-### Rewards engine semantics (step 6). Confirm or adjust.
+### Steps 7–9 decisions
+
+- **JS toolchain (ADRs 0003, 0004):** TypeScript 6.0.3 and ESLint 10, with `@eslint/compat` shims for legacy Next.js/Expo plugins. pnpm 12's supply-chain policy (minimum release age and build-script allow-list) is kept on.
+- **API client:** `pnpm gen:client` regenerates it and `pnpm gen:client:check` checks for drift. Every endpoint documents RFC 9457 problem responses, so error types are generated too.
+- **Web:**
+  - Next.js 16.5 with Cache Components and partial prefetching, Tailwind 4, shadcn/ui (Radix, `cn`), Recharts 3.8 (pinned by shadcn's chart component).
+  - Vitest runs on happy-dom, since jsdom 31 needs Node >= 22.22.2.
+  - Security headers and CSP are set. A nonce-based CSP is a pre-launch item.
+- **Design tokens:** one source for web (generated `tokens.css`) and mobile. Tests enforce WCAG AA and readable card text for any card color.
+- **Mobile:**
+  - Expo SDK 58 (RN 0.88.2) with pnpm isolated installs; no hoisting needed.
+  - Victory Native 42.0.1 with `@shopify/react-native-skia` 2.14.0 (the Expo-supported pair; see ADR 0004).
+  - Jest via jest-expo, plus React Native Testing Library.
+  - Verified: iOS and Android bundles build, `expo-doctor` passes 20/20, and the API URL is inlined. **Not yet run on a device** (no emulator on this machine).
+- `pnpm dev` runs api, worker and web. `pnpm dev:mobile` runs Expo. `pnpm dev:api:lan` exposes the API on the LAN for phone testing (trusted networks only).
+- **Suggested:** update Node to >= 22.22 (or 24 LTS) when convenient.
+
+### Rewards engine semantics (step 6), confirmed
 
 1. **Precedence is strict:** merchant > portal > rotating/choice > category > base. A matching merchant rule wins even when a category rule has a higher multiplier. Ties at the same level go to the higher multiplier.
 2. **Cap overflow continues down the rule list.** Spend beyond a cap earns the next applicable rule, but never less than the cap's `rate_after_cap`.

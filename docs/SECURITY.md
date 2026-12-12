@@ -58,6 +58,16 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
   - Validation errors never echo rejected input values.
   - Unexpected errors return a generic 500. Details go only to the redacted log.
 
+## Web app (`apps/web/next.config.ts`)
+
+- Security headers: CSP (`default-src 'self'`, `connect-src` limited to the API origin, `frame-ancestors 'none'`, `object-src 'none'`), `nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Permissions-Policy`. HSTS is sent in production.
+- `script-src` currently allows `'unsafe-inline'`, which Next.js hydration needs without nonces. **Pre-launch:** move to a nonce-based CSP via `proxy.ts`.
+- No referral or affiliate links. The generic card visual never renders logos or digits.
+
+## Mobile app
+
+- Accounts-mode bearer tokens are stored only in the OS keychain/keystore (`expo-secure-store`, `WHEN_UNLOCKED_THIS_DEVICE_ONLY`), never in AsyncStorage.
+
 ## Authorization and data isolation
 
 - **`UserOwnedRepository`** (`app/repositories/base.py`):

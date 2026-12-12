@@ -39,6 +39,7 @@
 ## Commands (from the repo root)
 
 - First run: `pnpm install`, `uv sync --all-packages`, `pnpm env:init`, `pnpm db:up`, `pnpm db:migrate`, `pnpm db:seed`.
-- Daily: `pnpm dev`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`.
+- Daily: `pnpm dev` (api + worker + web), `pnpm dev:mobile` (Expo), `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`.
+- API client: `pnpm gen:client` after any API change; `pnpm gen:client:check` must pass. Design tokens: edit `packages/design-tokens/src/index.ts`, then `pnpm --filter @rp/design-tokens build:css`.
 - DB: `pnpm db:up|db:down|db:ps`, `pnpm db:reset --yes` (destructive), `pnpm db:migrate`, `pnpm db:seed`. New migration: `pnpm --filter @rp/api db:revision "message"`.
 - DB tests use the `rewards_test` database. They skip when Postgres is down unless `REQUIRE_DB=1`.

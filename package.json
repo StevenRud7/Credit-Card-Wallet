@@ -8,7 +8,9 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --filter=@rp/api --filter=@rp/web",
+    "dev:mobile": "pnpm --filter @rp/mobile dev",
+    "dev:api:lan": "pnpm --filter @rp/api dev:lan",
     "build": "turbo run build",
     "test": "turbo run test",
     "lint": "turbo run lint",
