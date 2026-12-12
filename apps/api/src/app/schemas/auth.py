@@ -78,5 +78,28 @@ class MeUpdate(BaseModel):
     timezone: str | None = Field(default=None, max_length=64)
 
 
+class ProgramValuation(BaseModel):
+    slug: str
+    name: str
+    kind: Literal["cash", "points", "miles"]
+    default_cpp: str = Field(description="Our default, in cents per point.")
+    default_source: str | None = Field(description="Where the default comes from.")
+    override_cpp: str | None = Field(description="Your value, if you set one.")
+    effective_cpp: str = Field(description="What we use: yours, else the default.")
+
+
+class ValuationsResponse(BaseModel):
+    programs: list[ProgramValuation]
+
+
+class ValuationsUpdate(BaseModel):
+    overrides: dict[str, str | None] = Field(
+        description=(
+            'Program slug -> cents per point as a string (e.g. "1.7"), or null to use the default.'
+        ),
+        max_length=50,
+    )
+
+
 class DeleteAccountRequest(BaseModel):
     password: str = Field(max_length=1024)

@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 
-from app.domain.periods import period_start, quarter_of
+from app.domain.periods import add_months, period_start, quarter_of
 from app.domain.types import (
     CapGroup,
     CardTerms,
@@ -289,6 +289,14 @@ def candidates_for(
         if not in_effect(rule.valid_from, rule.valid_to, on):
             continue
         if rule.portal_only and not spend.via_portal:
+            continue
+        if rule.intro_months is not None and on >= add_months(
+            wallet_card.opened_on, rule.intro_months
+        ):
+            continue  # the intro period is over
+        if rule.min_transaction_cents is not None and abs(spend.amount_cents) < (
+            rule.min_transaction_cents
+        ):
             continue
         matched = _MATCHERS[rule.match_type](rule, m)
         if matched is None:

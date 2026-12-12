@@ -280,6 +280,10 @@ class Earn(Effective):
     cap_group: str | None = None
     requires_activation: bool = False
     portal_only: bool = False
+    # Only purchases of at least this size qualify (e.g. "over $150").
+    min_transaction_cents: int | None = Field(default=None, gt=0)
+    # Only during the first N months after account opening (intro rates).
+    intro_months: int | None = Field(default=None, gt=0)
     notes: str | None = None
 
 

@@ -1,0 +1,50 @@
+name: intro-and-minimum
+description: >
+  Two earn-rule conditions. An intro choice rate (6%) only during the first 12 months
+  after account opening, then the ongoing 3%; both share a quarterly cap. And a merchant
+  rate that needs a minimum purchase: 10x on purchases over $150 only.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  gas: null
+  other: null
+cards:
+  custom:
+    name: Custom
+    program: cash
+    earn:
+      - { type: choice, multiplier: 6, intro_months: 12, cap_group: q }
+      - { type: choice, multiplier: 3, cap_group: q }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: q, amount_cents: 250000, period: quarter, rate_after_cap: 1 }
+  bike:
+    name: Bike
+    program: cash
+    earn:
+      - { type: merchant, merchant: peloton, multiplier: 10, min_transaction_cents: 15001 }
+      - { type: base, multiplier: 1 }
+wallet:
+  - {
+      id: A,
+      card: custom,
+      opened_on: 2026-01-15,
+      choices: [{ category: gas, valid_from: 2026-01-15 }],
+    }
+  - { id: P, card: bike, opened_on: 2025-01-01 }
+transactions:
+  # 5 months after opening: the 6% intro rate.
+  - { id: t1, date: 2026-06-01, amount_cents: 10000, category: gas, card: A }
+  # 12 months after opening (Jan 15, 2027 on): back to 3%.
+  - { id: t2, date: 2027-01-15, amount_cents: 10000, category: gas, card: A }
+  # Exactly $150 is not "over $150": base rate.
+  - { id: t3, date: 2026-06-02, amount_cents: 15000, category: other, merchant: peloton, card: P }
+  # $200 qualifies for 10x.
+  - { id: t4, date: 2026-06-03, amount_cents: 20000, category: other, merchant: peloton, card: P }
+expect:
+  transactions:
+    t1: { earned: "600", optimal: "600", missed: "0", best_card: A }
+    t2: { earned: "300", optimal: "300", missed: "0", best_card: A }
+    t3: { earned: "150", optimal: "150", missed: "0" }
+    t4: { earned: "2000", optimal: "2000", missed: "0", best_card: P }
+  totals: { earned: "3050", optimal: "3050", missed: "0" }

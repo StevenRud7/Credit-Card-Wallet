@@ -9,6 +9,14 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-13 · Engine gaps closed for two verified cards (Phase 1, step 7)
+
+- **Sapphire Preferred and Reserve, Peloton:** the "purchases over $150" condition is now modelled (`min_transaction_cents: 15001`). The $5,000 total limit still isn't.
+- **Bank of America Customized Cash:** a 6% choice rule limited to the first 12 months after account opening (`intro_months: 12`) sits next to the ongoing 3%. Both share the $2,500 quarterly cap with grocery and wholesale clubs, and the engine picks the 6% while it applies.
+- Both were same-day corrections of the 2026-12-12 verification (no terms changed). They're logged in `changelog.yaml`.
+
+---
+
 ## 2026-12-12 · Card batch 2: 17 more verified cards (Phase 1, between steps 4 and 5)
 
 Researched on each issuer's own page (or the issuer's terms page / cardmember agreement when the product page renders by script), cross-checked against all three datasets, verified by Steven Rud. **25 cards are now verified.** Effective dates are the verification date.

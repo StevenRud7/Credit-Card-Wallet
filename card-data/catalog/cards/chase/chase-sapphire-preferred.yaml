@@ -97,15 +97,6 @@ earn:
     notes: Limited-time through 2027-09-30. Rides and memberships bought in the Lyft app; gift cards
       and car rentals excluded.
   - valid_from: "2026-12-12"
-    valid_to: "2028-01-01"
-    match:
-      type: merchant
-      merchant: peloton
-    multiplier: "5"
-    notes: Limited-time through 2027-12-31. Equipment and accessory purchases over $150 direct from
-      Peloton (U.S.), $5,000 total purchase limit for the offer; no apparel or gift cards. The $150
-      minimum and $5,000 limit are not modelled by the engine.
-  - valid_from: "2026-12-12"
     match:
       type: merchant
       merchant: apple-music
@@ -207,6 +198,16 @@ earn:
       merchant: fandango-at-home
     multiplier: "3"
     notes: Top streaming service (Chase's list, chase.com/RewardsCategoryFAQs)
+  - valid_from: "2026-12-12"
+    valid_to: "2028-01-01"
+    match:
+      type: merchant
+      merchant: peloton
+    multiplier: "5"
+    min_transaction_cents: 15001
+    notes: Limited-time through 2027-12-31. Equipment and accessory purchases over $150 direct from
+      Peloton (U.S.), $5,000 total purchase limit for the offer; no apparel or gift cards. The
+      $5,000 limit isn't modelled.
 exclusions:
   - category: superstores
     note: Online grocery 3x excludes Target and Walmart

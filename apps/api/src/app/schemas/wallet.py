@@ -6,7 +6,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from app.schemas.catalog import ProgramSummary
+from app.schemas.catalog import CategoryRef, ProgramSummary
 
 WalletStatus = Literal["open", "closed", "product_changed"]
 
@@ -29,6 +29,25 @@ class MemberRef(BaseModel):
     name: str
 
 
+class QuarterStatus(BaseModel):
+    year: int
+    quarter: int = Field(ge=1, le=4)
+    categories: list[str]
+    activated: bool = Field(description="You told us you activated this quarter.")
+    activation_deadline: date | None
+    current: bool
+
+
+class ChoiceStatus(BaseModel):
+    options: list[CategoryRef]
+    selected: CategoryRef | None
+    change_frequency: Literal["monthly", "quarterly", "anytime", "annually"]
+
+
+class ChoiceIn(BaseModel):
+    category_slug: str = Field(max_length=100)
+
+
 class WalletCard(BaseModel):
     id: UUID
     card: WalletCatalogCard
@@ -39,6 +58,10 @@ class WalletCard(BaseModel):
     nickname: str | None
     notes: str | None
     counts_toward_524: bool
+    rotating: list[QuarterStatus] = Field(
+        description="This and announced later quarters, for rotating-category cards."
+    )
+    choice: ChoiceStatus | None = Field(description="For choose-your-category cards.")
 
 
 class WalletCardsResponse(BaseModel):

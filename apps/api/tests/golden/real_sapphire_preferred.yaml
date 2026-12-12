@@ -1,0 +1,84 @@
+name: real-sapphire-preferred
+description: >
+  REAL CARD (catalog: chase-sapphire-preferred, verified 2026-12-12). Merchant rules beat
+  category rules: 3x at Netflix (Chase's streaming list) but 1x at an unlisted service;
+  3x at Airbnb over 2x travel; 5x only when booked through Chase Travel; 3x on ONLINE
+  groceries only. Ultimate Rewards at the 2.0¢ default.
+as_of: 2026-12-12
+programs:
+  chase-ur: { name: Ultimate Rewards, kind: points, cpp: "2" }
+categories:
+  travel_general: null
+  hotels: travel_general
+  vacation_rentals: travel_general
+  streaming: null
+  groceries: null
+  online_groceries: groceries
+  dining: null
+cards:
+  chase-sapphire-preferred:
+    catalog: true
+    name: Sapphire Preferred
+    program: chase-ur
+    earn:
+      - { type: portal, category: travel_general, multiplier: 5 }
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: category, category: online_groceries, multiplier: 3 }
+      - { type: merchant, merchant: netflix, multiplier: 3 }
+      - { type: merchant, merchant: airbnb, multiplier: 3 }
+      - { type: category, category: travel_general, multiplier: 2 }
+      - { type: base, multiplier: 1 }
+wallet:
+  - { id: S, card: chase-sapphire-preferred, opened_on: 2023-05-01 }
+transactions:
+  - {
+      id: netflix,
+      date: 2026-11-01,
+      amount_cents: 2000,
+      category: streaming,
+      merchant: netflix,
+      card: S,
+    }
+  - {
+      id: crunchyroll,
+      date: 2026-11-02,
+      amount_cents: 1000,
+      category: streaming,
+      merchant: crunchyroll,
+      card: S,
+    }
+  - {
+      id: airbnb,
+      date: 2026-11-03,
+      amount_cents: 50000,
+      category: vacation_rentals,
+      merchant: airbnb,
+      card: S,
+    }
+  - {
+      id: portal-hotel,
+      date: 2026-11-04,
+      amount_cents: 30000,
+      category: hotels,
+      portal: true,
+      card: S,
+    }
+  - { id: direct-hotel, date: 2026-11-05, amount_cents: 30000, category: hotels, card: S }
+  - {
+      id: online-grocery,
+      date: 2026-11-06,
+      amount_cents: 10000,
+      category: online_groceries,
+      card: S,
+    }
+  - { id: store-grocery, date: 2026-11-07, amount_cents: 10000, category: groceries, card: S }
+expect:
+  transactions:
+    netflix: { earned: "120", optimal: "120", missed: "0" }
+    crunchyroll: { earned: "20", optimal: "20", missed: "0" }
+    airbnb: { earned: "3000", optimal: "3000", missed: "0" }
+    portal-hotel: { earned: "3000", optimal: "3000", missed: "0" }
+    direct-hotel: { earned: "1200", optimal: "1200", missed: "0" }
+    online-grocery: { earned: "600", optimal: "600", missed: "0" }
+    store-grocery: { earned: "200", optimal: "200", missed: "0" }
+  totals: { earned: "8140", optimal: "8140", missed: "0" }

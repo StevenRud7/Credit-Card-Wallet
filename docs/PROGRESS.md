@@ -176,8 +176,8 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | 4. Catalog and wallet                                      | ✅ Done     |
 | 5. Spending                                                | ✅ Done     |
 | 6. Recurring bills                                         | ✅ Done     |
-| 7. Engine on real data                                     | ⏳ Next     |
-| 8. Rewards dashboard                                       | —           |
+| 7. Engine on real data                                     | ✅ Done     |
+| 8. Rewards dashboard                                       | ⏳ Next     |
 | 9. Best-card lookup                                        | —           |
 | 10. Settings                                               | —           |
 | 11. Wrap-up                                                | —           |
@@ -321,6 +321,36 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   The advice uses it, so cap usage so far isn't considered yet; step 7 adds that.
 
 - **Web:** new **Recurring** page (`/recurring`): add form, list with the next charge, the card, a monthly total, the better-card note with a Switch button, edit (amount, card), pause/resume, and remove.
+
+### Step 7 decisions (engine on real data)
+
+- **Engine loader** (`services/engine_loader.py`, built in step 6) plus **`services/rewards.py`**:
+  - Every transaction up to a date is scored in date order, so caps are used exactly as you used them.
+  - The cap ledger now also feeds the recurring-bill advice: a card whose bonus cap is used up isn't suggested at its bonus rate.
+- **Rotating activation:** `PUT`/`DELETE /wallet/cards/{id}/activations/{year}/{quarter}`. Wallet cards list this quarter and announced quarters with categories, the deadline and your activated flag. The web Wallet shows a checkbox per quarter ("I activated this with the issuer").
+- **Choice pick:** `PUT /wallet/cards/{id}/choice`, validated against the card's `choice_options`.
+  - Effective-dated: a first pick counts from the card's open date, later changes from today, and a same-day change replaces.
+  - The web Wallet shows a "Your choice category" picker with how often the issuer allows changes.
+- **Your point values:** `GET`/`PUT /me/valuations` returns our default, its source, your override and the effective value.
+  - Overrides are 0–10¢. Cash programs stay at 1¢.
+  - `null` clears an override.
+  - The UI arrives with Settings in step 10.
+- **New earn-rule conditions** (migration `0003`; carddata, engine and seed):
+  - `min_transaction_cents`: Peloton's "over $150" on Sapphire Preferred and Reserve, stored as 15,001 cents.
+  - `intro_months`: Bank of America Customized Cash now has a 6% choice rule for the first 12 months after opening, next to the ongoing 3%.
+- **`transactions.via_portal`** (migration `0004`) plus a "Booked through the card's travel portal" checkbox. Portal rates (Chase Travel 5x, Capital One Travel 10x) now apply to logged spending. The engine reads it as "through that card's own portal", so "optimal" means "had you booked through the better card's portal".
+- **Real-card golden scenarios** (`tests/golden/real_*.yaml`, `catalog: true`, `as_of` date):
+  - Cards covered: Amex Gold caps and the superstore exclusion; Sapphire Preferred merchant vs. category and online-only groceries; Freedom Flex pooling with a Sapphire; Discover rotating activation; Amex Platinum's $500k flight cap; Venture X portal rates.
+  - **`carddata validate` now fails if a real-card scenario no longer matches the verified catalog** (earn rules, caps, rotating quarters, default point values), so a data change can't silently break the engine's expectations.
+  - There is also a made-up-card scenario for the intro and minimum-purchase conditions.
+- **Same-day corrections:** `carddata seed` lets rows that start on a card's current verification date be corrected in place (older history stays append-only). `review` and `validate` now include `intro_months` in a rule's identity.
+- **Still not modelled** (recorded in DATA_DECISIONS.md):
+  - automatic top-category cards (Citi Custom Cash, still unverified)
+  - a cap that applies to only one choice (Bilt grocery)
+  - Bilt housing tiers
+  - free-night awards
+  - spend-unlocked credits
+  - partner-restaurant networks
 
 ### Proposed order
 

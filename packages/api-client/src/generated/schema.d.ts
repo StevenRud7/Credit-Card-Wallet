@@ -356,6 +356,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/valuations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Valuations
+         * @description Point values per program: our default, your override, and the one we use.
+         */
+        get: operations["getValuations"];
+        /**
+         * Set Valuations
+         * @description Set (or clear with null) your own cents-per-point values.
+         */
+        put: operations["setValuations"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/wallet/cards": {
         parameters: {
             query?: never;
@@ -390,6 +414,48 @@ export interface paths {
         head?: never;
         /** Update Wallet Card */
         patch: operations["updateWalletCard"];
+        trace?: never;
+    };
+    "/api/v1/wallet/cards/{user_card_id}/activations/{year}/{quarter}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Activate Quarter
+         * @description Record that you activated this quarter's rotating categories with the issuer.
+         */
+        put: operations["activateQuarter"];
+        post?: never;
+        /** Deactivate Quarter */
+        delete: operations["deactivateQuarter"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/wallet/cards/{user_card_id}/choice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Choice Category
+         * @description Your pick on a choose-your-category card (applies from today; a first pick also
+         *     covers earlier spending on the card).
+         */
+        put: operations["setChoiceCategory"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/transactions": {
@@ -744,6 +810,22 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** ChoiceIn */
+        ChoiceIn: {
+            /** Category Slug */
+            category_slug: string;
+        };
+        /** ChoiceStatus */
+        ChoiceStatus: {
+            /** Options */
+            options: components["schemas"]["CategoryRef"][];
+            selected: components["schemas"]["CategoryRef"] | null;
+            /**
+             * Change Frequency
+             * @enum {string}
+             */
+            change_frequency: "monthly" | "quarterly" | "anytime" | "annually";
+        };
         /** ChoiceSummary */
         ChoiceSummary: {
             /**
@@ -1020,6 +1102,56 @@ export interface components {
              */
             default_cpp: string;
         };
+        /** ProgramValuation */
+        ProgramValuation: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cash" | "points" | "miles";
+            /**
+             * Default Cpp
+             * @description Our default, in cents per point.
+             */
+            default_cpp: string;
+            /**
+             * Default Source
+             * @description Where the default comes from.
+             */
+            default_source: string | null;
+            /**
+             * Override Cpp
+             * @description Your value, if you set one.
+             */
+            override_cpp: string | null;
+            /**
+             * Effective Cpp
+             * @description What we use: yours, else the default.
+             */
+            effective_cpp: string;
+        };
+        /** QuarterStatus */
+        QuarterStatus: {
+            /** Year */
+            year: number;
+            /** Quarter */
+            quarter: number;
+            /** Categories */
+            categories: string[];
+            /**
+             * Activated
+             * @description You told us you activated this quarter.
+             */
+            activated: boolean;
+            /** Activation Deadline */
+            activation_deadline: string | null;
+            /** Current */
+            current: boolean;
+        };
         /** QuickAddIn */
         QuickAddIn: {
             /** Merchant Slug */
@@ -1270,6 +1402,11 @@ export interface components {
             /** Note */
             note?: string | null;
             /**
+             * Via Portal
+             * @default false
+             */
+            via_portal: boolean;
+            /**
              * Source
              * @default manual
              * @enum {string}
@@ -1314,6 +1451,11 @@ export interface components {
              * @enum {string}
              */
             source: "manual" | "recurring" | "csv" | "receipt" | "quick_add";
+            /**
+             * Via Portal
+             * @description Booked through the card issuer's travel portal.
+             */
+            via_portal: boolean;
             /** Note */
             note: string | null;
         };
@@ -1335,6 +1477,8 @@ export interface components {
             user_card_id?: string | null;
             /** Note */
             note?: string | null;
+            /** Via Portal */
+            via_portal?: boolean | null;
         };
         /** TransactionsResponse */
         TransactionsResponse: {
@@ -1346,6 +1490,21 @@ export interface components {
             purchases_cents: number;
             /** Refunds Cents */
             refunds_cents: number;
+        };
+        /** ValuationsResponse */
+        ValuationsResponse: {
+            /** Programs */
+            programs: components["schemas"]["ProgramValuation"][];
+        };
+        /** ValuationsUpdate */
+        ValuationsUpdate: {
+            /**
+             * Overrides
+             * @description Program slug -> cents per point as a string (e.g. "1.7"), or null to use the default.
+             */
+            overrides: {
+                [key: string]: string | null;
+            };
         };
         /** WalletCard */
         WalletCard: {
@@ -1374,6 +1533,13 @@ export interface components {
             notes: string | null;
             /** Counts Toward 524 */
             counts_toward_524: boolean;
+            /**
+             * Rotating
+             * @description This and announced later quarters, for rotating-category cards.
+             */
+            rotating: components["schemas"]["QuarterStatus"][];
+            /** @description For choose-your-category cards. */
+            choice: components["schemas"]["ChoiceStatus"] | null;
         };
         /** WalletCardCreate */
         WalletCardCreate: {
@@ -2125,6 +2291,70 @@ export interface operations {
             };
         };
     };
+    getValuations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValuationsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setValuations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValuationsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValuationsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listWalletCards: {
         parameters: {
             query?: never;
@@ -2231,6 +2461,110 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["WalletCardUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletCard"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    activateQuarter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+                year: number;
+                quarter: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletCard"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deactivateQuarter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+                year: number;
+                quarter: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletCard"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setChoiceCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChoiceIn"];
             };
         };
         responses: {

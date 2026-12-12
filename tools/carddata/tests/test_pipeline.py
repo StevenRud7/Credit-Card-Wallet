@@ -225,3 +225,20 @@ def test_choice_rules_need_choice_options(imported: DataPaths) -> None:
     unknown = missing.model_copy(update={"choice_options": [options]})
     errors, _ = check_card(unknown, catalog, {card.slug}, strict=True)
     assert any("unknown category 'no_such_category'" in e for e in errors)
+
+
+def test_real_card_golden_scenarios_match_the_catalog() -> None:
+    """The real catalog passes, and a changed rate in a real-card scenario is caught."""
+    from carddata.paths import data_paths
+    from carddata.validate import Result, _check_golden_against_catalog, _check_real_card
+
+    catalog = load_catalog(data_paths())
+    result = Result()
+    _check_golden_against_catalog(result, catalog)
+    assert result.errors == []
+
+    spec = {"earn": [{"type": "category", "category": "groceries", "multiplier": 5,
+                      "cap_group": "supermarkets-25k"}]}  # fmt: skip
+    problems = _check_real_card("x.yaml", "amex-gold", spec, catalog, TODAY)
+    assert any("no longer has earn rule" in p for p in problems)
+    assert _check_real_card("x.yaml", "no-such-card", {}, catalog, TODAY)

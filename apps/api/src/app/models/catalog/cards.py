@@ -124,10 +124,18 @@ class EarnRule(UUIDPrimaryKeyMixin, EffectiveDatedMixin, Base):
     requires_activation: Mapped[bool] = mapped_column(default=False)
     portal_only: Mapped[bool] = mapped_column(default=False)
     notes: Mapped[str | None] = mapped_column(Text)
+    # Only purchases of at least this size qualify (e.g. Peloton "over $150").
+    min_transaction_cents: Mapped[Cents | None]
+    # Only during the first N months after account opening (intro rates).
+    intro_months: Mapped[int | None]
 
     __table_args__ = (
         valid_range_check(),
         CheckConstraint("multiplier >= 0", name="multiplier_non_negative"),
+        CheckConstraint(
+            "min_transaction_cents IS NULL OR min_transaction_cents > 0", name="min_positive"
+        ),
+        CheckConstraint("intro_months IS NULL OR intro_months > 0", name="intro_positive"),
         CheckConstraint(
             "match_type <> 'category' OR category_id IS NOT NULL", name="category_rule_has_category"
         ),

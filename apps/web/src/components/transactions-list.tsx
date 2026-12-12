@@ -62,6 +62,7 @@ function Row({ tx }: { tx: Tx }) {
       </span>
       {refund ? <Badge variant="outline">Refund</Badge> : null}
       {tx.source === "quick_add" ? <Badge variant="secondary">Quick-add</Badge> : null}
+      {tx.via_portal ? <Badge variant="secondary">Portal</Badge> : null}
       <span className={`w-24 text-right font-medium tabular-nums ${refund ? "text-success" : ""}`}>
         {refund ? "−" : ""}
         {formatUsd(tx.amount_cents)}

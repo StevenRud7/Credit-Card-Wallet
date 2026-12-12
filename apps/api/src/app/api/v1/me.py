@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, Response, status
 from fastapi.responses import JSONResponse
 
 from app.api.v1.auth import account_errors, clear_session_cookies
+from app.api.v1.catalog import _num
 from app.auth.dependencies import (
     AccountServiceDep,
     CurrentUserDep,
@@ -17,10 +18,19 @@ from app.auth.dependencies import (
 )
 from app.db.session import DbSession
 from app.errors import ProblemError
-from app.schemas.auth import DeleteAccountRequest, MeResponse, MeUpdate
+from app.schemas.auth import (
+    DeleteAccountRequest,
+    MeResponse,
+    MeUpdate,
+    ProgramValuation,
+    ValuationsResponse,
+    ValuationsUpdate,
+)
 from app.security.keys import KeyProvider
 from app.services.accounts import check_timezone
 from app.services.profile import Profile, export_user_data, load_profile
+from app.services.valuations import ValuationRow, ValuationService
+from app.services.wallet import WalletError
 
 router = APIRouter(prefix="/me", tags=["me"])
 KeysDep = Annotated[KeyProvider | None, Depends(get_keys)]
@@ -103,3 +113,38 @@ async def delete_me(
     with account_errors():
         await accounts.delete_account(user.id, body.password)
     clear_session_cookies(response, settings)
+
+
+def _valuations(rows: list[ValuationRow]) -> ValuationsResponse:
+    return ValuationsResponse(
+        programs=[
+            ProgramValuation(
+                slug=r.program.slug,
+                name=r.program.name,
+                kind=r.program.kind.value,
+                default_cpp=_num(r.program.default_cpp),
+                default_source=r.program.cpp_source,
+                override_cpp=_num(r.override) if r.override is not None else None,
+                effective_cpp=_num(r.effective),
+            )
+            for r in rows
+        ]
+    )
+
+
+@router.get("/valuations", operation_id="getValuations")
+async def get_valuations(user: CurrentUserDep, session: DbSession) -> ValuationsResponse:
+    """Point values per program: our default, your override, and the one we use."""
+    return _valuations(await ValuationService(session, user.id).list_values())
+
+
+@router.put("/valuations", operation_id="setValuations")
+async def set_valuations(
+    body: ValuationsUpdate, user: CurrentUserDep, session: DbSession
+) -> ValuationsResponse:
+    """Set (or clear with null) your own cents-per-point values."""
+    try:
+        rows = await ValuationService(session, user.id).set_values(body.overrides)
+    except WalletError as exc:
+        raise ProblemError(exc.status, exc.detail) from exc
+    return _valuations(rows)

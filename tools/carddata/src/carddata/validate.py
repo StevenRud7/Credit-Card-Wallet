@@ -18,6 +18,7 @@ import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlsplit
@@ -150,7 +151,16 @@ def check_card(
         + _group_overlaps(
             "earn rule",
             [
-                ((e.match.type.value, e.match.category, e.match.merchant, e.portal_only), e)
+                (
+                    (
+                        e.match.type.value,
+                        e.match.category,
+                        e.match.merchant,
+                        e.portal_only,
+                        e.intro_months,
+                    ),
+                    e,
+                )
                 for e in card.earn
             ],
         )
@@ -324,6 +334,100 @@ def _check_golden(result: Result) -> None:
         result.errors += [f"golden {path.name}: {f}" for f in failures]
 
 
+def _num(value: Any) -> Decimal:
+    return Decimal(str(value)).normalize()
+
+
+def _golden_rule_key(rule: dict[str, Any]) -> tuple[Any, ...]:
+    return (
+        rule["type"],
+        rule.get("category"),
+        rule.get("merchant"),
+        _num(rule["multiplier"]),
+        rule.get("intro_months"),
+        rule.get("min_transaction_cents"),
+        rule.get("cap_group"),
+    )
+
+
+def _catalog_rule_keys(card: CardFile, on: date) -> set[tuple[Any, ...]]:
+    return {
+        (
+            e.match.type.value,
+            e.match.category,
+            e.match.merchant,
+            _num(e.multiplier),
+            e.intro_months,
+            e.min_transaction_cents,
+            e.cap_group,
+        )
+        for e in card.earn
+        if e.valid_from <= on and (e.valid_to is None or on < e.valid_to)
+    }
+
+
+def _check_real_card(
+    name: str, slug: str, spec: dict[str, Any], catalog: Catalog, on: date
+) -> list[str]:
+    card = catalog.cards.get(slug)
+    if card is None:
+        return [f"golden {name}: card {slug!r} is not a verified catalog card"]
+    problems: list[str] = []
+    keys = _catalog_rule_keys(card, on)
+    for rule in spec.get("earn", []):
+        if _golden_rule_key(rule) not in keys:
+            problems.append(f"golden {name}: {slug} no longer has earn rule {rule}")
+    caps = {
+        c.id: (c.amount_cents, c.period.value, _num(c.rate_after_cap))
+        for c in card.cap_groups
+        if c.valid_from <= on and (c.valid_to is None or on < c.valid_to)
+    }
+    for cap in spec.get("cap_groups", []):
+        want = (int(cap["amount_cents"]), cap["period"], _num(cap.get("rate_after_cap", 1)))
+        if caps.get(cap["key"]) != want:
+            problems.append(f"golden {name}: {slug} cap {cap['key']!r} differs from the catalog")
+    calendars = {
+        (r.year, r.quarter): next((e for e in r.cards if e.card == slug), None)
+        for r in catalog.rotating.values()
+    }
+    for q in spec.get("rotating", []):
+        entry = calendars.get((int(q["year"]), int(q["quarter"])))
+        if (
+            entry is None
+            or set(entry.categories) != set(q.get("categories", []))
+            or set(entry.merchants) != set(q.get("merchants", []))
+        ):
+            quarter = f"{q['year']} Q{q['quarter']}"
+            problems.append(f"golden {name}: {slug} rotating {quarter} differs from the catalog")
+    return problems
+
+
+def _check_golden_against_catalog(result: Result, catalog: Catalog) -> None:
+    """Golden scenarios that use REAL cards (`catalog: true`) must still describe them:
+    every earn rule, cap, rotating quarter and default point value in the scenario has to
+    match the verified catalog on the scenario's `as_of` date. A data change that breaks
+    one fails validation (and CI) until the scenario is updated on purpose."""
+    cpp = {v.program: _num(v.cpp) for v in catalog.valuations.valuations}
+    for path in sorted(GOLDEN_DIR.glob("*.yaml")):
+        data = yamlio.plain(yamlio.load(path))
+        real = {slug: spec for slug, spec in data.get("cards", {}).items() if spec.get("catalog")}
+        if not real:
+            continue
+        name = path.name
+        if "as_of" not in data:
+            result.errors.append(f"golden {name}: real-card scenarios need an `as_of` date")
+            continue
+        on = date.fromisoformat(str(data["as_of"]))
+        for slug, spec in real.items():
+            result.errors += _check_real_card(name, slug, spec, catalog, on)
+        for slug, program in data.get("programs", {}).items():
+            if slug in cpp and _num(program["cpp"]) != cpp[slug]:
+                result.errors.append(
+                    f"golden {name}: {slug} is valued at {program['cpp']}¢ but the default is "
+                    f"{cpp[slug]}¢"
+                )
+
+
 def validate(paths: DataPaths, *, golden: bool = True) -> Result:
     result = Result()
     _validate_files(paths, result)
@@ -336,4 +440,7 @@ def validate(paths: DataPaths, *, golden: bool = True) -> Result:
     _check_notices(paths, result)
     if golden:
         _check_golden(result)
+        # Real-card scenarios describe the repository's catalog, not test fixtures.
+        if paths.root.resolve() == (REPO_ROOT / "card-data").resolve():
+            _check_golden_against_catalog(result, catalog)
     return result

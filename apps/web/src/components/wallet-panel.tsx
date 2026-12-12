@@ -268,6 +268,104 @@ function EditCard({ item, onDone }: { item: WalletCard; onDone: () => void }) {
   );
 }
 
+const CHANGE_LABEL = {
+  monthly: "once a month",
+  quarterly: "once a quarter",
+  anytime: "any time",
+  annually: "once a year",
+} as const;
+
+/** Rotating-category activation toggles and the choose-your-category pick. */
+function CardStateControls({ item }: { item: WalletCard }) {
+  const queryClient = useQueryClient();
+  const done = async () => {
+    await queryClient.invalidateQueries({ queryKey: WALLET_KEY });
+  };
+  const activate = useMutation({
+    mutationFn: ({ year, quarter, on }: { year: number; quarter: number; on: boolean }) => {
+      const params = { params: { path: { user_card_id: item.id, year, quarter } } };
+      return on
+        ? unwrap(
+            api.PUT("/api/v1/wallet/cards/{user_card_id}/activations/{year}/{quarter}", params),
+          )
+        : unwrap(
+            api.DELETE("/api/v1/wallet/cards/{user_card_id}/activations/{year}/{quarter}", params),
+          );
+    },
+    onSuccess: done,
+  });
+  const choose = useMutation({
+    mutationFn: (slug: string) =>
+      unwrap(
+        api.PUT("/api/v1/wallet/cards/{user_card_id}/choice", {
+          params: { path: { user_card_id: item.id } },
+          body: { category_slug: slug },
+        }),
+      ),
+    onSuccess: done,
+  });
+  if (item.status !== "open" || (item.rotating.length === 0 && !item.choice)) return null;
+  return (
+    <div className="flex flex-col gap-2 rounded-lg bg-muted/50 p-3 text-sm">
+      {item.rotating.map((q) => (
+        <label key={`${q.year}-${q.quarter}`} className="flex items-start gap-2">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={q.activated}
+            disabled={activate.isPending}
+            onChange={(e) => {
+              activate.mutate({ year: q.year, quarter: q.quarter, on: e.target.checked });
+            }}
+          />
+          <span>
+            <span className="font-medium">
+              {q.current ? "This quarter" : "Next"} (Q{q.quarter} {q.year}):
+            </span>{" "}
+            {q.categories.join(", ") || "categories not announced"}.{" "}
+            <span className="text-muted-foreground">
+              I activated this with the issuer
+              {q.activation_deadline ? ` (deadline ${formatDate(q.activation_deadline)})` : ""}.
+            </span>
+          </span>
+        </label>
+      ))}
+      {item.choice ? (
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`choice-${item.id}`}>Your choice category</Label>
+          <select
+            id={`choice-${item.id}`}
+            className={SELECT_CLASS}
+            value={item.choice.selected?.slug ?? ""}
+            disabled={choose.isPending}
+            onChange={(e) => {
+              if (e.target.value) choose.mutate(e.target.value);
+            }}
+          >
+            <option value="" disabled>
+              Pick the one you chose with the issuer
+            </option>
+            {item.choice.options.map((o) => (
+              <option key={o.slug} value={o.slug}>
+                {o.name}
+              </option>
+            ))}
+          </select>
+          <span className="text-xs text-muted-foreground">
+            The issuer lets you change it {CHANGE_LABEL[item.choice.change_frequency]}. A change
+            here applies from today.
+          </span>
+        </div>
+      ) : null}
+      {activate.isError || choose.isError ? (
+        <p role="alert" className="text-destructive">
+          {errorMessage(activate.error ?? choose.error)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function WalletItem({ item }: { item: WalletCard }) {
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
@@ -319,6 +417,7 @@ function WalletItem({ item }: { item: WalletCard }) {
           </>
         ) : null}
       </dl>
+      <CardStateControls item={item} />
       {editing ? (
         <EditCard
           item={item}

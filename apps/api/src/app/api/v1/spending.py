@@ -71,6 +71,7 @@ def _tx(row: TxRow) -> TransactionOut:
         category_source=tx.category_source.value,
         card=_card(row.card),
         source=tx.source.value,
+        via_portal=tx.via_portal,
         note=tx.note,
     )
 

@@ -93,6 +93,8 @@ async def load_card_terms(
                 valid_from=r.valid_from,
                 valid_to=r.valid_to,
                 note=r.notes,
+                min_transaction_cents=r.min_transaction_cents,
+                intro_months=r.intro_months,
             )
         )
 

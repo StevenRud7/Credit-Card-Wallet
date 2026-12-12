@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import calendar
 from datetime import date
 
 from app.domain.types import CapPeriod
@@ -9,6 +10,13 @@ from app.domain.types import CapPeriod
 
 def quarter_of(on: date) -> int:
     return (on.month - 1) // 3 + 1
+
+
+def add_months(on: date, months: int) -> date:
+    """`on` plus whole months, clamped to the month's last day (Jan 31 + 1 = Feb 28/29)."""
+    index = on.month - 1 + months
+    year, month = on.year + index // 12, index % 12 + 1
+    return date(year, month, min(on.day, calendar.monthrange(year, month)[1]))
 
 
 def anniversary(opened_on: date, year: int) -> date:

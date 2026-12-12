@@ -59,9 +59,10 @@ earn:
       type: merchant
       merchant: peloton
     multiplier: "10"
+    min_transaction_cents: 15001
     notes:
       "Limited-time through 2027-12-31: equipment and accessories over $150 direct from Peloton,
-      up to $5,000 total (minimum and limit not modelled)"
+      up to $5,000 total ($5,000 limit not modelled)"
 credits:
   - valid_from: "2026-12-12"
     id: travel-credit

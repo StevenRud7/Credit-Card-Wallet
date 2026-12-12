@@ -191,6 +191,7 @@ async def _sync_rows(
     append_only: bool,
     report: SeedReport,
     label: str,
+    correction_from: date | None = None,
 ) -> list[Any]:
     existing = list(
         (await session.execute(select(model).where(model.card_id == card.id))).scalars()
@@ -211,6 +212,15 @@ async def _sync_rows(
             row = model(id=new_id(), card_id=card.id, **d)
             session.add(row)
             report.rows_inserted += 1
+        elif correction_from is not None and row.valid_from == correction_from:
+            # Same-day correction: rows starting on the card's current verification date
+            # belong to that verification and may be fixed in place. Older rows never are.
+            changed = False
+            for name, value in d.items():
+                if getattr(row, name) != value:
+                    setattr(row, name, value)
+                    changed = True
+            report.rows_replaced += 1 if changed else 0
         else:
             for name, value in d.items():
                 if name == "valid_to":
@@ -291,7 +301,7 @@ async def _seed_card(
              "rate_after_cap": c.rate_after_cap, "valid_from": c.valid_from, "valid_to": c.valid_to}
             for c in spec.cap_groups
         ],
-        ("key", "valid_from"), append_only, report, "cap group",
+        ("key", "valid_from"), append_only, report, "cap group", spec.last_verified_on,
     )  # fmt: skip
     await session.flush()
 
@@ -316,11 +326,12 @@ async def _seed_card(
              "merchant_id": need("merchant", e.match.merchant),
              "cap_group_id": cap_id(e.cap_group, e.valid_from),
              "requires_activation": e.requires_activation, "portal_only": e.portal_only,
+             "min_transaction_cents": e.min_transaction_cents, "intro_months": e.intro_months,
              "notes": e.notes, "valid_from": e.valid_from, "valid_to": e.valid_to}
             for e in spec.earn
         ],
-        ("match_type", "category_id", "merchant_id", "portal_only", "valid_from"),
-        append_only, report, "earn rule",
+        ("match_type", "category_id", "merchant_id", "portal_only", "intro_months", "valid_from"),
+        append_only, report, "earn rule", spec.last_verified_on,
     )  # fmt: skip
     await _sync_rows(
         session, CardFee, card,
@@ -329,7 +340,7 @@ async def _seed_card(
              "fx_fee_bps": f.fx_fee_bps, "valid_from": f.valid_from, "valid_to": f.valid_to}
             for f in spec.fees
         ],
-        ("valid_from",), append_only, report, "fee",
+        ("valid_from",), append_only, report, "fee", spec.last_verified_on,
     )  # fmt: skip
     await _sync_rows(
         session, CardCredit, card,
@@ -342,7 +353,7 @@ async def _seed_card(
              "valid_from": c.valid_from, "valid_to": c.valid_to}
             for c in spec.credits
         ],
-        ("key", "valid_from"), append_only, report, "credit",
+        ("key", "valid_from"), append_only, report, "credit", spec.last_verified_on,
     )  # fmt: skip
     await _sync_rows(
         session, SignupBonus, card,
@@ -356,6 +367,7 @@ async def _seed_card(
             for b in spec.signup_bonuses
         ],
         ("is_public_offer", "valid_from"), append_only, report, "sign-up bonus",
+        spec.last_verified_on,
     )  # fmt: skip
 
     # Not effective-dated: replaced wholesale.

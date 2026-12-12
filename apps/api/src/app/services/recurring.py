@@ -26,11 +26,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.mixins import new_id
 from app.db.user_scope_guard import SKIP_USER_SCOPE_CHECK
 from app.domain.best_card import rank_cards
-from app.domain.types import EarnMatchType, EngineContext, Spend, WalletCard
+from app.domain.types import EarnMatchType, Spend
 from app.models import Card, Category, Merchant, RecurringExpense, Transaction, User, UserCard
 from app.models.enums import CategorySource, RecurringFrequency, TransactionSource
 from app.services import schedule
-from app.services.engine_loader import load_context, load_wallet
+from app.services.rewards import UserScore, score_user
 from app.services.spending import SpendingError, SpendingService, clean_text
 
 log = logging.getLogger(__name__)
@@ -72,14 +72,12 @@ def _rate(cents_per_dollar: Decimal) -> str:
 
 
 def advise(
-    bill: RecurringExpense,
-    spend: Spend,
-    wallet: list[WalletCard],
-    ctx: EngineContext,
-    merchant_name: str | None = None,
+    bill: RecurringExpense, spend: Spend, scored: UserScore, merchant_name: str | None = None
 ) -> Advice | None:
-    """Flag a bill on a base-rate card (or no card) when a better open card exists."""
-    rankings = rank_cards(spend, wallet, ctx)
+    """Flag a bill on a base-rate card (or no card) when a better open card exists.
+    Cap usage so far counts: a card whose bonus cap is used up isn't suggested at its
+    bonus rate."""
+    rankings = rank_cards(spend, scored.wallet, scored.ctx, scored.ledger)
     if not rankings:
         return None
     best = rankings[0]
@@ -151,8 +149,7 @@ class RecurringService:
         ).all()
         if not rows:
             return []
-        wallet = await load_wallet(self.session, self.user_id)
-        ctx = await load_context(self.session, self.user_id)
+        scored = await score_user(self.session, self.user_id, today)
         user_cards = {
             uc.id: uc
             for uc in (
@@ -172,7 +169,7 @@ class RecurringService:
                 merchant_category=cat_slug.get(merchant.default_category_id) if merchant else None,
             )
             advice = (
-                advise(bill, spend, wallet, ctx, merchant.name if merchant else None)
+                advise(bill, spend, scored, merchant.name if merchant else None)
                 if bill.active
                 else None
             )

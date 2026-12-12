@@ -1,0 +1,59 @@
+name: real-discover-rotating
+description: >
+  REAL CARD (catalog: discover-it-cash-back, verified 2026-12-12). Q4 2026 5% categories
+  (restaurants, entertainment, utilities incl. phone/internet) earn 5% only on the copy
+  that was activated; Q1 2027 (department stores) isn't activated on either.
+as_of: 2026-12-12
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  dining: null
+  entertainment: null
+  utilities: null
+  phone_internet: null
+  groceries: null
+  home_improvement: null
+  department_stores: null
+cards:
+  discover-it-cash-back:
+    catalog: true
+    name: Discover it
+    program: cash
+    earn:
+      - {
+          type: rotating,
+          multiplier: 5,
+          cap_group: rotating-5-quarterly,
+          requires_activation: true,
+        }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: rotating-5-quarterly, amount_cents: 150000, period: quarter, rate_after_cap: 1 }
+    rotating:
+      - { year: 2026, quarter: 4, categories: [dining, entertainment, utilities, phone_internet] }
+      - { year: 2027, quarter: 1, categories: [groceries, home_improvement, department_stores] }
+wallet:
+  - {
+      id: A,
+      card: discover-it-cash-back,
+      nickname: Activated,
+      opened_on: 2024-01-01,
+      activations: ["2026-Q4"],
+    }
+  - { id: N, card: discover-it-cash-back, nickname: Not activated, opened_on: 2024-01-01 }
+transactions:
+  - { id: t1, date: 2026-11-05, amount_cents: 10000, category: dining, card: N }
+  - { id: t2, date: 2026-11-06, amount_cents: 20000, category: utilities, card: A }
+  - { id: t3, date: 2027-01-10, amount_cents: 10000, category: department_stores, card: A }
+expect:
+  transactions:
+    t1: { earned: "100", optimal: "500", missed: "400", best_card: A }
+    t2: { earned: "1000", optimal: "1000", missed: "0", best_card: A }
+    t3: { earned: "100", optimal: "100", missed: "0" }
+  totals: { earned: "1200", optimal: "1600", missed: "400" }
+  best_card:
+    - query: { date: 2026-11-07, category: dining, amount_cents: 10000 }
+      ranking: [A, N]
+      top_value: "500"
+      card_reasons_include:
+        N: ["Activate 2026 Q4"]

@@ -1,0 +1,52 @@
+name: real-amex-gold-caps
+description: >
+  REAL CARD (catalog: amex-gold, verified 2026-12-12). 4x at U.S. supermarkets on up to
+  $25,000 per calendar year, then 1x; superstores aren't supermarkets; the cap resets in
+  January. Membership Rewards at the 2.0¢ default.
+as_of: 2026-12-12
+programs:
+  amex-mr: { name: Membership Rewards, kind: points, cpp: "2" }
+categories:
+  dining: null
+  groceries: null
+  superstores: null
+  wholesale_clubs: null
+cards:
+  amex-gold:
+    catalog: true
+    name: Amex Gold
+    program: amex-mr
+    earn:
+      - { type: category, category: dining, multiplier: 4, cap_group: dining-50k }
+      - { type: category, category: groceries, multiplier: 4, cap_group: supermarkets-25k }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: dining-50k, amount_cents: 5000000, period: calendar_year, rate_after_cap: 1 }
+      - { key: supermarkets-25k, amount_cents: 2500000, period: calendar_year, rate_after_cap: 1 }
+    exclusions: [{ category: superstores }, { category: wholesale_clubs }]
+wallet:
+  - { id: G, card: amex-gold, opened_on: 2024-03-01 }
+transactions:
+  # $24,000 of groceries at 4x: 96,000 points = $1,920.
+  - { id: t1, date: 2026-03-01, amount_cents: 2400000, category: groceries, card: G }
+  # Crosses the $25,000 cap: $1,000 at 4x + $1,000 at 1x = 5,000 points.
+  - { id: t2, date: 2026-06-01, amount_cents: 200000, category: groceries, card: G }
+  # A superstore (Walmart) is not a supermarket: 1x.
+  - {
+      id: t3,
+      date: 2026-07-01,
+      amount_cents: 10000,
+      category: superstores,
+      merchant: walmart,
+      merchant_category: superstores,
+      card: G,
+    }
+  # New calendar year: the cap resets, 4x again.
+  - { id: t4, date: 2027-01-05, amount_cents: 10000, category: groceries, card: G }
+expect:
+  transactions:
+    t1: { earned: "192000", optimal: "192000", missed: "0" }
+    t2: { earned: "10000", optimal: "10000", missed: "0" }
+    t3: { earned: "200", optimal: "200", missed: "0" }
+    t4: { earned: "800", optimal: "800", missed: "0" }
+  totals: { earned: "203000", optimal: "203000", missed: "0" }

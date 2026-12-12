@@ -104,7 +104,14 @@ def _key(entry: BaseModel) -> Any:
     data = entry.model_dump(mode="json", exclude={"valid_from", "valid_to"})
     if "match" in data:
         m = data["match"]
-        return ("earn", m["type"], m.get("category"), m.get("merchant"), data.get("portal_only"))
+        return (
+            "earn",
+            m["type"],
+            m.get("category"),
+            m.get("merchant"),
+            data.get("portal_only"),
+            data.get("intro_months"),
+        )
     if "id" in data:
         return ("id", data["id"])
     if "annual_fee_cents" in data:

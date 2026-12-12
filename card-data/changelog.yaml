@@ -55,3 +55,15 @@ entries:
   - date: '2026-12-12'
     card: chase-sapphire-preferred
     summary: 'earn rate added: 3x fandango-at-home'
+  - date: '2026-12-12'
+    card: chase-sapphire-preferred
+    summary: 'earn rate changed: 5x peloton -> 5x peloton'
+  - date: '2026-12-12'
+    card: chase-sapphire-reserve
+    summary: 'earn rate changed: 10x peloton -> 10x peloton'
+  - date: '2026-12-12'
+    card: bank-of-america-customized-cash-rewards
+    summary: 'earn rate changed: 3x choice -> 3x choice'
+  - date: '2026-12-12'
+    card: bank-of-america-customized-cash-rewards
+    summary: 'earn rate added: 6x choice'

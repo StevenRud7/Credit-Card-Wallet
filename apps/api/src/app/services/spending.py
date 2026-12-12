@@ -216,6 +216,7 @@ class SpendingService:
                 category_source=category_source,
                 source=TransactionSource(data.get("source") or "manual"),
                 note=clean_text(data.get("note"), "Note"),
+                via_portal=bool(data.get("via_portal")),
             )
         )
         await self.session.commit()
@@ -251,6 +252,8 @@ class SpendingService:
         tx.amount_cents = -amount if kind == "refund" else amount
         if "note" in changes:
             tx.note = clean_text(changes["note"], "Note")
+        if changes.get("via_portal") is not None:
+            tx.via_portal = changes["via_portal"]
         await self.session.commit()
         return await self.get(tx.id)
 

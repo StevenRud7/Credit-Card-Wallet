@@ -36,6 +36,7 @@ class TransactionOut(BaseModel):
     category_source: Literal["merchant", "user", "import_rule"]
     card: CardRef | None = Field(description="None = unknown card.")
     source: Literal["manual", "recurring", "csv", "receipt", "quick_add"]
+    via_portal: bool = Field(description="Booked through the card issuer's travel portal.")
     note: str | None
 
 
@@ -57,6 +58,7 @@ class TransactionIn(BaseModel):
     )
     user_card_id: UUID | None = Field(default=None, description="None = unknown card.")
     note: str | None = Field(default=None, max_length=1000)
+    via_portal: bool = False
     source: Literal["manual", "quick_add"] = "manual"
 
 
@@ -69,6 +71,7 @@ class TransactionUpdate(BaseModel):
     category_slug: str | None = Field(default=None, max_length=100)
     user_card_id: UUID | None = None
     note: str | None = Field(default=None, max_length=1000)
+    via_portal: bool | None = None
 
 
 class TransactionQuery(BaseModel):

@@ -1,0 +1,53 @@
+name: real-freedom-pooling
+description: >
+  REAL CARDS (catalog: chase-freedom-flex, chase-sapphire-preferred, verified 2026-12-12).
+  Freedom Flex's activated Q4 2026 groceries earn 5%: as cash-back Ultimate Rewards (1¢)
+  before a Sapphire Preferred is open, and as full Ultimate Rewards (2¢) once it is.
+as_of: 2026-12-12
+programs:
+  chase-ur-cash: { name: Ultimate Rewards (cash back), kind: points, cpp: "1" }
+  chase-ur: { name: Ultimate Rewards, kind: points, cpp: "2" }
+categories:
+  groceries: null
+  dining: null
+  drugstores: null
+cards:
+  chase-freedom-flex:
+    catalog: true
+    name: Freedom Flex
+    program: chase-ur-cash
+    earn:
+      - {
+          type: rotating,
+          multiplier: 5,
+          cap_group: rotating-5-quarterly,
+          requires_activation: true,
+        }
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: category, category: drugstores, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: rotating-5-quarterly, amount_cents: 150000, period: quarter, rate_after_cap: 1 }
+    rotating:
+      - { year: 2026, quarter: 4, categories: [groceries, dining], merchants: [american-red-cross] }
+    pooling: [{ pools_into: chase-ur, requires_any: [chase-sapphire-preferred] }]
+  chase-sapphire-preferred:
+    catalog: true
+    name: Sapphire Preferred
+    program: chase-ur
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+wallet:
+  - { id: F, card: chase-freedom-flex, opened_on: 2025-01-01, activations: ["2026-Q4"] }
+  - { id: S, card: chase-sapphire-preferred, opened_on: 2026-11-01 }
+transactions:
+  # Before the Sapphire opens: 500 points at 1¢.
+  - { id: t1, date: 2026-10-10, amount_cents: 10000, category: groceries, card: F }
+  # Sapphire open: the same 500 points pool into Ultimate Rewards at 2¢.
+  - { id: t2, date: 2026-11-10, amount_cents: 10000, category: groceries, card: F }
+expect:
+  transactions:
+    t1: { earned: "500", optimal: "500", missed: "0", best_card: F }
+    t2: { earned: "1000", optimal: "1000", missed: "0", best_card: F }
+  totals: { earned: "1500", optimal: "1500", missed: "0" }

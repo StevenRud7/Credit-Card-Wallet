@@ -1,0 +1,73 @@
+name: real-platinum-and-venture-x
+description: >
+  REAL CARDS (catalog: amex-platinum, capital-one-venture-x, verified 2026-12-12).
+  Platinum: 5x on flights up to $500,000 per calendar year, then 1x; 5x on prepaid hotels
+  only through Amex Travel. Venture X: 10x hotels through Capital One Travel vs 2x direct;
+  5x at Capital One Entertainment.
+as_of: 2026-12-12
+programs:
+  amex-mr: { name: Membership Rewards, kind: points, cpp: "2" }
+  capital-one-miles: { name: Capital One Miles, kind: miles, cpp: "1.8" }
+categories:
+  travel_general: null
+  airfare: travel_general
+  hotels: travel_general
+  car_rental: travel_general
+  vacation_rentals: travel_general
+  entertainment: null
+cards:
+  amex-platinum:
+    catalog: true
+    name: Amex Platinum
+    program: amex-mr
+    earn:
+      - { type: category, category: airfare, multiplier: 5, cap_group: flights-500k }
+      - { type: portal, category: hotels, multiplier: 5 }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: flights-500k, amount_cents: 50000000, period: calendar_year, rate_after_cap: 1 }
+  capital-one-venture-x:
+    catalog: true
+    name: Venture X
+    program: capital-one-miles
+    earn:
+      - { type: portal, category: hotels, multiplier: 10 }
+      - { type: portal, category: car_rental, multiplier: 10 }
+      - { type: portal, category: airfare, multiplier: 5 }
+      - { type: portal, category: vacation_rentals, multiplier: 5 }
+      - { type: merchant, merchant: capital-one-entertainment, multiplier: 5 }
+      - { type: base, multiplier: 2 }
+wallet:
+  - { id: P, card: amex-platinum, opened_on: 2024-01-01 }
+  - { id: X, card: capital-one-venture-x, opened_on: 2024-01-01 }
+transactions:
+  # $600,000 of flights: $500,000 at 5x + $100,000 at 1x = 2,600,000 points at 2¢.
+  - { id: flights, date: 2026-02-01, amount_cents: 60000000, category: airfare, card: P }
+  # Prepaid hotel through Amex Travel: 5x. (Venture X earns 2x off its own portal.)
+  - {
+      id: amex-portal-hotel,
+      date: 2026-03-01,
+      amount_cents: 100000,
+      category: hotels,
+      portal: true,
+      card: P,
+    }
+  # Hotel booked directly: Platinum 1x; Venture X 2x would have been better.
+  - { id: direct-hotel, date: 2026-03-02, amount_cents: 100000, category: hotels, card: P }
+  - {
+      id: c1-ent,
+      date: 2026-03-03,
+      amount_cents: 10000,
+      category: entertainment,
+      merchant: capital-one-entertainment,
+      card: X,
+    }
+expect:
+  transactions:
+    # "Booked through a portal" is read as "through the card's own portal": the best
+    # alternative is Venture X booked through Capital One Travel (10x at 1.8¢).
+    flights: { earned: "5200000", optimal: "5200000", missed: "0", best_card: P }
+    amex-portal-hotel: { earned: "10000", optimal: "18000", missed: "8000", best_card: X }
+    direct-hotel: { earned: "2000", optimal: "3600", missed: "1600", best_card: X }
+    c1-ent: { earned: "900", optimal: "900", missed: "0", best_card: X }
+  totals: { earned: "5212900", optimal: "5222500", missed: "9600" }

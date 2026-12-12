@@ -30,6 +30,7 @@ export interface Draft {
   categorySlug: string;
   cardId: string;
   note: string;
+  viaPortal: boolean;
 }
 
 export function emptyDraft(): Draft {
@@ -42,6 +43,7 @@ export function emptyDraft(): Draft {
     categorySlug: "",
     cardId: "",
     note: "",
+    viaPortal: false,
   };
 }
 
@@ -55,6 +57,7 @@ export function draftFromTx(tx: Tx): Draft {
     categorySlug: tx.category.slug,
     cardId: tx.card?.id ?? "",
     note: tx.note ?? "",
+    viaPortal: tx.via_portal,
   };
 }
 
@@ -115,6 +118,7 @@ export function SpendingForm({
         category_slug: draft.categorySlug || null,
         user_card_id: draft.cardId || null,
         note: draft.note.trim() || null,
+        via_portal: draft.viaPortal,
       };
       const tx = editing
         ? await unwrap(
@@ -277,6 +281,16 @@ export function SpendingForm({
           set({ note: e.target.value });
         }}
       />
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={draft.viaPortal}
+          onChange={(e) => {
+            set({ viaPortal: e.target.checked });
+          }}
+        />
+        Booked through the card&apos;s travel portal (e.g. Chase Travel, Capital One Travel)
+      </label>
       {!editing ? (
         <label className="flex items-center gap-2 text-sm">
           <input

@@ -84,6 +84,8 @@ class Transaction(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     recurring_period: Mapped[date | None]
     import_batch_id: Mapped[UUID | None]
     note: Mapped[str | None] = mapped_column(Text)
+    # Booked through the card issuer's travel portal (portal-only rates apply).
+    via_portal: Mapped[bool] = mapped_column(default=False, server_default=text("false"))
 
     __table_args__ = (
         *owned_ref("transactions", "member_id", "household_members", on_delete="CASCADE"),

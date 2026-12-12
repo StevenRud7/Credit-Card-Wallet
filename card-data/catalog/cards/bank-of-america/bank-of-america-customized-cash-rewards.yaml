@@ -23,13 +23,6 @@ earn:
     multiplier: "1"
   - valid_from: "2026-12-12"
     match:
-      type: choice
-    multiplier: "3"
-    cap_group: combined-2500-quarter
-    notes: Your choice category (change once a calendar month). 6% (3% + 3% bonus) in the first year
-      from account opening is not modelled yet.
-  - valid_from: "2026-12-12"
-    match:
       type: category
       category: groceries
     multiplier: "2"
@@ -42,6 +35,22 @@ earn:
     multiplier: "2"
     cap_group: combined-2500-quarter
     notes: Wholesale clubs
+  - valid_from: "2026-12-12"
+    match:
+      type: choice
+    multiplier: "3"
+    cap_group: combined-2500-quarter
+    notes:
+      "Your choice category (change once a calendar month): 3% after the first year from account
+      opening."
+  - valid_from: "2026-12-12"
+    match:
+      type: choice
+    multiplier: "6"
+    cap_group: combined-2500-quarter
+    intro_months: 12
+    notes: 6% (3% + 3% first-year bonus) in your choice category during the first year from account
+      opening.
 cap_groups:
   - valid_from: "2026-12-12"
     id: combined-2500-quarter

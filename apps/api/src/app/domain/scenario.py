@@ -70,6 +70,8 @@ def _rule(d: Data) -> EarnRule:
         portal_only=bool(d.get("portal_only", False)),
         valid_from=_date(d.get("valid_from", date.min)),
         valid_to=_opt_date(d.get("valid_to")),
+        min_transaction_cents=d.get("min_transaction_cents"),
+        intro_months=d.get("intro_months"),
     )
 
 

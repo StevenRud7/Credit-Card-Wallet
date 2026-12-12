@@ -339,6 +339,32 @@
           "title": "Portal Only",
           "type": "boolean"
         },
+        "min_transaction_cents": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Transaction Cents"
+        },
+        "intro_months": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intro Months"
+        },
         "notes": {
           "anyOf": [
             {

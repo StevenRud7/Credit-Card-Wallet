@@ -74,6 +74,10 @@ class EarnRule:
     valid_from: date = date.min
     valid_to: date | None = None
     note: str | None = None
+    # Only purchases of at least this size qualify (e.g. "over $150").
+    min_transaction_cents: int | None = None
+    # Only during the first N months after the card was opened (intro rates).
+    intro_months: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
