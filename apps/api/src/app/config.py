@@ -50,6 +50,11 @@ class Settings(BaseSettings):
     verify_email_ttl_hours: int = Field(default=24, ge=1, le=168)
     reset_password_ttl_minutes: int = Field(default=60, ge=5, le=1440)
 
+    # ---- Moderation ----
+    # Open merchant-coding reports from this many people (same merchant, card and
+    # category) flag the group as "surfaced" at the top of the admin queue.
+    merchant_report_threshold: int = Field(default=3, ge=1, le=100)
+
     # ---- Web app (links in emails) ----
     web_base_url: str = "http://localhost:3000"
 

@@ -10,6 +10,7 @@ from typing import Any
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    admin,
     auth,
     catalog,
     health,
@@ -17,6 +18,7 @@ from app.api.v1 import (
     meta,
     mfa,
     recurring,
+    reports,
     rewards,
     spending,
     wallet,
@@ -44,3 +46,5 @@ api_router.include_router(spending.router)
 api_router.include_router(recurring.router)
 api_router.include_router(rewards.router)
 api_router.include_router(mfa.router)
+api_router.include_router(reports.router)
+api_router.include_router(admin.router)

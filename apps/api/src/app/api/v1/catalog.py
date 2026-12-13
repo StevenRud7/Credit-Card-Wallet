@@ -36,6 +36,8 @@ from app.schemas.catalog import (
     SignupBonusSummary,
     SourceSummary,
 )
+from app.schemas.reports import MerchantCoding, MerchantDetail, NamedRef
+from app.services.merchant_codings import merchant_belief
 
 router = APIRouter(prefix="/catalog", tags=["catalog"])
 
@@ -131,6 +133,41 @@ async def search_merchants(
         )
         for m, c in await CatalogRepository(session).merchants(query, limit)
     ]
+
+
+MERCHANT_CODING_NOTE = (
+    "Merchant coding is set by the merchant and the card network, and can change. "
+    "Check your statement to see how a purchase actually coded."
+)
+
+
+@router.get("/merchants/{slug}", operation_id="getMerchant")
+async def get_merchant(slug: str, session: DbSession) -> MerchantDetail:
+    """How a merchant is believed to code, where that comes from, and confirmed per-card
+    (or per-network) codings from moderated user reports."""
+    belief = await merchant_belief(session, slug)
+    if belief is None:
+        raise ProblemError(404, "No merchant with that name.")
+    merchant, default = belief.merchant, belief.default_category
+    return MerchantDetail(
+        slug=merchant.slug,
+        name=merchant.name,
+        aliases=list(merchant.aliases or []),
+        default_category=CategoryRef(slug=default.slug, name=default.name),
+        confidence=merchant.confidence.value,
+        source=merchant.source,
+        codings=[
+            MerchantCoding(
+                card=NamedRef(slug=c.card.slug, name=c.card.name) if c.card else None,
+                network=NamedRef(slug=c.network.slug, name=c.network.name) if c.network else None,
+                category=CategoryRef(slug=c.category.slug, name=c.category.name),
+                report_count=c.coding.report_count,
+                confirmed_on=c.confirmed_on,
+            )
+            for c in belief.codings
+        ],
+        disclaimer=MERCHANT_CODING_NOTE,
+    )
 
 
 def _program(program: RewardProgram) -> ProgramSummary:
