@@ -41,9 +41,10 @@ def _lineage_in_order(category: str, ctx: EngineContext) -> list[str]:
     return seen
 
 
-def _auto_selections(
+def auto_selections(
     wallet_card: WalletCard, txns: Sequence[Transaction], ctx: EngineContext
 ) -> tuple[ChoiceSelection, ...]:
+    """Each cycle's automatic pick: the eligible category with the most spend in `txns`."""
     eligible = wallet_card.card.auto_choice
     totals: dict[date, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     for t in txns:
@@ -96,7 +97,7 @@ def derive_cycle_state(
         out.append(
             replace(
                 w,
-                choice_selections=(_auto_selections(w, txns, ctx) if auto else w.choice_selections),
+                choice_selections=(auto_selections(w, txns, ctx) if auto else w.choice_selections),
                 cycle_spend=_ratio_basis(w, txns, ctx) if tiered else w.cycle_spend,
             )
         )
