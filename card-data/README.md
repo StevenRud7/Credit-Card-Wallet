@@ -24,7 +24,7 @@ card-data/
 
 - No image files, issuer logos or card art. No URLs with tracking or affiliate parameters.
 - Effective-dated entries (fees, earn rules, caps, credits, sign-up bonuses) are never edited in place. Close the old entry (`valid_to`) and add a new one.
-- A `verified` card needs `last_verified_on`, `verified_by`, and a source URL on the issuer's own domain.
+- A `verified` card needs `last_verified_on` and a source URL on the issuer's own domain.
 - Every fetched upstream dataset is credited in `THIRD_PARTY_NOTICES.md` and `ATTRIBUTION.md`.
 - The golden engine scenarios must pass.
 

@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 from app.schemas.catalog import CategoryRef, ProgramSummary
+from app.schemas.spending import MerchantRef
 
 WalletStatus = Literal["open", "closed", "product_changed"]
 
@@ -36,6 +37,7 @@ class QuarterStatus(BaseModel):
     activated: bool = Field(description="You told us you activated this quarter.")
     activation_deadline: date | None
     current: bool
+    yours: bool = Field(default=False, description="Your own quarter terms, not the catalog's.")
 
 
 class ChoiceStatus(BaseModel):
@@ -64,6 +66,9 @@ class WalletCard(BaseModel):
         description="This and announced later quarters, for rotating-category cards."
     )
     choice: ChoiceStatus | None = Field(description="For choose-your-category cards.")
+    customized: bool = Field(
+        default=False, description="You edited this card's terms (only for your account)."
+    )
 
 
 class WalletCardsResponse(BaseModel):
@@ -88,3 +93,86 @@ class WalletCardUpdate(BaseModel):
     nickname: str | None = Field(default=None, max_length=100)
     notes: str | None = Field(default=None, max_length=2000)
     counts_toward_524: bool | None = None
+
+
+# ---- Personal card edits (only ever change the signed-in user's own card) ----
+
+UserMatchType = Literal["base", "category", "merchant", "portal"]
+CapPeriodName = Literal["month", "quarter", "calendar_year", "cardmember_year", "lifetime"]
+
+
+class CapOut(BaseModel):
+    amount_cents: int
+    period: CapPeriodName
+    rate_after_cap: str
+
+
+class CatalogRuleOut(BaseModel):
+    id: UUID
+    match_type: Literal["base", "category", "merchant", "portal", "rotating", "choice"]
+    category: CategoryRef | None
+    merchant: MerchantRef | None
+    multiplier: str
+    cap: CapOut | None
+    valid_from: date
+    valid_to: date | None
+    notes: str | None
+    hidden: bool = Field(description="You turned this rule off for your card.")
+
+
+class YourRuleOut(BaseModel):
+    id: UUID
+    match_type: UserMatchType
+    category: CategoryRef | None
+    merchant: MerchantRef | None
+    multiplier: str
+    cap: CapOut | None
+    valid_from: date | None
+    valid_to: date | None
+    note: str | None
+
+
+class QuarterTermsOut(BaseModel):
+    year: int
+    quarter: int
+    categories: list[CategoryRef]
+    merchants: list[MerchantRef]
+    multiplier: str | None
+    cap_amount_cents: int | None
+    requires_activation: bool
+    yours: bool
+    replaced: bool = Field(description="A catalog quarter your own terms replace.")
+    note: str | None
+
+
+class CardTermsResponse(BaseModel):
+    user_card_id: UUID
+    card_name: str
+    customized: bool
+    catalog_rules: list[CatalogRuleOut]
+    your_rules: list[YourRuleOut]
+    quarters: list[QuarterTermsOut] = Field(description="This quarter and later.")
+
+
+class YourRuleIn(BaseModel):
+    match_type: UserMatchType
+    category_slug: str | None = Field(default=None, max_length=100)
+    merchant_slug: str | None = Field(default=None, max_length=150)
+    multiplier: str = Field(max_length=12, description='Points per dollar, e.g. "3" or "1.5".')
+    cap_amount_cents: int | None = Field(default=None, gt=0)
+    cap_period: CapPeriodName | None = None
+    rate_after_cap: str | None = Field(default=None, max_length=12)
+    valid_from: date | None = None
+    valid_to: date | None = None
+    note: str | None = Field(default=None, max_length=500)
+
+
+class YourQuarterIn(BaseModel):
+    category_slugs: list[str] = Field(default_factory=list, max_length=20)
+    merchant_slugs: list[str] = Field(default_factory=list, max_length=20)
+    multiplier: str = Field(max_length=12)
+    cap_amount_cents: int | None = Field(
+        default=None, gt=0, description="None: the card's usual rotating cap (if any)."
+    )
+    requires_activation: bool = True
+    note: str | None = Field(default=None, max_length=500)

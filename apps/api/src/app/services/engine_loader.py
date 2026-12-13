@@ -2,7 +2,8 @@
 
 The engine never sees ORM objects or sessions: this module is the only bridge. It loads
 every effective-dated row (the engine filters by date itself), the user's wallet with
-rotating activations and choice selections, and the user's point-value overrides.
+rotating activations and choice selections, the user's own card edits (`personalize`),
+and the user's point-value overrides.
 
 A card's first verified terms are assumed to apply before their verification date too
 (see `backfill_first_terms`), so spending logged from before then still earns.
@@ -12,7 +13,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
 from uuid import UUID
@@ -35,7 +36,10 @@ from app.models import (
     RotatingActivation,
     RotatingCalendar,
     UserCard,
+    UserEarnRule,
+    UserHiddenEarnRule,
     UserProgramValuation,
+    UserRotatingQuarter,
 )
 from app.models.enums import ChangeFrequency
 
@@ -105,6 +109,7 @@ async def load_card_terms(
                 ratio_tiers=tuple(
                     (Decimal(t["min_pct"]), Decimal(t["multiplier"])) for t in r.ratio_tiers
                 ),
+                rule_id=str(r.id),
             )
         )
 
@@ -218,6 +223,116 @@ def backfill_first_terms(terms: d.CardTerms) -> d.CardTerms:
     )
 
 
+@dataclass(frozen=True, slots=True)
+class CardEdits:
+    """A user's own edits to one wallet card (never shared; see models.user.wallet)."""
+
+    hidden_rule_ids: frozenset[str] = frozenset()
+    rules: tuple[d.EarnRule, ...] = ()
+    quarters: tuple[d.RotatingQuarter, ...] = ()
+    caps: tuple[d.CapGroup, ...] = ()
+
+    @property
+    def empty(self) -> bool:
+        return not (self.hidden_rule_ids or self.rules or self.quarters)
+
+
+def personalize(terms: d.CardTerms, edits: CardEdits) -> d.CardTerms:
+    """The card's terms as this user sees them: catalog rules they hid are dropped, their
+    own rules added, and their quarters added or replacing the catalog's for that quarter.
+    A card that gets quarters but has no rotating rule gets one (the quarter sets the rate)."""
+    if edits.empty:
+        return terms
+    rules = [r for r in terms.earn_rules if r.rule_id not in edits.hidden_rule_ids]
+    rules.extend(edits.rules)
+    mine = {(q.year, q.quarter) for q in edits.quarters}
+    rotating = [q for q in terms.rotating if (q.year, q.quarter) not in mine]
+    rotating.extend(edits.quarters)
+    if edits.quarters and not any(r.match_type is d.EarnMatchType.ROTATING for r in rules):
+        rate = max(q.multiplier or Decimal(0) for q in edits.quarters)
+        rules.append(d.EarnRule(d.EarnMatchType.ROTATING, rate, user_defined=True))
+    return replace(
+        terms,
+        earn_rules=tuple(rules),
+        cap_groups=terms.cap_groups + edits.caps,
+        rotating=tuple(sorted(rotating, key=lambda q: (q.year, q.quarter))),
+    )
+
+
+async def load_edits(session: AsyncSession, user_id: UUID) -> dict[UUID, CardEdits]:
+    """Every wallet card's personal edits for this user."""
+    cat_slug = dict((await session.execute(select(Category.id, Category.slug))).all())
+    merchant_slug = dict((await session.execute(select(Merchant.id, Merchant.slug))).all())
+    hidden: dict[UUID, set[str]] = defaultdict(set)
+    for h in (
+        await session.execute(
+            select(UserHiddenEarnRule).where(UserHiddenEarnRule.user_id == user_id)
+        )
+    ).scalars():
+        hidden[h.user_card_id].add(str(h.earn_rule_id))
+    rules: dict[UUID, list[d.EarnRule]] = defaultdict(list)
+    caps: dict[UUID, list[d.CapGroup]] = defaultdict(list)
+    for r in (
+        await session.execute(select(UserEarnRule).where(UserEarnRule.user_id == user_id))
+    ).scalars():
+        key = f"user-{r.id}" if r.cap_amount_cents and r.cap_period else None
+        if key and r.cap_amount_cents and r.cap_period:
+            caps[r.user_card_id].append(
+                d.CapGroup(
+                    key=key,
+                    amount_cents=r.cap_amount_cents,
+                    period=d.CapPeriod(r.cap_period.value),
+                    rate_after_cap=r.rate_after_cap if r.rate_after_cap is not None else Decimal(1),
+                )
+            )
+        rules[r.user_card_id].append(
+            d.EarnRule(
+                match_type=d.EarnMatchType(r.match_type.value),
+                multiplier=r.multiplier,
+                category=cat_slug.get(r.category_id) if r.category_id else None,
+                merchant=merchant_slug.get(r.merchant_id) if r.merchant_id else None,
+                cap_group=key,
+                valid_from=r.valid_from or date.min,
+                valid_to=r.valid_to,
+                note=r.note,
+                user_defined=True,
+            )
+        )
+    quarters: dict[UUID, list[d.RotatingQuarter]] = defaultdict(list)
+    for q in (
+        await session.execute(
+            select(UserRotatingQuarter).where(UserRotatingQuarter.user_id == user_id)
+        )
+    ).scalars():
+        key = f"user-q{q.year}-{q.quarter}" if q.cap_amount_cents else None
+        if key and q.cap_amount_cents:
+            caps[q.user_card_id].append(
+                d.CapGroup(key, q.cap_amount_cents, d.CapPeriod.QUARTER, Decimal(1))
+            )
+        quarters[q.user_card_id].append(
+            d.RotatingQuarter(
+                year=q.year,
+                quarter=q.quarter,
+                categories=frozenset(cat_slug[c] for c in q.category_ids if c in cat_slug),
+                merchants=frozenset(merchant_slug[m] for m in q.merchant_ids if m in merchant_slug),
+                cap_group=key,
+                multiplier=q.multiplier,
+                requires_activation=q.requires_activation,
+                user_defined=True,
+            )
+        )
+    ids = hidden.keys() | rules.keys() | quarters.keys()
+    return {
+        uc: CardEdits(
+            hidden_rule_ids=frozenset(hidden[uc]),
+            rules=tuple(rules[uc]),
+            quarters=tuple(quarters[uc]),
+            caps=tuple(caps[uc]),
+        )
+        for uc in ids
+    }
+
+
 async def load_wallet(session: AsyncSession, user_id: UUID) -> list[d.WalletCard]:
     """Every card the user holds (open or closed: the engine checks dates)."""
     user_cards = (
@@ -243,10 +358,11 @@ async def load_wallet(session: AsyncSession, user_id: UUID) -> list[d.WalletCard
                 category=cat_slug[s.category_id], valid_from=s.valid_from, valid_to=s.valid_to
             )
         )
+    edits = await load_edits(session, user_id)
     return [
         d.WalletCard(
             id=str(uc.id),
-            card=terms[uc.card_id],
+            card=personalize(terms[uc.card_id], edits.get(uc.id, CardEdits())),
             opened_on=uc.opened_on,
             # The wallet's closed date is the last day the card was used (inclusive); the
             # engine's closed_on is exclusive.

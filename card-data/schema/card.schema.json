@@ -1085,18 +1085,6 @@
       "default": null,
       "title": "Last Verified On"
     },
-    "verified_by": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Verified By"
-    },
     "priority": {
       "$ref": "#/$defs/Priority",
       "default": "normal"

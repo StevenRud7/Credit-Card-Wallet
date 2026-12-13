@@ -77,7 +77,7 @@ def verified(imported: DataPaths, database: str) -> Iterator[DataPaths]:
     path, draft = load_drafts(imported)["chase-freedom-flex"]
     write_promotion(
         imported,
-        promote(draft, None, load_catalog(imported), [CHASE_URL], "Tester", date(2026, 12, 12)),
+        promote(draft, None, load_catalog(imported), [CHASE_URL], date(2026, 12, 12)),
         path,
     )
     yield imported

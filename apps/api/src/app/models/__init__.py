@@ -47,7 +47,10 @@ from app.models.user.wallet import (
     RotatingActivation,
     SignupBonusTracker,
     UserCard,
+    UserEarnRule,
+    UserHiddenEarnRule,
     UserProgramValuation,
+    UserRotatingQuarter,
 )
 
 __all__ = [
@@ -99,8 +102,11 @@ __all__ = [
     "TransferPartner",
     "User",
     "UserCard",
+    "UserEarnRule",
     "UserEmail",
+    "UserHiddenEarnRule",
     "UserProgramValuation",
+    "UserRotatingQuarter",
     "UserSettings",
     "UserStatus",
 ]

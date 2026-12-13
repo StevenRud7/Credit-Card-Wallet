@@ -186,6 +186,7 @@ async def test_rotating_activation(client: httpx.AsyncClient) -> None:
         "activated": False,
         "activation_deadline": None,
         "current": True,
+        "yours": False,
     }
     path = f"/api/v1/wallet/cards/{card['id']}/activations/{YEAR}/{QUARTER}"
     on = await client.put(path)

@@ -142,6 +142,7 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
 - **Database-level same-user foreign keys:**
   - References between a user's own rows (member, wallet card, recurring bill, import batch) are composite FKs on `(user_id, id)`.
   - Postgres rejects cross-user references even if application checks are bypassed. See [ADR 0002](adr/0002-user-data-isolation.md).
+- **Personal card edits** (`user_earn_rules`, `user_hidden_earn_rules`, `user_rotating_quarters`) are user-owned rows with same-user FKs to the wallet card. The engine loader applies them only to that user's wallet card. Users can never write to the shared catalog tables, and a test checks another user sees only the catalog's rules.
 - Admin dependency returns 404, not 403, for non-admins.
 - **Schema guard test** (`tests/db/test_models.py`):
   - It fails if any column looks like a card/account number, last-4, CVV, expiration, SSN, exact credit score, plain email, or IP address.

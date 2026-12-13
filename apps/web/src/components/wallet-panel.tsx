@@ -321,7 +321,8 @@ function CardStateControls({ item }: { item: WalletCard }) {
           />
           <span>
             <span className="font-medium">
-              {q.current ? "This quarter" : "Next"} (Q{q.quarter} {q.year}):
+              {q.current ? "This quarter" : "Next"} (Q{q.quarter} {q.year}
+              {q.yours ? ", your terms" : ""}):
             </span>{" "}
             {q.categories.join(", ") || "categories not announced"}.{" "}
             <span className="text-muted-foreground">
@@ -403,6 +404,7 @@ function WalletItem({ item }: { item: WalletCard }) {
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={closed ? "outline" : "secondary"}>{STATUS_LABEL[item.status]}</Badge>
         <LastVerifiedBadge date={item.card.last_verified_on} />
+        {item.customized ? <Badge variant="outline">Your edits</Badge> : null}
       </div>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
         <dt className="text-muted-foreground">Opened</dt>
@@ -438,6 +440,9 @@ function WalletItem({ item }: { item: WalletCard }) {
         <div className="mt-auto flex flex-wrap items-center gap-2 text-sm">
           <Link href={`/cards/${item.card.slug}`} className="underline">
             Card details
+          </Link>
+          <Link href={`/wallet/${item.id}/terms`} className="underline">
+            Edit card terms
           </Link>
           <Button
             size="sm"

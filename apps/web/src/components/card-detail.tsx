@@ -227,9 +227,7 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
         ) : null}
 
         <Section title="Sources">
-          <p className="mb-2 text-muted-foreground">
-            Verified{card.verified_by ? ` by ${card.verified_by}` : ""} against:
-          </p>
+          <p className="mb-2 text-muted-foreground">Verified against:</p>
           <ul className="flex flex-col gap-1">
             {card.sources.map((s) => (
               <li key={s.url}>

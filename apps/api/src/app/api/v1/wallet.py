@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
-from typing import Annotated
+from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Path, status
@@ -15,17 +15,26 @@ from app.auth.dependencies import CurrentUserDep
 from app.db.session import DbSession
 from app.errors import ProblemError
 from app.schemas.catalog import CategoryRef, ProgramSummary
+from app.schemas.spending import MerchantRef
 from app.schemas.wallet import (
+    CapOut,
+    CardTermsResponse,
+    CatalogRuleOut,
     ChoiceIn,
     ChoiceStatus,
     MemberRef,
     QuarterStatus,
+    QuarterTermsOut,
     WalletCard,
     WalletCardCreate,
     WalletCardsResponse,
     WalletCardUpdate,
     WalletCatalogCard,
+    YourQuarterIn,
+    YourRuleIn,
+    YourRuleOut,
 )
+from app.services.card_edits import CardEditsService
 from app.services.card_state import CardState, CardStateService
 from app.services.wallet import WalletError, WalletRow, WalletService
 
@@ -76,9 +85,11 @@ def _wallet_card(row: WalletRow, state: CardState | None = None) -> WalletCard:
                 activated=q.activated,
                 activation_deadline=q.activation_deadline,
                 current=q.current,
+                yours=q.yours,
             )
             for q in state.rotating
         ],
+        customized=state.customized,
         choice=(
             ChoiceStatus(
                 options=[CategoryRef(slug=o.slug, name=o.name) for o in choice.options],
@@ -193,3 +204,172 @@ async def set_choice_category(
         )
         row = await WalletService(session, user.id).get(user_card_id, _today().date())
     return (await _with_state(session, user.id, [row]))[0]
+
+
+# ---- Personal card edits: only the signed-in user's own wallet card ----
+
+
+def _cap_out(amount: int | None, period: Any, rate: Any) -> CapOut | None:
+    if amount is None or period is None:
+        return None
+    return CapOut(
+        amount_cents=amount,
+        period=period.value,
+        rate_after_cap=_num(rate if rate is not None else 1),
+    )
+
+
+def _cat(c: Any) -> CategoryRef | None:
+    return CategoryRef(slug=c.slug, name=c.name) if c is not None else None
+
+
+def _merch(m: Any) -> MerchantRef | None:
+    return MerchantRef(slug=m.slug, name=m.name) if m is not None else None
+
+
+async def _terms(session: DbSession, user_id: UUID, user_card_id: UUID) -> CardTermsResponse:
+    view = await CardEditsService(session, user_id).terms(user_card_id, _today().date())
+    row = await WalletService(session, user_id).get(user_card_id, _today().date())
+    return CardTermsResponse(
+        user_card_id=view.user_card.id,
+        card_name=view.user_card.nickname or row.card.name,
+        customized=view.customized,
+        catalog_rules=[
+            CatalogRuleOut(
+                id=v.rule.id,
+                match_type=v.rule.match_type.value,
+                category=_cat(v.category),
+                merchant=_merch(v.merchant),
+                multiplier=_num(v.rule.multiplier),
+                cap=_cap_out(
+                    v.cap.cap_amount_cents if v.cap else None,
+                    v.cap.period if v.cap else None,
+                    v.cap.rate_after_cap if v.cap else None,
+                ),
+                valid_from=v.rule.valid_from,
+                valid_to=v.rule.valid_to,
+                notes=v.rule.notes,
+                hidden=v.hidden,
+            )
+            for v in view.catalog_rules
+        ],
+        your_rules=[
+            YourRuleOut(
+                id=v.rule.id,
+                match_type=v.rule.match_type.value,
+                category=_cat(v.category),
+                merchant=_merch(v.merchant),
+                multiplier=_num(v.rule.multiplier),
+                cap=_cap_out(v.rule.cap_amount_cents, v.rule.cap_period, v.rule.rate_after_cap),
+                valid_from=v.rule.valid_from,
+                valid_to=v.rule.valid_to,
+                note=v.rule.note,
+            )
+            for v in view.your_rules
+        ],
+        quarters=[
+            QuarterTermsOut(
+                year=q.year,
+                quarter=q.quarter,
+                categories=[CategoryRef(slug=c.slug, name=c.name) for c in q.categories],
+                merchants=[MerchantRef(slug=m.slug, name=m.name) for m in q.merchants],
+                multiplier=_num(q.multiplier) if q.multiplier is not None else None,
+                cap_amount_cents=q.cap_amount_cents,
+                requires_activation=q.requires_activation,
+                yours=q.yours,
+                replaced=q.replaced,
+                note=q.note,
+            )
+            for q in view.quarters
+        ],
+    )
+
+
+@router.get("/cards/{user_card_id}/terms", operation_id="getCardTerms")
+async def get_card_terms(
+    user_card_id: UUID, user: CurrentUserDep, session: DbSession
+) -> CardTermsResponse:
+    """This card's terms as they apply to YOU: the catalog rules (with any you turned off),
+    your own rules, and rotating quarters. Your edits never change the shared catalog."""
+    with wallet_errors():
+        return await _terms(session, user.id, user_card_id)
+
+
+@router.post("/cards/{user_card_id}/terms/rules", operation_id="addYourRule")
+async def add_your_rule(
+    user_card_id: UUID, body: YourRuleIn, user: CurrentUserDep, session: DbSession
+) -> CardTermsResponse:
+    """Add an earn rule to your own copy of the card (e.g. a bonus the catalog missed)."""
+    with wallet_errors():
+        await CardEditsService(session, user.id).add_rule(user_card_id, body.model_dump())
+        return await _terms(session, user.id, user_card_id)
+
+
+@router.delete("/cards/{user_card_id}/terms/rules/{rule_id}", operation_id="removeYourRule")
+async def remove_your_rule(
+    user_card_id: UUID, rule_id: UUID, user: CurrentUserDep, session: DbSession
+) -> CardTermsResponse:
+    with wallet_errors():
+        await CardEditsService(session, user.id).remove_rule(user_card_id, rule_id)
+        return await _terms(session, user.id, user_card_id)
+
+
+@router.put("/cards/{user_card_id}/terms/hidden/{earn_rule_id}", operation_id="hideCatalogRule")
+async def hide_catalog_rule(
+    user_card_id: UUID, earn_rule_id: UUID, user: CurrentUserDep, session: DbSession
+) -> CardTermsResponse:
+    """Turn a catalog rule off for your card (e.g. a bonus your card doesn't have)."""
+    with wallet_errors():
+        await CardEditsService(session, user.id).set_hidden(user_card_id, earn_rule_id, True)
+        return await _terms(session, user.id, user_card_id)
+
+
+@router.delete(
+    "/cards/{user_card_id}/terms/hidden/{earn_rule_id}", operation_id="restoreCatalogRule"
+)
+async def restore_catalog_rule(
+    user_card_id: UUID, earn_rule_id: UUID, user: CurrentUserDep, session: DbSession
+) -> CardTermsResponse:
+    with wallet_errors():
+        await CardEditsService(session, user.id).set_hidden(user_card_id, earn_rule_id, False)
+        return await _terms(session, user.id, user_card_id)
+
+
+@router.put("/cards/{user_card_id}/terms/rotating/{year}/{quarter}", operation_id="setYourQuarter")
+async def set_your_quarter(
+    user_card_id: UUID,
+    year: int,
+    quarter: int,
+    *,
+    body: YourQuarterIn,
+    user: CurrentUserDep,
+    session: DbSession,
+) -> CardTermsResponse:
+    """Your own rotating-category terms for a quarter: added, or replacing the catalog
+    quarter on your card."""
+    with wallet_errors():
+        await CardEditsService(session, user.id).set_quarter(
+            user_card_id, year, quarter, body.model_dump()
+        )
+        return await _terms(session, user.id, user_card_id)
+
+
+@router.delete(
+    "/cards/{user_card_id}/terms/rotating/{year}/{quarter}", operation_id="removeYourQuarter"
+)
+async def remove_your_quarter(
+    user_card_id: UUID, year: int, quarter: int, user: CurrentUserDep, session: DbSession
+) -> CardTermsResponse:
+    with wallet_errors():
+        await CardEditsService(session, user.id).remove_quarter(user_card_id, year, quarter)
+        return await _terms(session, user.id, user_card_id)
+
+
+@router.delete("/cards/{user_card_id}/terms", operation_id="resetCardTerms")
+async def reset_card_terms(
+    user_card_id: UUID, user: CurrentUserDep, session: DbSession
+) -> CardTermsResponse:
+    """Remove all of your edits on this card (back to the catalog terms)."""
+    with wallet_errors():
+        await CardEditsService(session, user.id).reset(user_card_id)
+        return await _terms(session, user.id, user_card_id)

@@ -50,7 +50,7 @@ Same-day corrections of the 2026-12-12 verifications (no terms changed, only how
 
 ## 2026-12-12 · Card batch 2: 17 more verified cards (Phase 1, between steps 4 and 5)
 
-Researched on each issuer's own page (or the issuer's terms page / cardmember agreement when the product page renders by script), cross-checked against all three datasets, verified by Steven Rud. **25 cards are now verified.** Effective dates are the verification date.
+Researched on each issuer's own page (or the issuer's terms page / cardmember agreement when the product page renders by script), cross-checked against all three datasets. **25 cards are now verified.** Effective dates are the verification date.
 
 ### Not verified: Citi Custom Cash (closed to new applicants)
 
@@ -100,7 +100,7 @@ Researched on each issuer's own page (or the issuer's terms page / cardmember ag
 
 ## 2026-12-12 · Five more verified cards, rotating calendars, merchant catalog (Phase 1, step 2)
 
-Cards chosen from entry level to highest level, one per major issuer. Each was checked on the issuer's own page, cross-checked against all three datasets, and verified by Steven Rud.
+Cards chosen from entry level to highest level, one per major issuer. Each was checked on the issuer's own page, cross-checked against all three datasets, and verified against the issuer source links.
 
 ### Discover it Cash Back (`discover-it-cash-back`)
 
@@ -216,7 +216,7 @@ Source: <https://www.americanexpress.com/us/credit-cards/card/platinum/> plus Am
 
 ## 2026-12-12 · First verified cards (Phase 0, step 11)
 
-Verified against the issuer pages by Steven Rud. Effective dates (`valid_from`) are the
+Verified against the issuer pages. Effective dates (`valid_from`) are the
 verification date, 2026-12-12: we know the terms were in force that day, not when they started.
 
 ### Chase Sapphire Preferred (`chase-sapphire-preferred`)

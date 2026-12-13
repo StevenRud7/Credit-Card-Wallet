@@ -16,8 +16,8 @@ from app.db.mixins import (
     UUIDPrimaryKeyMixin,
     valid_range_check,
 )
-from app.db.types import Cents, str_enum
-from app.models.enums import BonusTrackerStatus, UserCardStatus
+from app.db.types import Cents, str_enum, uuid_array
+from app.models.enums import BonusTrackerStatus, CapPeriod, EarnMatchType, UserCardStatus
 from app.models.user._refs import owned_ref, owned_target
 
 
@@ -144,4 +144,92 @@ class SignupBonusTracker(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     __table_args__ = (
         *owned_ref("signup_bonus_trackers", "user_card_id", "user_cards", on_delete="CASCADE"),
         CheckConstraint("deadline_on >= started_on", name="deadline_after_start"),
+    )
+
+
+# ---- Personal card edits: only ever applied to the user's own wallet card ----------------
+# The shared catalog is never changed by a user. These rows adjust what the engine uses
+# for ONE wallet card of ONE user (a missed bonus, a removed one, a new rotating quarter).
+
+
+class UserEarnRule(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
+    """An earn rule the user added to their own copy of a card."""
+
+    __tablename__ = "user_earn_rules"
+
+    user_card_id: Mapped[UUID] = mapped_column(index=True)
+    match_type: Mapped[EarnMatchType] = mapped_column(str_enum(EarnMatchType))
+    category_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("categories.id", ondelete="RESTRICT")
+    )
+    merchant_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("merchants.id", ondelete="RESTRICT")
+    )
+    multiplier: Mapped[Decimal]
+    cap_amount_cents: Mapped[Cents | None]
+    cap_period: Mapped[CapPeriod | None] = mapped_column(str_enum(CapPeriod))
+    rate_after_cap: Mapped[Decimal | None]
+    valid_from: Mapped[date | None]
+    valid_to: Mapped[date | None]
+    note: Mapped[str | None] = mapped_column(Text)
+
+    __table_args__ = (
+        *owned_ref("user_earn_rules", "user_card_id", "user_cards", on_delete="CASCADE"),
+        CheckConstraint("multiplier >= 0 AND multiplier <= 100", name="multiplier_range"),
+        CheckConstraint(
+            "match_type IN ('base', 'category', 'merchant', 'portal')", name="match_type_allowed"
+        ),
+        CheckConstraint(
+            "match_type <> 'category' OR category_id IS NOT NULL", name="category_rule_has_category"
+        ),
+        CheckConstraint(
+            "match_type <> 'merchant' OR merchant_id IS NOT NULL", name="merchant_rule_has_merchant"
+        ),
+        CheckConstraint(
+            "(cap_amount_cents IS NULL) = (cap_period IS NULL)", name="cap_amount_and_period"
+        ),
+        CheckConstraint("cap_amount_cents IS NULL OR cap_amount_cents > 0", name="cap_positive"),
+        CheckConstraint(
+            "valid_from IS NULL OR valid_to IS NULL OR valid_to > valid_from", name="valid_range"
+        ),
+    )
+
+
+class UserHiddenEarnRule(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
+    """A catalog earn rule the user says doesn't apply to their copy of the card."""
+
+    __tablename__ = "user_hidden_earn_rules"
+
+    user_card_id: Mapped[UUID] = mapped_column(index=True)
+    earn_rule_id: Mapped[UUID] = mapped_column(ForeignKey("earn_rules.id", ondelete="CASCADE"))
+
+    __table_args__ = (
+        *owned_ref("user_hidden_earn_rules", "user_card_id", "user_cards", on_delete="CASCADE"),
+        UniqueConstraint("user_card_id", "earn_rule_id"),
+    )
+
+
+class UserRotatingQuarter(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
+    """The user's own rotating-category terms for a quarter (adds one, or replaces the
+    catalog's for that quarter on their card)."""
+
+    __tablename__ = "user_rotating_quarters"
+
+    user_card_id: Mapped[UUID] = mapped_column(index=True)
+    year: Mapped[int]
+    quarter: Mapped[int]
+    category_ids: Mapped[list[UUID]] = mapped_column(uuid_array(), default=list)
+    merchant_ids: Mapped[list[UUID]] = mapped_column(uuid_array(), default=list)
+    multiplier: Mapped[Decimal]
+    # None: use the card's usual rotating cap (uncapped if the card has none).
+    cap_amount_cents: Mapped[Cents | None]
+    requires_activation: Mapped[bool] = mapped_column(default=True)
+    note: Mapped[str | None] = mapped_column(Text)
+
+    __table_args__ = (
+        *owned_ref("user_rotating_quarters", "user_card_id", "user_cards", on_delete="CASCADE"),
+        UniqueConstraint("user_card_id", "year", "quarter"),
+        CheckConstraint("quarter BETWEEN 1 AND 4", name="quarter_range"),
+        CheckConstraint("multiplier >= 0 AND multiplier <= 100", name="multiplier_range"),
+        CheckConstraint("cap_amount_cents IS NULL OR cap_amount_cents > 0", name="cap_positive"),
     )

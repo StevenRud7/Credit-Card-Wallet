@@ -1446,6 +1446,475 @@
         }
       }
     },
+    "/api/v1/wallet/cards/{user_card_id}/terms": {
+      "get": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Get Card Terms",
+        "description": "This card's terms as they apply to YOU: the catalog rules (with any you turned off),\nyour own rules, and rotating quarters. Your edits never change the shared catalog.",
+        "operationId": "getCardTerms",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTermsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Reset Card Terms",
+        "description": "Remove all of your edits on this card (back to the catalog terms).",
+        "operationId": "resetCardTerms",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTermsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wallet/cards/{user_card_id}/terms/rules": {
+      "post": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Add Your Rule",
+        "description": "Add an earn rule to your own copy of the card (e.g. a bonus the catalog missed).",
+        "operationId": "addYourRule",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/YourRuleIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTermsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wallet/cards/{user_card_id}/terms/rules/{rule_id}": {
+      "delete": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Remove Your Rule",
+        "operationId": "removeYourRule",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          },
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Rule Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTermsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wallet/cards/{user_card_id}/terms/hidden/{earn_rule_id}": {
+      "put": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Hide Catalog Rule",
+        "description": "Turn a catalog rule off for your card (e.g. a bonus your card doesn't have).",
+        "operationId": "hideCatalogRule",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          },
+          {
+            "name": "earn_rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Earn Rule Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTermsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Restore Catalog Rule",
+        "operationId": "restoreCatalogRule",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          },
+          {
+            "name": "earn_rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Earn Rule Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTermsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wallet/cards/{user_card_id}/terms/rotating/{year}/{quarter}": {
+      "put": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Set Your Quarter",
+        "description": "Your own rotating-category terms for a quarter: added, or replacing the catalog\nquarter on your card.",
+        "operationId": "setYourQuarter",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          },
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Year"
+            }
+          },
+          {
+            "name": "quarter",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Quarter"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/YourQuarterIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTermsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Remove Your Quarter",
+        "operationId": "removeYourQuarter",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          },
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Year"
+            }
+          },
+          {
+            "name": "quarter",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Quarter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTermsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/transactions": {
       "get": {
         "tags": [
@@ -2569,6 +3038,36 @@
         "title": "BillAdvice",
         "description": "Set when the bill's card earns only its base rate and a better open card exists."
       },
+      "CapOut": {
+        "properties": {
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "month",
+              "quarter",
+              "calendar_year",
+              "cardmember_year",
+              "lifetime"
+            ],
+            "title": "Period"
+          },
+          "rate_after_cap": {
+            "type": "string",
+            "title": "Rate After Cap"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amount_cents",
+          "period",
+          "rate_after_cap"
+        ],
+        "title": "CapOut"
+      },
       "CardRef": {
         "properties": {
           "id": {
@@ -2605,6 +3104,55 @@
           "color"
         ],
         "title": "CardRef"
+      },
+      "CardTermsResponse": {
+        "properties": {
+          "user_card_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Card Id"
+          },
+          "card_name": {
+            "type": "string",
+            "title": "Card Name"
+          },
+          "customized": {
+            "type": "boolean",
+            "title": "Customized"
+          },
+          "catalog_rules": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogRuleOut"
+            },
+            "type": "array",
+            "title": "Catalog Rules"
+          },
+          "your_rules": {
+            "items": {
+              "$ref": "#/components/schemas/YourRuleOut"
+            },
+            "type": "array",
+            "title": "Your Rules"
+          },
+          "quarters": {
+            "items": {
+              "$ref": "#/components/schemas/QuarterTermsOut"
+            },
+            "type": "array",
+            "title": "Quarters",
+            "description": "This quarter and later."
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_card_id",
+          "card_name",
+          "customized",
+          "catalog_rules",
+          "your_rules",
+          "quarters"
+        ],
+        "title": "CardTermsResponse"
       },
       "CatalogCard": {
         "properties": {
@@ -2921,17 +3469,6 @@
             "type": "array",
             "title": "Sources",
             "description": "Pages the card was verified against."
-          },
-          "verified_by": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Verified By"
           }
         },
         "type": "object",
@@ -2958,8 +3495,7 @@
           "exclusions",
           "pooling",
           "choice_options",
-          "sources",
-          "verified_by"
+          "sources"
         ],
         "title": "CatalogCardDetail"
       },
@@ -3013,6 +3549,108 @@
           "disclaimer"
         ],
         "title": "CatalogCardsResponse"
+      },
+      "CatalogRuleOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "base",
+              "category",
+              "merchant",
+              "portal",
+              "rotating",
+              "choice"
+            ],
+            "title": "Match Type"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CategoryRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "merchant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MerchantRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "multiplier": {
+            "type": "string",
+            "title": "Multiplier"
+          },
+          "cap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "description": "You turned this rule off for your card."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "match_type",
+          "category",
+          "merchant",
+          "multiplier",
+          "cap",
+          "valid_from",
+          "valid_to",
+          "notes",
+          "hidden"
+        ],
+        "title": "CatalogRuleOut"
       },
       "CategoryInfo": {
         "properties": {
@@ -4109,6 +4747,12 @@
           "current": {
             "type": "boolean",
             "title": "Current"
+          },
+          "yours": {
+            "type": "boolean",
+            "title": "Yours",
+            "description": "Your own quarter terms, not the catalog's.",
+            "default": false
           }
         },
         "type": "object",
@@ -4121,6 +4765,92 @@
           "current"
         ],
         "title": "QuarterStatus"
+      },
+      "QuarterTermsOut": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "quarter": {
+            "type": "integer",
+            "title": "Quarter"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryRef"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "merchants": {
+            "items": {
+              "$ref": "#/components/schemas/MerchantRef"
+            },
+            "type": "array",
+            "title": "Merchants"
+          },
+          "multiplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multiplier"
+          },
+          "cap_amount_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Amount Cents"
+          },
+          "requires_activation": {
+            "type": "boolean",
+            "title": "Requires Activation"
+          },
+          "yours": {
+            "type": "boolean",
+            "title": "Yours"
+          },
+          "replaced": {
+            "type": "boolean",
+            "title": "Replaced",
+            "description": "A catalog quarter your own terms replace."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year",
+          "quarter",
+          "categories",
+          "merchants",
+          "multiplier",
+          "cap_amount_cents",
+          "requires_activation",
+          "yours",
+          "replaced",
+          "note"
+        ],
+        "title": "QuarterTermsOut"
       },
       "QuickAddIn": {
         "properties": {
@@ -5478,6 +6208,12 @@
               }
             ],
             "description": "For choose-your-category cards."
+          },
+          "customized": {
+            "type": "boolean",
+            "title": "Customized",
+            "description": "You edited this card's terms (only for your account).",
+            "default": false
           }
         },
         "type": "object",
@@ -5739,6 +6475,295 @@
         ],
         "title": "WalletCatalogCard",
         "description": "The catalog product behind a wallet card (never an account: no numbers of any kind)."
+      },
+      "YourQuarterIn": {
+        "properties": {
+          "category_slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Category Slugs"
+          },
+          "merchant_slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Merchant Slugs"
+          },
+          "multiplier": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Multiplier"
+          },
+          "cap_amount_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Amount Cents",
+            "description": "None: the card's usual rotating cap (if any)."
+          },
+          "requires_activation": {
+            "type": "boolean",
+            "title": "Requires Activation",
+            "default": true
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "multiplier"
+        ],
+        "title": "YourQuarterIn"
+      },
+      "YourRuleIn": {
+        "properties": {
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "base",
+              "category",
+              "merchant",
+              "portal"
+            ],
+            "title": "Match Type"
+          },
+          "category_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Slug"
+          },
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Slug"
+          },
+          "multiplier": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Multiplier",
+            "description": "Points per dollar, e.g. \"3\" or \"1.5\"."
+          },
+          "cap_amount_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Amount Cents"
+          },
+          "cap_period": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "month",
+                  "quarter",
+                  "calendar_year",
+                  "cardmember_year",
+                  "lifetime"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Period"
+          },
+          "rate_after_cap": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate After Cap"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "match_type",
+          "multiplier"
+        ],
+        "title": "YourRuleIn"
+      },
+      "YourRuleOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "base",
+              "category",
+              "merchant",
+              "portal"
+            ],
+            "title": "Match Type"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CategoryRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "merchant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MerchantRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "multiplier": {
+            "type": "string",
+            "title": "Multiplier"
+          },
+          "cap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "match_type",
+          "category",
+          "merchant",
+          "multiplier",
+          "cap",
+          "valid_from",
+          "valid_to",
+          "note"
+        ],
+        "title": "YourRuleOut"
       }
     }
   }

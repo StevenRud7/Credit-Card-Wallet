@@ -155,7 +155,6 @@ def review(
     source: Annotated[
         list[str] | None, typer.Option("--source", help="Issuer page URL used to verify")
     ] = None,
-    verified_by: Annotated[str | None, typer.Option(help="Your name")] = None,
     take: Annotated[
         list[str] | None,
         typer.Option(help="Resolve a conflict non-interactively: 'FIELD=SOURCE'"),
@@ -223,12 +222,11 @@ def review(
         urls = source or []
         if not urls and not yes:
             urls = [typer.prompt("\nIssuer page URL you verified against")]
-        name = verified_by or (None if yes else typer.prompt("Your name"))
         if not yes and not typer.confirm(
             "I verified these terms on the issuer's website. Promote to catalog?", default=False
         ):
             raise typer.Exit(1)
-        result = promote(draft, existing, catalog, urls, name or "", today)
+        result = promote(draft, existing, catalog, urls, today)
     except ReviewError as exc:
         typer.secho(f"review FAILED: {exc}", fg="red", err=True)
         raise typer.Exit(1) from exc

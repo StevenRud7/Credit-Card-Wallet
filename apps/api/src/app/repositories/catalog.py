@@ -100,7 +100,6 @@ class CatalogCardRow:
     exclusions: list[str] = field(default_factory=list)
     pooling: list[PoolingRow] = field(default_factory=list)
     sources: list[SourceRow] = field(default_factory=list)
-    verified_by: str | None = None
     choice_options: list[ChoiceRow] = field(default_factory=list)
 
 
@@ -255,7 +254,7 @@ class CatalogRepository:
             )
 
         sources = await self.session.execute(
-            select(DataSource.url, DataSource.kind, FieldProvenance.verified_by)
+            select(DataSource.url, DataSource.kind)
             .join(FieldProvenance, FieldProvenance.source_id == DataSource.id)
             .where(
                 FieldProvenance.entity_type == "card",
@@ -264,9 +263,8 @@ class CatalogRepository:
             )
             .order_by(DataSource.kind, DataSource.url)
         )
-        for url, kind, verified_by in sources:
+        for url, kind in sources:
             row.sources.append(SourceRow(url=url, kind=str(kind)))
-            row.verified_by = row.verified_by or verified_by
         return row
 
     async def programs(self) -> Sequence[tuple[RewardProgram, str | None]]:

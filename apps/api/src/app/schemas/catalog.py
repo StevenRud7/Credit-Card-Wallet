@@ -117,7 +117,6 @@ class CatalogCardDetail(CatalogCard):
     pooling: list[PoolingSummary]
     choice_options: list[ChoiceSummary]
     sources: list[SourceSummary] = Field(description="Pages the card was verified against.")
-    verified_by: str | None
 
 
 class CatalogCardsResponse(BaseModel):

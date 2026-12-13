@@ -173,7 +173,6 @@ async def test_catalog_filters_detail_and_reference_lists(
             field="sources",
             source_id=source.id,
             verified_on=TODAY,
-            verified_by="Tester",
         )
     )
     await session.commit()
@@ -200,7 +199,7 @@ async def test_catalog_filters_detail_and_reference_lists(
     assert card["pooling"][0]["pools_into"]["slug"] == "pool-points"
     assert card["pooling"][0]["requires_any"] == ["Test Card"]
     assert card["sources"] == [{"url": "https://test-bank.example/card", "kind": "issuer_page"}]
-    assert card["verified_by"] == "Tester"
+    assert "verified_by" not in card  # the sources are the verification
     assert card["choice_options"] == [
         {"categories": ["Dining", "Superstores"], "change_frequency": "monthly"}
     ]

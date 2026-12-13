@@ -458,6 +458,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/wallet/cards/{user_card_id}/terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Card Terms
+         * @description This card's terms as they apply to YOU: the catalog rules (with any you turned off),
+         *     your own rules, and rotating quarters. Your edits never change the shared catalog.
+         */
+        get: operations["getCardTerms"];
+        put?: never;
+        post?: never;
+        /**
+         * Reset Card Terms
+         * @description Remove all of your edits on this card (back to the catalog terms).
+         */
+        delete: operations["resetCardTerms"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/wallet/cards/{user_card_id}/terms/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add Your Rule
+         * @description Add an earn rule to your own copy of the card (e.g. a bonus the catalog missed).
+         */
+        post: operations["addYourRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/wallet/cards/{user_card_id}/terms/rules/{rule_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Your Rule */
+        delete: operations["removeYourRule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/wallet/cards/{user_card_id}/terms/hidden/{earn_rule_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Hide Catalog Rule
+         * @description Turn a catalog rule off for your card (e.g. a bonus your card doesn't have).
+         */
+        put: operations["hideCatalogRule"];
+        post?: never;
+        /** Restore Catalog Rule */
+        delete: operations["restoreCatalogRule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/wallet/cards/{user_card_id}/terms/rotating/{year}/{quarter}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Your Quarter
+         * @description Your own rotating-category terms for a quarter: added, or replacing the catalog
+         *     quarter on your card.
+         */
+        put: operations["setYourQuarter"];
+        post?: never;
+        /** Remove Your Quarter */
+        delete: operations["removeYourQuarter"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/transactions": {
         parameters: {
             query?: never;
@@ -743,6 +848,18 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** CapOut */
+        CapOut: {
+            /** Amount Cents */
+            amount_cents: number;
+            /**
+             * Period
+             * @enum {string}
+             */
+            period: "month" | "quarter" | "calendar_year" | "cardmember_year" | "lifetime";
+            /** Rate After Cap */
+            rate_after_cap: string;
+        };
         /** CardRef */
         CardRef: {
             /**
@@ -757,6 +874,27 @@ export interface components {
             nickname: string | null;
             /** Color */
             color: string;
+        };
+        /** CardTermsResponse */
+        CardTermsResponse: {
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
+            /** Card Name */
+            card_name: string;
+            /** Customized */
+            customized: boolean;
+            /** Catalog Rules */
+            catalog_rules: components["schemas"]["CatalogRuleOut"][];
+            /** Your Rules */
+            your_rules: components["schemas"]["YourRuleOut"][];
+            /**
+             * Quarters
+             * @description This quarter and later.
+             */
+            quarters: components["schemas"]["QuarterTermsOut"][];
         };
         /** CatalogCard */
         CatalogCard: {
@@ -868,8 +1006,6 @@ export interface components {
              * @description Pages the card was verified against.
              */
             sources: components["schemas"]["SourceSummary"][];
-            /** Verified By */
-            verified_by: string | null;
         };
         /** CatalogCardResponse */
         CatalogCardResponse: {
@@ -894,6 +1030,38 @@ export interface components {
             cards: components["schemas"]["CatalogCard"][];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /** CatalogRuleOut */
+        CatalogRuleOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Match Type
+             * @enum {string}
+             */
+            match_type: "base" | "category" | "merchant" | "portal" | "rotating" | "choice";
+            category: components["schemas"]["CategoryRef"] | null;
+            merchant: components["schemas"]["MerchantRef"] | null;
+            /** Multiplier */
+            multiplier: string;
+            cap: components["schemas"]["CapOut"] | null;
+            /**
+             * Valid From
+             * Format: date
+             */
+            valid_from: string;
+            /** Valid To */
+            valid_to: string | null;
+            /** Notes */
+            notes: string | null;
+            /**
+             * Hidden
+             * @description You turned this rule off for your card.
+             */
+            hidden: boolean;
         };
         /** CategoryInfo */
         CategoryInfo: {
@@ -1331,6 +1499,38 @@ export interface components {
             activation_deadline: string | null;
             /** Current */
             current: boolean;
+            /**
+             * Yours
+             * @description Your own quarter terms, not the catalog's.
+             * @default false
+             */
+            yours: boolean;
+        };
+        /** QuarterTermsOut */
+        QuarterTermsOut: {
+            /** Year */
+            year: number;
+            /** Quarter */
+            quarter: number;
+            /** Categories */
+            categories: components["schemas"]["CategoryRef"][];
+            /** Merchants */
+            merchants: components["schemas"]["MerchantRef"][];
+            /** Multiplier */
+            multiplier: string | null;
+            /** Cap Amount Cents */
+            cap_amount_cents: number | null;
+            /** Requires Activation */
+            requires_activation: boolean;
+            /** Yours */
+            yours: boolean;
+            /**
+             * Replaced
+             * @description A catalog quarter your own terms replace.
+             */
+            replaced: boolean;
+            /** Note */
+            note: string | null;
         };
         /** QuickAddIn */
         QuickAddIn: {
@@ -1811,6 +2011,12 @@ export interface components {
             rotating: components["schemas"]["QuarterStatus"][];
             /** @description For choose-your-category cards. */
             choice: components["schemas"]["ChoiceStatus"] | null;
+            /**
+             * Customized
+             * @description You edited this card's terms (only for your account).
+             * @default false
+             */
+            customized: boolean;
         };
         /** WalletCardCreate */
         WalletCardCreate: {
@@ -1884,6 +2090,80 @@ export interface components {
             annual_fee_cents: number | null;
             /** Last Verified On */
             last_verified_on: string | null;
+        };
+        /** YourQuarterIn */
+        YourQuarterIn: {
+            /** Category Slugs */
+            category_slugs?: string[];
+            /** Merchant Slugs */
+            merchant_slugs?: string[];
+            /** Multiplier */
+            multiplier: string;
+            /**
+             * Cap Amount Cents
+             * @description None: the card's usual rotating cap (if any).
+             */
+            cap_amount_cents?: number | null;
+            /**
+             * Requires Activation
+             * @default true
+             */
+            requires_activation: boolean;
+            /** Note */
+            note?: string | null;
+        };
+        /** YourRuleIn */
+        YourRuleIn: {
+            /**
+             * Match Type
+             * @enum {string}
+             */
+            match_type: "base" | "category" | "merchant" | "portal";
+            /** Category Slug */
+            category_slug?: string | null;
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /**
+             * Multiplier
+             * @description Points per dollar, e.g. "3" or "1.5".
+             */
+            multiplier: string;
+            /** Cap Amount Cents */
+            cap_amount_cents?: number | null;
+            /** Cap Period */
+            cap_period?: ("month" | "quarter" | "calendar_year" | "cardmember_year" | "lifetime") | null;
+            /** Rate After Cap */
+            rate_after_cap?: string | null;
+            /** Valid From */
+            valid_from?: string | null;
+            /** Valid To */
+            valid_to?: string | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** YourRuleOut */
+        YourRuleOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Match Type
+             * @enum {string}
+             */
+            match_type: "base" | "category" | "merchant" | "portal";
+            category: components["schemas"]["CategoryRef"] | null;
+            merchant: components["schemas"]["MerchantRef"] | null;
+            /** Multiplier */
+            multiplier: string;
+            cap: components["schemas"]["CapOut"] | null;
+            /** Valid From */
+            valid_from: string | null;
+            /** Valid To */
+            valid_to: string | null;
+            /** Note */
+            note: string | null;
         };
     };
     responses: never;
@@ -2846,6 +3126,277 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WalletCard"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getCardTerms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTermsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resetCardTerms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTermsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addYourRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["YourRuleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTermsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeYourRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+                rule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTermsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    hideCatalogRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+                earn_rule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTermsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restoreCatalogRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+                earn_rule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTermsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setYourQuarter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+                year: number;
+                quarter: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["YourQuarterIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTermsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeYourQuarter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+                year: number;
+                quarter: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTermsResponse"];
                 };
             };
             /** @description Problem details (RFC 9457) */

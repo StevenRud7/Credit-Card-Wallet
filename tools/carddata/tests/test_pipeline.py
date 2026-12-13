@@ -129,7 +129,7 @@ def test_validate_rejects_overlapping_fees_in_catalog(imported: DataPaths) -> No
     _ready(imported)
     path, draft = load_drafts(imported)["chase-freedom-flex"]
     catalog = load_catalog(imported)
-    result = promote(draft, None, catalog, [CHASE_URL], "Tester", TODAY)
+    result = promote(draft, None, catalog, [CHASE_URL], TODAY)
     write_promotion(imported, result, path)
     card_path = imported.cards / "chase" / "chase-freedom-flex.yaml"
     card = load_catalog(imported).cards["chase-freedom-flex"]
@@ -145,18 +145,17 @@ def test_review_promotes_draft_to_verified_catalog_card(imported: DataPaths) -> 
     path, draft = load_drafts(imported)["chase-freedom-flex"]
     catalog = load_catalog(imported)
     with pytest.raises(ReviewError, match=r"chase\.com"):
-        promote(draft, None, catalog, ["https://example.com/flex"], "Tester", TODAY)
-    with pytest.raises(ReviewError, match="name"):
-        promote(draft, None, catalog, [CHASE_URL], " ", TODAY)
+        promote(draft, None, catalog, ["https://example.com/flex"], TODAY)
 
-    result = promote(draft, None, catalog, [CHASE_URL], "Tester", TODAY)
+    result = promote(draft, None, catalog, [CHASE_URL], TODAY)
     write_promotion(imported, result, path)
     assert not path.exists()
     card = load_catalog(imported).cards["chase-freedom-flex"]
     assert card.data_status is DataStatus.VERIFIED
     assert card.last_verified_on == TODAY
-    assert card.verified_by == "Tester"
     assert card.upstream == {}
+    # The source links are the verification: no reviewer name is stored.
+    assert "verified_by" not in card.model_dump()
     assert CHASE_URL in card.sources
     assert all(p.verified_on == TODAY for p in card.provenance.values())
     assert validate(imported, golden=False).ok
@@ -176,7 +175,7 @@ def test_review_promotes_draft_to_verified_catalog_card(imported: DataPaths) -> 
 def test_reverification_keeps_history_and_logs_changes(imported: DataPaths) -> None:
     _ready(imported)
     path, draft = load_drafts(imported)["chase-freedom-flex"]
-    first = promote(draft, None, load_catalog(imported), [CHASE_URL], "Tester", TODAY)
+    first = promote(draft, None, load_catalog(imported), [CHASE_URL], TODAY)
     write_promotion(imported, first, path)
     verified = load_catalog(imported).cards["chase-freedom-flex"]
 
@@ -184,7 +183,7 @@ def test_reverification_keeps_history_and_logs_changes(imported: DataPaths) -> N
     later = date(2027, 3, 1)
     changed_fee = draft.fees[0].model_copy(update={"annual_fee_cents": 9500})
     proposal = draft.model_copy(update={"fees": [changed_fee]})
-    second = promote(proposal, verified, load_catalog(imported), [CHASE_URL], "Tester", later)
+    second = promote(proposal, verified, load_catalog(imported), [CHASE_URL], later)
     fees = sorted(second.card.fees, key=lambda f: f.valid_from)
     assert [(f.annual_fee_cents, f.valid_from, f.valid_to) for f in fees] == [
         (0, draft.fees[0].valid_from, later),

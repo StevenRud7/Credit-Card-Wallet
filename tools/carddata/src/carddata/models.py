@@ -439,7 +439,6 @@ class CardFile(Strict):
     status: CardStatus = CardStatus.AVAILABLE
     data_status: DataStatus = DataStatus.DRAFT
     last_verified_on: date | None = None
-    verified_by: str | None = None
     priority: Priority = Priority.NORMAL
     public_url: str | None = None
     fees: list[Fee] = Field(default_factory=list)

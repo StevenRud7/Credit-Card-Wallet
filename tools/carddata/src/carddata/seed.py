@@ -507,7 +507,6 @@ async def _seed_sources(
                 field=SOURCES_FIELD,
                 source_id=source.id,
                 verified_on=spec.last_verified_on,
-                verified_by=spec.verified_by,
             )
         )
 

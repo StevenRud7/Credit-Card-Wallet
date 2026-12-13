@@ -3,7 +3,7 @@
 Minimal first version (PROJECT_BRIEF.md 9.4.4):
 - shows the proposed card and the source conflicts side by side
 - lets the reviewer pick a source per conflicting field (or keep the merged value)
-- requires at least one issuer-domain source URL and the reviewer's name
+- requires at least one issuer-domain source URL (the links are the verification)
 - writes catalog/cards/<issuer>/<slug>.yaml with data_status verified and removes the draft
 - re-verifying an existing card never edits effective-dated rows in place: changed rows are
   closed (valid_to = today) and new rows added (valid_from = today); changes are logged
@@ -179,11 +179,8 @@ def promote(
     existing: CardFile | None,
     catalog: Catalog,
     source_urls: Sequence[str],
-    verified_by: str,
     today: date,
 ) -> PromoteResult:
-    if not verified_by.strip():
-        raise ReviewError("verified_by (your name) is required")
     urls = check_sources(draft, catalog, source_urls)
     if draft.program is None:
         raise ReviewError(f"{draft.slug}: choose a reward program first")
@@ -213,7 +210,6 @@ def promote(
         update={
             "data_status": DataStatus.VERIFIED,
             "last_verified_on": today,
-            "verified_by": verified_by.strip(),
             "sources": sources,
             "provenance": provenance,
             "fees": fees,

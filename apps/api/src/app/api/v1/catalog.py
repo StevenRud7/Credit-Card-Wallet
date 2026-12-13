@@ -87,7 +87,6 @@ async def get_card(slug: str, session: DbSession) -> CatalogCardResponse:
             ChoiceSummary.model_validate(c, from_attributes=True) for c in row.choice_options
         ],
         sources=[SourceSummary.model_validate(s, from_attributes=True) for s in row.sources],
-        verified_by=row.verified_by,
     )
     return CatalogCardResponse(as_of=today, card=detail, disclaimer=disclaimers.VERIFY_WITH_ISSUER)
 

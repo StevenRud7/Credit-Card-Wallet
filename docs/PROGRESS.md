@@ -194,6 +194,20 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | CI green                                                               | Every Phase 1 push passed.                                                                                                                                                                                                                                                                                                                                                                               |
 | Your own month                                                         | **Pending your testing.** You'll log your real spending locally; the replay is the reproducible stand-in.                                                                                                                                                                                                                                                                                                |
 
+### After the Phase 1 checkpoint (2026-12-13)
+
+- **No verifier name.** The card data, the `carddata review` command, the API and the card page no longer record or show who verified a card. The source links are the verification. `verified_by` was removed from the card files and schema; the `field_provenance.verified_by` column stays, unused. **Brief deviation (flagged):** section 9 asked `review` to record `verified_by = <my name>`. Earlier commits in git history still contain the name; removing it would mean rewriting history, which I won't do without your go-ahead.
+- **Personal card edits** (migration `0006`; **schema addition, flagged:** three user-owned tables the brief doesn't list):
+  - Users can adjust their **own** wallet card:
+    - turn a catalog earn rule off
+    - add their own rules (category, merchant, portal or base rate; optional cap, dates and note)
+    - enter rotating quarters, or replace the catalog's quarter for their card (categories, merchants, rate, cap, activation)
+  - The edits live in `user_earn_rules`, `user_hidden_earn_rules` and `user_rotating_quarters`. They are applied by `engine_loader.personalize` for that wallet card only.
+  - The shared catalog is never written. Edits persist across sign-ins, are included in the data export, and are deleted with the account.
+  - Reasons show "(your edit)". A user quarter's cap left empty uses the card's usual rotating cap.
+  - API: `GET /wallet/cards/{id}/terms`, plus `POST`/`DELETE .../terms/rules`, `PUT`/`DELETE .../terms/hidden/{earn_rule_id}`, `PUT`/`DELETE .../terms/rotating/{year}/{quarter}` and `DELETE .../terms` (reset). Wallet cards gain `customized`; quarters gain `yours`.
+  - Web: **Edit card terms** on each wallet card.
+
 ### Step 11 decisions (wrap-up)
 
 - **Found and fixed: spending from before a card was verified earned $0.** Catalog rows start on the verification date (2026-12-12). The engine loader now treats a card's first verified terms as also in effect before then (`backfill_first_terms`; DATA_DECISIONS.md). The dashboard footnote says so.

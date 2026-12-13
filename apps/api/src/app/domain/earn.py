@@ -189,7 +189,8 @@ def _rotating_quarter(card: CardTerms, on: date) -> RotatingQuarter | None:
 
 
 def _label(rule: EarnRule, detail: str) -> str:
-    return f"{fmt_multiplier(rule.multiplier)}x {detail}"
+    mine = " (your edit)" if rule.user_defined else ""
+    return f"{fmt_multiplier(rule.multiplier)}x {detail}{mine}"
 
 
 @dataclass(slots=True)
@@ -240,10 +241,14 @@ def _match_rotating(rule: EarnRule, m: _MatchInput) -> _Matched:
     by_merchant = m.spend.merchant is not None and m.spend.merchant in rq.merchants
     if not (rq.categories & m.lineage or by_merchant) or m.blocked_by_exclusion():
         return None
-    if rule.requires_activation and (rq.year, rq.quarter) not in m.wallet_card.activations:
+    needs_activation = (
+        rq.requires_activation if rq.requires_activation is not None else rule.requires_activation
+    )
+    if needs_activation and (rq.year, rq.quarter) not in m.wallet_card.activations:
+        rate = rq.multiplier if rq.multiplier is not None else rule.multiplier
         m.notes.append(
             f"Activate {rq.year} Q{rq.quarter} on {m.wallet_card.label} "
-            f"to earn {fmt_multiplier(rule.multiplier)}x here"
+            f"to earn {fmt_multiplier(rate)}x here"
         )
         return None
     return (f"rotating {rq.year} Q{rq.quarter} category", rq.cap_group)
@@ -328,6 +333,14 @@ def candidates_for(
             continue
         detail, cap_override = matched
         applied = rule
+        if rule.match_type is EarnMatchType.ROTATING:
+            rq = _rotating_quarter(card, on)
+            if rq is not None and rq.multiplier is not None:
+                applied = replace(
+                    rule,
+                    multiplier=rq.multiplier,
+                    user_defined=rule.user_defined or rq.user_defined,
+                )
         if rule.ratio_tiers:
             rate, detail = ratio_multiplier(rule, wallet_card, spend)
             applied = replace(rule, multiplier=rate)

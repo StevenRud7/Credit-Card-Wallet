@@ -88,6 +88,10 @@ class EarnRule:
     # 100% -> 1.25x). Below the lowest tier the rule earns 0x. `multiplier` is the top
     # rate (used for display).
     ratio_tiers: tuple[tuple[Decimal, Decimal], ...] = ()
+    # Catalog row id (lets a user hide a rule on their own card) and whether the user added
+    # this rule to their own copy of the card ("your edit" in explanations).
+    rule_id: str | None = None
+    user_defined: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,6 +114,10 @@ class RotatingQuarter:
     categories: frozenset[str] = frozenset()
     merchants: frozenset[str] = frozenset()
     cap_group: str | None = None
+    # A user's own quarter terms: its rate and activation override the card's rotating rule.
+    multiplier: Decimal | None = None
+    requires_activation: bool | None = None
+    user_defined: bool = False
 
 
 @dataclass(frozen=True, slots=True)
