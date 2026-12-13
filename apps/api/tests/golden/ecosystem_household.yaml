@@ -1,0 +1,67 @@
+name: ecosystem-household
+description: >
+  Ecosystem view for member p1, from transactions. Their Unlimited pools into Ultimate
+  Rewards through their partner's Sapphire (the rule allows household pooling); their
+  Freedom's rule doesn't, so it stays cash back, and getting their own Sapphire is an
+  opportunity. Pooling value = simulated rewards with pooling minus without.
+member: p1
+programs:
+  ur-cash: { name: UR cash back, kind: cash, cpp: "1" }
+  ur: { name: Ultimate Rewards, kind: points, cpp: "1.5" }
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  dining: null
+  other: null
+cards:
+  freedom:
+    name: Freedom
+    program: ur-cash
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+    pooling: [{ pools_into: ur, requires_any: [sapphire] }]
+  unlimited:
+    name: Unlimited
+    program: ur-cash
+    earn: [{ type: base, multiplier: "1.5" }]
+    pooling: [{ pools_into: ur, requires_any: [sapphire], household: true }]
+  sapphire:
+    name: Sapphire
+    program: ur
+    earn: [{ type: base, multiplier: 1 }]
+  double:
+    name: Double
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+wallet:
+  - { id: FR, card: freedom, opened_on: 2025-01-01, member: p1 }
+  - { id: FU, card: unlimited, opened_on: 2025-01-01, member: p1 }
+  - { id: DB, card: double, opened_on: 2025-01-01, member: p1 }
+  - { id: SP, card: sapphire, opened_on: 2025-01-01, member: p2 }
+transactions:
+  - { id: t1, date: 2026-03-01, amount_cents: 100000, category: dining, card: FR }
+  - { id: t2, date: 2026-04-01, amount_cents: 100000, category: other, card: DB }
+expect:
+  # Scoring as p1: t1 on FR earns 3c = 3000 (FU 2.25c, DB 2c). t2 on DB earns 2000,
+  # but FU (1.5 x 1.5c pooled through the partner's Sapphire = 2.25c) would earn 2250.
+  transactions:
+    t1: { earned: "3000", optimal: "3000", missed: "0" }
+    t2: { earned: "2000", optimal: "2250", missed: "250", best_card: FU }
+  totals: { earned: "5000", optimal: "5250", missed: "250" }
+  ecosystem:
+    - as_of: 2026-12-31
+      programs: { cash: [DB], ur: [FU], ur-cash: [FR] }
+      links:
+        FU: { from_program: ur-cash, into_program: ur, household: true }
+      # Simulated: dining on FR 3000 + other on FU 2250 = 5250. Without pooling FU is
+      # 1.5c, so other goes to DB at 2c: 3000 + 2000 = 5000.
+      rewards: "5250"
+      pooling_value: "250"
+      opportunities:
+        # As if FR pooled: dining 3 x 1.5 = 4.5c = 4500; other still FU 2250.
+        # 6750 - 5250 = 1500.
+        FR: { into_program: ur, needs_any: [sapphire], household_ok: false, extra: "1500" }
+      reasons_include:
+        - "Unlimited earns Ultimate Rewards instead of UR cash back, thanks to a household member's card"
+        - "Pooling adds $2.50 a year"
+        - "Adding sapphire would make Freedom points Ultimate Rewards: $15 a year more"

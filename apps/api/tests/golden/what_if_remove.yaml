@@ -1,0 +1,103 @@
+name: what-if-remove
+description: >
+  What-if from a spending profile: add a Sapphire and remove the flat 2% card. The
+  Sapphire makes the Freedom's points Ultimate Rewards (pooling unlock), wins travel,
+  and the removed card's "other" spending falls back to the Freedom. Also: an empty
+  change (zero delta), and the ecosystem view of the current wallet.
+programs:
+  ur-cash: { name: UR cash back, kind: cash, cpp: "1" }
+  ur: { name: Ultimate Rewards, kind: points, cpp: "1.5" }
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  dining: null
+  travel: null
+  other: null
+cards:
+  freedom:
+    name: Freedom
+    program: ur-cash
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+    pooling: [{ pools_into: ur, requires_any: [sapphire] }]
+  sapphire:
+    name: Sapphire
+    program: ur
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: category, category: travel, multiplier: 2 }
+      - { type: base, multiplier: 1 }
+    fees: [{ annual_fee_cents: 9500 }]
+  double:
+    name: Double
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+wallet:
+  - { id: FR, card: freedom, opened_on: 2025-01-01 }
+  - { id: DB, card: double, opened_on: 2025-01-01 }
+transactions: []
+expect:
+  what_if:
+    # Profile per year: dining $6,000, travel $2,000, other $10,000.
+    - as_of: 2026-12-31
+      profile: { dining: 600000, travel: 200000, other: 1000000 }
+      add: [sapphire]
+      remove: [DB]
+      before:
+        # dining on FR at 3c: 18000; travel and other on DB at 2c: 4000 + 20000.
+        rewards: "42000"
+        fees: 0
+        benefits: "0"
+        net: "42000"
+      after:
+        # FR pools into UR (1.5c): dining 3 x 1.5 = 4.5c, tied with the Sapphire, so the
+        # card already held keeps it: 600000 x 4.5% = 27000. Travel: Sapphire 2 x 1.5 =
+        # 3c beats FR's 1.5c: 6000. Other: 1.5c on either, FR keeps it: 15000.
+        rewards: "48000"
+        fees: 9500
+        # 48000 - 9500
+        net: "38500"
+      # The Sapphire wins only travel: $2,000 of $18,000; 16000/18000 = 88.888...%
+      overlap_pct: "88.89"
+      # dining 27000 - 18000, travel 6000 - 4000; other 15000 - 20000. Sum = 6000.
+      new_categories: { dining: "9000", travel: "2000" }
+      lost_categories: { other: "-5000" }
+      new_programs: [ur]
+      lost_programs: [cash, ur-cash]
+      pooling_changes:
+        # FR earns 18000 (dining) + 10000 (other) points, now worth 0.5c more each.
+        FR: { from_program: ur-cash, to_program: ur, extra: "14000" }
+      rewards_delta: "6000"
+      fees_delta: 9500
+      # 38500 - 42000
+      net_delta: "-3500"
+      reasons_include:
+        - "Yearly rewards $420 -> $480 (+$60)"
+        - "Freedom points become Ultimate Rewards (+$140 a year)"
+        - "No longer earning Cash back"
+        - "Net after fees: -$35 a year"
+    # Nothing added or removed: no change at all.
+    - as_of: 2026-12-31
+      profile: { dining: 600000, travel: 200000, other: 1000000 }
+      before: { rewards: "42000" }
+      after: { rewards: "42000" }
+      overlap_pct: "100"
+      new_categories: {}
+      lost_categories: {}
+      new_programs: []
+      lost_programs: []
+      pooling_changes: {}
+      net_delta: "0"
+  ecosystem:
+    - as_of: 2026-12-31
+      profile: { dining: 600000, travel: 200000, other: 1000000 }
+      programs: { cash: [DB], ur-cash: [FR] }
+      links: {}
+      rewards: "42000"
+      pooling_value: "0"
+      opportunities:
+        # As if FR pooled: dining 4.5c on FR = 27000; travel and other stay on DB at 2c
+        # (FR's 1.5c is less): 4000 + 20000. 51000 - 42000 = 9000.
+        FR: { into_program: ur, needs_any: [sapphire], household_ok: false, extra: "9000" }
+      reasons_include:
+        - "Adding sapphire would make Freedom points Ultimate Rewards: $90 a year more"

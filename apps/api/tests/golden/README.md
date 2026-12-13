@@ -70,3 +70,40 @@ Required starter cases (PROJECT_BRIEF.md 8):
 - rule change mid-year: `rule_change_midyear.yaml`
 - refund: `refund.yaml`
 - 5/24 block and mortgage pause: Phase 2, with the planner.
+
+## Phase 2: value and planning blocks
+
+Cards can also have `fees`, `credits`, `signup_bonuses` and `awards`, and pooling rules can set `household: true`. Wallet cards can name a `member`; a top-level `member: p1` scores that member's cards, and the other members' cards only unlock household pooling.
+
+```yaml
+cards:
+  premium:
+    fees: [{ annual_fee_cents: 25000, first_year_fee_cents: 0 }]
+    credits:
+      - {
+          key: dining,
+          name: Dining,
+          amount_cents: 1000,
+          frequency: monthly, # quarterly | semiannual | annual | every_n_years (+ every_n_years: 4)
+          reset_basis: calendar, # or cardmember_year
+          unlock_spend_cents: 1000000, # optional
+        }
+    signup_bonuses: [{ points: 60000, program: ur, min_spend_cents: 400000, window_days: 90 }] # or cents: 25000
+    awards: [{ key: night, name: Free night, program: hotel, points: 30000 }]
+    pooling: [{ pools_into: ur, requires_any: [sapphire], household: true }]
+wallet:
+  - { id: FR, card: freedom, opened_on: 2025-01-01, member: p1 }
+```
+
+Each block below is a list. An item mixes inputs (`card`, `as_of`, ...) with expected values. An expected value names a result field, with or without its `_cents` suffix (`net` checks `net_cents`). Money is compared exactly as a Decimal, dates as ISO dates. Unknown names fail. `reasons_include` checks substrings of the reasons. `fit`, `what_if` and `ecosystem` use the scenario's transactions, or a `profile` (category -> yearly cents) when given.
+
+| Block          | Inputs                                                                                                                  | Checks (examples)                                                                                                                                                                                         |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fee_check`    | `card`, `as_of`, `credits_used` (`credit`, `period_start`, `cents`), `awards_used`, `downgrade_to` (slugs), `usage_pct` | `next_fee_date`, `next_fee`, `trailing_12_months` / `cardmember_year` (`start`, `rewards`, `marginal_rewards`, `credits`, `awards`, `fee`, `simple_net`, `net`), `downgrade_ranking`, `downgrades.<slug>` |
+| `credits`      | `card`, `as_of`, `credits_used`                                                                                         | `keys`, `credits.<key>` (`period_start`, `period_end`, `used`, `left`, `locked`, `year_spend`)                                                                                                            |
+| `signup_bonus` | `card`, `as_of`                                                                                                         | `deadline`, `progress`, `remaining`, `days_left`, `required_daily`, `average_daily`, `projected`, `status`, `value`                                                                                       |
+| `fit`          | `candidate` (slug), `as_of`, `profile`, `usage_pct`                                                                     | `overlap_pct`, `marginal_rewards`, `steady_state_net`, `new_categories` (category -> gain), `new_programs`, `pooling_unlocks`, `first_year_extras`, `first_year_net`                                      |
+| `what_if`      | `as_of`, `add` (slugs), `remove` (wallet ids), `profile`, `usage_pct`                                                   | `before` / `after` (`rewards`, `fees`, `benefits`, `net`), `overlap_pct`, `new_categories`, `lost_categories`, `new_programs`, `lost_programs`, `pooling_changes`, `net_delta`                            |
+| `ecosystem`    | `as_of`, `profile`                                                                                                      | `programs` (program -> card ids), `links`, `rewards`, `pooling_value`, `opportunities` (card id -> fields, with `into_program`)                                                                           |
+
+Phase 2 scenarios: `household_pooling_same_member`, `household_pooling_shared`, `fee_check_feb29`, `credits_tracker`, `signup_bonus_refund`, `fit_cap_aware`, `what_if_remove`, `ecosystem_household`. Every expected number is worked out by hand in the YAML comments.

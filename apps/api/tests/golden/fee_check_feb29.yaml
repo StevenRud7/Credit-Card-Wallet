@@ -1,0 +1,133 @@
+name: fee-check-feb29
+description: >
+  Annual fee check for a premium card opened on Feb 29 (2024). Its fee posts on Feb 28
+  in non-leap years. Both windows (trailing 12 months and the current cardmember year),
+  the simple and "beyond next-best" values, a monthly credit whose usage counts only for
+  periods starting in the window, a free-night award valued in points, a refund, and
+  two downgrade options ranked.
+programs:
+  pts: { name: Points, kind: points, cpp: "1.5" }
+  hotel: { name: Hotel points, kind: points, cpp: "0.5" }
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  dining: null
+  groceries: null
+cards:
+  premium:
+    name: Premium
+    program: pts
+    earn:
+      # 4 x 1.5c = 6 cents per dollar on dining; 1.5 cents elsewhere.
+      - { type: category, category: dining, multiplier: 4 }
+      - { type: base, multiplier: 1 }
+    fees: [{ annual_fee_cents: 25000, first_year_fee_cents: 0 }]
+    credits:
+      - { key: dining, name: Dining credit, amount_cents: 1000, frequency: monthly }
+    awards:
+      # 30,000 hotel points x 0.5c = $150.
+      - { key: night, name: Free night, program: hotel, points: 30000 }
+  flat:
+    name: Flat 2%
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+  basic:
+    name: Basic
+    program: pts
+    earn:
+      # 2 x 1.5c = 3 cents per dollar on dining; 1.5 cents elsewhere.
+      - { type: category, category: dining, multiplier: 2 }
+      - { type: base, multiplier: 1 }
+  worse:
+    name: Worse
+    program: cash
+    earn: [{ type: base, multiplier: 1 }]
+wallet:
+  - { id: P, card: premium, opened_on: 2024-02-29 }
+  - { id: F, card: flat, opened_on: 2020-01-01 }
+transactions:
+  # Before the trailing window (2025-12-14 .. 2026-12-13): ignored by the fee check.
+  - { id: t0, date: 2025-11-01, amount_cents: 20000, category: dining, card: P }
+  - { id: t1, date: 2025-12-20, amount_cents: 10000, category: dining, card: P }
+  - { id: t2, date: 2026-03-10, amount_cents: 50000, category: dining, card: P }
+  - { id: t3, date: 2026-06-01, amount_cents: 100000, category: groceries, card: F }
+  - { id: t4, date: 2026-07-01, amount_cents: 40000, category: dining, card: P }
+  - { id: t5, date: 2026-07-05, amount_cents: -10000, category: dining, card: P }
+expect:
+  fee_check:
+    - card: P
+      as_of: 2026-12-13
+      credits_used:
+        # Period starts before the window (2025-12-14): not counted.
+        - { credit: dining, period_start: 2025-12-01, cents: 1000 }
+        - { credit: dining, period_start: 2026-01-01, cents: 1000 }
+        - { credit: dining, period_start: 2026-02-01, cents: 500 }
+        # More than the $10 credit: counts as $10.
+        - { credit: dining, period_start: 2026-03-01, cents: 1500 }
+      downgrade_to: [worse, basic]
+      # Cardmember years start 2024-02-29, 2025-02-28, 2026-02-28 (k = 2 on the check
+      # date); the next starts 2027-02-28 (k = 3), at the regular $250 fee.
+      next_fee_date: 2027-02-28
+      next_fee: 25000
+      trailing_12_months:
+        start: 2025-12-14
+        end: 2026-12-13
+        # Earned on P: t1 100x4x1.5 = 600, t2 3000, t4 2400, t5 -600 => 5400.
+        rewards: "5400"
+        # With P (best card each time): dining on P at 6c, groceries on F at 2c:
+        #   600 + 3000 + 2000 (t3) + 2400 - 600 (t5 reverses on P, where the dining went)
+        #   = 7400.
+        # Without P, all on F at 2c: 200 + 1000 + 2000 + 800 - 200 = 3800.
+        # Marginal = 7400 - 3800 = 3600 (= $900 net dining x 4c more).
+        marginal_rewards: "3600"
+        # Credit periods starting 2026-01-01, 02-01, 03-01: 1000 + 500 + 1000 = 2500.
+        credits: 2500
+        awards: "15000"
+        fee: 25000
+        # 5400 + 2500 + 15000 - 25000 = -2100
+        simple_net: "-2100"
+        # 3600 + 2500 + 15000 - 25000 = -3900
+        net: "-3900"
+      cardmember_year:
+        start: 2026-02-28
+        end: 2026-12-13
+        # t2, t3, t4, t5. Earned on P: 3000 + 2400 - 600 = 4800.
+        rewards: "4800"
+        # With P: 3000 + 2000 + 2400 - 600 = 6800; without: 1000 + 2000 + 800 - 200 =
+        # 3600; marginal 3200.
+        marginal_rewards: "3200"
+        # Only the 2026-03-01 period starts in the window: 1000.
+        credits: 1000
+        awards: "15000"
+        # Fee for cardmember year 2 (not the first year): $250.
+        fee: 25000
+        # 4800 + 1000 + 15000 - 25000
+        simple_net: "-4200"
+        # 3200 + 1000 + 15000 - 25000
+        net: "-5800"
+      downgrade_ranking: [basic, worse]
+      downgrades:
+        basic:
+          # P becomes Basic (same id): dining at 3c beats F's 2c:
+          #   300 + 1500 + 2000 (t3 on F) + 1200 - 300 = 4700; without P 3800 => 900.
+          marginal_rewards: "900"
+          benefits: "0"
+          fee: 0
+          net: "900"
+          # 900 - (-3900)
+          gain: "4800"
+        worse:
+          # 1x cash never beats F's 2x: everything stays on F (the refund too) => 3800.
+          marginal_rewards: "0"
+          net: "0"
+          gain: "3900"
+      reasons_include:
+        - "Next annual fee: $250 on 2027-02-28"
+        - "Credits used: $25"
+        - "Free night: 30,000 points, worth $150"
+        - "Doesn't earn its $250 fee: $39 short"
+        - "Consider switching to Basic before the fee posts: $48 a year better"
+    # The free night was not used this year: it doesn't count.
+    - card: P
+      as_of: 2026-12-13
+      awards_used: { night: false }
+      trailing_12_months: { awards: "0", net: "-21400" }

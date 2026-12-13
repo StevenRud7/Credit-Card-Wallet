@@ -1,0 +1,106 @@
+name: credits-tracker
+description: >
+  Statement credits on a card opened 2025-01-31: calendar monthly/annual, cardmember
+  semiannual and monthly (a Jan 31 open date clamps to month ends), every 4 years, a
+  spend-unlocked credit before and after the threshold, a credit no longer in effect, and
+  usage above the credit's amount.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  other: null
+cards:
+  plat:
+    name: Platinum
+    program: cash
+    earn: [{ type: base, multiplier: 1 }]
+    credits:
+      - { key: uber, name: Rides, amount_cents: 1500, frequency: monthly }
+      - { key: airline, name: Airline fees, amount_cents: 20000, frequency: annual }
+      - key: hotel
+        name: Hotel
+        amount_cents: 10000
+        frequency: semiannual
+        reset_basis: cardmember_year
+      - key: dashpass
+        name: Delivery
+        amount_cents: 1000
+        frequency: monthly
+        reset_basis: cardmember_year
+      - key: entry
+        name: Global Entry
+        amount_cents: 12000
+        frequency: every_n_years
+        every_n_years: 4
+      - key: travelbank
+        name: Travel cash
+        amount_cents: 10000
+        frequency: annual
+        unlock_spend_cents: 1000000
+      - key: old
+        name: Retired credit
+        amount_cents: 5000
+        frequency: annual
+        valid_to: 2026-01-01
+wallet:
+  - { id: P, card: plat, opened_on: 2025-01-31 }
+transactions:
+  # 2025 spending doesn't count toward the 2026 unlock.
+  - { id: t0, date: 2025-03-01, amount_cents: 2000000, category: other, card: P }
+  - { id: t1, date: 2026-02-01, amount_cents: 600000, category: other, card: P }
+  - { id: t2, date: 2026-05-01, amount_cents: 350000, category: other, card: P }
+  - { id: t3, date: 2026-06-01, amount_cents: -50000, category: other, card: P }
+  # 6000 + 3500 - 500 = $9,000 by now; this purchase brings 2026 to $10,000.
+  - { id: t4, date: 2026-12-10, amount_cents: 100000, category: other, card: P }
+expect:
+  credits:
+    - card: P
+      as_of: 2026-12-13
+      credits_used:
+        - { credit: uber, period_start: 2026-12-01, cents: 2000 }
+        - { credit: airline, period_start: 2026-01-01, cents: 5000 }
+        - { credit: dashpass, period_start: 2026-11-30, cents: 400 }
+        - { credit: entry, period_start: 2025-01-01, cents: 12000 }
+      # "old" ended 2026-01-01.
+      keys: [airline, dashpass, entry, hotel, travelbank, uber]
+      credits:
+        # $20 used of $15: counts as $15, nothing left.
+        uber:
+          { period_start: 2026-12-01, period_end: 2027-01-01, used: 1500, left: 0, locked: false }
+        airline:
+          period_start: 2026-01-01
+          period_end: 2027-01-01
+          next_reset: 2027-01-01
+          used: 5000
+          left: 15000
+        # Every 6 months from 2025-01-31: 07-31, 2026-01-31, 2026-07-31, 2027-01-31.
+        hotel:
+          period_start: 2026-07-31
+          period_end: 2027-01-31
+          used: 0
+          left: 10000
+          reasons_include: ["counted from your card anniversary"]
+        # Monthly from Jan 31: ..., 2026-11-30 (clamped), 2026-12-31.
+        dashpass: { period_start: 2026-11-30, period_end: 2026-12-31, used: 400, left: 600 }
+        # 4-year blocks from Jan 1 of the open year: 2025-2028.
+        entry:
+          period_start: 2025-01-01
+          period_end: 2029-01-01
+          used: 12000
+          left: 0
+          reasons_include: ["every 4 years"]
+        # 2026 net purchases: 6000 + 3500 - 500 + 1000 = $10,000 = the threshold.
+        travelbank:
+          locked: false
+          left: 10000
+          year_spend: 1000000
+          reasons_include: ["Unlocked for 2026: $10,000 spent of the $10,000 needed"]
+    - card: P
+      as_of: 2026-12-09
+      credits:
+        # Before t4: $9,000 of $10,000, so still locked with nothing to use.
+        travelbank:
+          locked: true
+          left: 0
+          year_spend: 900000
+          reasons_include: ["Locked until you spend $10,000 on this card in 2026 ($9,000 so far)"]
+        dashpass: { period_start: 2026-11-30, period_end: 2026-12-31 }

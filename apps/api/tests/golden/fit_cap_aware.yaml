@@ -1,0 +1,75 @@
+name: fit-cap-aware
+description: >
+  Fit analysis from a spending profile. The candidate earns 6% on groceries, but only on
+  the first $6,000 each calendar year; after that, 1%. The wallet's flat 2% card wins
+  the rest. So the candidate's gain is half of what an uncapped 6% would give. Also: fee,
+  first-year fee waiver, sign-up bonus, credit at 50% and 100% usage, overlap.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+  dining: null
+cards:
+  flat:
+    name: Flat 2%
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+  grocer:
+    name: Grocer
+    program: cash
+    earn:
+      - { type: category, category: groceries, multiplier: 6, cap_group: g6 }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: g6, amount_cents: 600000, period: calendar_year, rate_after_cap: 1 }
+    fees: [{ annual_fee_cents: 9500, first_year_fee_cents: 0 }]
+    credits:
+      - { key: stream, name: Streaming, amount_cents: 8400, frequency: annual }
+    signup_bonuses: [{ cents: 25000, min_spend_cents: 300000, window_days: 90 }]
+wallet:
+  - { id: F, card: flat, opened_on: 2025-01-01 }
+transactions: []
+expect:
+  fit:
+    # Profile: $1,000 of groceries and $250 of dining on the 1st of each month, Jan-Dec 2026.
+    - candidate: grocer
+      as_of: 2026-12-31
+      profile: { groceries: 1200000, dining: 300000 }
+      # With the candidate:
+      #   groceries Jan-Jun: 6% of $1,000 = 6000 (beats 2000); the $6,000 cap is full
+      #   after June. Jul-Dec: 1% vs 2%, the flat card wins: 2000 a month.
+      #   dining: 1% vs 2%, flat card: 500 a month.
+      #   total = 6 x 6000 + 6 x 2000 + 12 x 500 = 36000 + 12000 + 6000 = 54000
+      # Without: 12 x 2000 + 12 x 500 = 30000.
+      # Marginal = 24000 (uncapped 6% would have been 12 x 4000 = 48000).
+      marginal_rewards: "24000"
+      # The candidate wins $6,000 of $15,000 spent: overlap = 9000 / 15000 = 60%.
+      overlap_pct: "60.00"
+      new_categories: { groceries: "24000" }
+      new_programs: []
+      annual_fee: 9500
+      # 24000 - 9500
+      steady_state_net: "14500"
+      # $84 x 50% (default usage)
+      benefits: "4200"
+      signup_bonus: "25000"
+      # $15,000 x 90 days / 365 = $3,698 >= $3,000
+      signup_bonus_reachable: true
+      first_year_fee: 0
+      # 25000 + 4200
+      first_year_extras: "29200"
+      # 24000 - 0 + 29200
+      first_year_net: "53200"
+      reasons_include:
+        - "Beats your current best card on 40.00% of your spending (overlap 60.00%)"
+        - "Adds value on groceries ($240)"
+        - "After the $95 annual fee: +$145 a year"
+        - "Sign-up bonus worth $250 after $3,000 in 90 days"
+        - "First-year fee $0"
+    - candidate: grocer
+      as_of: 2026-12-31
+      profile: { groceries: 1200000, dining: 300000 }
+      usage_pct: 100
+      benefits: "8400"
+      # 25000 + 8400
+      first_year_extras: "33400"

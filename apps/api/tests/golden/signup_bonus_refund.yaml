@@ -1,0 +1,85 @@
+name: signup-bonus-refund
+description: >
+  Sign-up bonus of 60,000 points after $4,000 in 90 days, card opened 2026-10-01. A
+  refund inside the window lowers progress. Checked mid-window (on track at the user's
+  usual pace across all cards, though the card's own pace is too slow) and after the
+  deadline (missed; a purchase after the deadline doesn't count).
+programs:
+  ur: { name: Ultimate Rewards, kind: points, cpp: "1.5" }
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  other: null
+cards:
+  sapphire:
+    name: Sapphire
+    program: ur
+    earn: [{ type: base, multiplier: 1 }]
+    signup_bonuses:
+      - { points: 60000, program: ur, min_spend_cents: 400000, window_days: 90 }
+  flat:
+    name: Flat
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+wallet:
+  - { id: S, card: sapphire, opened_on: 2026-10-01 }
+  - { id: F, card: flat, opened_on: 2025-01-01 }
+transactions:
+  # Before the 90-day average window (2026-09-03 .. 2026-12-01).
+  - { id: f0, date: 2026-08-01, amount_cents: 500000, category: other, card: F }
+  - { id: f1, date: 2026-09-15, amount_cents: 90000, category: other, card: F }
+  - { id: s1, date: 2026-10-05, amount_cents: 150000, category: other, card: S }
+  - { id: f2, date: 2026-10-10, amount_cents: 100000, category: other, card: F }
+  - { id: s2, date: 2026-10-20, amount_cents: 100000, category: other, card: S }
+  # Refund inside the window.
+  - { id: s3, date: 2026-11-02, amount_cents: -40000, category: other, card: S }
+  - { id: s4, date: 2026-11-15, amount_cents: 60000, category: other, card: S }
+  - { id: f3, date: 2026-11-20, amount_cents: 120000, category: other, card: F }
+  - { id: s5, date: 2026-12-20, amount_cents: 100000, category: other, card: S }
+  # After the deadline (2026-12-29): doesn't count.
+  - { id: s6, date: 2026-12-30, amount_cents: 50000, category: other, card: S }
+expect:
+  signup_bonus:
+    - card: S
+      as_of: 2026-12-01
+      # Day 1 = Oct 1; day 90 = Oct 1 + 89 days = Dec 29.
+      deadline: 2026-12-29
+      # 1500 + 1000 - 400 + 600 = $2,700
+      progress: 270000
+      remaining: 130000
+      met_on: null
+      # Full days after Dec 1 through Dec 29.
+      days_left: 28
+      # ceil(130000 / 28) = ceil(4642.86)
+      required_daily: 4643
+      # ceil(130000 x 365/12 / 28) = ceil(141220.24)
+      required_monthly: 141221
+      # All cards, 2026-09-03 .. 2026-12-01 (90 days): F 900 + 1000 + 1200, S 2700 =
+      # $5,800; 580000 // 90 = 6444.
+      average_daily: 6444
+      average_window_days: 90
+      # 6444 x 365 / 12 = 196005
+      average_monthly: 196005
+      # The card alone: 270000 // 62 days (Oct 1 .. Dec 1) = 4354 < 4643.
+      card_daily: 4354
+      # 270000 + 6444 x 28 = 450432 >= 400000
+      projected: 450432
+      # ceil(130000 / 6444) = 21 days after Dec 1.
+      projected_met_on: 2026-12-22
+      status: on_track
+      # 60,000 x 1.5c
+      value: "90000"
+      reasons_include:
+        - "Bonus worth $900 after $4,000 of purchases by 2026-12-29"
+        - "$1,300 to go, 28 days left"
+        - "On track: at that pace you'd reach it around 2026-12-22"
+        - "On this card alone you're averaging"
+    - card: S
+      as_of: 2026-12-31
+      # 2700 + 1000 (Dec 20) = $3,700; the Dec 30 purchase is after the deadline.
+      progress: 370000
+      remaining: 30000
+      days_left: 0
+      required_daily: 0
+      status: missed
+      projected_met_on: null
+      reasons_include: ["Missed: $3,700 of $4,000 by 2026-12-29"]

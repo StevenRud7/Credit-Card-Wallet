@@ -29,6 +29,14 @@ def test_required_scenarios_exist() -> None:
         "pooling_unlock",
         "rule_change_midyear",
         "refund",
+        "household_pooling_same_member",
+        "household_pooling_shared",
+        "fee_check_feb29",
+        "credits_tracker",
+        "signup_bonus_refund",
+        "fit_cap_aware",
+        "what_if_remove",
+        "ecosystem_household",
     } <= names
 
 
@@ -43,3 +51,37 @@ def test_checker_reports_wrong_expectations() -> None:
     data["expect"]["transactions"]["t2"]["earned"] = "999"
     failures = check_scenario(load_scenario(data))
     assert any("t2.earned: expected 999" in f for f in failures)
+
+
+@pytest.mark.parametrize(
+    ("stem", "block", "field", "fragment"),
+    [
+        ("fee_check_feb29", "fee_check", "next_fee_date", "next_fee_date: expected 2027-03-01"),
+        ("credits_tracker", "credits", "keys", "keys: expected"),
+        ("signup_bonus_refund", "signup_bonus", "status", "status: expected met"),
+        ("fit_cap_aware", "fit", "overlap_pct", "overlap_pct: expected 61"),
+        ("what_if_remove", "what_if", "overlap_pct", "overlap_pct: expected 1"),
+        ("ecosystem_household", "ecosystem", "pooling_value", "pooling_value: expected 9"),
+    ],
+)
+def test_checker_reports_wrong_planning_expectations(
+    stem: str, block: str, field: str, fragment: str
+) -> None:
+    data = _load(GOLDEN_DIR / f"{stem}.yaml")
+    wrong = {
+        "next_fee_date": "2027-03-01",
+        "keys": ["uber"],
+        "status": "met",
+        "overlap_pct": "61" if block == "fit" else "1",
+        "pooling_value": "9",
+    }[field]
+    data["expect"][block][0][field] = wrong
+    failures = check_scenario(load_scenario(data))
+    assert any(fragment in f for f in failures), failures
+
+
+def test_checker_reports_unknown_result_fields() -> None:
+    data = _load(GOLDEN_DIR / "fit_cap_aware.yaml")
+    data["expect"]["fit"][0]["not_a_field"] = 1
+    failures = check_scenario(load_scenario(data))
+    assert any("not_a_field: no such result field" in f for f in failures)
