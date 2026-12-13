@@ -3,13 +3,17 @@
 The engine never sees ORM objects or sessions: this module is the only bridge. It loads
 every effective-dated row (the engine filters by date itself), the user's wallet with
 rotating activations and choice selections, and the user's point-value overrides.
+
+A card's first verified terms are assumed to apply before their verification date too
+(see `backfill_first_terms`), so spending logged from before then still earns.
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterable
-from datetime import timedelta
+from dataclasses import replace
+from datetime import date, timedelta
 from decimal import Decimal
 from uuid import UUID
 
@@ -187,7 +191,31 @@ async def load_card_terms(
             pooling=tuple(pooling[card.id]),
             auto_choice=frozenset(auto_choice[card.id]),
         )
-    return out
+    return {card_id: backfill_first_terms(t) for card_id, t in out.items()}
+
+
+def backfill_first_terms(terms: d.CardTerms) -> d.CardTerms:
+    """Treat the card's FIRST verified terms as also in effect before that date.
+
+    Catalog rows start on the day we verified them, but people log spending from before
+    then; without this, every earlier purchase would earn nothing. Rows that start on the
+    card's earliest verification date get no start date. Later changes keep their real
+    effective dates, and the stored data is unchanged.
+    """
+    if not terms.earn_rules:
+        return terms
+    first = min(r.valid_from for r in terms.earn_rules)
+    return replace(
+        terms,
+        earn_rules=tuple(
+            replace(r, valid_from=date.min) if r.valid_from == first else r
+            for r in terms.earn_rules
+        ),
+        cap_groups=tuple(
+            replace(c, valid_from=date.min) if c.valid_from == first else c
+            for c in terms.cap_groups
+        ),
+    )
 
 
 async def load_wallet(session: AsyncSession, user_id: UUID) -> list[d.WalletCard]:

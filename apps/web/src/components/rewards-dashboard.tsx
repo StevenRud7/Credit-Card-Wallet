@@ -311,7 +311,8 @@ export function RewardsDashboard() {
           )}
           <p className="text-xs text-muted-foreground">
             &quot;Missed&quot; compares each purchase with the best card you held that day, given
-            caps you had already used. Not financial advice.
+            caps you had already used. Purchases from before we first verified a card use the terms
+            we verified then. Not financial advice.
           </p>
         </section>
       ) : null}

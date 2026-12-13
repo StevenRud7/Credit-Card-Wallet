@@ -9,6 +9,15 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-13 · Spending from before a card was verified (Phase 1, step 11)
+
+- **Problem found while tracking a month end to end:** catalog rows start on the day we verified them (2026-12-12), so purchases logged from before then matched no earn rule and earned $0.
+- **Choice:** the engine loader treats a card's **first verified terms** as also in effect before that date. Later changes keep their real effective dates, and the stored data and its provenance are unchanged.
+- **Trade-off:** if an issuer changed terms shortly before our first verification, earlier purchases use the newer terms. The dashboard says so in its footnote.
+- **Rejected:** rewriting `valid_from` in the data (it would misstate when we verified), and earning $0 before verification (it makes logging past spending useless).
+
+---
+
 ## 2026-12-13 · Researching the terms that weren't modelled (between steps 7 and 8)
 
 Each open item was researched on the issuer's own pages where they load (Chase, Capital One, Bilt and its card offer terms PDF dated 2026-10-27). Results:
