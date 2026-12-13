@@ -111,6 +111,8 @@ class TokenPurpose(StrEnum):
     VERIFY_EMAIL = "verify_email"
     RESET_PASSWORD = "reset_password"  # noqa: S105 - a purpose label, not a password
     CHANGE_EMAIL = "change_email"
+    # Short-lived "password was right, now enter your 2FA code" state between login steps.
+    MFA_LOGIN = "mfa_login"
 
 
 # ---- User data ----
@@ -178,6 +180,11 @@ class PlannedCardStatus(StrEnum):
 
 
 class ReportStatus(StrEnum):
+    """Moderation state of a merchant or data report.
+
+    For data reports the web app shows ACCEPTED as "Resolved" and REJECTED as "Dismissed".
+    """
+
     OPEN = "open"
     ACCEPTED = "accepted"
     REJECTED = "rejected"

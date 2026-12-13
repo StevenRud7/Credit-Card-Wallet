@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, ForeignKey, Index, String, Text, func
+from sqlalchemy import CheckConstraint, ForeignKey, Index, String, Text, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -48,6 +48,26 @@ class MerchantCardCoding(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     __table_args__ = (
         CheckConstraint("(card_id IS NULL) <> (network_id IS NULL)", name="card_or_network"),
+        CheckConstraint("report_count >= 0", name="report_count_non_negative"),
+        # One row per merchant, card (or network) and observed category.
+        Index(
+            "uq_merchant_card_codings_card",
+            "merchant_id",
+            "card_id",
+            "observed_category_id",
+            unique=True,
+            postgresql_where=text("card_id IS NOT NULL"),
+            sqlite_where=text("card_id IS NOT NULL"),
+        ),
+        Index(
+            "uq_merchant_card_codings_network",
+            "merchant_id",
+            "network_id",
+            "observed_category_id",
+            unique=True,
+            postgresql_where=text("network_id IS NOT NULL"),
+            sqlite_where=text("network_id IS NOT NULL"),
+        ),
     )
 
 

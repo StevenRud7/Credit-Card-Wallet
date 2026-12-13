@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import ForeignKey, Index, String, Text, UniqueConstraint
+from sqlalchemy import CheckConstraint, ForeignKey, Index, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -34,6 +34,21 @@ class MerchantReport(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     note: Mapped[str | None] = mapped_column(Text)
     status: Mapped[ReportStatus] = mapped_column(str_enum(ReportStatus), default=ReportStatus.OPEN)
     moderator_notes: Mapped[str | None] = mapped_column(Text)
+    resolved_at: Mapped[datetime | None]
+
+    __table_args__ = (
+        # One open report per user, merchant and card: reporting again updates it.
+        Index(
+            "uq_merchant_reports_open_per_user",
+            "user_id",
+            "merchant_id",
+            "card_id",
+            unique=True,
+            postgresql_where=text("status = 'open'"),
+            sqlite_where=text("status = 'open'"),
+        ),
+        Index("ix_merchant_reports_status_created", "status", "created_at"),
+    )
 
 
 class DataReport(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
@@ -45,8 +60,17 @@ class DataReport(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     merchant_id: Mapped[UUID | None] = mapped_column(ForeignKey("merchants.id", ondelete="CASCADE"))
     field: Mapped[str | None] = mapped_column(String(200))
     description: Mapped[str] = mapped_column(Text)
+    # What the reporter thinks the value should be, and where they saw it (http/https only).
+    suggested_value: Mapped[str | None] = mapped_column(String(500))
+    source_url: Mapped[str | None] = mapped_column(String(500))
     status: Mapped[ReportStatus] = mapped_column(str_enum(ReportStatus), default=ReportStatus.OPEN)
     moderator_notes: Mapped[str | None] = mapped_column(Text)
+    resolved_at: Mapped[datetime | None]
+
+    __table_args__ = (
+        CheckConstraint("(card_id IS NULL) <> (merchant_id IS NULL)", name="card_or_merchant"),
+        Index("ix_data_reports_status_created", "status", "created_at"),
+    )
 
 
 class Notification(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
@@ -55,8 +79,13 @@ class Notification(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     kind: Mapped[str] = mapped_column(String(64))
     payload: Mapped[dict[str, Any]] = mapped_column(default=dict)
     read_at: Mapped[datetime | None]
+    # Stops the same notice from being created twice (e.g. "changelog:<entry id>").
+    dedupe_key: Mapped[str | None] = mapped_column(String(100))
 
-    __table_args__ = (Index("ix_notifications_user_unread", "user_id", "read_at"),)
+    __table_args__ = (
+        Index("ix_notifications_user_unread", "user_id", "read_at"),
+        UniqueConstraint("user_id", "dedupe_key"),
+    )
 
 
 class MonthlyReport(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):

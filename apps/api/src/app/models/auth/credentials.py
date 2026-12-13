@@ -11,7 +11,7 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import ForeignKey, Index, LargeBinary, String, Text, func, text
+from sqlalchemy import BigInteger, ForeignKey, Index, LargeBinary, String, Text, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -88,7 +88,21 @@ class MfaTotp(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     secret_nonce: Mapped[bytes] = mapped_column(LargeBinary)
     secret_wrapped_key: Mapped[bytes] = mapped_column(LargeBinary)
     secret_key_version: Mapped[int]
+    # NULL while enrollment waits for its first code; set once a code confirms it.
     enabled_at: Mapped[datetime | None]
+    # The last accepted time step (unix time // 30). A code is never accepted twice.
+    last_used_step: Mapped[int | None] = mapped_column(BigInteger)
+
+
+class MfaRecoveryCode(UUIDPrimaryKeyMixin, Base):
+    """Single-use recovery codes for 2FA. Only SHA-256(code) is stored (80-bit codes)."""
+
+    __tablename__ = "mfa_recovery_codes"
+
+    user_id: Mapped[UUID] = _user_fk()
+    code_hash: Mapped[bytes] = mapped_column(LargeBinary, unique=True)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    used_at: Mapped[datetime | None]
 
 
 class AuditEvent(UUIDPrimaryKeyMixin, Base):

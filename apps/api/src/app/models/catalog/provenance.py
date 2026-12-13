@@ -50,6 +50,9 @@ class DataChangelog(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     summary: Mapped[str] = mapped_column(String(300))
     details: Mapped[str | None] = mapped_column(Text)
+    # SHA-256 of (date, card slug, summary) from changelog.yaml: `carddata seed` loads
+    # each entry exactly once. NULL only for rows that predate migration 0007.
+    entry_key: Mapped[str | None] = mapped_column(String(64), unique=True)
 
 
 Index("ix_field_provenance_entity", FieldProvenance.entity_type, FieldProvenance.entity_id)
