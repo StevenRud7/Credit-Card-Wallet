@@ -26,6 +26,7 @@ from app.schemas.auth import (
     AcceptedResponse,
     LoginRequest,
     LoginResponse,
+    MfaLoginRequest,
     PasswordResetRequest,
     RegisterRequest,
     ResetPasswordRequest,
@@ -33,9 +34,10 @@ from app.schemas.auth import (
     SessionUser,
     TokenRequest,
 )
-from app.security.tokens import generate_token
+from app.security.tokens import generate_token, hash_token
 from app.services import rate_limit as limits
-from app.services.accounts import AccountError
+from app.services.accounts import AccountError, MfaChallenge, NewSession
+from app.services.mfa import MfaError
 
 router = APIRouter(prefix="/auth", tags=["auth"], dependencies=[Depends(require_accounts_mode)])
 
@@ -46,7 +48,7 @@ CHECK_EMAIL = "If that email can be used, we've sent a message to it. Check your
 def account_errors() -> Iterator[None]:
     try:
         yield
-    except AccountError as exc:
+    except (AccountError, MfaError) as exc:
         raise ProblemError(exc.status, exc.detail, **exc.extensions) from exc
 
 
@@ -145,17 +147,52 @@ async def login(
     await enforce_limit(request, limits.LOGIN_PER_ACCOUNT, accounts.blind_index(body.email))
     kind = SessionClientKind(body.client)
     with account_errors():
-        new = await accounts.login(
+        result = await accounts.login(
             body.email,
             body.password,
             kind,
             request.headers.get("user-agent"),
             extract_token(request),
         )
+    if isinstance(result, MfaChallenge):
+        return LoginResponse(
+            mfa_required=True, mfa_token=result.mfa_token, expires_at=result.expires_at
+        )
+    return _signed_in(response, settings, kind, result)
+
+
+def _signed_in(
+    response: Response, settings: Settings, kind: SessionClientKind, new: NewSession
+) -> LoginResponse:
     if kind is SessionClientKind.WEB:
         set_session_cookies(response, settings, new.token, new.expires_at)
         return LoginResponse(user=session_user(new.user), expires_at=new.expires_at)
     return LoginResponse(user=session_user(new.user), expires_at=new.expires_at, token=new.token)
+
+
+@router.post("/login/mfa", operation_id="loginMfa")
+async def login_mfa(
+    body: MfaLoginRequest,
+    request: Request,
+    response: Response,
+    accounts: AccountServiceDep,
+    settings: SettingsDep,
+) -> LoginResponse:
+    """Second sign-in step: a code from the authenticator app (or a recovery code)."""
+    await enforce_limit(request, limits.MFA_PER_CLIENT, client_identifier(request))
+    await enforce_limit(request, limits.MFA_PER_CHALLENGE, hash_token(body.mfa_token))
+    kind = SessionClientKind(body.client)
+    with account_errors():
+        user_id = await accounts.pending_mfa_user(body.mfa_token)
+        await enforce_limit(request, limits.MFA_PER_ACCOUNT, str(user_id))
+        new = await accounts.complete_mfa_login(
+            body.mfa_token,
+            body.code,
+            kind,
+            request.headers.get("user-agent"),
+            extract_token(request),
+        )
+    return _signed_in(response, settings, kind, new)
 
 
 @router.post("/logout", operation_id="logout", status_code=status.HTTP_204_NO_CONTENT)

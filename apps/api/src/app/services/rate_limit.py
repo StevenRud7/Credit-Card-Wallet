@@ -28,6 +28,13 @@ LOGIN_PER_ACCOUNT = Limit("login:account", 8, 900)
 RESET_PER_CLIENT = Limit("reset:client", 10, 3600)
 RESET_PER_ACCOUNT = Limit("reset:account", 3, 3600)
 VERIFY_PER_CLIENT = Limit("verify:client", 20, 3600)
+# Two-factor codes: per client, per pending sign-in, and per account (any 2FA check).
+MFA_PER_CLIENT = Limit("mfa:client", 20, 900)
+MFA_PER_CHALLENGE = Limit("mfa:challenge", 5, 300)
+MFA_PER_ACCOUNT = Limit("mfa:account", 10, 900)
+# Community reports, per signed-in user.
+MERCHANT_REPORT_PER_USER = Limit("report:merchant:user", 20, 3600)
+DATA_REPORT_PER_USER = Limit("report:data:user", 10, 3600)
 
 
 @dataclass(frozen=True, slots=True)

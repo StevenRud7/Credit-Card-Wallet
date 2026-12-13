@@ -46,6 +46,7 @@ from app.security.passwords import (
 )
 from app.security.tokens import generate_token, hash_token
 from app.services.mailer import Mailer, send_to_user
+from app.services.mfa import MfaService
 
 _EMAIL_SHAPE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 MAX_EMAIL_LENGTH = 254
@@ -140,6 +141,21 @@ class NewSession:
     expires_at: datetime
 
 
+@dataclass(frozen=True, slots=True)
+class MfaChallenge:
+    """The password was right and the account uses 2FA: a code is needed next."""
+
+    mfa_token: str
+    expires_at: datetime
+
+
+MFA_LOGIN_TTL = timedelta(minutes=5)
+INVALID_MFA_CODE = AccountError(401, "That code didn't work. Check it and try again.")
+MFA_SIGN_IN_EXPIRED = AccountError(
+    401, "This sign-in has expired. Enter your email and password again."
+)
+
+
 def _encrypted(row: UserEmail) -> EncryptedEmail:
     return EncryptedEmail(
         ciphertext=row.email_ciphertext,
@@ -164,6 +180,7 @@ class AccountService:
         if settings.email_index_key is None:
             raise RuntimeError("EMAIL_INDEX_KEY is not set (run `pnpm env:init`)")
         self._index_key = decode_key(settings.email_index_key.get_secret_value())
+        self.mfa = MfaService(session, keys, self.notify)
 
     # ---- helpers ----
 
@@ -233,6 +250,12 @@ class AccountService:
             subject=subject,
             body=body,
         )
+
+    async def notify(self, user_id: UUID, subject: str, body: str) -> None:
+        """Email the account owner about a security change (no-op without an email)."""
+        row = await self._email_row(user_id)
+        if row is not None:
+            await self._mail(row, subject, body)
 
     # ---- registration and verification ----
 
@@ -347,7 +370,9 @@ class AccountService:
         client_kind: SessionClientKind,
         user_agent: str | None,
         current_token: str | None,
-    ) -> NewSession:
+    ) -> NewSession | MfaChallenge:
+        """Check the password. With 2FA on, return a short-lived challenge instead of a
+        session; `complete_mfa_login` finishes the sign-in with a code."""
         index = self.blind_index(email.strip())
         row = (
             await self.session.execute(
@@ -371,12 +396,89 @@ class AccountService:
             raise INVALID_LOGIN
         if needs_rehash(credential.password_hash):
             credential.password_hash = hash_password(password)
+        if await self.mfa.is_enabled(user.id):
+            token = await self._issue_token(user.id, TokenPurpose.MFA_LOGIN, MFA_LOGIN_TTL)
+            self._audit("login_password_ok", user.id, client_kind=client_kind.value)
+            await self.session.commit()
+            return MfaChallenge(mfa_token=token, expires_at=self._now() + MFA_LOGIN_TTL)
+        return await self._finish_login(user, client_kind, user_agent, current_token)
+
+    async def _finish_login(
+        self,
+        user: User,
+        client_kind: SessionClientKind,
+        user_agent: str | None,
+        current_token: str | None,
+        **audit: str,
+    ) -> NewSession:
         if current_token:
             # Session rotation: a login replaces the session it was made from.
             await self.revoke_token(current_token, commit=False)
         session = await self._new_session(user, client_kind, user_agent)
-        self._audit("login", user.id, client_kind=client_kind.value)
+        self._audit("login", user.id, client_kind=client_kind.value, **audit)
         await self.session.commit()
+        return session
+
+    async def _pending_mfa(self, mfa_token: str) -> OneTimeToken:
+        row = (
+            await self.session.execute(
+                select(OneTimeToken).where(
+                    OneTimeToken.token_hash == hash_token(mfa_token),
+                    OneTimeToken.purpose == TokenPurpose.MFA_LOGIN,
+                    OneTimeToken.used_at.is_(None),
+                    OneTimeToken.expires_at > self._now(),
+                )
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            raise MFA_SIGN_IN_EXPIRED
+        return row
+
+    async def pending_mfa_user(self, mfa_token: str) -> UUID:
+        """Whose sign-in this is (for per-account rate limits before checking the code)."""
+        return (await self._pending_mfa(mfa_token)).user_id
+
+    async def complete_mfa_login(
+        self,
+        mfa_token: str,
+        code: str,
+        client_kind: SessionClientKind,
+        user_agent: str | None,
+        current_token: str | None,
+    ) -> NewSession:
+        """Second sign-in step: a TOTP code or a recovery code turns the challenge into a
+        session. A wrong code keeps the challenge (rate limits cap the attempts)."""
+        pending = await self._pending_mfa(mfa_token)
+        user = await self.session.get(User, pending.user_id)
+        if user is None or user.status is not UserStatus.ACTIVE:
+            raise MFA_SIGN_IN_EXPIRED
+        method = await self.mfa.verify(user.id, code)
+        if method is None:
+            self._audit("mfa_failed", user.id, client_kind=client_kind.value)
+            await self.session.commit()
+            raise INVALID_MFA_CODE
+        # Single use, even if two correct requests race.
+        consumed = await self.session.execute(
+            update(OneTimeToken)
+            .where(OneTimeToken.id == pending.id, OneTimeToken.used_at.is_(None))
+            .values(used_at=self._now())
+            .returning(OneTimeToken.id)
+            .execution_options(synchronize_session=False)
+        )
+        if consumed.first() is None:
+            await self.session.rollback()
+            raise MFA_SIGN_IN_EXPIRED
+        session = await self._finish_login(user, client_kind, user_agent, current_token, mfa=method)
+        if method == "recovery":
+            left = await self.mfa.recovery_codes_left(user.id)
+            await self.notify(
+                user.id,
+                "A recovery code was used to sign in",
+                "Someone signed in to your Rewards Planner account with a recovery code. "
+                f"You have {left} unused recovery code{'s' if left != 1 else ''} left; you "
+                "can make new ones under Account > Two-factor sign-in.\n\n"
+                "If this wasn't you, reset your password right away.",
+            )
         return session
 
     async def _new_session(

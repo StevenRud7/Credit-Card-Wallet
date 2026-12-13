@@ -51,10 +51,66 @@ class SessionUser(BaseModel):
 
 
 class LoginResponse(BaseModel):
-    user: SessionUser
-    expires_at: datetime
+    """Either a session (`mfa_required` false) or a two-factor challenge.
+
+    With 2FA on, the password step answers `mfa_required: true` plus `mfa_token` (valid
+    5 minutes) and no session; `POST /auth/login/mfa` with a code finishes the sign-in.
+    """
+
+    mfa_required: bool = False
+    mfa_token: str | None = Field(
+        default=None, description="Only when mfa_required: send it with the code."
+    )
+    user: SessionUser | None = Field(default=None, description="Set once signed in.")
+    expires_at: datetime = Field(
+        description="When the session (or, with mfa_required, the challenge) expires."
+    )
     token: str | None = Field(
         default=None, description="Bearer token, only for client='mobile'. Store it securely."
+    )
+
+
+class MfaLoginRequest(BaseModel):
+    mfa_token: str = Field(min_length=20, max_length=200)
+    code: str = Field(
+        min_length=6,
+        max_length=32,
+        description="A 6-digit code from the authenticator app, or a recovery code.",
+    )
+    client: ClientKind = "web"
+
+
+class MfaStatusResponse(BaseModel):
+    enabled: bool
+    pending: bool = Field(description="Setup started but not confirmed with a code yet.")
+    recovery_codes_left: int
+
+
+class MfaSetupRequest(BaseModel):
+    password: str = Field(max_length=1024)
+
+
+class MfaSetupResponse(BaseModel):
+    otpauth_uri: str = Field(description="Show as a QR code. Contains the secret: never log it.")
+    secret: str = Field(description="The same key for typing in by hand.")
+
+
+class MfaCodeRequest(BaseModel):
+    code: str = Field(min_length=6, max_length=32)
+
+
+class MfaPasswordCodeRequest(BaseModel):
+    password: str = Field(max_length=1024)
+    code: str = Field(
+        min_length=6,
+        max_length=32,
+        description="A 6-digit code from the authenticator app, or a recovery code.",
+    )
+
+
+class RecoveryCodesResponse(BaseModel):
+    recovery_codes: list[str] = Field(
+        description="Shown once. Each works one time; store them somewhere safe."
     )
 
 

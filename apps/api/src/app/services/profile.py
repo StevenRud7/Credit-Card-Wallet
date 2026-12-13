@@ -19,7 +19,14 @@ from app.services.email_access import email_for_own_settings
 
 # Authentication secrets are never exported (hashes, ciphertexts, tokens).
 EXPORT_EXCLUDED_TABLES = frozenset(
-    {"sessions", "one_time_tokens", "password_credentials", "user_emails", "mfa_totp"}
+    {
+        "sessions",
+        "one_time_tokens",
+        "password_credentials",
+        "user_emails",
+        "mfa_totp",
+        "mfa_recovery_codes",
+    }
 )
 EXPORT_FORMAT_VERSION = 1
 
