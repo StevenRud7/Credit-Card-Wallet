@@ -28,7 +28,8 @@
     "db:seed": "pnpm --filter @rp/api db:seed",
     "data:validate": "pnpm --filter @rp/carddata data:validate",
     "data:build": "pnpm --filter @rp/carddata data:build",
-    "data:seed": "pnpm --filter @rp/carddata data:seed"
+    "data:seed": "pnpm --filter @rp/carddata data:seed",
+    "replay:month": "pnpm --filter @rp/api replay:month"
   },
   "devDependencies": {
     "prettier": "^3.10.2",

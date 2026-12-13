@@ -166,7 +166,7 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 
 ---
 
-## Phase 1: MVP (in progress)
+## Phase 1: MVP (✅ complete, 2026-12-13)
 
 | Step                                                       | Status      |
 | ---------------------------------------------------------- | ----------- |
@@ -180,7 +180,37 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | 8. Rewards dashboard                                       | ✅ Done     |
 | 9. Best-card lookup                                        | ✅ Done     |
 | 10. Settings                                               | ✅ Done     |
-| 11. Wrap-up                                                | ⏳ Next     |
+| 11. Wrap-up                                                | ✅ Done     |
+
+### Done criteria (brief Section 15)
+
+**"You can track a month of real spending across your cards locally and see earned vs. missed correctly."**
+
+| Check                                                                  | Evidence                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A month tracked end to end                                             | Golden scenario `real_month_november`: 17 purchases on five verified cards (Sapphire Preferred, Freedom Flex, Amex Gold, Discover it, Double Cash), checked against the catalog by `carddata validate`. `pnpm replay:month` sent the same month through the live API (wallet, activations, transactions, dashboard endpoints), and every number matched: earned $125.89, optimal $162.35, missed $36.46. |
+| Earned vs. missed correct                                              | The month exercises activated vs. not-activated rotating categories, online groceries as groceries, a superstore exclusion, merchant rates, a portal booking, a refund and pooling. The totals were worked out by hand first, and the engine matched them to the cent.                                                                                                                                   |
+| Scope (4.1 except CSV, 4.2, accounts mode, legal drafts, credits page) | Steps 2–10 above. Accounts mode is built, tested and off by default.                                                                                                                                                                                                                                                                                                                                     |
+| CI green                                                               | Every Phase 1 push passed.                                                                                                                                                                                                                                                                                                                                                                               |
+| Your own month                                                         | **Pending your testing.** You'll log your real spending locally; the replay is the reproducible stand-in.                                                                                                                                                                                                                                                                                                |
+
+### Step 11 decisions (wrap-up)
+
+- **Found and fixed: spending from before a card was verified earned $0.** Catalog rows start on the verification date (2026-12-12). The engine loader now treats a card's first verified terms as also in effect before then (`backfill_first_terms`; DATA_DECISIONS.md). The dashboard footnote says so.
+- **`pnpm replay:month`** (`app.scripts.replay_golden_month`) replays a real-card golden month through the running API and compares every number. It only touches what it creates ("Replay ..." cards, transactions noted "golden replay") and refuses to mix with existing wallet data.
+- **Resolved from the Phase 0 carry-overs:**
+  - Chase's streaming merchant list (step 2).
+  - Minimum purchase and lifetime limits (steps 7 and the follow-up).
+- **Carried into Phase 2:**
+  - Free-night awards in the fee check.
+  - Bilt's 250-point floor and the Bilt Cash option.
+  - Amex Platinum 2x car rentals and cruises (re-verify).
+  - Citi Custom Cash verification (needs terms).
+  - Statement dates for exact billing cycles and Marriott's cap year.
+  - Node >= 22.22 or 24 LTS.
+  - open-points transfer partners for the ecosystem view.
+  - TOTP.
+- **Next: Phase 2 (planning)** per the brief: card explorer, fit, what-if, ecosystem, planner, household, credits tracker, sign-up bonus tracker, fee check, merchant reports, data reports, changelog, admin, CSV import. I'll write the Phase 2 plan when you're ready.
 
 ### Step 2 decisions
 

@@ -171,9 +171,18 @@ Postgres tests are **skipped** if the database is down. Set `REQUIRE_DB=1` to ma
 - **Engine behavior:** the golden scenarios in `apps/api/tests/golden/*.yaml` are readable examples of exactly what the engine computes.
 - **Database:** `docker exec -it rewards-planner-postgres-1 psql -U rp -d rewards` opens a shell, then `\dt` lists the 51 tables.
 
+### End-to-end month check
+
+`pnpm replay:month` (with the API running in `dev_local`, the catalog seeded, and no cards in the dev wallet):
+
+- It replays the November 2026 golden month (`apps/api/tests/golden/real_month_november.yaml`: 17 purchases on five verified cards) through the API.
+- It checks the dashboard endpoints against the engine's expected numbers: totals, earned per card, and every miss and its better card.
+- It prints `OK` or each mismatch, then removes what it created.
+- Add `--keep` to leave the month for the dashboard ("Last 12 months"); `--cleanup` removes it later.
+
 ---
 
-## 6. Feature inventory (Phase 1, step 10)
+## 6. Feature inventory (Phase 1 complete)
 
 **Backend (`apps/api`)**
 

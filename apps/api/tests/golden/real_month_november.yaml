@@ -1,0 +1,318 @@
+name: real-month-november
+description: >
+  REAL CARDS, A MONTH END TO END (catalog: chase-sapphire-preferred, chase-freedom-flex,
+  amex-gold, discover-it-cash-back, citi-double-cash; verified 2026-12-12). A November 2026
+  of everyday spending across five cards. The same month is replayed through the running
+  API by `apps/api/scripts/replay_golden_month.py` (database, loader, services and
+  endpoints must agree with these numbers). It covers: Freedom Flex's activated Q4
+  groceries/dining 5x, Discover's NOT-activated Q4, online groceries counting as groceries,
+  the superstore exclusion (Target logged as groceries), merchant rates (Netflix, Lyft,
+  Airbnb, Spotify), a portal hotel booking, a refund, and Freedom Flex points pooling into
+  Ultimate Rewards (2¢) because a Sapphire Preferred is open. The purchases are dated
+  before the cards were verified, so the first verified terms are assumed (engine loader
+  backfill).
+as_of: 2026-12-12
+programs:
+  chase-ur: { name: Ultimate Rewards, kind: points, cpp: "2.0" }
+  chase-ur-cash: { name: Ultimate Rewards (cash back), kind: points, cpp: "1" }
+  amex-mr: { name: Membership Rewards, kind: points, cpp: "2.0" }
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  dining: null
+  groceries: null
+  online_groceries: groceries
+  superstores: null
+  wholesale_clubs: null
+  gas: null
+  streaming: null
+  phone_internet: null
+  entertainment: null
+  utilities: null
+  transit: null
+  rideshare: transit
+  drugstores: null
+  travel_general: null
+  airfare: travel_general
+  hotels: travel_general
+  vacation_rentals: travel_general
+  home_improvement: null
+cards:
+  chase-sapphire-preferred:
+    catalog: true
+    name: Sapphire Preferred
+    program: chase-ur
+    earn:
+      - { type: portal, category: travel_general, multiplier: 5 }
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: category, category: gas, multiplier: 3 }
+      - { type: category, category: online_groceries, multiplier: 3 }
+      - { type: merchant, merchant: netflix, multiplier: 3 }
+      - { type: merchant, merchant: spotify, multiplier: 3 }
+      - { type: merchant, merchant: airbnb, multiplier: 3 }
+      - { type: merchant, merchant: lyft, multiplier: 5 }
+      - { type: category, category: travel_general, multiplier: 2 }
+      - { type: base, multiplier: 1 }
+    exclusions:
+      - { category: superstores }
+      - { category: wholesale_clubs }
+  chase-freedom-flex:
+    catalog: true
+    name: Freedom Flex
+    program: chase-ur-cash
+    earn:
+      - {
+          type: rotating,
+          multiplier: 5,
+          cap_group: rotating-5-quarterly,
+          requires_activation: true,
+        }
+      - { type: portal, category: travel_general, multiplier: 5 }
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: category, category: drugstores, multiplier: 3 }
+      - { type: merchant, merchant: lyft, multiplier: 2 }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: rotating-5-quarterly, amount_cents: 150000, period: quarter, rate_after_cap: 1 }
+    exclusions:
+      - { category: superstores }
+      - { category: wholesale_clubs }
+    rotating:
+      - { year: 2026, quarter: 4, categories: [groceries, dining], merchants: [american-red-cross] }
+    pooling: [{ pools_into: chase-ur, requires_any: [chase-sapphire-preferred] }]
+  amex-gold:
+    catalog: true
+    name: Amex Gold
+    program: amex-mr
+    earn:
+      - { type: category, category: dining, multiplier: 4, cap_group: dining-50k }
+      - { type: category, category: groceries, multiplier: 4, cap_group: supermarkets-25k }
+      - { type: portal, category: hotels, multiplier: 5 }
+      - { type: category, category: airfare, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: dining-50k, amount_cents: 5000000, period: calendar_year, rate_after_cap: 1 }
+      - { key: supermarkets-25k, amount_cents: 2500000, period: calendar_year, rate_after_cap: 1 }
+    exclusions:
+      - { category: superstores }
+      - { category: wholesale_clubs }
+  discover-it-cash-back:
+    catalog: true
+    name: Discover it
+    program: cash
+    earn:
+      - {
+          type: rotating,
+          multiplier: 5,
+          cap_group: rotating-5-quarterly,
+          requires_activation: true,
+        }
+      - { type: base, multiplier: 1 }
+    cap_groups:
+      - { key: rotating-5-quarterly, amount_cents: 150000, period: quarter, rate_after_cap: 1 }
+    exclusions:
+      - { category: superstores }
+      - { category: wholesale_clubs }
+    rotating:
+      - { year: 2026, quarter: 4, categories: [dining, entertainment, utilities, phone_internet] }
+  citi-double-cash:
+    catalog: true
+    name: Double Cash
+    program: cash
+    earn:
+      - { type: portal, category: hotels, multiplier: 5 }
+      - { type: base, multiplier: 2 }
+wallet:
+  - { id: S, card: chase-sapphire-preferred, opened_on: 2023-05-01 }
+  - { id: F, card: chase-freedom-flex, opened_on: 2024-02-01, activations: ["2026-Q4"] }
+  - { id: G, card: amex-gold, opened_on: 2022-09-01 }
+  - { id: D, card: discover-it-cash-back, opened_on: 2021-01-01 }
+  - { id: C, card: citi-double-cash, opened_on: 2020-01-01 }
+transactions:
+  # Groceries on Gold (4x = 8¢/$) though Freedom Flex's activated Q4 5x pays 10¢/$.
+  - {
+      id: t01,
+      date: 2026-11-01,
+      amount_cents: 15000,
+      category: groceries,
+      merchant: whole-foods,
+      merchant_category: groceries,
+      card: G,
+    }
+  - {
+      id: t02,
+      date: 2026-11-02,
+      amount_cents: 4000,
+      category: dining,
+      merchant: chipotle,
+      merchant_category: dining,
+      card: F,
+    }
+  - {
+      id: t03,
+      date: 2026-11-03,
+      amount_cents: 5000,
+      category: gas,
+      merchant: shell,
+      merchant_category: gas,
+      card: S,
+    }
+  # Netflix on Discover (1%): Sapphire Preferred's streaming list pays 3x.
+  - {
+      id: t04,
+      date: 2026-11-05,
+      amount_cents: 2299,
+      category: streaming,
+      merchant: netflix,
+      merchant_category: streaming,
+      card: D,
+    }
+  # Costco is a wholesale club: no card has a bonus; 2% ties the 1x-at-2¢ cards.
+  - {
+      id: t05,
+      date: 2026-11-07,
+      amount_cents: 30000,
+      category: wholesale_clubs,
+      merchant: costco,
+      merchant_category: wholesale_clubs,
+      card: C,
+    }
+  # Target logged as groceries: Gold's supermarket 4x excludes superstores -> 1x.
+  - {
+      id: t06,
+      date: 2026-11-10,
+      amount_cents: 8000,
+      category: groceries,
+      merchant: target,
+      merchant_category: superstores,
+      card: G,
+    }
+  # Phone bill on Discover, whose Q4 utilities 5% was never activated: 1%.
+  - {
+      id: t07,
+      date: 2026-11-12,
+      amount_cents: 8500,
+      category: phone_internet,
+      merchant: verizon,
+      merchant_category: phone_internet,
+      card: D,
+    }
+  - {
+      id: t08,
+      date: 2026-11-14,
+      amount_cents: 3000,
+      category: rideshare,
+      merchant: lyft,
+      merchant_category: rideshare,
+      card: G,
+    }
+  # Online groceries are groceries: Freedom Flex's Q4 5x beats Gold 4x and Sapphire 3x.
+  - {
+      id: t09,
+      date: 2026-11-15,
+      amount_cents: 12000,
+      category: online_groceries,
+      merchant: instacart,
+      merchant_category: online_groceries,
+      card: S,
+    }
+  - {
+      id: t10,
+      date: 2026-11-18,
+      amount_cents: 2500,
+      category: drugstores,
+      merchant: cvs,
+      merchant_category: drugstores,
+      card: F,
+    }
+  - {
+      id: t11,
+      date: 2026-11-20,
+      amount_cents: 40000,
+      category: airfare,
+      merchant: delta,
+      merchant_category: airfare,
+      card: G,
+    }
+  - {
+      id: t12,
+      date: 2026-11-22,
+      amount_cents: 60000,
+      category: vacation_rentals,
+      merchant: airbnb,
+      merchant_category: vacation_rentals,
+      card: C,
+    }
+  # A $30 refund at Whole Foods reverses 4x on Gold.
+  - {
+      id: t13,
+      date: 2026-11-24,
+      amount_cents: -3000,
+      category: groceries,
+      merchant: whole-foods,
+      merchant_category: groceries,
+      card: G,
+    }
+  - {
+      id: t14,
+      date: 2026-11-25,
+      amount_cents: 650,
+      category: dining,
+      merchant: starbucks,
+      merchant_category: dining,
+      card: S,
+    }
+  # A hotel booked through Chase Travel: 5x. Freedom Flex and Gold portals tie it.
+  - {
+      id: t15,
+      date: 2026-11-26,
+      amount_cents: 50000,
+      category: hotels,
+      merchant: marriott,
+      merchant_category: hotels,
+      card: S,
+      portal: true,
+    }
+  - {
+      id: t16,
+      date: 2026-11-28,
+      amount_cents: 21000,
+      category: home_improvement,
+      merchant: home-depot,
+      merchant_category: home_improvement,
+      card: C,
+    }
+  - {
+      id: t17,
+      date: 2026-11-30,
+      amount_cents: 1199,
+      category: streaming,
+      merchant: spotify,
+      merchant_category: streaming,
+      card: S,
+    }
+expect:
+  transactions:
+    t01: { earned: "1200", optimal: "1500", missed: "300", best_card: F }
+    t02: { earned: "400", optimal: "400", missed: "0", best_card: F }
+    t03: { earned: "300", optimal: "300", missed: "0", best_card: S }
+    t04: { earned: "22.99", optimal: "137.94", missed: "114.95", best_card: S }
+    t05: { earned: "600", optimal: "600", missed: "0" }
+    t06: { earned: "160", optimal: "160", missed: "0" }
+    t07: { earned: "85", optimal: "170", missed: "85" }
+    t08: { earned: "60", optimal: "300", missed: "240", best_card: S }
+    t09: { earned: "720", optimal: "1200", missed: "480", best_card: F }
+    t10: { earned: "150", optimal: "150", missed: "0", best_card: F }
+    t11: { earned: "2400", optimal: "2400", missed: "0", best_card: G }
+    t12: { earned: "1200", optimal: "3600", missed: "2400", best_card: S }
+    t13: { earned: "-240", optimal: "-240", missed: "0" }
+    t14: { earned: "39", optimal: "65", missed: "26", best_card: F }
+    t15: { earned: "5000", optimal: "5000", missed: "0" }
+    t16: { earned: "420", optimal: "420", missed: "0" }
+    t17: { earned: "71.94", optimal: "71.94", missed: "0", best_card: S }
+  totals: { earned: "12588.93", optimal: "16234.88", missed: "3645.95" }
+  best_card:
+    # End of November: groceries on Freedom Flex still have cap room ($1,500 - $40 dining).
+    - query: { date: 2026-11-30, category: groceries, amount_cents: 10000 }
+      ranking: [F, G, C, S, D]
+      top_value: "1000"
+      reasons_include: ["5x rotating 2026 Q4 category", "activated", "$1,460 of $1,500 cap left"]

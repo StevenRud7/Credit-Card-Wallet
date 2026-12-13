@@ -44,6 +44,10 @@ pnpm dev           # API :8000, worker, web :3000
 See [docs/RUNNING.md](docs/RUNNING.md) for the mobile app, tests and troubleshooting, and
 [docs/PROGRESS.md](docs/PROGRESS.md) for status.
 
+**Status:** Phase 1 (MVP) is complete. The web app tracks your wallet, spending and recurring
+bills, shows rewards earned vs. missed, finds the best card for a purchase, and lets you set
+your own point values. 25 cards are verified against issuer websites. Next: Phase 2 (planning).
+
 ## Data sources and credits
 
 Card data is curated by hand and verified against issuer websites. These open datasets are
