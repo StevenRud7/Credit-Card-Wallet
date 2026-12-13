@@ -10,9 +10,10 @@ if every purchase went on its best card. `simulate` answers that:
   greedy choice). Ties go to the card actually used, then to the card listed first in
   the wallet. Callers list the cards the user holds before hypothetical ones, so a new
   card has to BEAT the current cards to win a purchase.
-- A refund reverses on the card actually used if it is in this wallet; otherwise on the
-  card this simulation last used for a purchase with the same category and merchant;
-  otherwise on the open card that would be best for that purchase.
+- A refund reverses where this simulation put the last purchase with the same category
+  and merchant (we don't link a refund to its purchase, and in a hypothetical wallet the
+  purchase may not be on the card actually used); otherwise on the card actually used if
+  it is in this wallet; otherwise on the open card that would be best for that purchase.
 - Caps start empty at the first transaction given: callers pass one period (e.g. the
   last 12 months), and cap usage from before it is not carried in.
 
@@ -294,10 +295,10 @@ def _refund_card(
     by_id: dict[str, WalletCard],
     last_card: dict[tuple[str, str | None], str],
 ) -> WalletCard | None:
-    if txn.user_card_id in by_id:
-        return by_id[txn.user_card_id]
     previous = last_card.get((txn.spend.category, txn.spend.merchant))
-    return by_id[previous] if previous is not None else None
+    if previous is not None:
+        return by_id[previous]
+    return by_id.get(txn.user_card_id) if txn.user_card_id is not None else None
 
 
 def simulate(

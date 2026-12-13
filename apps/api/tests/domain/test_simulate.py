@@ -63,9 +63,11 @@ def _reference(
             if result is not None:
                 last[(t.spend.category, t.spend.merchant)] = result.user_card_id
         else:
-            target = by_id.get(t.user_card_id or "")
-            if target is None and (t.spend.category, t.spend.merchant) in last:
+            target = None
+            if (t.spend.category, t.spend.merchant) in last:
                 target = by_id[last[(t.spend.category, t.spend.merchant)]]
+            if target is None:
+                target = by_id.get(t.user_card_id or "")
             if target is None:
                 found = best_for(t, -t.spend.amount_cents)
                 target = by_id[found.user_card_id] if found else None
@@ -159,21 +161,23 @@ def test_refund_routing() -> None:
     b = wallet_card(card(rule("category", 3, category="dining"), base(), slug="b"), "b")
     txns = [
         Transaction("p1", spend(ON, 100, "dining", merchant="m"), "a"),
-        # Used card in the wallet: reversed there even though b won the purchase.
+        # Reversed where the simulation put the same purchase (b), not on the card used.
         Transaction("r1", spend(ON, -10, "dining", merchant="m"), "a"),
-        # Used card unknown: reversed where this simulation put the same purchase (b).
         Transaction("r2", spend(ON, -10, "dining", merchant="m"), "x"),
+        # No such purchase simulated: reversed on the card used (a, 2x).
+        Transaction("r3", spend(ON, -10, "gas", merchant="x"), "a"),
         # Nothing to go on: reversed on the best card for that purchase (b, 3x).
-        Transaction("r3", spend(ON, -10, "dining", merchant="other"), None),
+        Transaction("r4", spend(ON, -10, "dining", merchant="other"), None),
     ]
     sim = simulate(txns, [a, b], ctx())
     assert [(r.user_card_id, r.value_cents) for r in sim.routed] == [
         ("b", D(300)),
+        ("b", D(-30)),
+        ("b", D(-30)),
         ("a", D(-20)),
         ("b", D(-30)),
-        ("b", D(-30)),
     ]
-    assert sim.spend_by_card == {"b": 8000, "a": -1000}
+    assert sim.spend_by_card == {"b": 7000, "a": -1000}
 
 
 def test_no_open_card_earns_nothing() -> None:
