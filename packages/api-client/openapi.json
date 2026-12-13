@@ -3533,6 +3533,16 @@
             "type": "string",
             "format": "date-time",
             "title": "Created At"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "system",
+              "light",
+              "dark"
+            ],
+            "title": "Theme",
+            "description": "Saved appearance (applied on every device)."
           }
         },
         "type": "object",
@@ -3544,7 +3554,8 @@
           "email_verified",
           "is_admin",
           "auth_mode",
-          "created_at"
+          "created_at",
+          "theme"
         ],
         "title": "MeResponse"
       },
@@ -3574,6 +3585,22 @@
               }
             ],
             "title": "Timezone"
+          },
+          "theme": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "system",
+                  "light",
+                  "dark"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theme"
           }
         },
         "type": "object",

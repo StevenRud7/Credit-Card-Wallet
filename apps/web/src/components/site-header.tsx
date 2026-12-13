@@ -11,6 +11,7 @@ const NAV = [
   { href: "/recurring", label: "Recurring" },
   { href: "/wallet", label: "Wallet" },
   { href: "/cards", label: "Cards" },
+  { href: "/settings", label: "Settings" },
   { href: "/dev/cards", label: "Card visuals" },
   { href: "/credits", label: "Data sources" },
 ] as const;

@@ -12,7 +12,7 @@ from sqlalchemy import Table, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.base import Base
-from app.models import User, UserEmail
+from app.models import User, UserEmail, UserSettings
 from app.security.email_crypto import EncryptedEmail
 from app.security.keys import KeyProvider
 from app.services.email_access import email_for_own_settings
@@ -28,6 +28,7 @@ EXPORT_FORMAT_VERSION = 1
 class Profile:
     user: User
     email: str | None
+    settings: UserSettings
 
 
 async def load_profile(
@@ -53,7 +54,15 @@ async def load_profile(
             requesting_user_id=user_id,
             keys=keys,
         )
-    return Profile(user=user, email=email)
+    settings = (
+        await session.execute(select(UserSettings).where(UserSettings.user_id == user_id))
+    ).scalar_one_or_none()
+    if settings is None:
+        # Older accounts may predate the settings row; create it on first read.
+        settings = UserSettings(user_id=user_id)
+        session.add(settings)
+        await session.flush()
+    return Profile(user=user, email=email, settings=settings)
 
 
 def _jsonable(value: Any) -> Any:

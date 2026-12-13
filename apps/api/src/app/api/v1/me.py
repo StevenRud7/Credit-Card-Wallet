@@ -18,6 +18,7 @@ from app.auth.dependencies import (
 )
 from app.db.session import DbSession
 from app.errors import ProblemError
+from app.models.enums import Theme as ThemeEnum
 from app.schemas.auth import (
     DeleteAccountRequest,
     MeResponse,
@@ -54,6 +55,7 @@ def _me(profile: Profile, settings: SettingsDep) -> MeResponse:
         is_admin=user.is_admin,
         auth_mode=settings.auth_mode,
         created_at=user.created_at,
+        theme=profile.settings.theme.value,
     )
 
 
@@ -78,6 +80,8 @@ async def update_me(
             profile.user.timezone = check_timezone(body.timezone)
     if body.display_name is not None:
         profile.user.display_name = body.display_name.strip()
+    if body.theme is not None:
+        profile.settings.theme = ThemeEnum(body.theme)
     await session.commit()
     return _me(profile, settings)
 

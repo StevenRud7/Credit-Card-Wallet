@@ -30,8 +30,7 @@ function Profile({ me }: { me: Me }) {
   const queryClient = useQueryClient();
   const [saved, setSaved] = useState(false);
   const save = useMutation({
-    mutationFn: (body: { display_name: string; timezone: string }) =>
-      unwrap(api.PATCH("/api/v1/me", { body })),
+    mutationFn: (body: { display_name: string }) => unwrap(api.PATCH("/api/v1/me", { body })),
     onSuccess: (data) => {
       queryClient.setQueryData(ME_QUERY_KEY, data);
       setSaved(true);
@@ -43,7 +42,6 @@ function Profile({ me }: { me: Me }) {
     setSaved(false);
     save.mutate({
       display_name: formText(form, "display_name").trim(),
-      timezone: formText(form, "timezone").trim(),
     });
   };
   return (
@@ -58,12 +56,13 @@ function Profile({ me }: { me: Me }) {
       <CardContent>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <Field name="display_name" label="Name" defaultValue={me.display_name} maxLength={100} />
-          <Field
-            name="timezone"
-            label="Time zone"
-            defaultValue={me.timezone}
-            hint="An IANA name like America/New_York. Used to date your spending."
-          />
+          <p className="text-sm text-muted-foreground">
+            Time zone, theme and point values are on{" "}
+            <Link href="/settings" className="underline">
+              Settings
+            </Link>
+            .
+          </p>
           {save.isError ? (
             <p role="alert" className="text-sm text-destructive">
               {errorMessage(save.error)}

@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 ClientKind = Literal["web", "mobile"]
+Theme = Literal["system", "light", "dark"]
 
 
 class RegisterRequest(BaseModel):
@@ -71,11 +72,13 @@ class MeResponse(BaseModel):
     is_admin: bool
     auth_mode: Literal["dev_local", "accounts"]
     created_at: datetime
+    theme: Theme = Field(description="Saved appearance (applied on every device).")
 
 
 class MeUpdate(BaseModel):
     display_name: str | None = Field(default=None, min_length=1, max_length=100)
     timezone: str | None = Field(default=None, max_length=64)
+    theme: Theme | None = None
 
 
 class ProgramValuation(BaseModel):

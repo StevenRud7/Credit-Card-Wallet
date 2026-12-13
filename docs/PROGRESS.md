@@ -179,8 +179,8 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 | 7. Engine on real data                                     | ✅ Done     |
 | 8. Rewards dashboard                                       | ✅ Done     |
 | 9. Best-card lookup                                        | ✅ Done     |
-| 10. Settings                                               | ⏳ Next     |
-| 11. Wrap-up                                                | —           |
+| 10. Settings                                               | ✅ Done     |
+| 11. Wrap-up                                                | ⏳ Next     |
 
 ### Step 2 decisions
 
@@ -366,6 +366,18 @@ Full details are in [SECURITY.md](SECURITY.md) ("Accounts-mode behavior").
   - an unknown-card notice, and an empty state that links to Wallet and Spending
 
   Its queries sit under the transactions cache key, so logging spending refreshes it.
+
+### Step 10 decisions (Settings)
+
+- **Theme is saved to the account:** `GET`/`PATCH /me` now include `theme` (`system`, `light` or `dark`), stored in the existing `user_settings` table (no migration). A missing settings row is created on first read.
+  - Web: Settings and the header's theme menu save it (when signed in) and apply it in the browser.
+  - `ThemeSync` applies the saved theme on load, so it follows you to another device.
+  - Signed out, it's browser-only.
+- **Web `/settings`** ("Settings" in the header):
+  - **Appearance.**
+  - **Time zone:** every IANA zone, plus "Use this device's". Saving refreshes anything that depends on "today".
+  - **Point values** (`/me/valuations`): each points or miles program's default and source, and your override (0–10¢, empty = default). Only changed values are sent; "Reset all to defaults" is there too. Cash programs stay at 1¢.
+- **Account** keeps name, email, export and delete. Its time-zone box moved to Settings.
 
 ### Step 9 decisions (best-card lookup)
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,9 +10,10 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { isThemeChoice, useSavedTheme } from "@/lib/theme";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { theme, choose } = useSavedTheme();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -23,7 +23,12 @@ export function ThemeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuRadioGroup value={theme ?? "system"} onValueChange={setTheme}>
+        <DropdownMenuRadioGroup
+          value={theme}
+          onValueChange={(value) => {
+            if (isThemeChoice(value)) choose(value);
+          }}
+        >
           <DropdownMenuRadioItem value="light">
             <Sun className="size-4" aria-hidden /> Light
           </DropdownMenuRadioItem>

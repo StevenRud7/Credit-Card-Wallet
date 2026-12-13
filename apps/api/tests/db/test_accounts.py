@@ -285,6 +285,12 @@ async def test_me_update_export_and_delete(
     )
     assert ok.json()["display_name"] == "Ada L."
     assert ok.json()["timezone"] == "Europe/London"
+    assert me["theme"] == "system"
+    dark = await client.patch("/api/v1/me", json={"theme": "dark"}, headers=csrf(client))
+    assert dark.json()["theme"] == "dark"
+    assert (await client.get("/api/v1/me")).json()["theme"] == "dark"
+    bad_theme = await client.patch("/api/v1/me", json={"theme": "neon"}, headers=csrf(client))
+    assert bad_theme.status_code == 422
 
     export = await client.get("/api/v1/me/export")
     assert export.status_code == 200

@@ -1098,6 +1098,12 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /**
+             * Theme
+             * @description Saved appearance (applied on every device).
+             * @enum {string}
+             */
+            theme: "system" | "light" | "dark";
         };
         /** MeUpdate */
         MeUpdate: {
@@ -1105,6 +1111,8 @@ export interface components {
             display_name?: string | null;
             /** Timezone */
             timezone?: string | null;
+            /** Theme */
+            theme?: ("system" | "light" | "dark") | null;
         };
         /** MemberRef */
         MemberRef: {
