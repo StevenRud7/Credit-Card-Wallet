@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import HouseholdMember, User, UserSettings
 
 DEV_DISPLAY_NAME = "Local Dev"
+DEV_TIMEZONE = "America/New_York"
 
 
 async def seed_dev_user(session: AsyncSession) -> UUID:
@@ -26,7 +27,7 @@ async def seed_dev_user(session: AsyncSession) -> UUID:
             display_name=DEV_DISPLAY_NAME,
             is_dev_local_user=True,
             is_admin=True,
-            timezone="America/New_York",
+            timezone=DEV_TIMEZONE,
         )
         session.add(user)
         await session.flush()

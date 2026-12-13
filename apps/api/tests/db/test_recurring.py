@@ -27,11 +27,12 @@ from app.models.enums import (
     EarnMatchType,
     MerchantConfidence,
 )
-from app.services.dev_seed import seed_dev_user
-from app.services.recurring import materialize_due
+from app.services.dev_seed import DEV_TIMEZONE, seed_dev_user
+from app.services.recurring import materialize_due, user_today
 from tests.db.conftest import Catalog, make_catalog
 
-TODAY = datetime.now(UTC).date()
+# The dev user's own today: in UTC it's a day ahead of New York every evening.
+TODAY = user_today(DEV_TIMEZONE)
 
 
 async def _verified_card(
