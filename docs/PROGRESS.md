@@ -497,3 +497,77 @@ Approved plan order:
 11. **Wrap-up:** a month of your real spending tracked end to end, docs and LOCAL_GUIDE updated, CI green. **[CHECKPOINT]**
 
 Mobile core flows are Phase 3. The hello screen stays as is, but the shared API client grows with each step, so Phase 3 starts from a working client.
+
+---
+
+## Phase 2: Planning (proposed, awaiting approval)
+
+**Scope (brief Section 15):** card explorer, fit, what-if, ecosystem, planner, household, credits, sign-up bonus, fee check, merchant reports, data reports, changelog, admin, CSV import. TOTP was moved here from Phase 1. Phase 1 carry-overs are listed under step 11 above.
+**Done when:** recommendations come with clear "why" explanations, and golden scenarios cover the planner.
+
+### How the work runs: a lead plus parallel agents
+
+I act as the **lead**: I plan, set file boundaries, review every change, integrate, run the full checks and own the docs. Up to **three agents** build in parallel per wave on pieces that don't depend on each other.
+
+- **Isolation:** each agent works in its own git worktree on a temporary local branch.
+  - I review the diff line by line, rebase it onto `main` and fast-forward `main`. The commits land directly on `main`, as Conventional Commits.
+  - Branches are never pushed, and there are no pull requests.
+  - **This is a workflow deviation from "commit directly on main"; it needs your OK.**
+- **No collisions:**
+  - Every agent gets its own test database (`rewards_test_<agent>`, via `TEST_DATABASE_URL`) and its own Redis DB index.
+  - The lead **reserves migration numbers** per agent in advance (`0007`, `0008`, ...), so the chain never forks.
+  - Shared hotspots are edited **only by the lead at merge time**: `models/__init__.py`, `api/v1/__init__.py`, the site header, the generated API client, and PROGRESS/RUNNING/LOCAL_GUIDE.
+- **Every agent must pass the same gates before handing back:**
+  - ruff, mypy, eslint, tsc
+  - its tests, plus golden scenarios for every engine change
+  - `carddata validate` for data
+  - a short report of decisions and anything it could not verify
+
+  Research follows the existing rule: issuer site first, every discrepancy logged in DATA_DECISIONS.md.
+
+- **Lead verification on each merge:**
+  - The full suite on `main` with `REQUIRE_DB=1`, the web build and the client drift check.
+  - Hand-checking new golden numbers, and running the affected flows against the running API.
+  - CI green before the next merge.
+
+### Wave A: foundations (3 agents in parallel)
+
+| Agent                        | Builds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Touches only                                                                                      |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **A1 · Engine**              | Pure domain modules (brief 8.7–8.11), each with unit tests and golden scenarios: `fees.py` (annual fee check, simple and "beyond next-best"; fee date from the open date), `credits.py` (periods, used/left, next reset; cardmember vs. calendar), `signup_bonus.py` (deadline, progress, needed vs. average pace, on-track/at-risk), `fit.py` (overlap %, new categories/programs, pooling unlocks, cap-aware marginal value − fee, first-year extras) and what-if built on it (< 200 ms for a typical wallet, with a benchmark test), `ecosystem.py` (pooling value). Includes free-night awards valued in points for the fee check (Phase 1 carry-over). | `apps/api/src/app/domain/`, `tests/golden/`, domain tests                                         |
+| **A2 · Data**                | Issuer rules (brief 7.5): research and verify the four starter rules, add the other major ones (e.g. Amex 1-in-5 / 2-in-90, Citi 1-per-8/65, Barclays 6/24, BofA 2/3/4, U.S. Bank sensitivity), each with sources and a confidence level. **Transfer partners** for the verified programs (open-points, ODbL, credited) and **product-change paths** for the verified cards. Carry-overs: re-verify Amex Platinum 2x and Citi Custom Cash (if terms can be found).                                                                                                                                                                                          | `card-data/`, `tools/carddata/` (+ tests), DATA_DECISIONS.md                                      |
+| **A3 · Community and admin** | Merchant coding reports and data reports (`POST /reports/merchant`, `/reports/data`), with a "Report outdated or incorrect data" button on card and merchant views. Admin moderation queues (`/admin/...`; accepted merchant reports update the mappings) and admin pages, including a read-only card-data review status. Public **data changelog** (`GET /changelog`, from `changelog.yaml`) with in-app notices for holders of an affected card. **TOTP** for accounts mode (the table exists; enroll, verify, recovery codes). Migration `0007`.                                                                                                         | `services/`, `api/v1/` (new routers), `apps/web` pages for reports/admin/changelog, auth for TOTP |
+
+**[CHECKPOINT]** after Wave A is merged: engine numbers, data research summary, admin/report screens.
+
+### Wave B: features on top of Wave A (3 agents in parallel)
+
+| Agent                          | Builds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Depends on |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **B1 · Recommendations**       | `POST /recommendations/fit`, `/what-if`, `GET /recommendations/ecosystem`. **Card explorer** (catalog browse with transfer partners, issuer rules and sources on the detail page). **Fit analysis** page with plain-language "why". **What-if simulator** (add/remove cards; values update live). **Ecosystem view.** 2–3 quick prototypes of the overlap visual (brief 17.8) for you to choose from.                                                                                                                                                                           | A1, A2     |
+| **B2 · Planner and household** | Issuer-rule evaluators (`domain/planner/`, data-driven, never hard-coded). `GET`/`PUT /planner/profile` (score range, loan pause and its window, max new cards per year, spacing). `GET`/`POST /planner/applications`. `GET /planner`: a 12–24 month timeline per household member with "why" and "why not now". Household members (`/household/members`; each member has their own cards, 5/24 and plan; pooling follows your answer to brief 17.5). **Planner golden scenarios** (5/24 block, mortgage pause, bonus not reachable, Amex once-per-lifetime). Migration `0008`. | A1, A2     |
+| **B3 · Trackers and import**   | `GET /cards/{id}/fee-check`, `/credits` (plus marking credits used), `/signup-bonus` (plus starting a tracker). Unused credits count toward "missed value". Web pages for each, linked from the wallet. **CSV import** (`POST /transactions/import`): normalized rows only, a preview with category auto-fill, duplicate detection, undo by import batch. Migration `0009` if needed.                                                                                                                                                                                           | A1         |
+
+**[CHECKPOINT]** after Wave B is merged.
+
+### Wave C: integration and wrap-up (lead)
+
+- End-to-end checks:
+  - a household with two members runs through fit → what-if → planner, using the real catalog
+  - a replay script like `replay:month` for the planner's golden scenarios
+- The dashboard's "missed" gains unused credits.
+- Docs, LOCAL_GUIDE, ADRs (issuer-rule evaluators, the parallel workflow), CI green. **[CHECKPOINT]**
+
+### Questions for you (before Wave A starts)
+
+1. **Parallel workflow:** OK to use temporary local branches in worktrees (never pushed, no PRs; rebased onto `main` by me)?
+2. **Household pooling (brief 17.5):** keep the default, pooling only within one member unless the issuer allows household pooling (e.g. Chase UR to a household member, Amex not)?
+3. **Planner defaults:**
+   - loan pause: 6 months before the loan date
+   - max new cards: 4 a year
+   - minimum spacing: 90 days between applications
+
+   Change any?
+
+4. **More verified cards** for the explorer and planner? Suggestion: about 10 popular cards from issuers we have, chosen by A2.
+5. **Overlap visual (brief 17.8):** prototypes in B1, as the brief asks. OK?
