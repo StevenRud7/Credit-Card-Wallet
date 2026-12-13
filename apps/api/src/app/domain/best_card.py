@@ -65,20 +65,23 @@ def rank_cards(
     wallet: Sequence[WalletCard],
     ctx: EngineContext,
     ledger: CapLedger | None = None,
+    household: Sequence[WalletCard] = (),
 ) -> list[CardRanking]:
     """Rank the cards open on `spend.occurred_on`, best first.
 
     `spend.amount_cents` is the hypothetical purchase size (use DEFAULT_QUERY_CENTS for
     "which card for X?"). `ledger` holds cap usage so far (e.g. from `score(...).ledger`).
+    `household` holds other members' cards (they only unlock household pooling).
     """
     if spend.amount_cents <= 0:
         raise ValueError("best-card queries need a positive amount")
     ledger = ledger or CapLedger()
+    pool = [*wallet, *household]
     rankings: list[CardRanking] = []
     for wallet_card in wallet:
         if not wallet_card.is_open_on(spend.occurred_on):
             continue
-        result = earn(spend, wallet_card, wallet, ctx, ledger)
+        result = earn(spend, wallet_card, pool, ctx, ledger)
         rankings.append(
             CardRanking(
                 user_card_id=wallet_card.id,

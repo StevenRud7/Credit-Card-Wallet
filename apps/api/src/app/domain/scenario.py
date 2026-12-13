@@ -8,7 +8,7 @@ format. `check_scenario` returns a list of human-readable failures (empty = pass
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from typing import Any
@@ -20,14 +20,20 @@ from app.domain.types import (
     CapPeriod,
     CardTerms,
     ChoiceSelection,
+    Credit,
+    CreditFrequency,
     EarnMatchType,
     EarnRule,
     EngineContext,
     Exclusion,
+    Fee,
+    PointsAward,
     PoolingRule,
     Program,
     ProgramKind,
+    ResetBasis,
     RotatingQuarter,
+    SignupBonus,
     Spend,
     Transaction,
     WalletCard,
@@ -40,9 +46,14 @@ type Data = Mapping[str, Any]
 class Scenario:
     name: str
     ctx: EngineContext
+    # The member's own cards (all cards when the scenario names no `member`).
     wallet: tuple[WalletCard, ...]
     transactions: tuple[Transaction, ...]
     expect: Data
+    # Other household members' cards: they only unlock household pooling.
+    household: tuple[WalletCard, ...] = ()
+    # Every card product in the scenario, by slug (fit / what-if / downgrade candidates).
+    cards: Mapping[str, CardTerms] = field(default_factory=dict)
 
 
 def _dec(value: object) -> Decimal:
@@ -57,6 +68,14 @@ def _date(value: object) -> date:
 
 def _opt_date(value: object) -> date | None:
     return None if value is None else _date(value)
+
+
+def _opt_str(value: object) -> str | None:
+    return None if value is None else str(value)
+
+
+def _opt_int(value: object) -> int | None:
+    return None if value is None else int(str(value))
 
 
 def _rule(d: Data) -> EarnRule:
@@ -110,10 +129,65 @@ def _card(slug: str, d: Data) -> CardTerms:
             for q in d.get("rotating", [])
         ),
         pooling=tuple(
-            PoolingRule(pools_into=p["pools_into"], requires_any=frozenset(p["requires_any"]))
+            PoolingRule(
+                pools_into=p["pools_into"],
+                requires_any=frozenset(p["requires_any"]),
+                household=bool(p.get("household", False)),
+            )
             for p in d.get("pooling", [])
         ),
         auto_choice=frozenset(d.get("auto_choice", [])),
+        fees=tuple(
+            Fee(
+                annual_fee_cents=int(f["annual_fee_cents"]),
+                first_year_fee_cents=_opt_int(f.get("first_year_fee_cents")),
+                valid_from=_date(f.get("valid_from", date.min)),
+                valid_to=_opt_date(f.get("valid_to")),
+            )
+            for f in d.get("fees", [])
+        ),
+        credits=tuple(_credit(c) for c in d.get("credits", [])),
+        signup_bonuses=tuple(
+            SignupBonus(
+                min_spend_cents=int(b["min_spend_cents"]),
+                window_days=int(b["window_days"]),
+                points=_opt_int(b.get("points")),
+                cents=_opt_int(b.get("cents")),
+                program=b.get("program"),
+                valid_from=_date(b.get("valid_from", date.min)),
+                valid_to=_opt_date(b.get("valid_to")),
+            )
+            for b in d.get("signup_bonuses", [])
+        ),
+        awards=tuple(
+            PointsAward(
+                key=a["key"],
+                name=a.get("name", a["key"]),
+                program=a["program"],
+                points=int(a["points"]),
+                frequency=CreditFrequency(a.get("frequency", "annual")),
+                reset_basis=ResetBasis(a.get("reset_basis", "cardmember_year")),
+                every_n_years=_opt_int(a.get("every_n_years")),
+                unlock_spend_cents=_opt_int(a.get("unlock_spend_cents")),
+                valid_from=_date(a.get("valid_from", date.min)),
+                valid_to=_opt_date(a.get("valid_to")),
+            )
+            for a in d.get("awards", [])
+        ),
+    )
+
+
+def _credit(c: Data) -> Credit:
+    return Credit(
+        key=c["key"],
+        name=c.get("name", c["key"]),
+        amount_cents=int(c["amount_cents"]),
+        frequency=CreditFrequency(c["frequency"]),
+        reset_basis=ResetBasis(c.get("reset_basis", "calendar")),
+        every_n_years=_opt_int(c.get("every_n_years")),
+        unlock_spend_cents=_opt_int(c.get("unlock_spend_cents")),
+        valid_from=_date(c.get("valid_from", date.min)),
+        valid_to=_opt_date(c.get("valid_to")),
     )
 
 
@@ -149,7 +223,7 @@ def load_scenario(data: Data) -> Scenario:
         cpp_overrides={k: _dec(v) for k, v in data.get("cpp_overrides", {}).items()},
     )
     cards = {slug: _card(slug, c) for slug, c in data["cards"].items()}
-    wallet = tuple(
+    every_card = tuple(
         WalletCard(
             id=str(w["id"]),
             card=cards[w["card"]],
@@ -165,9 +239,18 @@ def load_scenario(data: Data) -> Scenario:
                 for c in w.get("choices", [])
             ),
             nickname=w.get("nickname"),
+            member_id=_opt_str(w.get("member")),
         )
         for w in data["wallet"]
     )
+    # A scenario that names a `member` scores that member's cards; the other members'
+    # cards only unlock household pooling.
+    if "member" in data:
+        member = _opt_str(data["member"])
+        wallet = tuple(w for w in every_card if w.member_id == member)
+        household = tuple(w for w in every_card if w.member_id != member)
+    else:
+        wallet, household = every_card, ()
     transactions = tuple(
         Transaction(id=str(t["id"]), spend=_spend(t), user_card_id=t.get("card"))
         for t in data.get("transactions", [])
@@ -178,6 +261,8 @@ def load_scenario(data: Data) -> Scenario:
         wallet=wallet,
         transactions=transactions,
         expect=data.get("expect", {}),
+        household=household,
+        cards=cards,
     )
 
 
@@ -221,8 +306,10 @@ def _reasons_lack(reasons: Sequence[str], needles: object) -> list[str]:
 def _check_best_card(scenario: Scenario, i: int, query: Data, failures: list[str]) -> None:
     spend = _spend(query["query"])
     history = [t for t in scenario.transactions if t.spend.occurred_on <= spend.occurred_on]
-    so_far = score(history, scenario.wallet, scenario.ctx)
-    ranking = rank_cards(spend, list(so_far.wallet), scenario.ctx, so_far.ledger)
+    so_far = score(history, scenario.wallet, scenario.ctx, household=scenario.household)
+    ranking = rank_cards(
+        spend, list(so_far.wallet), scenario.ctx, so_far.ledger, household=scenario.household
+    )
     where = f"{scenario.name}/best_card[{i}]"
     order = [r.user_card_id for r in ranking]
     if "ranking" in query and order != list(query["ranking"]):
@@ -248,7 +335,9 @@ def _check_best_card(scenario: Scenario, i: int, query: Data, failures: list[str
 def check_scenario(scenario: Scenario) -> list[str]:
     """Compare engine output with the scenario's expectations; [] means it passes."""
     failures: list[str] = []
-    report = score(scenario.transactions, scenario.wallet, scenario.ctx)
+    report = score(
+        scenario.transactions, scenario.wallet, scenario.ctx, household=scenario.household
+    )
     _check_transactions(scenario, report, failures)
     _check_totals(scenario, report, failures)
     for i, query in enumerate(scenario.expect.get("best_card", [])):

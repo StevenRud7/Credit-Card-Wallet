@@ -15,6 +15,9 @@ order they were passed in.
 
 Billing-cycle state (automatic top categories, spend-ratio tiers) is derived from all
 the transactions first (cycles.py); the report carries that wallet for later lookups.
+
+`household` holds OTHER household members' cards. They are never candidates for a
+purchase; they only unlock household pooling (types.PoolingRule.household).
 """
 
 from __future__ import annotations
@@ -61,9 +64,11 @@ def score(
     wallet: Sequence[WalletCard],
     ctx: EngineContext,
     ledger: CapLedger | None = None,
+    household: Sequence[WalletCard] = (),
 ) -> ScoreReport:
     transactions = order(transactions)
     wallet = derive_cycle_state(wallet, transactions, ctx)
+    pool = [*wallet, *household]
     by_id = {w.id: w for w in wallet}
     actual = ledger.copy() if ledger is not None else CapLedger()
     scored: list[ScoredTransaction] = []
@@ -71,7 +76,7 @@ def score(
     for txn in transactions:
         on = txn.spend.occurred_on
         used_card = by_id.get(txn.user_card_id) if txn.user_card_id else None
-        earned = earn(txn.spend, used_card, wallet, ctx, actual) if used_card else None
+        earned = earn(txn.spend, used_card, pool, ctx, actual) if used_card else None
         earned_cents = earned.value_cents if earned else Decimal(0)
 
         best = earned
@@ -79,7 +84,7 @@ def score(
             for candidate in wallet:
                 if candidate is used_card or not candidate.is_open_on(on):
                     continue
-                result = earn(txn.spend, candidate, wallet, ctx, actual)
+                result = earn(txn.spend, candidate, pool, ctx, actual)
                 if best is None or result.value_cents > best.value_cents:
                     best = result
         optimal_cents = max(best.value_cents if best else Decimal(0), earned_cents)

@@ -123,10 +123,125 @@ class RotatingQuarter:
 @dataclass(frozen=True, slots=True)
 class PoolingRule:
     """Points earned on this card are worth `pools_into` points when the wallet holds any
-    of `requires_any` (e.g. Freedom cash back -> Ultimate Rewards with a Sapphire)."""
+    of `requires_any` (e.g. Freedom cash back -> Ultimate Rewards with a Sapphire).
+
+    The qualifying card must belong to the SAME household member, unless `household` is
+    set: then any household member's open qualifying card counts (the issuer lets points
+    be combined across the household).
+    """
 
     pools_into: str
     requires_any: frozenset[str]
+    household: bool = False
+
+
+class CreditFrequency(StrEnum):
+    MONTHLY = "monthly"
+    QUARTERLY = "quarterly"
+    SEMIANNUAL = "semiannual"
+    ANNUAL = "annual"
+    EVERY_N_YEARS = "every_n_years"
+
+
+class ResetBasis(StrEnum):
+    # Calendar periods (months, quarters, Jan-Jun / Jul-Dec halves, calendar years).
+    CALENDAR = "calendar"
+    # Periods counted from the card's open date (anniversaries).
+    CARDMEMBER_YEAR = "cardmember_year"
+
+
+@dataclass(frozen=True, slots=True)
+class Fee:
+    """The card's annual fee. The fee for the first cardmember year (posted at opening) is
+    `first_year_fee_cents` when set (e.g. "$0 intro annual fee"), else `annual_fee_cents`;
+    every later year's fee posts on the open-date anniversary."""
+
+    annual_fee_cents: int
+    first_year_fee_cents: int | None = None
+    valid_from: date = date.min
+    valid_to: date | None = None
+
+    def __post_init__(self) -> None:
+        if self.annual_fee_cents < 0 or (self.first_year_fee_cents or 0) < 0:
+            raise ValueError("fees can't be negative")
+
+
+@dataclass(frozen=True, slots=True)
+class Credit:
+    """A statement credit worth `amount_cents` per period (see credits.py for periods).
+
+    `every_n_years` is required for `EVERY_N_YEARS` (e.g. a Global Entry credit every 4
+    years). With `unlock_spend_cents`, the credit is only earned once the card's net
+    purchases in a calendar year reach that amount, and then for the rest of that year.
+    """
+
+    key: str
+    name: str
+    amount_cents: int
+    frequency: CreditFrequency
+    reset_basis: ResetBasis = ResetBasis.CALENDAR
+    every_n_years: int | None = None
+    unlock_spend_cents: int | None = None
+    valid_from: date = date.min
+    valid_to: date | None = None
+
+    def __post_init__(self) -> None:
+        if self.amount_cents <= 0:
+            raise ValueError(f"credit {self.key}: amount must be positive")
+        if self.frequency is CreditFrequency.EVERY_N_YEARS and (self.every_n_years or 0) < 1:
+            raise ValueError(f"credit {self.key}: every_n_years must be at least 1")
+        if self.unlock_spend_cents is not None and self.unlock_spend_cents <= 0:
+            raise ValueError(f"credit {self.key}: unlock_spend_cents must be positive")
+
+
+@dataclass(frozen=True, slots=True)
+class SignupBonus:
+    """A welcome offer: `points` in `program`, OR `cents` of cash, after spending
+    `min_spend_cents` within `window_days` of opening (the open date is day 1)."""
+
+    min_spend_cents: int
+    window_days: int
+    points: int | None = None
+    cents: int | None = None
+    program: str | None = None
+    valid_from: date = date.min
+    valid_to: date | None = None
+
+    def __post_init__(self) -> None:
+        if (self.points is None) == (self.cents is None):
+            raise ValueError("a sign-up bonus has either points or cents, not both")
+        if self.points is not None and self.program is None:
+            raise ValueError("a points sign-up bonus needs its program")
+        if self.window_days <= 0 or self.min_spend_cents < 0:
+            raise ValueError("a sign-up bonus needs a positive window and a minimum spend >= 0")
+
+
+@dataclass(frozen=True, slots=True)
+class PointsAward:
+    """A recurring award paid in points-equivalent, e.g. a free-night certificate.
+
+    Valued at `points` x the program's cents-per-point (with the user's override).
+    Periods and spend unlocking work like `Credit`'s.
+    """
+
+    key: str
+    name: str
+    program: str
+    points: int
+    frequency: CreditFrequency = CreditFrequency.ANNUAL
+    reset_basis: ResetBasis = ResetBasis.CARDMEMBER_YEAR
+    every_n_years: int | None = None
+    unlock_spend_cents: int | None = None
+    valid_from: date = date.min
+    valid_to: date | None = None
+
+    def __post_init__(self) -> None:
+        if self.points <= 0:
+            raise ValueError(f"award {self.key}: points must be positive")
+        if self.frequency is CreditFrequency.EVERY_N_YEARS and (self.every_n_years or 0) < 1:
+            raise ValueError(f"award {self.key}: every_n_years must be at least 1")
+        if self.unlock_spend_cents is not None and self.unlock_spend_cents <= 0:
+            raise ValueError(f"award {self.key}: unlock_spend_cents must be positive")
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,6 +260,11 @@ class CardTerms:
     # choice rules apply to whichever of these categories the card spent most on that
     # cycle. Empty for user-picked choice cards.
     auto_choice: frozenset[str] = frozenset()
+    # Phase 2 value terms (fee check, credits, sign-up bonus, fit). All effective-dated.
+    fees: tuple[Fee, ...] = ()
+    credits: tuple[Credit, ...] = ()
+    signup_bonuses: tuple[SignupBonus, ...] = ()
+    awards: tuple[PointsAward, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -169,6 +289,9 @@ class WalletCard:
     # Derived from the card's own transactions (see cycles.py), never set by hand:
     # (rule category, cycle start) -> (other spend cents, spend in that category cents).
     cycle_spend: Mapping[tuple[str, date], tuple[int, int]] = field(default_factory=dict)
+    # Household member holding the card (pooling, see PoolingRule). None = the only /
+    # primary member; two None ids count as the same member.
+    member_id: str | None = None
 
     def is_open_on(self, on: date) -> bool:
         return self.opened_on <= on and (self.closed_on is None or on < self.closed_on)
@@ -209,3 +332,6 @@ class EngineContext:
     category_parents: dict[str, str | None] = field(default_factory=dict)
     # User cents-per-point overrides by program slug.
     cpp_overrides: dict[str, Decimal] = field(default_factory=dict)
+    # Memo of category -> lineage (earn.category_lineage). Treat the context as
+    # immutable once built: the memo assumes `category_parents` never changes.
+    lineage_memo: dict[str, frozenset[str]] = field(default_factory=dict, compare=False, repr=False)

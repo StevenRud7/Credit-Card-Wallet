@@ -1,0 +1,50 @@
+name: household-pooling-shared
+description: >
+  Pooling the issuer allows across the household (`household: true`). Member p1's
+  Freedom pools into Ultimate Rewards while their partner p2's Sapphire is open
+  (2026-06-01 to 2026-09-01, exclusive). Before and after that, it earns cash back.
+  Scored as member p1: p2's card only unlocks pooling.
+member: p1
+programs:
+  ur-cash: { name: UR cash back, kind: cash, cpp: "1" }
+  ur: { name: Ultimate Rewards, kind: points, cpp: "1.5" }
+categories:
+  dining: null
+cards:
+  freedom:
+    name: Freedom
+    program: ur-cash
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+    pooling:
+      - { pools_into: ur, requires_any: [sapphire], household: true }
+  sapphire:
+    name: Sapphire
+    program: ur
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+wallet:
+  - { id: FR, card: freedom, opened_on: 2026-01-01, member: p1 }
+  - { id: SPB, card: sapphire, opened_on: 2026-06-01, closed_on: 2026-09-01, member: p2 }
+transactions:
+  # Partner's Sapphire not open yet: 300 cash points x 1c = $3.00.
+  - { id: t1, date: 2026-05-01, amount_cents: 10000, category: dining, card: FR }
+  # Partner's Sapphire open: 300 UR points x 1.5c = $4.50.
+  - { id: t2, date: 2026-07-01, amount_cents: 10000, category: dining, card: FR }
+  # Partner's Sapphire closed on 2026-09-01: back to $3.00.
+  - { id: t3, date: 2026-09-15, amount_cents: 10000, category: dining, card: FR }
+expect:
+  transactions:
+    t1: { earned: "300", optimal: "300", missed: "0", best_card: FR }
+    t2: { earned: "450", optimal: "450", missed: "0", best_card: FR }
+    t3: { earned: "300", optimal: "300", missed: "0", best_card: FR }
+  # 300 + 450 + 300 = 1050
+  totals: { earned: "1050", optimal: "1050", missed: "0" }
+  best_card:
+    # The partner's card is not ranked (not p1's); the Freedom shows it pools.
+    - query: { date: 2026-07-05, category: dining, amount_cents: 10000 }
+      ranking: [FR]
+      top_value: "450"
+      reasons_include: ["points pooled"]

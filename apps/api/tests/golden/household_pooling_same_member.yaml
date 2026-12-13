@@ -1,0 +1,50 @@
+name: household-pooling-same-member
+description: >
+  Pooling that is NOT shared across the household. Member p1 holds a Freedom; their
+  partner p2 holds a Sapphire. The Freedom's points only pool when the SAME member holds
+  a Sapphire, so the partner's card doesn't count. Once p1 opens their own Sapphire
+  (2026-08-01), the Freedom earns Ultimate Rewards. Scored as member p1: p2's card is
+  never used for p1's purchases.
+member: p1
+programs:
+  ur-cash: { name: UR cash back, kind: cash, cpp: "1" }
+  ur: { name: Ultimate Rewards, kind: points, cpp: "1.5" }
+categories:
+  dining: null
+cards:
+  freedom:
+    name: Freedom
+    program: ur-cash
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+    pooling:
+      - { pools_into: ur, requires_any: [sapphire] }
+  sapphire:
+    name: Sapphire
+    program: ur
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+wallet:
+  - { id: FR, card: freedom, opened_on: 2026-01-01, member: p1 }
+  - { id: SPB, card: sapphire, opened_on: 2026-01-01, member: p2 }
+  - { id: SPA, card: sapphire, opened_on: 2026-08-01, member: p1 }
+transactions:
+  # Only the partner's Sapphire is open: 3x on $100 = 300 cash points x 1c = $3.00.
+  # p1 has no other open card, so optimal = earned.
+  - { id: t1, date: 2026-07-01, amount_cents: 10000, category: dining, card: FR }
+  # p1's own Sapphire is open: 300 UR points x 1.5c = $4.50. The Sapphire would earn the
+  # same 300 x 1.5c, a tie, so the card used stays best.
+  - { id: t2, date: 2026-08-15, amount_cents: 10000, category: dining, card: FR }
+expect:
+  transactions:
+    t1: { earned: "300", optimal: "300", missed: "0", best_card: FR }
+    t2: { earned: "450", optimal: "450", missed: "0", best_card: FR }
+  # 300 + 450 = 750
+  totals: { earned: "750", optimal: "750", missed: "0" }
+  best_card:
+    # Before p1's Sapphire: only the Freedom is p1's and open; 3 x $100 x 1c = $3.00.
+    - query: { date: 2026-07-05, category: dining, amount_cents: 10000 }
+      ranking: [FR]
+      top_value: "300"

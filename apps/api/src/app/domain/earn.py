@@ -21,7 +21,9 @@ Refunds (8.5)
 
 Pooling (8.4)
   If the wallet holds a qualifying open card on the spend date, points are earned in the
-  pooled program (e.g. Freedom cash back -> transferable Ultimate Rewards).
+  pooled program (e.g. Freedom cash back -> transferable Ultimate Rewards). The
+  qualifying card must be the same household member's, unless the rule allows household
+  pooling (then another member's card counts too).
 """
 
 from __future__ import annotations
@@ -38,6 +40,7 @@ from app.domain.types import (
     EarnMatchType,
     EarnRule,
     EngineContext,
+    PoolingRule,
     RotatingQuarter,
     Spend,
     WalletCard,
@@ -146,13 +149,18 @@ def fmt_multiplier(value: Decimal) -> str:
 
 
 def category_lineage(category: str, ctx: EngineContext) -> frozenset[str]:
-    """The category and all its ancestors."""
+    """The category and all its ancestors (memoized on the context)."""
+    cached = ctx.lineage_memo.get(category)
+    if cached is not None:
+        return cached
     seen: list[str] = []
     current: str | None = category
     while current is not None and current not in seen:
         seen.append(current)
         current = ctx.category_parents.get(current)
-    return frozenset(seen)
+    lineage = frozenset(seen)
+    ctx.lineage_memo[category] = lineage
+    return lineage
 
 
 def _spend_categories(spend: Spend, ctx: EngineContext) -> frozenset[str]:
@@ -407,11 +415,31 @@ def _allocate(
     return alloc
 
 
+def pooling_partners(
+    wallet_card: WalletCard, rule: PoolingRule, wallet: Sequence[WalletCard], on: date
+) -> list[WalletCard]:
+    """Open cards in `wallet` that satisfy `rule` for `wallet_card` on `on`.
+
+    A qualifying card must be held by the same household member (two `None` member ids
+    are the same member), unless the rule allows household pooling.
+    """
+    return [
+        w
+        for w in wallet
+        if w.card.slug in rule.requires_any
+        and w.is_open_on(on)
+        and (rule.household or w.member_id == wallet_card.member_id)
+    ]
+
+
 def earning_program(wallet_card: WalletCard, wallet: Sequence[WalletCard], on: date) -> str:
-    """The program points land in, after pooling (8.4)."""
-    held = {w.card.slug for w in wallet if w.is_open_on(on)}
+    """The program points land in, after pooling (8.4).
+
+    `wallet` is every card that can unlock pooling: the member's own cards, plus other
+    household members' cards when a rule allows household pooling.
+    """
     for rule in wallet_card.card.pooling:
-        if rule.requires_any & held:
+        if pooling_partners(wallet_card, rule, wallet, on):
             return rule.pools_into
     return wallet_card.card.program
 
@@ -422,13 +450,18 @@ def earn(
     wallet: Sequence[WalletCard],
     ctx: EngineContext,
     ledger: CapLedger,
+    *,
+    matched: tuple[list[Candidate], list[str]] | None = None,
 ) -> EarnResult:
     """What `wallet_card` earns for `spend`, given cap usage in `ledger`.
 
     Pure: the ledger is NOT modified. Callers commit with `ledger.apply(result.cap_deltas)`.
+    `matched` is `candidates_for(wallet_card, spend, ctx)` when the caller already has it
+    (simulations reuse it across wallets); it is not modified.
     """
     on = spend.occurred_on
-    candidates, notes = candidates_for(wallet_card, spend, ctx)
+    candidates, found_notes = matched or candidates_for(wallet_card, spend, ctx)
+    notes = list(found_notes)
     alloc = _allocate(spend.amount_cents, candidates, wallet_card, on, ledger)
 
     program = earning_program(wallet_card, wallet, on)
