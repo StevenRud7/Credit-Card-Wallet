@@ -152,6 +152,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/catalog/merchants/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Merchant
+         * @description How a merchant is believed to code, where that comes from, and confirmed per-card
+         *     (or per-network) codings from moderated user reports.
+         */
+        get: operations["getMerchant"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/register": {
         parameters: {
             query?: never;
@@ -217,6 +238,26 @@ export interface paths {
         put?: never;
         /** Login */
         post: operations["login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login/mfa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Login Mfa
+         * @description Second sign-in step: a code from the authenticator app (or a recovery code).
+         */
+        post: operations["loginMfa"];
         delete?: never;
         options?: never;
         head?: never;
@@ -743,14 +784,499 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/mfa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Status */
+        get: operations["getMfaStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start Setup
+         * @description Start setup with your password. Returns the key once, as a QR-code URI and as text.
+         */
+        post: operations["startMfaSetup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm Setup
+         * @description Turn 2FA on with the first code from your app. Returns recovery codes (shown once).
+         */
+        post: operations["confirmMfaSetup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Disable
+         * @description Turn 2FA off. Needs your password and a code (or a recovery code).
+         */
+        post: operations["disableMfa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/recovery-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Regenerate Recovery Codes
+         * @description Replace your recovery codes. The old ones stop working.
+         */
+        post: operations["regenerateRecoveryCodes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/merchant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report Merchant
+         * @description Report how a purchase at a merchant actually coded on a card in your wallet.
+         *
+         *     Reporting the same merchant and card again updates your open report (idempotent).
+         */
+        post: operations["reportMerchantCoding"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report Data
+         * @description Report outdated or incorrect data on a card or merchant.
+         */
+        post: operations["reportData"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/changelog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Changelog
+         * @description Card data changes, newest first ("Amex Gold dining rate changed on <date>").
+         */
+        get: operations["getChangelog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Notices
+         * @description Changes to cards in your wallet (newest first), with how many are unread.
+         */
+        get: operations["getNotices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notices/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark All Read */
+        post: operations["markAllNoticesRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notices/{notice_id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark Read */
+        post: operations["markNoticeRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/merchant-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Merchant Reports
+         * @description The merchant coding report queue. Open groups that reached the threshold come first.
+         */
+        get: operations["adminListMerchantReports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/merchant-reports/{report_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept Merchant Report
+         * @description Accept: confirms how the merchant codes on this card (or its network).
+         */
+        post: operations["adminAcceptMerchantReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/merchant-reports/{report_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject Merchant Report */
+        post: operations["adminRejectMerchantReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/data-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Data Reports */
+        get: operations["adminListDataReports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/data-reports/{report_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Data Report
+         * @description Mark a data report resolved (the data was fixed in card-data/, or was already right).
+         */
+        post: operations["adminResolveDataReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/data-reports/{report_id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss Data Report */
+        post: operations["adminDismissDataReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/card-data-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Card Data Status
+         * @description Every card's review status: verified date, priority, and whether it is due again
+         *     (top-priority cards weekly, others monthly). Read-only.
+         */
+        get: operations["adminCardDataStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AcceptMerchantReport */
+        AcceptMerchantReport: {
+            /** Note */
+            note?: string | null;
+            /**
+             * Scope
+             * @description 'network': the coding applies to every card on the report card's network.
+             * @default card
+             * @enum {string}
+             */
+            scope: "card" | "network";
+            /**
+             * Category
+             * @description Override the reported category (defaults to the reported one).
+             */
+            category?: string | null;
+            /**
+             * Apply To Similar
+             * @description Also accept other open reports for the same merchant, card and category.
+             * @default true
+             */
+            apply_to_similar: boolean;
+        };
         /** AcceptedResponse */
         AcceptedResponse: {
             /** Detail */
             detail: string;
+        };
+        /** AdminCoding */
+        AdminCoding: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            merchant: components["schemas"]["NamedRef"];
+            card: components["schemas"]["NamedRef"] | null;
+            network: components["schemas"]["NamedRef"] | null;
+            category: components["schemas"]["CategoryRef"];
+            /** Report Count */
+            report_count: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "reported" | "confirmed" | "rejected";
+        };
+        /** AdminDataReport */
+        AdminDataReport: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Entity Type
+             * @enum {string}
+             */
+            entity_type: "card" | "merchant";
+            entity: components["schemas"]["NamedRef"];
+            /** Field */
+            field: string | null;
+            /** Message */
+            message: string;
+            /** Suggested Value */
+            suggested_value: string | null;
+            /** Source Url */
+            source_url: string | null;
+            /**
+             * Status
+             * @description 'accepted' is shown as resolved and 'rejected' as dismissed.
+             * @enum {string}
+             */
+            status: "open" | "accepted" | "rejected";
+            /** Moderator Notes */
+            moderator_notes: string | null;
+            /** Resolved At */
+            resolved_at: string | null;
+        };
+        /** AdminDataReportsResponse */
+        AdminDataReportsResponse: {
+            /** Reports */
+            reports: components["schemas"]["AdminDataReport"][];
+            /** Total */
+            total: number;
+        };
+        /** AdminMerchantReport */
+        AdminMerchantReport: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            merchant: components["schemas"]["NamedRef"];
+            merchant_default_category: components["schemas"]["CategoryRef"];
+            card: components["schemas"]["NamedRef"];
+            network: components["schemas"]["NamedRef"];
+            observed_category: components["schemas"]["CategoryRef"] | null;
+            /** Observed Multiplier */
+            observed_multiplier: string | null;
+            /** Occurred On */
+            occurred_on: string | null;
+            /** Note */
+            note: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "accepted" | "rejected";
+            /** Moderator Notes */
+            moderator_notes: string | null;
+            /** Resolved At */
+            resolved_at: string | null;
+            /**
+             * Similar Open Reports
+             * @description Open reports (from different people) for the same merchant, card and category, including this one.
+             */
+            similar_open_reports: number;
+            /**
+             * Surfaced
+             * @description similar_open_reports reached the threshold.
+             */
+            surfaced: boolean;
+            /** @description The currently confirmed coding for this merchant on this card, if any. */
+            confirmed_category: components["schemas"]["CategoryRef"] | null;
+        };
+        /** AdminMerchantReportsResponse */
+        AdminMerchantReportsResponse: {
+            /** Reports */
+            reports: components["schemas"]["AdminMerchantReport"][];
+            /** Total */
+            total: number;
+            /** Threshold */
+            threshold: number;
         };
         /** Attribution */
         Attribution: {
@@ -859,6 +1385,63 @@ export interface components {
             period: "month" | "quarter" | "calendar_year" | "cardmember_year" | "lifetime";
             /** Rate After Cap */
             rate_after_cap: string;
+        };
+        /** CardDataStatus */
+        CardDataStatus: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer: string;
+            /**
+             * Data Status
+             * @enum {string}
+             */
+            data_status: "draft" | "needs_review" | "verified" | "retired";
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "top" | "normal";
+            /** Last Verified On */
+            last_verified_on: string | null;
+            /**
+             * Reverify Every Days
+             * @description 7 for top-priority cards, 30 otherwise.
+             */
+            reverify_every_days: number;
+            /**
+             * Due On
+             * @description When the card should be verified again.
+             */
+            due_on: string | null;
+            /**
+             * Days Overdue
+             * @description 0 if not overdue.
+             */
+            days_overdue: number;
+            /** Stale */
+            stale: boolean;
+            /** Open Data Reports */
+            open_data_reports: number;
+        };
+        /** CardDataStatusResponse */
+        CardDataStatusResponse: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Cards */
+            cards: components["schemas"]["CardDataStatus"][];
+            /** Stale Count */
+            stale_count: number;
+            /**
+             * Note
+             * @description Card data is edited in YAML with the carddata CLI, not here.
+             */
+            note: string;
         };
         /** CardRef */
         CardRef: {
@@ -1084,6 +1667,33 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** ChangelogEntryOut */
+        ChangelogEntryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Changed On
+             * Format: date
+             */
+            changed_on: string;
+            card: components["schemas"]["NamedRef"] | null;
+            /** Summary */
+            summary: string;
+            /** Details */
+            details: string | null;
+        };
+        /** ChangelogResponse */
+        ChangelogResponse: {
+            /** Entries */
+            entries: components["schemas"]["ChangelogEntryOut"][];
+            /** Total */
+            total: number;
+            /** Disclaimer */
+            disclaimer: string;
+        };
         /** ChoiceIn */
         ChoiceIn: {
             /** Category Slug */
@@ -1135,6 +1745,65 @@ export interface components {
              * @description Earned only after this much spend on the card in a calendar year.
              */
             unlock_spend_cents: number | null;
+        };
+        /** DataReportOut */
+        DataReportOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Entity Type
+             * @enum {string}
+             */
+            entity_type: "card" | "merchant";
+            entity: components["schemas"]["NamedRef"];
+            /** Field */
+            field: string | null;
+            /** Message */
+            message: string;
+            /** Suggested Value */
+            suggested_value: string | null;
+            /** Source Url */
+            source_url: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "accepted" | "rejected";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * DataReportRequest
+         * @description "Report outdated or incorrect data" for a card or a merchant.
+         */
+        DataReportRequest: {
+            /**
+             * Entity Type
+             * @enum {string}
+             */
+            entity_type: "card" | "merchant";
+            /** Entity Slug */
+            entity_slug: string;
+            /**
+             * Field
+             * @description What looks wrong, e.g. "annual fee".
+             */
+            field?: string | null;
+            /** Message */
+            message: string;
+            /** Suggested Value */
+            suggested_value?: string | null;
+            /**
+             * Source Url
+             * @description Where you saw it (http or https).
+             */
+            source_url?: string | null;
         };
         /** DeleteAccountRequest */
         DeleteAccountRequest: {
@@ -1222,12 +1891,30 @@ export interface components {
              */
             client: "web" | "mobile";
         };
-        /** LoginResponse */
+        /**
+         * LoginResponse
+         * @description Either a session (`mfa_required` false) or a two-factor challenge.
+         *
+         *     With 2FA on, the password step answers `mfa_required: true` plus `mfa_token` (valid
+         *     5 minutes) and no session; `POST /auth/login/mfa` with a code finishes the sign-in.
+         */
         LoginResponse: {
-            user: components["schemas"]["SessionUser"];
+            /**
+             * Mfa Required
+             * @default false
+             */
+            mfa_required: boolean;
+            /**
+             * Mfa Token
+             * @description Only when mfa_required: send it with the code.
+             */
+            mfa_token?: string | null;
+            /** @description Set once signed in. */
+            user?: components["schemas"]["SessionUser"] | null;
             /**
              * Expires At
              * Format: date-time
+             * @description When the session (or, with mfa_required, the challenge) expires.
              */
             expires_at: string;
             /**
@@ -1292,6 +1979,52 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** MerchantCoding */
+        MerchantCoding: {
+            /** @description Set for a per-card coding. */
+            card: components["schemas"]["NamedRef"] | null;
+            /** @description Set for a coding that applies to a network. */
+            network: components["schemas"]["NamedRef"] | null;
+            category: components["schemas"]["CategoryRef"];
+            /**
+             * Report Count
+             * @description Accepted reports behind this coding.
+             */
+            report_count: number;
+            /**
+             * Confirmed On
+             * Format: date
+             */
+            confirmed_on: string;
+        };
+        /** MerchantDetail */
+        MerchantDetail: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases: string[];
+            /** @description How we believe this merchant codes. */
+            default_category: components["schemas"]["CategoryRef"];
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "high" | "medium" | "low";
+            /**
+             * Source
+             * @description Where that belief comes from.
+             */
+            source: string | null;
+            /**
+             * Codings
+             * @description Confirmed codings on specific cards or networks, from moderated reports.
+             */
+            codings: components["schemas"]["MerchantCoding"][];
+            /** Disclaimer */
+            disclaimer: string;
+        };
         /** MerchantInfo */
         MerchantInfo: {
             /** Slug */
@@ -1307,12 +2040,146 @@ export interface components {
              */
             confidence: "high" | "medium" | "low";
         };
+        /** MerchantModerationResult */
+        MerchantModerationResult: {
+            report: components["schemas"]["AdminMerchantReport"];
+            /**
+             * Resolved Reports
+             * @description Reports closed by this action (this one included).
+             */
+            resolved_reports: number;
+            coding: components["schemas"]["AdminCoding"] | null;
+        };
         /** MerchantRef */
         MerchantRef: {
             /** Slug */
             slug: string;
             /** Name */
             name: string;
+        };
+        /** MerchantReportOut */
+        MerchantReportOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            merchant: components["schemas"]["NamedRef"];
+            card: components["schemas"]["NamedRef"];
+            observed_category: components["schemas"]["CategoryRef"] | null;
+            /** Observed Multiplier */
+            observed_multiplier: string | null;
+            /** Occurred On */
+            occurred_on: string | null;
+            /** Note */
+            note: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "accepted" | "rejected";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated Existing
+             * @description True when this updated your earlier open report instead of adding one.
+             */
+            updated_existing: boolean;
+        };
+        /**
+         * MerchantReportRequest
+         * @description How a purchase at a merchant actually coded on a card in your wallet.
+         */
+        MerchantReportRequest: {
+            /** Merchant Slug */
+            merchant_slug: string;
+            /**
+             * User Card Id
+             * Format: uuid
+             * @description A card in your wallet.
+             */
+            user_card_id: string;
+            /**
+             * Observed Category
+             * @description Category slug the purchase earned as.
+             */
+            observed_category: string;
+            /**
+             * Observed Multiplier
+             * @description Points per dollar you actually earned, e.g. "4" (optional).
+             */
+            observed_multiplier?: string | null;
+            /**
+             * Occurred On
+             * @description When the purchase happened.
+             */
+            occurred_on?: string | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** MfaCodeRequest */
+        MfaCodeRequest: {
+            /** Code */
+            code: string;
+        };
+        /** MfaLoginRequest */
+        MfaLoginRequest: {
+            /** Mfa Token */
+            mfa_token: string;
+            /**
+             * Code
+             * @description A 6-digit code from the authenticator app, or a recovery code.
+             */
+            code: string;
+            /**
+             * Client
+             * @default web
+             * @enum {string}
+             */
+            client: "web" | "mobile";
+        };
+        /** MfaPasswordCodeRequest */
+        MfaPasswordCodeRequest: {
+            /** Password */
+            password: string;
+            /**
+             * Code
+             * @description A 6-digit code from the authenticator app, or a recovery code.
+             */
+            code: string;
+        };
+        /** MfaSetupRequest */
+        MfaSetupRequest: {
+            /** Password */
+            password: string;
+        };
+        /** MfaSetupResponse */
+        MfaSetupResponse: {
+            /**
+             * Otpauth Uri
+             * @description Show as a QR code. Contains the secret: never log it.
+             */
+            otpauth_uri: string;
+            /**
+             * Secret
+             * @description The same key for typing in by hand.
+             */
+            secret: string;
+        };
+        /** MfaStatusResponse */
+        MfaStatusResponse: {
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Pending
+             * @description Setup started but not confirmed with a code yet.
+             */
+            pending: boolean;
+            /** Recovery Codes Left */
+            recovery_codes_left: number;
         };
         /** MissedItem */
         MissedItem: {
@@ -1372,6 +2239,55 @@ export interface components {
             missed_count: number;
             /** Items */
             items: components["schemas"]["MissedItem"][];
+        };
+        /** ModerationNote */
+        ModerationNote: {
+            /** Note */
+            note?: string | null;
+        };
+        /** NamedRef */
+        NamedRef: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+        };
+        /** NoticeOut */
+        NoticeOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "card_data_change";
+            card: components["schemas"]["NamedRef"] | null;
+            /** Changed On */
+            changed_on: string | null;
+            /** Summary */
+            summary: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Read At */
+            read_at: string | null;
+        };
+        /** NoticesReadResponse */
+        NoticesReadResponse: {
+            /** Unread Count */
+            unread_count: number;
+        };
+        /** NoticesResponse */
+        NoticesResponse: {
+            /** Unread Count */
+            unread_count: number;
+            /** Notices */
+            notices: components["schemas"]["NoticeOut"][];
         };
         /** PasswordResetRequest */
         PasswordResetRequest: {
@@ -1570,6 +2486,14 @@ export interface components {
             /** Presets */
             presets: components["schemas"]["QuickAddOut"][];
         };
+        /** RecoveryCodesResponse */
+        RecoveryCodesResponse: {
+            /**
+             * Recovery Codes
+             * @description Shown once. Each works one time; store them somewhere safe.
+             */
+            recovery_codes: string[];
+        };
         /** RecurringIn */
         RecurringIn: {
             /** Merchant Slug */
@@ -1673,6 +2597,17 @@ export interface components {
              * @default UTC
              */
             timezone: string;
+        };
+        /** RejectMerchantReport */
+        RejectMerchantReport: {
+            /** Note */
+            note?: string | null;
+            /**
+             * Apply To Similar
+             * @description Also reject other open reports for the same merchant, card and category.
+             * @default false
+             */
+            apply_to_similar: boolean;
         };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
@@ -2430,6 +3365,38 @@ export interface operations {
             };
         };
     };
+    getMerchant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantDetail"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     register: {
         parameters: {
             query?: never;
@@ -2538,6 +3505,40 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    loginMfa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MfaLoginRequest"];
             };
         };
         responses: {
@@ -3866,6 +4867,624 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BestCardResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMfaStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MfaStatusResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startMfaSetup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MfaSetupRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MfaSetupResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    confirmMfaSetup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MfaCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecoveryCodesResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    disableMfa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MfaPasswordCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MfaStatusResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    regenerateRecoveryCodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MfaPasswordCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecoveryCodesResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reportMerchantCoding: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MerchantReportRequest"];
+            };
+        };
+        responses: {
+            /** @description Your earlier open report was updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantReportOut"];
+                };
+            };
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantReportOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reportData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataReportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataReportOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getChangelog: {
+        parameters: {
+            query?: {
+                card?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangelogResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getNotices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticesResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    markAllNoticesRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticesReadResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    markNoticeRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticesReadResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminListMerchantReports: {
+        parameters: {
+            query?: {
+                status?: "open" | "accepted" | "rejected" | "all";
+                merchant?: string | null;
+                card?: string | null;
+                /** @description Only reports whose group reached the report threshold. */
+                surfaced_only?: boolean;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminMerchantReportsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminAcceptMerchantReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptMerchantReport"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantModerationResult"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminRejectMerchantReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectMerchantReport"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantModerationResult"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminListDataReports: {
+        parameters: {
+            query?: {
+                status?: "open" | "accepted" | "rejected" | "all";
+                entity_type?: ("card" | "merchant") | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDataReportsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminResolveDataReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModerationNote"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDataReport"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminDismissDataReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModerationNote"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDataReport"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminCardDataStatus: {
+        parameters: {
+            query?: {
+                data_status?: ("draft" | "needs_review" | "verified" | "retired") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardDataStatusResponse"];
                 };
             };
             /** @description Problem details (RFC 9457) */
