@@ -500,7 +500,7 @@ Mobile core flows are Phase 3. The hello screen stays as is, but the shared API 
 
 ---
 
-## Phase 2: Planning (proposed, awaiting approval)
+## Phase 2: Planning (in progress)
 
 **Scope (brief Section 15):** card explorer, fit, what-if, ecosystem, planner, household, credits, sign-up bonus, fee check, merchant reports, data reports, changelog, admin, CSV import. TOTP was moved here from Phase 1. Phase 1 carry-overs are listed under step 11 above.
 **Done when:** recommendations come with clear "why" explanations, and golden scenarios cover the planner.
@@ -558,7 +558,18 @@ I act as the **lead**: I plan, set file boundaries, review every change, integra
 - The dashboard's "missed" gains unused credits.
 - Docs, LOCAL_GUIDE, ADRs (issuer-rule evaluators, the parallel workflow), CI green. **[CHECKPOINT]**
 
-### Questions for you (before Wave A starts)
+### Decisions (approved 2026-12-13)
+
+1. **Parallel workflow approved:** temporary local worktree branches, never pushed and no PRs, rebased onto `main` by the lead.
+2. **Household pooling:** researched per program and implemented properly. Where an issuer allows pooling or transferring points to household members, the engine pools across those members and the card shows it. Otherwise pooling stays within one member.
+   - Data and research: A2 (with schema, migration `0008`). Engine: A1. Display: B1/B2.
+3. **Planner defaults:** pause 6 months before a loan, 4 new cards a year at most, 90 days between applications.
+4. **Ten more verified cards** (A2), popular cards from issuers we already cover.
+5. **Overlap visual:** 2–3 quick designs in B1; you choose one.
+
+Reserved migrations: `0007` (A3: reports, admin, TOTP), `0008` (A2: household pooling data), `0009`+ for Wave B.
+
+### Questions (answered above)
 
 1. **Parallel workflow:** OK to use temporary local branches in worktrees (never pushed, no PRs; rebased onto `main` by me)?
 2. **Household pooling (brief 17.5):** keep the default, pooling only within one member unless the issuer allows household pooling (e.g. Chase UR to a household member, Amex not)?
