@@ -485,7 +485,7 @@ async def _seed_changelog(session: AsyncSession, paths: DataPaths, report: SeedR
     Entries for cards that aren't in the database yet are skipped; a later seed picks
     them up once the card is seeded.
     """
-    cards = dict((await session.execute(select(Card.slug, Card.id))).tuples().all())
+    cards = dict((await session.execute(select(Card.slug, Card.id))).all())
     known = set(
         (
             await session.execute(

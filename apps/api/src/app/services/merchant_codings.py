@@ -67,6 +67,6 @@ async def merchant_belief(session: AsyncSession, slug: str) -> MerchantBelief | 
             category=category,
             confirmed_on=coding.updated_at.date(),
         )
-        for coding, card, network, category in result.tuples()
+        for coding, card, network, category in result
     ]
     return MerchantBelief(merchant, default_category, codings)

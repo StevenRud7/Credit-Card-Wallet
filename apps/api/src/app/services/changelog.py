@@ -56,7 +56,7 @@ async def public_changelog(
         .limit(limit)
         .offset(offset)
     )
-    return result.tuples().all(), int(total or 0)
+    return result.all(), int(total or 0)
 
 
 def dedupe_key(entry_id: UUID) -> str:
@@ -97,7 +97,7 @@ class NoticeService:
                 Card.data_status.in_(PUBLIC_CARD_STATUSES),
             )
         )
-        entries = result.tuples().all()
+        entries = result.all()
         if not entries:
             return 0
         known = await self.repo.existing_keys([dedupe_key(e.id) for e, _ in entries])

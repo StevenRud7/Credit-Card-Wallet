@@ -149,7 +149,7 @@ class ModerationRepository:
         result = await self.session.execute(
             stmt.order_by(*order).limit(limit).offset(offset), execution_options=CROSS_USER
         )
-        rows = [MerchantReportRow(*row) for row in result.tuples()]
+        rows = [MerchantReportRow(*row) for row in result]
         return rows, int(total or 0)
 
     async def merchant_report_row(self, report_id: UUID) -> MerchantReportRow | None:
@@ -159,7 +159,7 @@ class ModerationRepository:
         result = await self.session.execute(
             stmt.where(MerchantReport.id == report_id), execution_options=CROSS_USER
         )
-        row = result.tuples().first()
+        row = result.first()
         return MerchantReportRow(*row) if row is not None else None
 
     async def lock_merchant_report(self, report_id: UUID) -> MerchantReport | None:
@@ -201,7 +201,7 @@ class ModerationRepository:
                 MerchantCardCoding.status == CodingStatus.CONFIRMED,
             )
         )
-        return result.tuples().all()
+        return result.all()
 
     # ---- data reports ----
 
@@ -239,14 +239,14 @@ class ModerationRepository:
         result = await self.session.execute(
             stmt.order_by(*order).limit(limit).offset(offset), execution_options=CROSS_USER
         )
-        return [DataReportRow(*row) for row in result.tuples()], int(total or 0)
+        return [DataReportRow(*row) for row in result], int(total or 0)
 
     async def data_report_row(self, report_id: UUID) -> DataReportRow | None:
         result = await self.session.execute(
             self._data_reports(None, None).where(DataReport.id == report_id),
             execution_options=CROSS_USER,
         )
-        row = result.tuples().first()
+        row = result.first()
         return DataReportRow(*row) if row is not None else None
 
     async def lock_data_report(self, report_id: UUID) -> DataReport | None:
@@ -264,7 +264,7 @@ class ModerationRepository:
             .group_by(DataReport.card_id),
             execution_options=CROSS_USER,
         )
-        return {card_id: int(n) for card_id, n in result.tuples() if card_id is not None}
+        return {card_id: int(n) for card_id, n in result if card_id is not None}
 
     # ---- catalog review status ----
 
@@ -272,4 +272,4 @@ class ModerationRepository:
         result = await self.session.execute(
             select(Card, Issuer).join(Issuer, Issuer.id == Card.issuer_id).order_by(Card.name)
         )
-        return result.tuples().all()
+        return result.all()

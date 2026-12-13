@@ -131,7 +131,8 @@ async def world(
             wallet[name] = uc.id
     await session.commit()
 
-    app = app_factory(auth_mode="dev_local")
+    # Room for over-long fields, so length validation (422) is reached before the body cap.
+    app = app_factory(auth_mode="dev_local", max_request_bytes=64 * 1024)
     app.state.sessionmaker = sessionmaker
     app.state.auth_provider = HeaderAuth(current)
     app.state.rate_limiter = MemoryRateLimiter()
