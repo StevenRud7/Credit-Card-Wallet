@@ -13,6 +13,7 @@ from app.api.v1 import (
     admin,
     auth,
     catalog,
+    changelog,
     health,
     me,
     meta,
@@ -47,4 +48,5 @@ api_router.include_router(recurring.router)
 api_router.include_router(rewards.router)
 api_router.include_router(mfa.router)
 api_router.include_router(reports.router)
+api_router.include_router(changelog.router)
 api_router.include_router(admin.router)

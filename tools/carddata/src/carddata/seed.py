@@ -7,10 +7,13 @@
 - Effective-dated rows (fees, earn rules, caps, credits, sign-up bonuses) of VERIFIED
   cards are append-only: new rows are inserted, an open row may be closed (valid_to set),
   and an in-place change is an error. Draft cards' rows are simply replaced.
+- changelog.yaml entries are inserted once each (keyed by date + card + summary) into
+  `data_changelog`, which feeds the public changelog and card holders' in-app notices.
 """
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import date
@@ -32,6 +35,7 @@ from app.models import (
     Category,
     ChoiceCategoryOption,
     DataAttribution,
+    DataChangelog,
     DataSource,
     EarnRule,
     FieldProvenance,
@@ -46,8 +50,8 @@ from app.models import (
     SignupBonus,
 )
 from app.models.enums import DataSourceKind
-from carddata.catalog import Catalog, load_catalog, load_drafts
-from carddata.models import CardFile, DataStatus
+from carddata.catalog import Catalog, load_catalog, load_changelog, load_drafts
+from carddata.models import CardFile, ChangelogEntry, DataStatus
 from carddata.notices import attributions
 from carddata.paths import DataPaths
 
@@ -63,6 +67,8 @@ class SeedReport:
     rows_inserted: int = 0
     rows_closed: int = 0
     rows_replaced: int = 0
+    changelog_inserted: int = 0
+    changelog_skipped: int = 0
 
 
 async def _upsert(session: AsyncSession, model: Any, slug: str, values: dict[str, Any]) -> Any:
@@ -467,6 +473,47 @@ async def _seed_links(
                     setattr(row, k, v)
 
 
+def changelog_entry_key(entry: ChangelogEntry) -> str:
+    """Stable identity of a changelog.yaml entry: SHA-256 of date, card slug and summary."""
+    raw = f"{entry.date.isoformat()}|{entry.card or ''}|{entry.summary}"
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+async def _seed_changelog(session: AsyncSession, paths: DataPaths, report: SeedReport) -> None:
+    """Load changelog.yaml into `data_changelog` (insert-only, keyed by `entry_key`).
+
+    Entries for cards that aren't in the database yet are skipped; a later seed picks
+    them up once the card is seeded.
+    """
+    cards = dict((await session.execute(select(Card.slug, Card.id))).tuples().all())
+    known = set(
+        (
+            await session.execute(
+                select(DataChangelog.entry_key).where(DataChangelog.entry_key.is_not(None))
+            )
+        ).scalars()
+    )
+    for entry in load_changelog(paths).entries:
+        key = changelog_entry_key(entry)
+        if key in known:
+            continue
+        if entry.card is not None and entry.card not in cards:
+            report.changelog_skipped += 1
+            continue
+        session.add(
+            DataChangelog(
+                id=new_id(),
+                changed_on=entry.date,
+                card_id=cards[entry.card] if entry.card is not None else None,
+                summary=entry.summary,
+                details=entry.details,
+                entry_key=key,
+            )
+        )
+        known.add(key)
+        report.changelog_inserted += 1
+
+
 SOURCES_FIELD = "sources"
 
 
@@ -545,6 +592,7 @@ async def seed(
                 seedable.append(spec)
             await session.flush()
             await _seed_links(session, catalog, seedable, ids)
+            await _seed_changelog(session, paths, report)
     finally:
         await engine.dispose()
     return report

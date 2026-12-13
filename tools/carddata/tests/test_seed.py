@@ -15,7 +15,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.db.base import Base
-from app.models import Card, CardFee, DataAttribution, EarnRule, RewardProgram
+from app.models import Card, CardFee, DataAttribution, DataChangelog, EarnRule, RewardProgram
 from carddata.catalog import load_catalog, load_drafts, write_card
 from carddata.models import MatchType
 from carddata.notices import write_notices
@@ -96,6 +96,32 @@ def test_seed_is_idempotent(verified: DataPaths) -> None:
         asyncio.run(_count(m)) for m in (Card, EarnRule, CardFee, RewardProgram, DataAttribution)
     ] == counts
     assert counts[4] == 3  # attributions from the manifest
+
+
+def test_changelog_is_loaded_once_and_waits_for_unseeded_cards(verified: DataPaths) -> None:
+    verified.changelog.write_text(
+        "entries:\n"
+        "  - date: '2026-12-12'\n"
+        "    card: chase-freedom-flex\n"
+        "    summary: 'dining rate changed: 3x -> 4x'\n"
+        "  - date: '2026-12-12'\n"
+        "    summary: 'New category: EV charging'\n"
+        "  - date: '2026-12-13'\n"
+        "    card: chase-sapphire-preferred\n"
+        "    summary: 'travel credit added'\n",
+        encoding="utf-8",
+    )
+    first = asyncio.run(seed(verified, URL))
+    assert (first.changelog_inserted, first.changelog_skipped) == (2, 1)
+    second = asyncio.run(seed(verified, URL))
+    assert second.changelog_inserted == 0
+    assert asyncio.run(_count(DataChangelog)) == 2
+    card_entries = asyncio.run(_count(DataChangelog, DataChangelog.card_id.is_not(None)))
+    assert card_entries == 1
+    # Once the card exists (here: drafts), its waiting entry is loaded.
+    third = asyncio.run(seed(verified, URL, include_drafts=True))
+    assert third.changelog_inserted == 1
+    assert asyncio.run(_count(DataChangelog)) == 3
 
 
 def test_drafts_only_with_flag(verified: DataPaths) -> None:

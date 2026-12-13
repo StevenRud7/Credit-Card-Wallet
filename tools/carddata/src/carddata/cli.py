@@ -145,7 +145,13 @@ def seed(
         raise typer.Exit(1) from exc
     typer.echo(
         f"seeded {report.cards} cards; reference {report.reference}; rows inserted "
-        f"{report.rows_inserted}, closed {report.rows_closed}, replaced {report.rows_replaced}"
+        f"{report.rows_inserted}, closed {report.rows_closed}, replaced {report.rows_replaced}; "
+        f"changelog entries added {report.changelog_inserted}"
+        + (
+            f" (skipped {report.changelog_skipped} for cards not seeded yet)"
+            if report.changelog_skipped
+            else ""
+        )
     )
 
 
