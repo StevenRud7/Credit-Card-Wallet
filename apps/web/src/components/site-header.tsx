@@ -14,6 +14,7 @@ const NAV = [
   { href: "/settings", label: "Settings" },
   { href: "/dev/cards", label: "Card visuals" },
   { href: "/credits", label: "Data sources" },
+  { href: "/changelog", label: "Changelog" },
 ] as const;
 
 export function SiteHeader() {

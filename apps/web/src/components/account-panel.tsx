@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useState, type SyntheticEvent } from "react";
 
 import { Field } from "@/components/auth-forms";
+import { TwoFactorCard } from "@/components/two-factor-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -258,6 +259,7 @@ export function AccountPanel() {
     <div className="flex max-w-2xl flex-col gap-6">
       <Profile me={me.data} />
       {me.data.auth_mode === "accounts" && me.data.email ? <EmailCard me={me.data} /> : null}
+      {me.data.auth_mode === "accounts" ? <TwoFactorCard /> : null}
       <DataCard me={me.data} />
     </div>
   );

@@ -2,8 +2,10 @@
 
 import { unwrap, type paths } from "@rp/api-client";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useDeferredValue, useState } from "react";
 
+import { ReportCodingForm } from "@/components/report-coding";
 import { SELECT_CLASS, SpendingForm, TX_KEY, type Tx } from "@/components/spending-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +24,7 @@ function Row({ tx }: { tx: Tx }) {
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const remove = useMutation({
     mutationFn: () =>
       unwrap(
@@ -52,7 +55,13 @@ function Row({ tx }: { tx: Tx }) {
         {formatDate(tx.occurred_on)}
       </span>
       <span className="min-w-32 flex-1">
-        <span className="font-medium">{tx.merchant_text}</span>
+        {tx.merchant ? (
+          <Link href={`/merchants/${tx.merchant.slug}`} className="font-medium hover:underline">
+            {tx.merchant_text}
+          </Link>
+        ) : (
+          <span className="font-medium">{tx.merchant_text}</span>
+        )}
         <span className="block text-xs text-muted-foreground">
           {tx.category.name}
           {tx.category_source === "user" ? " (your choice)" : ""} ·{" "}
@@ -68,6 +77,19 @@ function Row({ tx }: { tx: Tx }) {
         {formatUsd(tx.amount_cents)}
       </span>
       <span className="flex gap-1">
+        {tx.merchant && tx.card && !refund ? (
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-expanded={reporting}
+            aria-label={`Report how ${tx.merchant_text} on ${formatDate(tx.occurred_on)} coded`}
+            onClick={() => {
+              setReporting((v) => !v);
+            }}
+          >
+            Report coding
+          </Button>
+        ) : null}
         <Button
           size="sm"
           variant="ghost"
@@ -105,6 +127,18 @@ function Row({ tx }: { tx: Tx }) {
         <p role="alert" className="w-full text-destructive">
           {errorMessage(remove.error)}
         </p>
+      ) : null}
+      {reporting && tx.merchant ? (
+        <div className="w-full rounded-lg border p-3">
+          <ReportCodingForm
+            merchant={tx.merchant}
+            userCardId={tx.card?.id ?? null}
+            occurredOn={tx.occurred_on}
+            onDone={() => {
+              setReporting(false);
+            }}
+          />
+        </div>
       ) : null}
     </li>
   );

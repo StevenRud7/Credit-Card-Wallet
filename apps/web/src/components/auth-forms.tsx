@@ -1,6 +1,6 @@
 "use client";
 
-import { unwrap } from "@rp/api-client";
+import { ApiError, unwrap } from "@rp/api-client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
 import {
   errorMessage,
+  formText,
   forgotSchema,
   loginSchema,
   ME_QUERY_KEY,
@@ -30,6 +31,7 @@ import {
   useAuthMode,
   type FieldErrors,
 } from "@/lib/auth";
+import { isRecoveryCode, isTotpCode, normalizeCode } from "@/lib/mfa";
 
 export function Field({
   name,
@@ -130,16 +132,127 @@ function useSubmit<T, R>(
   return { errors, mutation, onSubmit };
 }
 
+/** Second sign-in step: a code from the authenticator app, or a recovery code. */
+function TwoFactorStep({
+  mfaToken,
+  onSignedIn,
+  onRestart,
+}: {
+  mfaToken: string;
+  onSignedIn: () => Promise<void>;
+  onRestart: () => void;
+}) {
+  const [codeError, setCodeError] = useState<string | undefined>();
+  const [useRecovery, setUseRecovery] = useState(false);
+  const mutation = useMutation({
+    mutationFn: async (code: string) => {
+      await unwrap(
+        api.POST("/api/v1/auth/login/mfa", {
+          body: { mfa_token: mfaToken, code, client: "web" },
+        }),
+      );
+      await onSignedIn();
+    },
+  });
+  const expired = mutation.error instanceof ApiError && /expired/i.test(mutation.error.message);
+  const onSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const code = formText(new FormData(event.currentTarget), "code").trim();
+    const valid = useRecovery ? isRecoveryCode(code) : isTotpCode(code);
+    if (!valid) {
+      setCodeError(
+        useRecovery
+          ? "Enter one of your recovery codes."
+          : "Enter the 6-digit code from your authenticator app.",
+      );
+      return;
+    }
+    setCodeError(undefined);
+    mutation.mutate(useRecovery ? code : normalizeCode(code));
+  };
+  return (
+    <FormCard
+      title="Two-factor sign-in"
+      description={
+        useRecovery
+          ? "Enter one of the recovery codes you saved. Each code works once."
+          : "Enter the 6-digit code from your authenticator app."
+      }
+    >
+      <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
+        <Field
+          key={useRecovery ? "recovery" : "totp"}
+          name="code"
+          label={useRecovery ? "Recovery code" : "6-digit code"}
+          inputMode={useRecovery ? "text" : "numeric"}
+          autoComplete="one-time-code"
+          autoFocus
+          maxLength={useRecovery ? 24 : 9}
+          error={codeError}
+        />
+        {mutation.isError ? <Notice tone="error">{errorMessage(mutation.error)}</Notice> : null}
+        {expired ? (
+          <Button type="button" variant="outline" onClick={onRestart}>
+            Start again
+          </Button>
+        ) : (
+          <Button type="submit" disabled={mutation.isPending}>
+            {mutation.isPending ? "Checking…" : "Sign in"}
+          </Button>
+        )}
+        <div className="flex justify-between text-sm">
+          <button
+            type="button"
+            className="underline"
+            onClick={() => {
+              setUseRecovery(!useRecovery);
+              setCodeError(undefined);
+              mutation.reset();
+            }}
+          >
+            {useRecovery ? "Use an app code" : "Use a recovery code"}
+          </button>
+          <button type="button" className="underline" onClick={onRestart}>
+            Back
+          </button>
+        </div>
+      </form>
+    </FormCard>
+  );
+}
+
 export function LoginForm() {
   const mode = useAuthMode();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { errors, mutation, onSubmit } = useSubmit(loginSchema, async (data) => {
-    await unwrap(api.POST("/api/v1/auth/login", { body: { ...data, client: "web" } }));
+  const [mfaToken, setMfaToken] = useState<string | null>(null);
+  const signedIn = async () => {
     await queryClient.invalidateQueries({ queryKey: ME_QUERY_KEY });
     router.push("/");
+  };
+  const { errors, mutation, onSubmit } = useSubmit(loginSchema, async (data) => {
+    const result = await unwrap(
+      api.POST("/api/v1/auth/login", { body: { ...data, client: "web" } }),
+    );
+    if (result.mfa_required && result.mfa_token) {
+      setMfaToken(result.mfa_token);
+      return;
+    }
+    await signedIn();
   });
   if (mode === "dev_local") return <AccountsOff />;
+  if (mfaToken) {
+    return (
+      <TwoFactorStep
+        mfaToken={mfaToken}
+        onSignedIn={signedIn}
+        onRestart={() => {
+          setMfaToken(null);
+          mutation.reset();
+        }}
+      />
+    );
+  }
   return (
     <FormCard title="Sign in">
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">

@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
+import { ReportDataButton } from "@/components/report-data";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -95,6 +96,7 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
               </a>
             ) : null}
           </div>
+          <ReportDataButton entityType="card" slug={card.slug} name={card.name} />
         </div>
       </div>
 
