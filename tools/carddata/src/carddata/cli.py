@@ -245,6 +245,38 @@ def review(
 
 
 @app.command()
+def transfers() -> None:
+    """Compare catalog/transfer-partners.yaml with open-points' transfer data (read-only)."""
+    from carddata.adapters.openpoints_transfers import compare, read_transfers
+    from carddata.catalog import load_catalog
+
+    paths = data_paths()
+    checkout = paths.upstream / "openpoints"
+    if not (checkout / "data" / "us" / "transfers").exists():
+        typer.secho("no open-points snapshot: run `carddata fetch --source openpoints`", fg="red")
+        raise typer.Exit(1)
+    today = clock.today()
+    upstream, unmapped = read_transfers(checkout, today)
+    report = compare(load_catalog(paths).transfer_partners.transfer_partners, upstream, today)
+    for u in report.missing_here:
+        typer.echo(f"only upstream: {u.from_program} -> {u.to_program} {u.ratio_from}:{u.ratio_to}")
+    for t in report.missing_upstream:
+        typer.echo(f"only here: {t.from_program} -> {t.to_program} {t.ratio_from}:{t.ratio_to}")
+    for t, u in report.ratio_differs:
+        typer.echo(
+            f"ratio differs: {t.from_program} -> {t.to_program} here {t.ratio_from}:{t.ratio_to},"
+            f" upstream {u.ratio_from}:{u.ratio_to} ({u.ref})"
+        )
+    for item in unmapped:
+        typer.echo(f"unmapped upstream program: {item}")
+    typer.echo(
+        f"{len(upstream)} upstream partners; {len(report.missing_here)} only upstream, "
+        f"{len(report.missing_upstream)} only here, {len(report.ratio_differs)} ratios differ "
+        "(Data: open-points (ODbL))"
+    )
+
+
+@app.command()
 def notices() -> None:
     """Regenerate THIRD_PARTY_NOTICES.md (card data section) and card-data/ATTRIBUTION.md."""
     from carddata.notices import write_notices

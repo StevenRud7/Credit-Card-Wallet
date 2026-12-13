@@ -4,15 +4,16 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base
+from app.db.base import Base, JSONType
 from app.db.mixins import TimestampMixin, UUIDPrimaryKeyMixin
 from app.db.types import str_enum
-from app.models.enums import DataStatus, ProgramKind
+from app.models.enums import DataStatus, HouseholdSharingScope, ProgramKind
 
 
 class Issuer(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -46,6 +47,14 @@ class RewardProgram(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     data_status: Mapped[DataStatus] = mapped_column(
         str_enum(DataStatus), default=DataStatus.NEEDS_REVIEW
     )
+    # Who points can be moved to besides your own accounts; NULL = not researched.
+    # Household pooling applies when this is household/anyone and the move is fee-free.
+    household_sharing_scope: Mapped[HouseholdSharingScope | None] = mapped_column(
+        str_enum(HouseholdSharingScope)
+    )
+    # Details: {allowed, scope, fee_free, fee, max_recipients, annual_limit_points,
+    # conditions, notes, effective_from, confidence, sources, last_reviewed_on}.
+    household_sharing: Mapped[dict[str, Any] | None] = mapped_column(JSONType)
 
 
 class Category(UUIDPrimaryKeyMixin, TimestampMixin, Base):

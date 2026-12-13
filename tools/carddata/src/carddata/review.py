@@ -171,6 +171,8 @@ def _describe(entry: BaseModel | None) -> str:
         return f"annual fee ${data['annual_fee_cents'] / 100:,.2f}"
     if "amount_cents" in data and "name" in data:
         return f"{data['name']} ${data['amount_cents'] / 100:,.2f}"
+    if "points" in data and "name" in data:
+        return f"{data['name']} ({data['points']:,} points)"
     return str({k: v for k, v in data.items() if v not in (None, [], {})})
 
 
@@ -190,12 +192,13 @@ def promote(
     } | {"verification": Provenance(source="issuer", verified_on=today)}
 
     log: list[ChangelogEntry] = []
-    fees, earn, caps, credits, bonuses = (
+    fees, earn, caps, credits, bonuses, awards = (
         draft.fees,
         draft.earn,
         draft.cap_groups,
         draft.credits,
         draft.signup_bonuses,
+        draft.point_awards,
     )
     if existing is not None:
         fees = _evolve(existing.fees, draft.fees, today, "fee", draft.slug, log)
@@ -204,6 +207,9 @@ def promote(
         credits = _evolve(existing.credits, draft.credits, today, "credit", draft.slug, log)
         bonuses = _evolve(
             existing.signup_bonuses, draft.signup_bonuses, today, "sign-up bonus", draft.slug, log
+        )
+        awards = _evolve(
+            existing.point_awards, draft.point_awards, today, "points award", draft.slug, log
         )
 
     card = draft.model_copy(
@@ -217,6 +223,7 @@ def promote(
             "cap_groups": caps,
             "credits": credits,
             "signup_bonuses": bonuses,
+            "point_awards": awards,
             "upstream": {},
             "draft_notes": [],
         }

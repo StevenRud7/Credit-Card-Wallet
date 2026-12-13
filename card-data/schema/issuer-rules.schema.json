@@ -75,6 +75,18 @@
           "title": "Explanation",
           "type": "string"
         },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
         "data_status": {
           "$ref": "#/$defs/DataStatus",
           "default": "needs_review"
@@ -98,6 +110,7 @@
         "bonus_cooldown_months",
         "application_velocity",
         "max_open_cards",
+        "not_while_holding",
         "custom"
       ],
       "title": "IssuerRuleType",

@@ -129,9 +129,19 @@ SOURCES: dict[str, Source] = {
         used_for=(
             "Draft input and cross-check for US personal travel cards: annual fees, foreign "
             "transaction fees, earn rates and caps, public sign-up offers, and the dated "
-            "history of their changes (sourced from issuer pages and Wayback snapshots)."
+            "history of their changes (sourced from issuer pages and Wayback snapshots); "
+            "transfer-partner ratios and issuer application rules as a cross-check."
         ),
-        include=("/LICENSE", "/LICENSE-DATA", "/README.md", "/data/us/cards/"),
+        include=(
+            "/LICENSE",
+            "/LICENSE-DATA",
+            "/README.md",
+            "/data/us/cards/",
+            "/data/us/transfers/",
+            "/data/us/rules/",
+            "/data/us/programs/",
+            "/data/global/programs/",
+        ),
         credit_line="Data: open-points (ODbL)",
     ),
     "bonuses": Source(

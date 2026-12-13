@@ -30,7 +30,9 @@ from app.models.enums import (
     CreditFrequency,
     DataStatus,
     EarnMatchType,
+    ProductChangeKind,
     ResetBasis,
+    RuleConfidence,
     VerificationPriority,
 )
 
@@ -267,6 +269,14 @@ class TransferPartner(UUIDPrimaryKeyMixin, EffectiveDatedMixin, Base):
     )
     ratio_from: Mapped[int]
     ratio_to: Mapped[int]
+    # This ratio applies only when the account holds one of these cards (e.g. Hyatt 1:1
+    # with a Sapphire Reserve, 4:3 with a Sapphire Preferred). Empty = any eligible card.
+    requires_any_card_ids: Mapped[list[UUID]] = mapped_column(
+        uuid_array(), default=list, server_default=text("'{}'")
+    )
+    notes: Mapped[str | None] = mapped_column(Text)
+    # Source page URLs (issuer pages first).
+    sources: Mapped[list[str]] = mapped_column(JSONType, default=list, server_default=text("'[]'"))
 
     __table_args__ = (
         valid_range_check(),
@@ -284,6 +294,9 @@ class PointPoolingRule(UUIDPrimaryKeyMixin, Base):
         ForeignKey("reward_programs.id", ondelete="RESTRICT")
     )
     requires_any_card_ids: Mapped[list[UUID]] = mapped_column(uuid_array())
+    # The issuer also lets these points move into a household member's account that holds
+    # a qualifying card (e.g. Freedom points into a spouse's Sapphire).
+    household: Mapped[bool] = mapped_column(default=False, server_default=text("false"))
 
 
 class ProductChangePath(UUIDPrimaryKeyMixin, Base):
@@ -294,6 +307,9 @@ class ProductChangePath(UUIDPrimaryKeyMixin, Base):
     )
     to_card_id: Mapped[UUID] = mapped_column(ForeignKey("cards.id", ondelete="CASCADE"))
     notes: Mapped[str | None] = mapped_column(Text)
+    kind: Mapped[ProductChangeKind | None] = mapped_column(str_enum(ProductChangeKind))
+    confidence: Mapped[RuleConfidence | None] = mapped_column(str_enum(RuleConfidence))
+    sources: Mapped[list[str]] = mapped_column(JSONType, default=list, server_default=text("'[]'"))
 
     __table_args__ = (
         UniqueConstraint("from_card_id", "to_card_id"),

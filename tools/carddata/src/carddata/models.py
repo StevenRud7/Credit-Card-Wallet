@@ -98,7 +98,36 @@ class IssuerRuleType(StrEnum):
     BONUS_COOLDOWN_MONTHS = "bonus_cooldown_months"
     APPLICATION_VELOCITY = "application_velocity"
     MAX_OPEN_CARDS = "max_open_cards"
+    # Not approved while you hold (any of) the named cards, e.g. Chase's IHG family.
+    NOT_WHILE_HOLDING = "not_while_holding"
     CUSTOM = "custom"
+
+
+class RuleEffect(StrEnum):
+    NO_APPROVAL = "no_approval"  # the application is usually declined
+    NO_BONUS = "no_bonus"  # approved, but the welcome offer isn't paid
+
+
+class BonusTrigger(StrEnum):
+    HELD = "held"  # you have or had the card
+    BONUS_RECEIVED = "bonus_received"  # you received its new-cardmember bonus
+    OPENED = "opened"  # you opened the card (even if since closed)
+
+
+class SharingScope(StrEnum):
+    """Who a program's points can be moved to (other than your own accounts)."""
+
+    NONE = "none"  # your own accounts only
+    AUTHORIZED_USERS = "authorized_users"  # e.g. an additional card member's partner account
+    HOUSEHOLD = "household"  # members of your household
+    ANYONE = "anyone"  # any other member of the program
+
+
+class ProductChangeKind(StrEnum):
+    DOWNGRADE = "downgrade"
+    UPGRADE = "upgrade"
+    LATERAL = "lateral"
+
 
 
 # ---------------------------------------------------------------- reference files
@@ -125,6 +154,34 @@ class NetworksFile(Strict):
     networks: list[Network]
 
 
+class HouseholdSharing(Strict):
+    """Whether a program's points can be moved to other people, researched per program.
+
+    `scope` is the widest group that can RECEIVE points. Pooling across household members
+    makes sense when `scope` is household or anyone and `fee_free` is true."""
+
+    allowed: bool
+    scope: SharingScope
+    fee_free: bool = True
+    fee: str | None = None  # plain words, e.g. "$0.01 per mile + $30 per transfer"
+    max_recipients: int | None = Field(default=None, gt=0)
+    annual_limit_points: int | None = Field(default=None, gt=0)  # sent per calendar year
+    conditions: str | None = None
+    notes: str | None = None
+    effective_from: date | None = None  # when the current rule took effect, if known
+    confidence: Confidence
+    sources: list[str] = Field(min_length=1)
+    last_reviewed_on: date
+
+    @model_validator(mode="after")
+    def _consistent(self) -> HouseholdSharing:
+        if self.allowed != (self.scope is not SharingScope.NONE):
+            raise ValueError("allowed must be false exactly when scope is none")
+        if self.allowed and self.fee_free == (self.fee is not None):
+            raise ValueError("give `fee` exactly when the transfer isn't fee-free")
+        return self
+
+
 class Program(Strict):
     slug: str = Field(pattern=SLUG)
     name: str
@@ -132,6 +189,8 @@ class Program(Strict):
     issuer: str | None = None
     is_transferable: bool = False
     data_status: DataStatus = DataStatus.NEEDS_REVIEW
+    # None = not researched yet.
+    household_sharing: HouseholdSharing | None = None
 
 
 class ProgramsFile(Strict):
@@ -161,18 +220,80 @@ class CategoriesFile(Strict):
     categories: list[Category]
 
 
+# Required `params` keys per rule type (the planner's evaluators rely on them). Shapes:
+#   max_new_accounts_in_window / application_velocity:
+#     {effect, max_accounts, window: {months: N} | {days: N},
+#      counts: {issuers: all|same, card_kinds: [personal, business],
+#               include_authorized_users: bool, cards?: [slug]}}
+#     `max_accounts` is the most accounts that may ALREADY have been opened in the window
+#     for an application to pass (Chase 5/24 -> 4). max_new_accounts_in_window counts every
+#     issuer; application_velocity counts the issuer's own cards (`cards` narrows it).
+#   max_open_cards: {effect, max_open, counts: {...as above}}
+#   bonus_once_per_lifetime: {effect, trigger: held|bonus_received|opened,
+#                             on: this_card | [slug]}
+#   bonus_cooldown_months: {effect, months, trigger, on: this_card | [slug]}
+#   not_while_holding: {effect, on: this_card | [slug]}
+#   custom: {effect} (shown to the user, not evaluated)
+RULE_PARAMS: dict[IssuerRuleType, tuple[str, ...]] = {
+    IssuerRuleType.MAX_NEW_ACCOUNTS_IN_WINDOW: ("effect", "max_accounts", "window", "counts"),
+    IssuerRuleType.APPLICATION_VELOCITY: ("effect", "max_accounts", "window", "counts"),
+    IssuerRuleType.MAX_OPEN_CARDS: ("effect", "max_open", "counts"),
+    IssuerRuleType.BONUS_ONCE_PER_LIFETIME: ("effect", "trigger", "on"),
+    IssuerRuleType.BONUS_COOLDOWN_MONTHS: ("effect", "months", "trigger", "on"),
+    IssuerRuleType.NOT_WHILE_HOLDING: ("effect", "on"),
+    IssuerRuleType.CUSTOM: ("effect",),
+}
+
+
+def rule_card_slugs(rule: IssuerRule) -> set[str]:
+    """Every card slug a rule names (scope, `on`, counted cards)."""
+    names: set[str] = set(rule.scope.get("cards") or [])
+    on = rule.params.get("on")
+    if isinstance(on, list):
+        names |= set(on)
+    counts = rule.params.get("counts")
+    if isinstance(counts, dict):
+        names |= set(counts.get("cards") or [])
+    return names
+
+
 class IssuerRule(Strict):
     slug: str = Field(pattern=SLUG)
     issuer: str
     name: str
     rule_type: IssuerRuleType
     params: dict[str, Any] = Field(default_factory=dict)
+    # Which applications it applies to: {all_issuer_cards: true, card_kind: personal} or
+    # {cards: [slug, ...]}.
     scope: dict[str, Any] = Field(default_factory=dict)
     confidence: Confidence
     sources: list[str] = Field(default_factory=list)
     last_reviewed_on: date | None = None
     explanation: str
+    notes: str | None = None  # research notes: disagreements, what's unconfirmed
     data_status: DataStatus = DataStatus.NEEDS_REVIEW
+
+    @model_validator(mode="after")
+    def _params(self) -> IssuerRule:
+        missing = [k for k in RULE_PARAMS[self.rule_type] if k not in self.params]
+        if missing:
+            raise ValueError(f"{self.rule_type.value} rules need params {missing}")
+        RuleEffect(self.params["effect"])
+        if "trigger" in self.params:
+            BonusTrigger(self.params["trigger"])
+        window = self.params.get("window")
+        if window is not None and (
+            not isinstance(window, dict)
+            or len(window) != 1
+            or not set(window) <= {"months", "days"}
+        ):
+            raise ValueError("window must be {months: N} or {days: N}")
+        on = self.params.get("on")
+        if on is not None and on != "this_card" and not isinstance(on, list):
+            raise ValueError("`on` must be this_card or a list of card slugs")
+        if not (self.scope.get("all_issuer_cards") or self.scope.get("cards")):
+            raise ValueError("scope needs all_issuer_cards: true or a cards list")
+        return self
 
 
 class IssuerRulesFile(Strict):
@@ -195,6 +316,12 @@ class TransferPartner(Effective):
     to_program: str
     ratio_from: int = Field(gt=0)
     ratio_to: int = Field(gt=0)
+    # This ratio applies only when the account holds one of these cards (e.g. Chase's
+    # Hyatt 1:1 with a Sapphire Reserve, 4:3 with a Sapphire Preferred). Empty = any card
+    # that can transfer.
+    requires_any: list[str] = Field(default_factory=list)
+    notes: str | None = None
+    sources: list[str] = Field(min_length=1)
 
 
 class TransferPartnersFile(Strict):
@@ -204,7 +331,10 @@ class TransferPartnersFile(Strict):
 class ProductChangePath(Strict):
     from_card: str
     to_card: str
+    kind: ProductChangeKind
+    confidence: Confidence
     notes: str | None = None
+    sources: list[str] = Field(min_length=1)
 
 
 class ProductChangePathsFile(Strict):
@@ -385,6 +515,32 @@ class ChoiceOptions(Strict):
 class Pooling(Strict):
     pools_into: str
     requires_any: list[str]
+    # The issuer also lets these points move into a HOUSEHOLD member's account that holds
+    # a qualifying card (e.g. Freedom points into a spouse's Sapphire).
+    household: bool = False
+
+
+class PointAward(Effective):
+    """Awards valued in points rather than cash: anniversary free nights (valued at their
+    points cap), anniversary bonus points, spend-unlocked free nights."""
+
+    id: str = Field(pattern=SLUG)
+    name: str
+    program: str
+    points: int = Field(gt=0)
+    # Same periods as credits (matches the engine's PointsAward).
+    frequency: CreditFrequency = CreditFrequency.ANNUAL
+    every_n_years: int | None = Field(default=None, ge=1)
+    reset_basis: ResetBasis
+    # Earned only after this much spend on the card in the reset period.
+    unlock_spend_cents: int | None = Field(default=None, gt=0)
+    notes: str | None = None
+
+    @model_validator(mode="after")
+    def _every_n(self) -> PointAward:
+        if (self.frequency is CreditFrequency.EVERY_N_YEARS) != (self.every_n_years is not None):
+            raise ValueError("every_n_years is set exactly when frequency is every_n_years")
+        return self
 
 
 class Provenance(Strict):
@@ -449,6 +605,7 @@ class CardFile(Strict):
     signup_bonuses: list[SignupBonus] = Field(default_factory=list)
     pooling: list[Pooling] = Field(default_factory=list)
     choice_options: list[ChoiceOptions] = Field(default_factory=list)
+    point_awards: list[PointAward] = Field(default_factory=list)
     provenance: dict[str, Provenance] = Field(default_factory=dict)
     sources: list[str] = Field(default_factory=list)
     # Drafts only: per-source normalized values and things the importer couldn't map.

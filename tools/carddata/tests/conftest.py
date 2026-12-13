@@ -9,12 +9,30 @@ from pathlib import Path
 
 import pytest
 
+from carddata import yamlio
 from carddata.fetch import sha256_file
 from carddata.mappings import category_parents, load_mapping
+from carddata.models import IssuerRule, rule_card_slugs
 from carddata.paths import REPO_ROOT, DataPaths
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SHAS = {"opencard": "a" * 40, "benefits": "b" * 40, "openpoints": "c" * 40}
+
+
+def _drop_card_references(catalog: Path) -> None:
+    """The copied reference files also name real cards (issuer-rule scopes, product-change
+    paths, card-specific transfer ratios); keep only the entries that don't."""
+    rules = yamlio.load(catalog / "issuer-rules.yaml")
+    rules["rules"] = [
+        r for r in rules["rules"] if not rule_card_slugs(IssuerRule.model_validate(yamlio.plain(r)))
+    ]
+    yamlio.dump(rules, catalog / "issuer-rules.yaml")
+    transfers = yamlio.load(catalog / "transfer-partners.yaml")
+    transfers["transfer_partners"] = [
+        t for t in transfers["transfer_partners"] if not t.get("requires_any")
+    ]
+    yamlio.dump(transfers, catalog / "transfer-partners.yaml")
+    yamlio.dump(yamlio.loads("product_change_paths: []\n"), catalog / "product-change-paths.yaml")
 
 
 @pytest.fixture
@@ -27,6 +45,7 @@ def paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[DataPaths
         root / "catalog",
         ignore=lambda d, names: ["cards", "rotating"] if Path(d).name == "catalog" else [],
     )
+    _drop_card_references(root / "catalog")
     shutil.copy(REPO_ROOT / "card-data" / "changelog.yaml", root / "changelog.yaml")
     manifest: dict[str, dict[str, object]] = {"sources": {}}
     for key, name, repo, licenses in (

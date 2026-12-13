@@ -11,6 +11,7 @@ from app.models.auth.credentials import (
     UserEmail,
 )
 from app.models.auth.user import User
+from app.models.catalog.awards import CardPointAward
 from app.models.catalog.cards import (
     CapGroup,
     Card,
@@ -64,6 +65,7 @@ __all__ = [
     "CardCategoryExclusion",
     "CardCredit",
     "CardFee",
+    "CardPointAward",
     "Category",
     "ChoiceCategoryOption",
     "ChoiceCategorySelection",

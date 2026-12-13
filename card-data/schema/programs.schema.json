@@ -1,5 +1,14 @@
 {
   "$defs": {
+    "Confidence": {
+      "enum": [
+        "official",
+        "widely_reported",
+        "anecdotal"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
     "DataStatus": {
       "enum": [
         "draft",
@@ -9,6 +18,124 @@
       ],
       "title": "DataStatus",
       "type": "string"
+    },
+    "HouseholdSharing": {
+      "additionalProperties": false,
+      "description": "Whether a program's points can be moved to other people, researched per program.\n\n`scope` is the widest group that can RECEIVE points. Pooling across household members\nmakes sense when `scope` is household or anyone and `fee_free` is true.",
+      "properties": {
+        "allowed": {
+          "title": "Allowed",
+          "type": "boolean"
+        },
+        "scope": {
+          "$ref": "#/$defs/SharingScope"
+        },
+        "fee_free": {
+          "default": true,
+          "title": "Fee Free",
+          "type": "boolean"
+        },
+        "fee": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fee"
+        },
+        "max_recipients": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Recipients"
+        },
+        "annual_limit_points": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annual Limit Points"
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conditions"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "effective_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective From"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "last_reviewed_on": {
+          "format": "date",
+          "title": "Last Reviewed On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "allowed",
+        "scope",
+        "confidence",
+        "sources",
+        "last_reviewed_on"
+      ],
+      "title": "HouseholdSharing",
+      "type": "object"
     },
     "Program": {
       "additionalProperties": false,
@@ -45,6 +172,17 @@
         "data_status": {
           "$ref": "#/$defs/DataStatus",
           "default": "needs_review"
+        },
+        "household_sharing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HouseholdSharing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -62,6 +200,17 @@
         "miles"
       ],
       "title": "ProgramKind",
+      "type": "string"
+    },
+    "SharingScope": {
+      "description": "Who a program's points can be moved to (other than your own accounts).",
+      "enum": [
+        "none",
+        "authorized_users",
+        "household",
+        "anyone"
+      ],
+      "title": "SharingScope",
       "type": "string"
     }
   },

@@ -1,5 +1,23 @@
 {
   "$defs": {
+    "Confidence": {
+      "enum": [
+        "official",
+        "widely_reported",
+        "anecdotal"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "ProductChangeKind": {
+      "enum": [
+        "downgrade",
+        "upgrade",
+        "lateral"
+      ],
+      "title": "ProductChangeKind",
+      "type": "string"
+    },
     "ProductChangePath": {
       "additionalProperties": false,
       "properties": {
@@ -10,6 +28,12 @@
         "to_card": {
           "title": "To Card",
           "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ProductChangeKind"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
         },
         "notes": {
           "anyOf": [
@@ -22,11 +46,22 @@
           ],
           "default": null,
           "title": "Notes"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
         }
       },
       "required": [
         "from_card",
-        "to_card"
+        "to_card",
+        "kind",
+        "confidence",
+        "sources"
       ],
       "title": "ProductChangePath",
       "type": "object"

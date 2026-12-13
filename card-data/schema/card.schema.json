@@ -588,6 +588,103 @@
       "title": "MatchType",
       "type": "string"
     },
+    "PointAward": {
+      "additionalProperties": false,
+      "description": "Awards valued in points rather than cash: anniversary free nights (valued at their\npoints cap), anniversary bonus points, spend-unlocked free nights.",
+      "properties": {
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "program": {
+          "title": "Program",
+          "type": "string"
+        },
+        "points": {
+          "exclusiveMinimum": 0,
+          "title": "Points",
+          "type": "integer"
+        },
+        "frequency": {
+          "$ref": "#/$defs/CreditFrequency",
+          "default": "annual"
+        },
+        "every_n_years": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Every N Years"
+        },
+        "reset_basis": {
+          "$ref": "#/$defs/ResetBasis"
+        },
+        "unlock_spend_cents": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unlock Spend Cents"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "valid_from",
+        "id",
+        "name",
+        "program",
+        "points",
+        "reset_basis"
+      ],
+      "title": "PointAward",
+      "type": "object"
+    },
     "Pooling": {
       "additionalProperties": false,
       "properties": {
@@ -601,6 +698,11 @@
           },
           "title": "Requires Any",
           "type": "array"
+        },
+        "household": {
+          "default": false,
+          "title": "Household",
+          "type": "boolean"
         }
       },
       "required": [
@@ -1155,6 +1257,13 @@
         "$ref": "#/$defs/ChoiceOptions"
       },
       "title": "Choice Options",
+      "type": "array"
+    },
+    "point_awards": {
+      "items": {
+        "$ref": "#/$defs/PointAward"
+      },
+      "title": "Point Awards",
       "type": "array"
     },
     "provenance": {

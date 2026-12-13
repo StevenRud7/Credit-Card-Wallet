@@ -53,6 +53,27 @@ programs:
   global/programs/hilton-honors: hilton-honors
   global/programs/ihg-one-rewards: ihg-one-rewards
   global/programs/world-of-hyatt: world-of-hyatt
+  global/programs/wyndham-rewards: wyndham-rewards
+  # Transfer partners (2026-12-13). Qatar and Finnair also use Avios.
+  global/programs/qatar-privilege-club: avios
+  global/programs/finnair-plus: avios
+  global/programs/aeroplan: aeroplan
+  global/programs/flying-blue: flying-blue
+  global/programs/singapore-airlines-krisflyer: singapore-krisflyer
+  global/programs/virgin-atlantic-flying-club: virgin-atlantic-flying-club
+  global/programs/cathay-asia-miles: cathay-asia-miles
+  global/programs/qantas-frequent-flyer: qantas-frequent-flyer
+  global/programs/emirates-skywards: emirates-skywards
+  global/programs/etihad-guest: etihad-guest
+  global/programs/avianca-lifemiles: avianca-lifemiles
+  global/programs/aeromexico-rewards: aeromexico-rewards
+  global/programs/ana-mileage-club: ana-mileage-club
+  global/programs/turkish-airlines-miles-and-smiles: turkish-miles-and-smiles
+  global/programs/jal-mileage-bank: jal-mileage-bank
+  global/programs/choice-privileges: choice-privileges
+  global/programs/accor-live-limitless: accor-live-limitless
+  global/programs/i-prefer-hotel-rewards: i-prefer-hotel-rewards
+  global/programs/leading-hotels-of-the-world-leaders-club: leaders-club
 
 # Cards whose points are a different program of ours than the upstream program says
 # (cash-back Ultimate Rewards cards).

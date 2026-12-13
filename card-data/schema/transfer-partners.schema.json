@@ -38,6 +38,33 @@
           "exclusiveMinimum": 0,
           "title": "Ratio To",
           "type": "integer"
+        },
+        "requires_any": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires Any",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
         }
       },
       "required": [
@@ -45,7 +72,8 @@
         "from_program",
         "to_program",
         "ratio_from",
-        "ratio_to"
+        "ratio_to",
+        "sources"
       ],
       "title": "TransferPartner",
       "type": "object"

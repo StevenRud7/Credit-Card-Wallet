@@ -28,7 +28,7 @@ from pydantic import ValidationError
 from carddata import yamlio
 from carddata.catalog import Catalog, load_catalog, load_drafts
 from carddata.fetch import load_manifest
-from carddata.models import CardFile, DataStatus, Effective, MatchType
+from carddata.models import CardFile, DataStatus, Effective, MatchType, rule_card_slugs
 from carddata.paths import REPO_ROOT, DataPaths
 from carddata.sources import IMAGE_SUFFIXES
 
@@ -145,6 +145,9 @@ def check_card(
             problems.append(
                 f"choice rule category {e.match.category!r} isn't one of the choice_options"
             )
+    for a in card.point_awards:
+        if a.program not in catalog.program_slugs:
+            problems.append(f"point award {a.id} uses unknown program {a.program!r}")
     for p in card.pooling:
         if p.pools_into not in catalog.program_slugs:
             problems.append(f"pooling into unknown program {p.pools_into!r}")
@@ -172,6 +175,7 @@ def check_card(
         )
         + _group_overlaps("cap group", [(c.id, c) for c in card.cap_groups])
         + _group_overlaps("credit", [(c.id, c) for c in card.credits])
+        + _group_overlaps("point award", [(a.id, a) for a in card.point_awards])
         + _group_overlaps(
             "public sign-up bonus",
             [("public", b) for b in card.signup_bonuses if b.is_public_offer],
@@ -251,6 +255,10 @@ def _check_catalog(
     for slug, parent in parents.items():
         if parent and parent not in parents:
             result.errors.append(f"category {slug}: unknown parent {parent!r}")
+    all_cards = set(catalog.cards) | set(drafts)
+    slugs = [r.slug for r in catalog.issuer_rules.rules]
+    for slug in sorted({s for s in slugs if slugs.count(s) > 1}):
+        result.errors.append(f"issuer rule {slug}: duplicate slug")
     for r in catalog.issuer_rules.rules:
         if r.issuer not in issuers:
             result.errors.append(f"issuer rule {r.slug}: unknown issuer {r.issuer!r}")
@@ -258,15 +266,36 @@ def _check_catalog(
             result.errors.append(
                 f"issuer rule {r.slug}: verified needs sources and last_reviewed_on"
             )
-    all_cards = set(catalog.cards) | set(drafts)
-    for t in catalog.transfer_partners.transfer_partners:
+        for slug in sorted(rule_card_slugs(r) - all_cards):
+            result.errors.append(f"issuer rule {r.slug}: unknown card {slug!r}")
+    transfers = catalog.transfer_partners.transfer_partners
+    for t in transfers:
         for prog in (t.from_program, t.to_program):
             if prog not in programs:
                 result.errors.append(f"transfer partner uses unknown program {prog!r}")
+        if t.from_program == t.to_program:
+            result.errors.append(f"transfer partner {t.from_program} -> itself")
+        for slug in t.requires_any:
+            if slug not in catalog.cards:
+                result.errors.append(
+                    f"transfer {t.from_program} -> {t.to_program}: unknown/unverified card {slug!r}"
+                )
+    result.errors += _group_overlaps(
+        "transfer partner",
+        [((t.from_program, t.to_program, tuple(sorted(t.requires_any))), t) for t in transfers],
+    )
+    seen_paths: set[tuple[str, str]] = set()
     for pc in catalog.product_change_paths.product_change_paths:
         for slug in (pc.from_card, pc.to_card):
             if slug not in catalog.cards:
                 result.errors.append(f"product change path uses unknown/unverified card {slug!r}")
+        key = (pc.from_card, pc.to_card)
+        if pc.from_card == pc.to_card or key in seen_paths:
+            result.errors.append(f"product change path {key}: duplicate or to itself")
+        seen_paths.add(key)
+        issuers_of = {catalog.cards[s].issuer for s in key if s in catalog.cards}
+        if len(issuers_of) > 1:
+            result.errors.append(f"product change path {key}: cards from different issuers")
     for path, rot in catalog.rotating.items():
         if path.stem != f"{rot.year}-Q{rot.quarter}":
             result.errors.append(f"{path.name}: file name must be {rot.year}-Q{rot.quarter}.yaml")

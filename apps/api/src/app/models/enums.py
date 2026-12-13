@@ -66,7 +66,24 @@ class IssuerRuleType(StrEnum):
     BONUS_COOLDOWN_MONTHS = "bonus_cooldown_months"
     APPLICATION_VELOCITY = "application_velocity"
     MAX_OPEN_CARDS = "max_open_cards"
+    # Not approved while you hold (any of) the named cards.
+    NOT_WHILE_HOLDING = "not_while_holding"
     CUSTOM = "custom"
+
+
+class HouseholdSharingScope(StrEnum):
+    """Who a program's points can be moved to (besides your own accounts)."""
+
+    NONE = "none"
+    AUTHORIZED_USERS = "authorized_users"
+    HOUSEHOLD = "household"
+    ANYONE = "anyone"
+
+
+class ProductChangeKind(StrEnum):
+    DOWNGRADE = "downgrade"
+    UPGRADE = "upgrade"
+    LATERAL = "lateral"
 
 
 class RuleConfidence(StrEnum):

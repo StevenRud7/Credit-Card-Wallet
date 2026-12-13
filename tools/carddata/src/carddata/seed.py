@@ -32,6 +32,7 @@ from app.models import (
     CardCategoryExclusion,
     CardCredit,
     CardFee,
+    CardPointAward,
     Category,
     ChoiceCategoryOption,
     DataAttribution,
@@ -48,6 +49,7 @@ from app.models import (
     RewardProgram,
     RotatingCalendar,
     SignupBonus,
+    TransferPartner,
 )
 from app.models.enums import DataSourceKind
 from carddata.catalog import Catalog, load_catalog, load_changelog, load_drafts
@@ -123,6 +125,12 @@ async def _seed_reference(
                     "cpp_source": v.source,
                     "cpp_updated_on": v.updated_on,
                     "data_status": v.data_status.value,
+                    "household_sharing_scope": (
+                        p.household_sharing.scope.value if p.household_sharing else None
+                    ),
+                    "household_sharing": (
+                        p.household_sharing.model_dump(mode="json") if p.household_sharing else None
+                    ),
                 },
             )
         ).id
@@ -143,6 +151,8 @@ async def _seed_reference(
                 )
             ).id
     for r in catalog.issuer_rules.rules:
+        domains = _issuer_domains(catalog, r.issuer)
+        source_ids = [await _source_id(session, url, domains) for url in dict.fromkeys(r.sources)]
         await _upsert(
             session,
             IssuerRule,
@@ -154,7 +164,7 @@ async def _seed_reference(
                 "params": r.params,
                 "scope": r.scope,
                 "confidence": r.confidence.value,
-                "source_ids": [],
+                "source_ids": source_ids,
                 "last_reviewed_on": r.last_reviewed_on,
                 "explanation": r.explanation,
                 "data_status": r.data_status.value,
@@ -256,7 +266,7 @@ async def _sync_rows(
 
 
 # Children of a card in delete order (earn rules reference cap groups).
-_CARD_CHILDREN = (EarnRule, CapGroup, CardFee, CardCredit, SignupBonus)
+_CARD_CHILDREN = (EarnRule, CapGroup, CardFee, CardCredit, SignupBonus, CardPointAward)
 
 
 async def _clear_card_rows(session: AsyncSession, card_id: Any, report: SeedReport) -> None:
@@ -384,6 +394,18 @@ async def _seed_card(
         ("is_public_offer", "valid_from"), append_only, report, "sign-up bonus",
         spec.last_verified_on,
     )  # fmt: skip
+    await _sync_rows(
+        session, CardPointAward, card,
+        [
+            {"key": a.id, "name": a.name, "program_id": need("program", a.program),
+             "points": a.points, "frequency": a.frequency.value,
+             "every_n_years": a.every_n_years,
+             "reset_basis": a.reset_basis.value, "unlock_spend_cents": a.unlock_spend_cents,
+             "notes": a.notes, "valid_from": a.valid_from, "valid_to": a.valid_to}
+            for a in spec.point_awards
+        ],
+        ("key", "valid_from"), append_only, report, "points award", spec.last_verified_on,
+    )  # fmt: skip
 
     # Not effective-dated: replaced wholesale.
     await session.execute(
@@ -426,6 +448,7 @@ async def _seed_links(
                     card_id=card_id,
                     pools_into_program_id=ids["program"][p.pools_into],
                     requires_any_card_ids=[cards[s] for s in p.requires_any if s in cards],
+                    household=p.household,
                 )
             )
     await session.execute(delete(ProductChangePath))
@@ -437,8 +460,30 @@ async def _seed_links(
                     from_card_id=cards[pc.from_card],
                     to_card_id=cards[pc.to_card],
                     notes=pc.notes,
+                    kind=pc.kind.value,
+                    confidence=pc.confidence.value,
+                    sources=pc.sources,
                 )
             )
+    # Program-level reference data with its full history in the YAML: replaced wholesale.
+    await session.execute(delete(TransferPartner))
+    for t in catalog.transfer_partners.transfer_partners:
+        if t.requires_any and not any(s in cards for s in t.requires_any):
+            continue  # a card-specific ratio for cards that weren't seeded
+        session.add(
+            TransferPartner(
+                id=new_id(),
+                from_program_id=ids["program"][t.from_program],
+                to_program_id=ids["program"][t.to_program],
+                ratio_from=t.ratio_from,
+                ratio_to=t.ratio_to,
+                requires_any_card_ids=[cards[s] for s in t.requires_any if s in cards],
+                notes=t.notes,
+                sources=t.sources,
+                valid_from=t.valid_from,
+                valid_to=t.valid_to,
+            )
+        )
     for rot in catalog.rotating.values():
         for entry in rot.cards:
             if entry.card not in cards:
@@ -517,12 +562,37 @@ async def _seed_changelog(session: AsyncSession, paths: DataPaths, report: SeedR
 SOURCES_FIELD = "sources"
 
 
+def _issuer_domains(catalog: Catalog, slug: str) -> tuple[str, ...]:
+    issuer = next((i for i in catalog.issuers.issuers if i.slug == slug), None)
+    return tuple(issuer.domains) if issuer else ()
+
+
+async def _source_id(session: AsyncSession, url: str, domains: tuple[str, ...]) -> UUID:
+    """The `data_sources` row for a URL (created on first use). Issuer-domain URLs are
+    issuer pages; anything else is a reference page."""
+    host = urlsplit(url).hostname or ""
+    kind = (
+        DataSourceKind.ISSUER_PAGE
+        if domains and host.endswith(domains)
+        else DataSourceKind.REFERENCE_PAGE
+    )
+    source = (
+        await session.execute(
+            select(DataSource).where(DataSource.url == url, DataSource.kind == kind)
+        )
+    ).scalar_one_or_none()
+    if source is None:
+        source = DataSource(id=new_id(), kind=kind, url=url)
+        session.add(source)
+        await session.flush()
+    return UUID(str(source.id))
+
+
 async def _seed_sources(
     session: AsyncSession, card: Card, spec: CardFile, catalog: Catalog
 ) -> None:
     """Store the card's source URLs (shown on the card detail page with their kind)."""
-    issuer = next((i for i in catalog.issuers.issuers if i.slug == spec.issuer), None)
-    domains = tuple(issuer.domains) if issuer else ()
+    domains = _issuer_domains(catalog, spec.issuer)
     await session.execute(
         delete(FieldProvenance).where(
             FieldProvenance.entity_type == "card",
@@ -531,28 +601,13 @@ async def _seed_sources(
         )
     )
     for url in dict.fromkeys(spec.sources):
-        host = urlsplit(url).hostname or ""
-        kind = (
-            DataSourceKind.ISSUER_PAGE
-            if domains and host.endswith(domains)
-            else DataSourceKind.REFERENCE_PAGE
-        )
-        source = (
-            await session.execute(
-                select(DataSource).where(DataSource.url == url, DataSource.kind == kind)
-            )
-        ).scalar_one_or_none()
-        if source is None:
-            source = DataSource(id=new_id(), kind=kind, url=url)
-            session.add(source)
-            await session.flush()
         session.add(
             FieldProvenance(
                 id=new_id(),
                 entity_type="card",
                 entity_id=card.id,
                 field=SOURCES_FIELD,
-                source_id=source.id,
+                source_id=await _source_id(session, url, domains),
                 verified_on=spec.last_verified_on,
             )
         )

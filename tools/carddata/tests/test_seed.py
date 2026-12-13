@@ -7,6 +7,7 @@ import os
 from collections.abc import Iterator
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 from alembic import command
@@ -15,9 +16,20 @@ from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.db.base import Base
-from app.models import Card, CardFee, DataAttribution, DataChangelog, EarnRule, RewardProgram
+from app.models import (
+    Card,
+    CardFee,
+    CardPointAward,
+    DataAttribution,
+    DataChangelog,
+    EarnRule,
+    IssuerRule,
+    PointPoolingRule,
+    RewardProgram,
+    TransferPartner,
+)
 from carddata.catalog import load_catalog, load_drafts, write_card
-from carddata.models import MatchType
+from carddata.models import MatchType, PointAward, ResetBasis
 from carddata.notices import write_notices
 from carddata.paths import REPO_ROOT, DataPaths
 from carddata.review import promote, write_promotion
@@ -178,3 +190,48 @@ def test_same_day_correction_can_drop_a_row(verified: DataPaths) -> None:
     report = asyncio.run(seed(verified, URL))
     assert asyncio.run(_count(EarnRule)) == with_extra - 1
     assert report.rows_replaced >= 1
+
+
+async def _rows(statement: Any) -> list[Any]:
+    engine = create_async_engine(URL)
+    async with engine.connect() as conn:
+        rows = list((await conn.execute(statement)).all())
+    await engine.dispose()
+    return rows
+
+
+def test_seeds_planning_data(verified: DataPaths) -> None:
+    """Point awards, household pooling, household sharing, transfer partners, rule sources."""
+    path = verified.cards / "chase" / "chase-freedom-flex.yaml"
+    card = load_catalog(verified).cards["chase-freedom-flex"]
+    award = PointAward(
+        id="anniversary-points", name="Anniversary points", program="chase-ur-cash",
+        points=3000, reset_basis=ResetBasis.CARDMEMBER_YEAR, valid_from=date(2026, 12, 12),
+    )  # fmt: skip
+    pooling = [p.model_copy(update={"household": True}) for p in card.pooling]
+    write_card(card.model_copy(update={"point_awards": [award], "pooling": pooling}), path)
+    asyncio.run(seed(verified, URL))
+
+    awards = asyncio.run(_rows(select(CardPointAward.key, CardPointAward.points)))
+    assert awards == [("anniversary-points", 3000)]
+    assert asyncio.run(_rows(select(PointPoolingRule.household))) == [(True,)] * len(pooling)
+    ur = asyncio.run(
+        _rows(
+            select(RewardProgram.household_sharing_scope, RewardProgram.household_sharing).where(
+                RewardProgram.slug == "chase-ur"
+            )
+        )
+    )
+    assert ur[0][0] == "household"
+    assert ur[0][1]["sources"]
+    catalog = load_catalog(verified)
+    plain = [t for t in catalog.transfer_partners.transfer_partners if not t.requires_any]
+    assert asyncio.run(_count(TransferPartner)) == len(plain) > 0
+    sources = asyncio.run(
+        _rows(select(IssuerRule.source_ids).where(IssuerRule.slug == "chase-5-24"))
+    )
+    assert len(sources[0][0]) == 3
+    # Idempotent.
+    report = asyncio.run(seed(verified, URL))
+    assert report.rows_inserted == 0
+    assert asyncio.run(_count(CardPointAward)) == 1
