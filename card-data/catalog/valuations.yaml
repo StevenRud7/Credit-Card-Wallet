@@ -53,10 +53,10 @@ valuations:
     updated_on: 2026-12-12
     data_status: verified
   - program: us-bank-rewards
-    cpp: "1.55"
-    source: "Median of TPG 1.6 (U.S. Bank Rewards), FM 1.5 (FlexPerks); UP not listed. Many U.S. Bank cards redeem at 1 cent; review per card"
-    updated_on: 2026-12-12
-    data_status: needs_review
+    cpp: "1.0"
+    source: "Fixed 1 cent: Altitude Go and Connect points redeem at 1 cent (cash back, travel, gift cards). The 1.5-1.6 cent guide values reflect the Altitude Reserve's 1.5x travel redemption, which no card we cover has"
+    updated_on: 2026-12-14
+    data_status: verified
   - program: boa-points
     cpp: "1.0"
     source: "UP 1.0 (BofA Rewards), FM 1.0 (most other bank points); TPG not listed. Fixed-value points"

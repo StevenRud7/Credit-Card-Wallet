@@ -9,6 +9,13 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-14 · Two conservative valuations (your decision after Wave A)
+
+- **U.S. Bank Rewards: 1.55 cents -> 1.0 cent.** The guide medians (TPG 1.6, FM 1.5) assume the Altitude Reserve's 1.5x travel redemption. The cards we cover (Altitude Go, Altitude Connect) redeem at 1 cent, so 1.55 overstated them by about half.
+- **Hilton Surpass free night (after $15,000): 148,750 -> 95,000 points** (about $380 at 0.4 cents). The certificate has no points cap; Frequent Miler's 175,000 x 0.85 practical value is optimistic for most people. 95,000 points is a typical upscale standard-room award, so the fee check doesn't count on a luxury redemption.
+
+---
+
 ## 2026-12-13 · Phase 2 data: issuer rules, transfer partners, household sharing, 10 cards, point awards (Wave A2)
 
 New rows start on the verification date, **2026-12-13**. open-points (ODbL) was re-fetched (now also `data/us/transfers`, `rules` and `programs`) and used only as a cross-check; `carddata transfers` compares our transfer partners with it.
