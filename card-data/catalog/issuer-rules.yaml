@@ -1,48 +1,796 @@
 # Issuer application rules as DATA (PROJECT_BRIEF.md 7.5). The planner evaluates them via a
 # registry of rule-type evaluators; issuer logic is never hard-coded.
-# STARTER ENTRIES: each must be verified against current sources before it is marked
-# verified (add the sources you used to `sources`).
+#
+# Researched 2026-12-13 (DATA_DECISIONS.md "Issuer rules"). Issuer pages first; rules the
+# issuers don't publish use the majority of Frequent Miler's and Upgraded Points' current
+# rule guides (cross-checked against open-points' rule data, ODbL).
+# - confidence: official (on the issuer's own pages) | widely_reported (both guides agree)
+#   | anecdotal (one source, or the guides disagree).
+# - data_status verified = confirmed as described; needs_review = see `notes`.
+#
+# `params` per rule_type (tools/carddata models.py RULE_PARAMS):
+#   effect: no_approval (usually declined) | no_bonus (approved, no welcome offer)
+#   max_new_accounts_in_window / application_velocity:
+#     max_accounts = the most accounts that may ALREADY be open(ed) in the window for an
+#     application to pass (5/24 -> 4); window: {months: N} | {days: N};
+#     counts: {issuers: all|same, card_kinds, include_authorized_users, cards?}
+#   max_open_cards: max_open + counts
+#   bonus_once_per_lifetime / bonus_cooldown_months (months):
+#     trigger: held | bonus_received | opened; on: this_card | [card slugs]
+#   not_while_holding: on: this_card | [card slugs]
+#   custom: shown to the user, not evaluated
+# `scope`: which applications the rule applies to ({all_issuer_cards: true, card_kind} or
+# {cards: [...]}). Card lists may name drafts so a rule covers the whole family.
 rules:
+  # ------------------------------------------------------------------ Chase
   - slug: chase-5-24
     issuer: chase
     name: "Chase 5/24"
     rule_type: max_new_accounts_in_window
-    params: { max_accounts: 4, window_months: 24, counts: personal_cards_any_issuer }
+    params:
+      effect: no_approval
+      max_accounts: 4
+      window: { months: 24 }
+      counts:
+        issuers: all
+        card_kinds: [personal]
+        include_authorized_users: true
     scope: { all_issuer_cards: true, card_kind: personal }
     confidence: widely_reported
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+      - https://upgradedpoints.com/credit-cards/chase-5-24-rule/
+    last_reviewed_on: 2026-12-13
     explanation: >
-      Chase generally doesn't approve applicants who opened 5 or more personal credit cards
-      (from any issuer) in the past 24 months.
+      Chase usually declines applicants who opened 5 or more personal credit cards (from any
+      issuer) in the past 24 months. Authorized-user cards on your credit report count.
+    notes: >
+      Chase doesn't publish it. Most business cards don't count (Amex, Chase, Citi business
+      cards don't report to personal credit); Capital One business cards do.
+    data_status: verified
 
+  - slug: chase-2-30
+    issuer: chase
+    name: "Chase 2/30"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 1
+      window: { days: 30 }
+      counts: { issuers: same, card_kinds: [personal], include_authorized_users: false }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: widely_reported
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Chase usually approves at most two new personal cards in any 30 days.
+    notes: Upgraded Points words it as "2 cards per month"; Frequent Miler as 2/30.
+    data_status: verified
+
+  - slug: chase-not-while-holding-this-card
+    issuer: chase
+    name: "Chase: not while you have this card"
+    rule_type: not_while_holding
+    params: { effect: no_approval, on: this_card }
+    scope:
+      cards:
+        - chase-freedom-flex
+        - chase-freedom-unlimited
+        - chase-freedom-rise
+        - chase-sapphire-preferred
+        - chase-sapphire-reserve
+        - chase-united-explorer
+        - chase-united-quest
+        - chase-world-of-hyatt
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/rise
+      - https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred
+      - https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+      - https://creditcards.chase.com/travel-credit-cards/united/united-explorer
+      - https://creditcards.chase.com/travel-credit-cards/united/united-quest
+      - https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Chase's terms: the card isn't available to current cardmembers of that card.
+    data_status: verified
+
+  - slug: chase-24-months-this-card-bonus
+    issuer: chase
+    name: "Chase: 24 months since this card's bonus"
+    rule_type: bonus_cooldown_months
+    params: { effect: no_approval, months: 24, trigger: bonus_received, on: this_card }
+    scope:
+      cards:
+        - chase-freedom-flex
+        - chase-freedom-unlimited
+        - chase-freedom-rise
+        - chase-united-explorer
+        - chase-united-quest
+        - chase-world-of-hyatt
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/rise
+      - https://creditcards.chase.com/travel-credit-cards/united/united-explorer
+      - https://creditcards.chase.com/travel-credit-cards/united/united-quest
+      - https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Former cardmembers who received this card's new-cardmember bonus in the last 24 months
+      can't get the card again.
+    data_status: verified
+
+  - slug: chase-sapphire-bonus-once-per-card
+    issuer: chase
+    name: "Chase Sapphire: one bonus per card"
+    rule_type: bonus_once_per_lifetime
+    params: { effect: no_bonus, trigger: held, on: this_card }
+    scope: { cards: [chase-sapphire-preferred, chase-sapphire-reserve] }
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred
+      - https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      The Sapphire new-cardmember bonus "may not be available to you if you previously held
+      this card or received a new cardmember bonus for this card". Each Sapphire card counts
+      separately.
+    notes: Replaced the old 48-month Sapphire family rule in 2025.
+    data_status: verified
+
+  - slug: chase-ihg-personal-not-while-holding
+    issuer: chase
+    name: "Chase IHG: one personal IHG card at a time"
+    rule_type: not_while_holding
+    params: { effect: no_approval, on: [chase-ihg-premier, chase-ihg-one-rewards] }
+    scope: { cards: [chase-ihg-premier, chase-ihg-one-rewards] }
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Personal IHG One Rewards cards aren't available while you have any personal IHG One
+      Rewards card.
+    data_status: verified
+
+  - slug: chase-ihg-personal-24-months
+    issuer: chase
+    name: "Chase IHG: 24 months since an IHG bonus"
+    rule_type: bonus_cooldown_months
+    params:
+      effect: no_approval
+      months: 24
+      trigger: bonus_received
+      on: [chase-ihg-premier, chase-ihg-one-rewards]
+    scope: { cards: [chase-ihg-premier, chase-ihg-one-rewards] }
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Not available if you received a new-cardmember bonus on any personal IHG One Rewards
+      card in the last 24 months.
+    data_status: verified
+
+  - slug: chase-southwest-personal-not-while-holding
+    issuer: chase
+    name: "Chase Southwest: not while holding a Southwest card"
+    rule_type: not_while_holding
+    params:
+      effect: no_approval
+      on: [chase-southwest-plus, chase-southwest-premier, chase-southwest-priority]
+    scope: { cards: [chase-southwest-plus, chase-southwest-premier, chase-southwest-priority] }
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/southwest/plus
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Personal Southwest cards aren't available while you have a Southwest Rapid Rewards
+      credit card.
+    notes: Chase's wording covers any Southwest card; Southwest business cards aren't in our
+      catalog.
+    data_status: verified
+
+  - slug: chase-southwest-personal-24-months
+    issuer: chase
+    name: "Chase Southwest: 24 months since a Southwest bonus"
+    rule_type: bonus_cooldown_months
+    params:
+      effect: no_approval
+      months: 24
+      trigger: bonus_received
+      on: [chase-southwest-plus, chase-southwest-premier, chase-southwest-priority]
+    scope: { cards: [chase-southwest-plus, chase-southwest-premier, chase-southwest-priority] }
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/southwest/plus
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Not available if you received a new-cardmember bonus on any Southwest Rapid Rewards
+      card in the last 24 months.
+    data_status: verified
+
+  - slug: chase-marriott-not-while-holding
+    issuer: chase
+    name: "Chase Marriott Bold/Boundless: not while holding either"
+    rule_type: not_while_holding
+    params:
+      effect: no_approval
+      on: [chase-marriott-bonvoy-boundless, chase-marriott-bonvoy-bold]
+    scope: { cards: [chase-marriott-bonvoy-boundless, chase-marriott-bonvoy-bold] }
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      The Marriott Bonvoy Boundless and Bold aren't available while you have either card.
+    notes: Chase's list also names other Marriott cards (e.g. Bountiful) that aren't in our
+      catalog.
+    data_status: verified
+
+  - slug: chase-marriott-24-months
+    issuer: chase
+    name: "Chase Marriott Bold/Boundless: 24 months since a bonus"
+    rule_type: bonus_cooldown_months
+    params:
+      effect: no_approval
+      months: 24
+      trigger: bonus_received
+      on: [chase-marriott-bonvoy-boundless, chase-marriott-bonvoy-bold]
+    scope: { cards: [chase-marriott-bonvoy-boundless, chase-marriott-bonvoy-bold] }
+    confidence: official
+    sources:
+      - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Not available if you received a new-cardmember bonus on the Boundless or Bold in the
+      last 24 months.
+    data_status: verified
+
+  # ------------------------------------------------------------------ American Express
   - slug: amex-once-per-lifetime
     issuer: amex
     name: "Amex once-per-lifetime welcome offer"
     rule_type: bonus_once_per_lifetime
-    params: { per: card_product }
-    scope: { offer_terms_mention: "once per lifetime" }
+    params: { effect: no_bonus, trigger: held, on: this_card }
+    scope: { all_issuer_cards: true, card_kind: personal }
     confidence: official
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/hilton-honors-surpass-credit-card/26129-10-0
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/91101-10-0
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
     explanation: >
-      Many American Express offers state the welcome bonus is not available if you have or
-      have had that card. Check the current offer wording; it has changed over time.
+      Amex offer terms say you may not be eligible for a welcome offer "if you have or have had
+      this Card". Personal and business versions count separately. Amex may tell you before
+      it processes the application.
+    notes: >
+      The family rules below widen it for some cards. The phrase "once per lifetime" itself
+      isn't used; Amex reportedly "forgets" cards after about 5-7 years (Frequent Miler).
+    data_status: verified
+
+  - slug: amex-gold-family
+    issuer: amex
+    name: "Amex Gold: not if you have or had Gold or Platinum"
+    rule_type: bonus_once_per_lifetime
+    params: { effect: no_bonus, trigger: held, on: [amex-gold, amex-platinum] }
+    scope: { cards: [amex-gold] }
+    confidence: widely_reported
+    sources:
+      - https://thepointsguy.com/credit-cards/american-express-bonus-lifetime-restrictions
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      The Gold Card's welcome offer isn't available if you have or had the Gold Card or the
+      Platinum Card.
+    notes: Amex's Gold terms page renders by script; not read on the issuer site.
+    data_status: verified
+
+  - slug: amex-delta-gold-family
+    issuer: amex
+    name: "Amex Delta Gold: not if you have or had Gold, Platinum or Reserve"
+    rule_type: bonus_once_per_lifetime
+    params:
+      effect: no_bonus
+      trigger: held
+      on: [amex-delta-skymiles-gold, amex-delta-skymiles-platinum, amex-delta-skymiles-reserve]
+    scope: { cards: [amex-delta-skymiles-gold] }
+    confidence: official
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/91101-10-0
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      No Delta SkyMiles Gold welcome offer if you have or had the Delta Gold, Platinum or
+      Reserve personal card.
+    data_status: verified
+
+  - slug: amex-delta-platinum-family
+    issuer: amex
+    name: "Amex Delta Platinum: not if you have or had Platinum or Reserve"
+    rule_type: bonus_once_per_lifetime
+    params:
+      effect: no_bonus
+      trigger: held
+      on: [amex-delta-skymiles-platinum, amex-delta-skymiles-reserve]
+    scope: { cards: [amex-delta-skymiles-platinum] }
+    confidence: official
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-platinum-american-express-card/28810-10-0
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      No Delta SkyMiles Platinum welcome offer if you have or had the Delta Platinum or Reserve
+      personal card.
+    data_status: verified
+
+  - slug: amex-welcome-offer-discretion
+    issuer: amex
+    name: "Amex welcome-offer eligibility check"
+    rule_type: custom
+    params: { effect: no_bonus }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: official
+    sources:
+      - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/91101-10-0
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Amex may withhold a welcome offer based on your history with balance transfers, your
+      history as a Card Member, how many cards you've opened and closed, and other factors. It
+      tells you before processing, so you can withdraw.
+    data_status: verified
+
+  - slug: amex-1-in-5
+    issuer: amex
+    name: "Amex 1 credit card in 5 days"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 0
+      window: { days: 5 }
+      counts: &amex-credit
+        issuers: same
+        card_kinds: [personal, business]
+        include_authorized_users: false
+        cards:
+          - amex-blue-cash-everyday
+          - amex-blue-cash-preferred
+          - amex-delta-skymiles-blue
+          - amex-delta-skymiles-gold
+          - amex-delta-skymiles-platinum
+          - amex-delta-skymiles-reserve
+          - amex-hilton-honors
+          - amex-hilton-honors-surpass
+          - amex-hilton-honors-aspire
+          - amex-marriott-bonvoy-bevy
+          - amex-marriott-bonvoy-brilliant
+    scope: &amex-credit-scope
+      cards:
+        - amex-blue-cash-everyday
+        - amex-blue-cash-preferred
+        - amex-delta-skymiles-blue
+        - amex-delta-skymiles-gold
+        - amex-delta-skymiles-platinum
+        - amex-delta-skymiles-reserve
+        - amex-hilton-honors
+        - amex-hilton-honors-surpass
+        - amex-hilton-honors-aspire
+        - amex-marriott-bonvoy-bevy
+        - amex-marriott-bonvoy-brilliant
+    confidence: widely_reported
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Amex approves at most one credit card every 5 days. Charge cards (Gold, Platinum,
+      Green) don't count.
+    data_status: verified
+
+  - slug: amex-2-in-90
+    issuer: amex
+    name: "Amex 2 credit cards in 90 days"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 1
+      window: { days: 90 }
+      counts: *amex-credit
+    scope: *amex-credit-scope
+    confidence: widely_reported
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Amex approves at most two credit cards in any 90 days. Charge cards usually don't count.
+    data_status: verified
+
+  - slug: amex-5-credit-cards
+    issuer: amex
+    name: "Amex: at most 5 credit cards open"
+    rule_type: max_open_cards
+    params:
+      effect: no_approval
+      max_open: 5
+      counts: *amex-credit
+    scope: *amex-credit-scope
+    confidence: widely_reported
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Amex lets you hold about five credit cards (personal and business together). Charge
+      cards are separate.
+    notes: Frequent Miler also reports a limit of 10 charge cards; not modelled (one source).
+    data_status: verified
+
+  # ------------------------------------------------------------------ Citi
+  - slug: citi-1-8
+    issuer: citi
+    name: "Citi 1 card in 8 days"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 0
+      window: { days: 8 }
+      counts: { issuers: same, card_kinds: [personal, business], include_authorized_users: false }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: widely_reported
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: Citi approves at most one new card every 8 days.
+    data_status: verified
+
+  - slug: citi-2-65
+    issuer: citi
+    name: "Citi 2 cards in 65 days"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 1
+      window: { days: 65 }
+      counts: { issuers: same, card_kinds: [personal, business], include_authorized_users: false }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: widely_reported
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: Citi approves at most two new cards in any 65 days.
+    data_status: verified
 
   - slug: citi-48-month
     issuer: citi
-    name: "Citi 48-month bonus rule"
+    name: "Citi Double Cash 48-month bonus rule"
     rule_type: bonus_cooldown_months
-    params: { months: 48, measured_from: bonus_received }
-    scope: { card_families: per_offer_terms }
+    params: { effect: no_bonus, months: 48, trigger: bonus_received, on: this_card }
+    scope: { cards: [citi-double-cash] }
     confidence: official
+    sources:
+      - https://www.citi.com/credit-cards/citi-double-cash-credit-card
+    last_reviewed_on: 2026-12-13
     explanation: >
-      Some Citi card families say the sign-up bonus isn't available if you received a bonus
-      on a card in the same family in the past 48 months. Check current wording per card.
+      No bonus if you received a new account bonus for a Citi Double Cash account in the past
+      48 months.
+    notes: >
+      The brief's family-wide 48-month rule now applies per card. The Strata cards moved to a
+      once-per-card rule (below).
+    data_status: verified
 
+  - slug: citi-strata-once-per-card
+    issuer: citi
+    name: "Citi Strata: one bonus per card"
+    rule_type: bonus_once_per_lifetime
+    params: { effect: no_bonus, trigger: held, on: this_card }
+    scope: { cards: [citi-strata-premier, citi-strata, citi-strata-elite] }
+    confidence: official
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      The new account bonus isn't available if you currently have or previously had that
+      Strata card (the Strata's also counts a Strata Student account).
+    data_status: verified
+
+  # ------------------------------------------------------------------ Capital One
   - slug: capital-one-6-months
     issuer: capital-one
     name: "Capital One ~6-month spacing"
     rule_type: application_velocity
-    params: { max_applications: 1, window_months: 6 }
+    params:
+      effect: no_approval
+      max_accounts: 0
+      window: { months: 6 }
+      counts: { issuers: same, card_kinds: [personal, business], include_authorized_users: false }
     scope: { all_issuer_cards: true }
     confidence: anecdotal
+    sources:
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+    last_reviewed_on: 2026-12-13
     explanation: >
-      Capital One commonly approves about one new card every six months.
-      Reported by applicants, not an official policy.
+      Capital One has often approved about one new card every six months. It isn't an
+      official policy.
+    notes: >
+      Guides disagree: Upgraded Points (2026-12-08) still lists 1 per 6 months; Frequent Miler
+      (2026) says it "was once thought" and second approvals inside 6 months are now reported.
+    data_status: needs_review
+
+  - slug: capital-one-two-cards
+    issuer: capital-one
+    name: "Capital One: limit on open cards"
+    rule_type: max_open_cards
+    params:
+      effect: no_approval
+      max_open: 2
+      counts: { issuers: same, card_kinds: [personal], include_authorized_users: false }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: anecdotal
+    sources:
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Capital One has been reported to cap people at two of its personal cards.
+    notes: >
+      Guides disagree: Upgraded Points says Capital One-branded cards are capped at 2 (and
+      trouble above 5 personal cards); Frequent Miler says many people now hold more. Shown
+      as a caution, not enforced.
+    data_status: needs_review
+
+  - slug: capital-one-venture-x-48-months
+    issuer: capital-one
+    name: "Venture X: 48 months since its bonus"
+    rule_type: bonus_cooldown_months
+    params: { effect: no_bonus, months: 48, trigger: bonus_received, on: this_card }
+    scope: { cards: [capital-one-venture-x] }
+    confidence: official
+    sources:
+      - https://www.capitalone.com/credit-cards/venture-x/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      No Venture X bonus if you received the Venture X new cardmember bonus in the past 48
+      months.
+    data_status: verified
+
+  - slug: capital-one-venture-family-48-months
+    issuer: capital-one
+    name: "Venture / VentureOne: 48 months since a Venture-family bonus"
+    rule_type: bonus_cooldown_months
+    params:
+      effect: no_bonus
+      months: 48
+      trigger: bonus_received
+      on: [capital-one-venture, capital-one-venture-x, capital-one-ventureone]
+    scope: { cards: [capital-one-venture, capital-one-ventureone] }
+    confidence: widely_reported
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      No Venture or VentureOne bonus if you received a bonus on a Venture-family card in the
+      past 48 months. (Venture: Venture or Venture X; VentureOne: any of the three.)
+    notes: >
+      Modelled with the VentureOne's wider list for both cards; the Venture's own list is
+      Venture and Venture X. Not shown on the product pages read on 2026-12-13.
+    data_status: needs_review
+
+  # ------------------------------------------------------------------ Bank of America
+  - slug: bofa-2-in-2-months
+    issuer: bank-of-america
+    name: "BofA 2/3/4: 2 cards in 2 months"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 1
+      window: { months: 2 }
+      counts: { issuers: same, card_kinds: [personal], include_authorized_users: false }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: widely_reported
+    sources: &bofa-sources
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: Bank of America approves at most 2 new cards in 2 months.
+    data_status: verified
+
+  - slug: bofa-3-in-12-months
+    issuer: bank-of-america
+    name: "BofA 2/3/4: 3 cards in 12 months"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 2
+      window: { months: 12 }
+      counts: { issuers: same, card_kinds: [personal], include_authorized_users: false }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: widely_reported
+    sources: *bofa-sources
+    last_reviewed_on: 2026-12-13
+    explanation: Bank of America approves at most 3 new cards in 12 months.
+    data_status: verified
+
+  - slug: bofa-4-in-24-months
+    issuer: bank-of-america
+    name: "BofA 2/3/4: 4 cards in 24 months"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 3
+      window: { months: 24 }
+      counts: { issuers: same, card_kinds: [personal], include_authorized_users: false }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: widely_reported
+    sources: *bofa-sources
+    last_reviewed_on: 2026-12-13
+    explanation: Bank of America approves at most 4 new cards in 24 months.
+    data_status: verified
+
+  - slug: bofa-7-12
+    issuer: bank-of-america
+    name: "BofA 7/12 (3/12 without a BofA account)"
+    rule_type: max_new_accounts_in_window
+    params:
+      effect: no_approval
+      max_accounts: 6
+      window: { months: 12 }
+      counts: { issuers: all, card_kinds: [personal], include_authorized_users: true }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: anecdotal
+    sources: *bofa-sources
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Bank of America may decline you after 7 new cards (any issuer) in 12 months if you
+      bank with them, or 3 if you don't.
+    notes: >
+      Both guides report it with "enforcement varies". Modelled at 7/12 (the bank-customer
+      version); the 3/12 version needs the user's banking relationship, which we don't ask.
+    data_status: needs_review
+
+  # ------------------------------------------------------------------ Barclays
+  - slug: barclays-6-24
+    issuer: barclays
+    name: "Barclays 6/24"
+    rule_type: max_new_accounts_in_window
+    params:
+      effect: no_approval
+      max_accounts: 5
+      window: { months: 24 }
+      counts: { issuers: all, card_kinds: [personal], include_authorized_users: true }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: anecdotal
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+      - https://upgradedpoints.com/credit-cards/applying-for-credit-cards-bank-rules/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Barclays may decline applicants with more than 6 new accounts in 24 months, though it
+      isn't applied consistently.
+    notes: No Barclays card is verified yet, so this only matters once one is.
+    data_status: needs_review
+
+  # ------------------------------------------------------------------ U.S. Bank
+  - slug: us-bank-altitude-connect-5-years
+    issuer: us-bank
+    name: "Altitude Connect: 5 years since its bonus"
+    rule_type: bonus_cooldown_months
+    params: { effect: no_bonus, months: 60, trigger: bonus_received, on: this_card }
+    scope: { cards: [us-bank-altitude-connect] }
+    confidence: official
+    sources:
+      - https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Existing or previous cardmembers who received this card's new account bonus in the last
+      five years aren't eligible for it.
+    data_status: verified
+
+  - slug: us-bank-new-account-sensitivity
+    issuer: us-bank
+    name: "U.S. Bank sensitivity to new accounts"
+    rule_type: max_new_accounts_in_window
+    params:
+      effect: no_approval
+      max_accounts: 4
+      window: { months: 12 }
+      counts: { issuers: all, card_kinds: [personal], include_authorized_users: true }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: anecdotal
+    sources:
+      - https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      U.S. Bank is reported to decline applicants with 5 or more new cards in 12 months, and
+      to favour existing customers.
+    notes: >
+      Frequent Miler reports 5/12; Upgraded Points doesn't list it. Not confirmed.
+    data_status: needs_review
+
+  # ------------------------------------------------------------------ Wells Fargo
+  - slug: wells-fargo-4-months
+    issuer: wells-fargo
+    name: "Wells Fargo: one new card per 4 months"
+    rule_type: application_velocity
+    params:
+      effect: no_approval
+      max_accounts: 0
+      window: { months: 4 }
+      counts: { issuers: same, card_kinds: [personal], include_authorized_users: false }
+    scope: { all_issuer_cards: true, card_kind: personal }
+    confidence: official
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      You may not qualify for another Wells Fargo consumer card if you opened one in the last
+      4 months.
+    notes: Frequent Miler and Upgraded Points still say 6 months; the issuer pages say 4.
+    data_status: verified
+
+  - slug: wells-fargo-48-months-same-card
+    issuer: wells-fargo
+    name: "Wells Fargo: 48 months since opening the same card"
+    rule_type: bonus_cooldown_months
+    params: { effect: no_bonus, months: 48, trigger: opened, on: this_card }
+    scope:
+      cards: [wells-fargo-active-cash, wells-fargo-autograph, wells-fargo-autograph-journey]
+    confidence: official
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://creditcards.wellsfargo.com/autograph-visa-credit-card/
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      You may not get the bonus if you have the card or opened one within the last 48 months,
+      even if it's closed.
+    notes: >
+      The 15-month rule some guides mention applies to the Wells Fargo Choice Privileges cards
+      (not in our catalog); Upgraded Points' "16 months" doesn't match the issuer pages.
+    data_status: verified
+
+  # ------------------------------------------------------------------ Column (Bilt)
+  - slug: bilt-welcome-offer-new-cardholders
+    issuer: column
+    name: "Bilt: welcome offers for new cardholders"
+    rule_type: bonus_once_per_lifetime
+    params:
+      effect: no_bonus
+      trigger: held
+      on: [column-bilt-blue, column-bilt-obsidian, column-bilt-palladium]
+    scope: { cards: [column-bilt-blue, column-bilt-obsidian, column-bilt-palladium] }
+    confidence: official
+    sources:
+      - https://www.bilt.com/card/obsidian
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      Bilt welcome offers "are available to new Bilt Card 2.0 cardholders". Having held any
+      Bilt card reportedly disqualifies you.
+    data_status: verified
+
+  - slug: bilt-one-card
+    issuer: column
+    name: "Bilt: one Bilt card at a time"
+    rule_type: not_while_holding
+    params:
+      effect: no_approval
+      on: [column-bilt-blue, column-bilt-obsidian, column-bilt-palladium]
+    scope: { cards: [column-bilt-blue, column-bilt-obsidian, column-bilt-palladium] }
+    confidence: anecdotal
+    sources:
+      - https://thepointsparty.com/articles/bilt-card-upgrade-downgrade
+    last_reviewed_on: 2026-12-13
+    explanation: >
+      You can hold only one Bilt card; switching is a product change, not a new application.
+    notes: One secondary source; not on Bilt's pages read on 2026-12-13.
+    data_status: needs_review
