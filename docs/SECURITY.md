@@ -8,20 +8,20 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
 
 ## Authentication (`apps/api/src/app/auth/`)
 
-| Piece                                                                                                      | Status               | Where                                         |
-| ---------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------- |
-| `AuthProvider` interface + `CurrentUser`                                                                   | ✅                   | `auth/base.py`                                |
-| `dev_local` provider (every request = the seeded dev user)                                                 | ✅                   | `auth/dev_local.py`                           |
-| Startup guard: `dev_local` refuses `APP_ENV=staging\|production`                                           | ✅ tested            | `assert_dev_local_allowed`                    |
-| Loud startup warning while `dev_local` is active                                                           | ✅                   | `warn_dev_local_active`                       |
-| `accounts` provider: Bearer header or `rp_session`/`__Host-rp_session` cookie → SHA-256 → `SessionStore`   | ✅ tested            | `auth/accounts.py`                            |
-| SQL `SessionStore` (live sessions only: not revoked/expired, user active)                                  | ✅ tested            | `auth/session_store.py`                       |
-| Endpoints: register, verify-email, resend-verification, login, logout, logout-all, password reset, session | ✅ tested            | `api/v1/auth.py`, `services/accounts.py`      |
-| CSRF (double-submit `rp_csrf` cookie ↔ `X-CSRF-Token` on cookie-authenticated unsafe requests)             | ✅ tested            | `auth/csrf.py`, checked in `get_current_user` |
-| Redis rate limits (fixed window, per client address and per account)                                       | ✅ tested            | `services/rate_limit.py`                      |
-| `/me`: profile, edit, JSON export, delete (password required)                                              | ✅ tested            | `api/v1/me.py`, `services/profile.py`         |
-| `rotate-email-keys` maintenance command                                                                    | ✅ tested            | `scripts/rotate_email_keys.py`                |
-| TOTP MFA                                                                                                   | ⏳ Phase 2 (decided) | table `mfa_totp` exists                       |
+| Piece                                                                                                      | Status    | Where                                                                          |
+| ---------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------ |
+| `AuthProvider` interface + `CurrentUser`                                                                   | ✅        | `auth/base.py`                                                                 |
+| `dev_local` provider (every request = the seeded dev user)                                                 | ✅        | `auth/dev_local.py`                                                            |
+| Startup guard: `dev_local` refuses `APP_ENV=staging\|production`                                           | ✅ tested | `assert_dev_local_allowed`                                                     |
+| Loud startup warning while `dev_local` is active                                                           | ✅        | `warn_dev_local_active`                                                        |
+| `accounts` provider: Bearer header or `rp_session`/`__Host-rp_session` cookie → SHA-256 → `SessionStore`   | ✅ tested | `auth/accounts.py`                                                             |
+| SQL `SessionStore` (live sessions only: not revoked/expired, user active)                                  | ✅ tested | `auth/session_store.py`                                                        |
+| Endpoints: register, verify-email, resend-verification, login, logout, logout-all, password reset, session | ✅ tested | `api/v1/auth.py`, `services/accounts.py`                                       |
+| CSRF (double-submit `rp_csrf` cookie ↔ `X-CSRF-Token` on cookie-authenticated unsafe requests)             | ✅ tested | `auth/csrf.py`, checked in `get_current_user`                                  |
+| Redis rate limits (fixed window, per client address and per account)                                       | ✅ tested | `services/rate_limit.py`                                                       |
+| `/me`: profile, edit, JSON export, delete (password required)                                              | ✅ tested | `api/v1/me.py`, `services/profile.py`                                          |
+| `rotate-email-keys` maintenance command                                                                    | ✅ tested | `scripts/rotate_email_keys.py`                                                 |
+| TOTP two-factor sign-in (accounts mode), recovery codes                                                    | ✅ tested | `services/mfa.py`, `security/totp.py`, `security/envelope.py`, `api/v1/mfa.py` |
 
 ### Accounts-mode behavior
 
@@ -52,12 +52,15 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
   - A completed reset also marks the email verified, because the link proved control of the mailbox.
 - **Rate limits:**
 
-  | Action        | Limit                                              |
-  | ------------- | -------------------------------------------------- |
-  | Register      | 5 per hour per client                              |
-  | Login         | 20 per 15 min per client, 8 per 15 min per account |
-  | Reset request | 10 per hour per client, 3 per hour per account     |
-  | Verification  | 20 per hour per client                             |
+  | Action           | Limit                                                                                |
+  | ---------------- | ------------------------------------------------------------------------------------ |
+  | Register         | 5 per hour per client                                                                |
+  | Login            | 20 per 15 min per client, 8 per 15 min per account                                   |
+  | Reset request    | 10 per hour per client, 3 per hour per account                                       |
+  | Verification     | 20 per hour per client                                                               |
+  | 2FA code         | 20 per 15 min per client, 5 per 5 min per pending sign-in, 10 per 15 min per account |
+  | Merchant reports | 20 per hour per user                                                                 |
+  | Data reports     | 10 per hour per user                                                                 |
   - Redis keys hold only a SHA-256 of the identifier and expire with the window.
   - Exceeding a limit returns `429` with `Retry-After`.
 
@@ -100,12 +103,34 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
   - Only `app/services/email_access.py` may call `decrypt_email`, for two purposes: sending mail, and a user viewing their own settings.
   - An AST test fails the build if any other module references it (`tests/security/test_email_access_guard.py`).
 
+### Two-factor sign-in (TOTP)
+
+- **Algorithm:** RFC 6238 (SHA1, 6 digits, 30 s steps, ±1 step), checked against the RFC 6238/4226 test vectors (`tests/security/test_totp.py`). No third-party OTP library.
+- **Secret storage:** envelope-encrypted (`security/envelope.py`, same `KeyProvider`), bound to the purpose `mfa_totp` and the user. `rotate_email_keys` re-wraps it.
+- **Setup:** needs the password. 2FA turns on only after the first valid code.
+- **Sign-in:**
+  - The password step returns a 5-minute hashed `mfa_login` one-time token instead of a session.
+  - The second step takes an app code or a recovery code.
+  - Enumeration resistance is unchanged: the challenge appears only after a correct password.
+- **No replay:** each code is used at most once (atomic compare-and-set on the time step).
+- **Recovery codes:** 10 codes of 80 bits, stored as SHA-256, single use. Using one emails the owner.
+- **Turning off / new recovery codes:** needs the password plus a code.
+- Turning 2FA on or off sends an email.
+
+### Reports and moderation
+
+- **Report text:** length-limited, with control and bidi characters removed. Card-number-like digits are refused. It is rendered only as text.
+- **Source links:** must be http(s) with no credentials.
+- **Admin access:** admins read reports across users only through `repositories/moderation.py`, which opts out of the user-scope guard explicitly and sits behind `require_admin` (404 for others). It never returns a reporter's identity.
+- **Audit:** every moderation action writes an `audit_events` row with the report id only.
+
 ## Logging (`app/logging_config.py`, `app/security/redaction.py`)
 
 - Every handler formats through a redacting formatter.
 - Email-shaped strings and 12–19-digit runs (including space/dash-separated card groupings) are replaced in the **final** output: message, args, and tracebacks.
 - Development logs are human-readable; other environments emit JSON lines.
 - SQLAlchemy logs are capped at WARNING, so bound parameters never reach the log.
+- Redaction also removes `otpauth://` URIs, base32 TOTP secrets and recovery codes. The data export excludes `mfa_recovery_codes`.
 
 ## HTTP hardening (`app/main.py`, `app/middleware.py`, `app/errors.py`)
 

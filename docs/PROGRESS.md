@@ -540,6 +540,41 @@ I act as the **lead**: I plan, set file boundaries, review every change, integra
 
 **[CHECKPOINT]** after Wave A is merged: engine numbers, data research summary, admin/report screens.
 
+### Wave A results (merged 2026-12-14) **[CHECKPOINT]**
+
+- **A1 · Engine** (`app/domain`): pure modules with unit tests, plus 8 hand-computed golden scenarios. Existing goldens are unchanged.
+  - **Fee check:** simple, and beyond next-best; trailing 12 months and cardmember year; fee dates from the open date; downgrades ranked.
+  - **Credits:** calendar and cardmember periods, used/left/next reset, spend-unlocked.
+  - **Sign-up bonus:** net progress, required vs. average pace, on track / at risk.
+  - **Fit and what-if:** cap-aware best-card simulation, overlap %, category gains, new programs, pooling unlocks, first-year extras at 50% credit usage. About 80–115 ms on a 6-card, 1,500-transaction wallet.
+  - **Ecosystem view.**
+  - **Household pooling:** same member, unless the rule allows household pooling.
+- **A2 · Data** (details in DATA_DECISIONS.md):
+  - **Cards:** 10 more verified, 35 in total: Freedom Rise, IHG Premier, Southwest Plus, United Quest, World of Hyatt, VentureOne, Autograph Journey, BofA Premium Rewards and Travel Rewards, Altitude Connect.
+  - **Carry-overs:** Amex Platinum's 2x prepaid car rentals confirmed. Citi Custom Cash still unverified (no terms published).
+  - **Issuer rules:** 38 (31 verified) with typed params and a new `not_while_holding` type.
+  - **Transfer partners:** 95 rows across 6 programs (18 partner programs added), cross-checked against open-points with `carddata transfers`.
+  - **Product-change paths:** 14.
+  - **Household sharing:** researched for 21 programs. Chase allows one household member; Amex only authorized users; Citi and Wells Fargo ended sharing in 2026.
+  - **Point awards** (free nights and anniversary points) for 6 cards.
+  - **New category** `fitness_clubs` (World of Hyatt).
+  - **Migration `0008`.**
+- **A3 · Community and admin** (migration `0007`):
+  - **Reports:** merchant coding and data reports (rate-limited; repeats update your open report). A merchant page with confirmed codings.
+  - **Admin:** queues (3+ matching reports put a group first; accepting confirms a card or network coding) and read-only card-data status.
+  - **Changelog:** `changelog.yaml` is loaded by `carddata seed`. Public `/changelog`, with notices for card holders.
+  - **TOTP 2FA** with recovery codes (accounts mode).
+- **Lead:**
+  - Rebased and reviewed each branch, and ran the full suites per branch with the database.
+  - Wired the new engine inputs in `engine_loader`: fees, credits, public sign-up bonuses, point awards, the pooling `household` flag and wallet-card member ids, all backfilled like earn rules.
+  - Migrated and seeded the dev database. `pnpm replay:month` still matches to the cent.
+- **Flagged:**
+  - Additive schema beyond the brief: report resolution fields, `mfa_recovery_codes`, `card_point_awards`, household-sharing columns, and transfer/product-change details.
+  - Merchant reports need a catalog merchant.
+  - Hilton Surpass's free night (no points cap) is valued at 148,750 points (Frequent Miler's 175k practical cap × 0.85).
+  - U.S. Bank points are valued at 1.55¢, but Altitude Go/Connect points redeem at about 1¢. This needs a decision.
+  - The best-card lookup doesn't use confirmed merchant codings yet (Wave B).
+
 ### Wave B: features on top of Wave A (3 agents in parallel)
 
 | Agent                          | Builds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Depends on |
