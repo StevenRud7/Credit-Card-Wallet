@@ -10,9 +10,14 @@ export default function TransactionsPage() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">Transactions</h1>
-        <Link href="/spending" className="text-sm underline">
-          Add spending
-        </Link>
+        <div className="flex gap-4">
+          <Link href="/transactions/import" className="text-sm underline">
+            Import a CSV
+          </Link>
+          <Link href="/spending" className="text-sm underline">
+            Add spending
+          </Link>
+        </div>
       </div>
       <TransactionsPanel />
     </div>

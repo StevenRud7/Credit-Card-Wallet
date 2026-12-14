@@ -471,6 +471,17 @@ function WalletItem({ item }: { item: WalletCard }) {
           <Link href={`/wallet/${item.id}/terms`} className="underline">
             Edit card terms
           </Link>
+          {closed ? null : (
+            <Link href={`/wallet/${item.id}/fee-check`} className="underline">
+              Fee check
+            </Link>
+          )}
+          <Link href={`/wallet/${item.id}/credits`} className="underline">
+            Credits
+          </Link>
+          <Link href={`/wallet/${item.id}/bonus`} className="underline">
+            Sign-up bonus
+          </Link>
           <Button
             size="sm"
             variant="outline"
