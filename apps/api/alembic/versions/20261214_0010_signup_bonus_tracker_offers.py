@@ -8,7 +8,7 @@
 - One tracker per wallet card.
 
 Revision ID: 0010
-Revises: 0008 (TEMPORARY: the lead re-chains this onto 0009)
+Revises: 0009
 Create Date: 2026-12-14 12:00:00
 """
 
@@ -19,7 +19,7 @@ from alembic import op
 
 revision: str = "0010"
 # TEMPORARY: B2 owns 0009 in parallel; the lead re-chains this onto "0009" at merge.
-down_revision: str | Sequence[str] | None = "0008"
+down_revision: str | Sequence[str] | None = "0009"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

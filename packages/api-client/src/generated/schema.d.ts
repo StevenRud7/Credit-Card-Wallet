@@ -605,6 +605,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/transactions/import/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Import
+         * @description Check rows without saving: errors to fix, auto-filled categories, likely duplicates.
+         */
+        post: operations["previewImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Transactions
+         * @description Import the rows as one batch (every row must be valid). Undo removes the batch.
+         */
+        post: operations["importTransactions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/import/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Import Batches
+         * @description Your recent imports, newest first.
+         */
+        get: operations["listImportBatches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/import/batches/{batch_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Undo Import
+         * @description Undo an import: delete the batch and every transaction it created.
+         */
+        delete: operations["undoImport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/transactions": {
         parameters: {
             query?: never;
@@ -1312,6 +1392,115 @@ export interface paths {
         patch: operations["updateHouseholdMember"];
         trace?: never;
     };
+    "/api/v1/cards/{user_card_id}/fee-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Fee Check
+         * @description Is the card worth its annual fee? Simple and beyond-next-best, with downgrades.
+         */
+        get: operations["getFeeCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cards/{user_card_id}/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Card Credits
+         * @description The card's statement credits: this period's used and left, the next reset, and
+         *     recent periods.
+         */
+        get: operations["getCardCredits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cards/{user_card_id}/credits/{credit_key}/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Credit Usage
+         * @description Record how much of a credit you used in a period (the current one by default).
+         */
+        put: operations["setCreditUsage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Credits Overview
+         * @description Every open card's current credits, soonest reset first.
+         */
+        get: operations["getCreditsOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cards/{user_card_id}/signup-bonus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Signup Bonus
+         * @description Progress toward the card's sign-up bonus: pace, projection, on track or at risk.
+         */
+        get: operations["getSignupBonus"];
+        /**
+         * Save Signup Bonus
+         * @description Start or update tracking (your targeted offer's terms, or mark it received).
+         */
+        put: operations["saveSignupBonus"];
+        post?: never;
+        /**
+         * Delete Signup Bonus
+         * @description Stop tracking (the public offer still shows).
+         */
+        delete: operations["deleteSignupBonus"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1619,6 +1808,87 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** BonusOfferOut */
+        BonusOfferOut: {
+            /** Min Spend Cents */
+            min_spend_cents: number;
+            /**
+             * Started On
+             * Format: date
+             */
+            started_on: string;
+            /**
+             * Deadline On
+             * Format: date
+             * @description The last qualifying day.
+             */
+            deadline_on: string;
+            /** Reward Points */
+            reward_points: number | null;
+            /** Reward Cents */
+            reward_cents: number | null;
+            /**
+             * Program
+             * @description Program name for points bonuses.
+             */
+            program: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "catalog" | "yours";
+        };
+        /** BonusProgressOut */
+        BonusProgressOut: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "met" | "on_track" | "at_risk" | "missed";
+            /**
+             * Progress Cents
+             * @description Net purchases on the card in the window so far.
+             */
+            progress_cents: number;
+            /** Remaining Cents */
+            remaining_cents: number;
+            /** Met On */
+            met_on: string | null;
+            /** Days Left */
+            days_left: number;
+            /** Required Daily Cents */
+            required_daily_cents: number;
+            /** Required Monthly Cents */
+            required_monthly_cents: number;
+            /**
+             * Average Daily Cents
+             * @description Your usual pace across all your cards.
+             */
+            average_daily_cents: number;
+            /** Average Monthly Cents */
+            average_monthly_cents: number;
+            /** Average Window Days */
+            average_window_days: number;
+            /**
+             * Card Daily Cents
+             * @description Your pace on this card since the start.
+             */
+            card_daily_cents: number;
+            /**
+             * Projected Cents
+             * @description Progress by the deadline at your usual pace.
+             */
+            projected_cents: number;
+            /** Projected Met On */
+            projected_met_on: string | null;
+            /**
+             * Value Cents
+             * @description The bonus's value at your point values.
+             */
+            value_cents: number;
+            /** Reasons */
+            reasons: string[];
+        };
         /** CandidateCard */
         CandidateCard: {
             /** Slug */
@@ -1688,6 +1958,17 @@ export interface components {
             period: "month" | "quarter" | "calendar_year" | "cardmember_year" | "lifetime";
             /** Rate After Cap */
             rate_after_cap: string;
+        };
+        /** CardCreditsResponse */
+        CardCreditsResponse: {
+            card: components["schemas"]["CardRef"];
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Credits */
+            credits: components["schemas"]["CreditOut"][];
         };
         /** CardDataStatus */
         CardDataStatus: {
@@ -2099,6 +2380,117 @@ export interface components {
              */
             change_frequency: "monthly" | "quarterly" | "anytime" | "annually" | "automatic";
         };
+        /** CreditOut */
+        CreditOut: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /**
+             * Amount Cents
+             * @description Per period.
+             */
+            amount_cents: number;
+            /**
+             * Frequency
+             * @enum {string}
+             */
+            frequency: "monthly" | "quarterly" | "semiannual" | "annual" | "every_n_years";
+            /** Every N Years */
+            every_n_years: number | null;
+            /**
+             * Reset Basis
+             * @enum {string}
+             */
+            reset_basis: "calendar" | "cardmember_year";
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Next Reset
+             * Format: date
+             * @description The current period's exclusive end.
+             */
+            next_reset: string;
+            /** Used Cents */
+            used_cents: number;
+            /** Left Cents */
+            left_cents: number;
+            /**
+             * Locked
+             * @description Spend-unlocked and not unlocked yet this calendar year.
+             */
+            locked: boolean;
+            /** Unlock Spend Cents */
+            unlock_spend_cents: number | null;
+            /**
+             * Year Spend Cents
+             * @description Net purchases on the card this calendar year.
+             */
+            year_spend_cents: number;
+            /** Reasons */
+            reasons: string[];
+            /**
+             * History
+             * @description Recent past periods, newest first.
+             */
+            history: components["schemas"]["CreditPeriodOut"][];
+        };
+        /** CreditOverviewItem */
+        CreditOverviewItem: {
+            card: components["schemas"]["CardRef"];
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Amount Cents */
+            amount_cents: number;
+            /** Used Cents */
+            used_cents: number;
+            /** Left Cents */
+            left_cents: number;
+            /** Locked */
+            locked: boolean;
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Next Reset
+             * Format: date
+             */
+            next_reset: string;
+            /** Days Until Reset */
+            days_until_reset: number;
+            /**
+             * Resets Soon
+             * @description Money left and it resets within two weeks.
+             */
+            resets_soon: boolean;
+        };
+        /** CreditPeriodOut */
+        CreditPeriodOut: {
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date
+             * @description Exclusive: the next reset.
+             */
+            period_end: string;
+            /** Used Cents */
+            used_cents: number;
+            /** Left Cents */
+            left_cents: number;
+            /** Locked */
+            locked: boolean;
+        };
         /** CreditSummary */
         CreditSummary: {
             /** Name */
@@ -2119,6 +2511,37 @@ export interface components {
              * @description Earned only after this much spend on the card in a calendar year.
              */
             unlock_spend_cents: number | null;
+        };
+        /** CreditUsageIn */
+        CreditUsageIn: {
+            /**
+             * Used Cents
+             * @description Total used in the period.
+             */
+            used_cents: number;
+            /**
+             * Period Start
+             * @description A period's first day; defaults to the current period.
+             */
+            period_start?: string | null;
+        };
+        /** CreditsOverviewResponse */
+        CreditsOverviewResponse: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Items
+             * @description Soonest reset first.
+             */
+            items: components["schemas"]["CreditOverviewItem"][];
+            /**
+             * Left Soon Cents
+             * @description Money left on credits that reset soon.
+             */
+            left_soon_cents: number;
         };
         /** DataReportOut */
         DataReportOut: {
@@ -2196,6 +2619,41 @@ export interface components {
             data_may_differ: string;
             /** No Affiliation */
             no_affiliation: string;
+        };
+        /** DowngradeOut */
+        DowngradeOut: {
+            /**
+             * Slug
+             * @description Catalog card slug (links to the card page).
+             */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Color */
+            color: string;
+            /** Fee Cents */
+            fee_cents: number;
+            /** Marginal Rewards Cents */
+            marginal_rewards_cents: number;
+            /**
+             * Benefits Cents
+             * @description Credits and awards at the usual usage percentage.
+             */
+            benefits_cents: number;
+            /** Net Cents */
+            net_cents: number;
+            /**
+             * Gain Cents
+             * @description Positive: better per year than keeping this card.
+             */
+            gain_cents: number;
+            /**
+             * Notes
+             * @description What the issuer says about this product change.
+             */
+            notes: string | null;
+            /** Reasons */
+            reasons: string[];
         };
         /** EarnSummary */
         EarnSummary: {
@@ -2320,6 +2778,85 @@ export interface components {
             reasons: string[];
             /** Disclaimers */
             disclaimers: string[];
+        };
+        /** FeeCheckResponse */
+        FeeCheckResponse: {
+            card: components["schemas"]["CardRef"];
+            /**
+             * As Of
+             * Format: date
+             * @description Today in your time zone.
+             */
+            as_of: string;
+            /**
+             * Next Fee Date
+             * @description None: the card closes before then.
+             */
+            next_fee_date: string | null;
+            /** Next Fee Cents */
+            next_fee_cents: number;
+            /**
+             * Earns Its Fee
+             * @description Beyond next-best, over the last 12 months.
+             */
+            earns_its_fee: boolean;
+            /** @description Uses the NEXT fee. */
+            trailing_12_months: components["schemas"]["FeeWindowOut"];
+            /** @description Since your last anniversary. */
+            cardmember_year: components["schemas"]["FeeWindowOut"];
+            /**
+             * Downgrades
+             * @description Best first.
+             */
+            downgrades: components["schemas"]["DowngradeOut"][];
+            /** Reasons */
+            reasons: string[];
+        };
+        /** FeeWindowOut */
+        FeeWindowOut: {
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             * @description Inclusive.
+             */
+            end: string;
+            /**
+             * Rewards Cents
+             * @description Rewards actually earned on this card.
+             */
+            rewards_cents: number;
+            /**
+             * Marginal Rewards Cents
+             * @description What this card added over your other cards (beyond next-best).
+             */
+            marginal_rewards_cents: number;
+            /**
+             * Credits Cents
+             * @description Credits you marked as used.
+             */
+            credits_cents: number;
+            /**
+             * Awards Cents
+             * @description Free nights and similar awards, valued in dollars.
+             */
+            awards_cents: number;
+            /** Fee Cents */
+            fee_cents: number;
+            /**
+             * Simple Net Cents
+             * @description rewards + credits + awards - fee.
+             */
+            simple_net_cents: number;
+            /**
+             * Net Cents
+             * @description Beyond next-best: marginal + credits + awards - fee.
+             */
+            net_cents: number;
         };
         /** FitRequest */
         FitRequest: {
@@ -2537,6 +3074,145 @@ export interface components {
             sources: string[];
             /** Last Reviewed On */
             last_reviewed_on?: string | null;
+        };
+        /** ImportBatchOut */
+        ImportBatchOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Source Label */
+            source_label: string | null;
+            /**
+             * Row Count
+             * @description Rows imported.
+             */
+            row_count: number;
+            /**
+             * Remaining Count
+             * @description Of those, still in your transactions.
+             */
+            remaining_count: number;
+        };
+        /** ImportBatchesResponse */
+        ImportBatchesResponse: {
+            /** Batches */
+            batches: components["schemas"]["ImportBatchOut"][];
+        };
+        /** ImportIn */
+        ImportIn: {
+            /** Rows */
+            rows: components["schemas"]["ImportRowIn"][];
+            /**
+             * Source Label
+             * @description e.g. the file name, for your import history.
+             */
+            source_label?: string | null;
+        };
+        /** ImportPreviewResponse */
+        ImportPreviewResponse: {
+            /** Rows */
+            rows: components["schemas"]["ImportRowOut"][];
+            /** Row Count */
+            row_count: number;
+            /**
+             * Error Count
+             * @description Rows with errors.
+             */
+            error_count: number;
+            /** Duplicate Count */
+            duplicate_count: number;
+        };
+        /** ImportRowIn */
+        ImportRowIn: {
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /**
+             * Amount Cents
+             * @description Negative = refund (unless `kind` says otherwise). Never 0.
+             */
+            amount_cents: number;
+            /**
+             * Kind
+             * @description When given, it decides the sign.
+             */
+            kind?: ("purchase" | "refund") | null;
+            /** Merchant Text */
+            merchant_text: string;
+            /**
+             * Category
+             * @description Category slug or name; blank = from merchant.
+             */
+            category?: string | null;
+            /**
+             * User Card Id
+             * @description None = unknown card.
+             */
+            user_card_id?: string | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** ImportRowOut */
+        ImportRowOut: {
+            /**
+             * Index
+             * @description Position in the request's rows (0-based).
+             */
+            index: number;
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "purchase" | "refund";
+            /**
+             * Amount Cents
+             * @description Always positive; `kind` says purchase or refund.
+             */
+            amount_cents: number;
+            /** Merchant Text */
+            merchant_text: string;
+            /** @description Catalog merchant it matched, if any. */
+            merchant: components["schemas"]["MerchantRef"] | null;
+            category: components["schemas"]["CategoryRef"] | null;
+            /**
+             * Category Source
+             * @description merchant: the merchant's category; user: from the file; import_rule: guessed from a merchant name inside the description.
+             */
+            category_source: ("merchant" | "user" | "import_rule") | null;
+            card: components["schemas"]["CardRef"] | null;
+            /** Note */
+            note: string | null;
+            /**
+             * Errors
+             * @description Fix these before importing.
+             */
+            errors: string[];
+            /**
+             * Duplicate
+             * @description Same date, amount, merchant and card as a logged transaction or an earlier row.
+             */
+            duplicate: ("existing" | "in_file") | null;
+            /** Duplicate Of Row */
+            duplicate_of_row: number | null;
+        };
+        /** ImportUndoResponse */
+        ImportUndoResponse: {
+            /** Removed Count */
+            removed_count: number;
         };
         /** IssuerRuleSummary */
         IssuerRuleSummary: {
@@ -3664,6 +4340,11 @@ export interface components {
              * @description Months in order (every month in the range); categories and cards by size.
              */
             groups: components["schemas"]["RewardGroup"][];
+            /**
+             * Unused Credits Cents
+             * @description Statement credits left unused in periods that ended in the range. Also missed value, but kept apart from the rewards figures above.
+             */
+            unused_credits_cents: number;
         };
         /** RotatingSummary */
         RotatingSummary: {
@@ -3724,6 +4405,54 @@ export interface components {
             email_verified: boolean;
             /** Is Admin */
             is_admin: boolean;
+        };
+        /**
+         * SignupBonusIn
+         * @description Start or update tracking. Leave a term out (null) to use the public offer's.
+         */
+        SignupBonusIn: {
+            /**
+             * Started On
+             * @description Defaults to the open date.
+             */
+            started_on?: string | null;
+            /**
+             * Deadline On
+             * @description The last qualifying day.
+             */
+            deadline_on?: string | null;
+            /** Min Spend Cents */
+            min_spend_cents?: number | null;
+            /** Reward Points */
+            reward_points?: number | null;
+            /** Reward Cents */
+            reward_cents?: number | null;
+            /**
+             * Received On
+             * @description When the bonus was paid.
+             */
+            received_on?: string | null;
+        };
+        /** SignupBonusResponse */
+        SignupBonusResponse: {
+            card: components["schemas"]["CardRef"];
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Tracked
+             * @description True once you started tracking this bonus.
+             */
+            tracked: boolean;
+            /** Received On */
+            received_on: string | null;
+            /** @description None: no offer on record; enter yours. */
+            offer: components["schemas"]["BonusOfferOut"] | null;
+            /** @description The public offer, if we have one. */
+            catalog_offer: components["schemas"]["BonusOfferOut"] | null;
+            progress: components["schemas"]["BonusProgressOut"] | null;
         };
         /** SignupBonusSummary */
         SignupBonusSummary: {
@@ -5548,6 +6277,136 @@ export interface operations {
             };
         };
     };
+    previewImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportPreviewResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    importTransactions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatchOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listImportBatches: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatchesResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    undoImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportUndoResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listTransactions: {
         parameters: {
             query?: {
@@ -7055,6 +7914,235 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HouseholdMemberOut"];
                 };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getFeeCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeeCheckResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getCardCredits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardCreditsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setCreditUsage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+                credit_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreditUsageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardCreditsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getCreditsOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditsOverviewResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSignupBonus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignupBonusResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveSignupBonus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignupBonusIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignupBonusResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteSignupBonus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Problem details (RFC 9457) */
             default: {

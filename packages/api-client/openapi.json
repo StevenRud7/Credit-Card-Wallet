@@ -2028,6 +2028,186 @@
         }
       }
     },
+    "/api/v1/transactions/import/preview": {
+      "post": {
+        "tags": [
+          "spending"
+        ],
+        "summary": "Preview Import",
+        "description": "Check rows without saving: errors to fix, auto-filled categories, likely duplicates.",
+        "operationId": "previewImport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportPreviewResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transactions/import": {
+      "post": {
+        "tags": [
+          "spending"
+        ],
+        "summary": "Import Transactions",
+        "description": "Import the rows as one batch (every row must be valid). Undo removes the batch.",
+        "operationId": "importTransactions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportBatchOut"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transactions/import/batches": {
+      "get": {
+        "tags": [
+          "spending"
+        ],
+        "summary": "List Import Batches",
+        "description": "Your recent imports, newest first.",
+        "operationId": "listImportBatches",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportBatchesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transactions/import/batches/{batch_id}": {
+      "delete": {
+        "tags": [
+          "spending"
+        ],
+        "summary": "Undo Import",
+        "description": "Undo an import: delete the batch and every transaction it created.",
+        "operationId": "undoImport",
+        "parameters": [
+          {
+            "name": "batch_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Batch Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportUndoResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/transactions": {
       "get": {
         "tags": [
@@ -4613,6 +4793,355 @@
           }
         }
       }
+    },
+    "/api/v1/cards/{user_card_id}/fee-check": {
+      "get": {
+        "tags": [
+          "trackers"
+        ],
+        "summary": "Get Fee Check",
+        "description": "Is the card worth its annual fee? Simple and beyond-next-best, with downgrades.",
+        "operationId": "getFeeCheck",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeeCheckResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cards/{user_card_id}/credits": {
+      "get": {
+        "tags": [
+          "trackers"
+        ],
+        "summary": "Get Card Credits",
+        "description": "The card's statement credits: this period's used and left, the next reset, and\nrecent periods.",
+        "operationId": "getCardCredits",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardCreditsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cards/{user_card_id}/credits/{credit_key}/usage": {
+      "put": {
+        "tags": [
+          "trackers"
+        ],
+        "summary": "Set Credit Usage",
+        "description": "Record how much of a credit you used in a period (the current one by default).",
+        "operationId": "setCreditUsage",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          },
+          {
+            "name": "credit_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Credit Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreditUsageIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardCreditsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/credits": {
+      "get": {
+        "tags": [
+          "trackers"
+        ],
+        "summary": "Get Credits Overview",
+        "description": "Every open card's current credits, soonest reset first.",
+        "operationId": "getCreditsOverview",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditsOverviewResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cards/{user_card_id}/signup-bonus": {
+      "get": {
+        "tags": [
+          "trackers"
+        ],
+        "summary": "Get Signup Bonus",
+        "description": "Progress toward the card's sign-up bonus: pace, projection, on track or at risk.",
+        "operationId": "getSignupBonus",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupBonusResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "trackers"
+        ],
+        "summary": "Save Signup Bonus",
+        "description": "Start or update tracking (your targeted offer's terms, or mark it received).",
+        "operationId": "saveSignupBonus",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupBonusIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupBonusResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "trackers"
+        ],
+        "summary": "Delete Signup Bonus",
+        "description": "Stop tracking (the public offer still shows).",
+        "operationId": "deleteSignupBonus",
+        "parameters": [
+          {
+            "name": "user_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -5464,6 +5993,191 @@
         "title": "BillAdvice",
         "description": "Set when the bill's card earns only its base rate and a better open card exists."
       },
+      "BonusOfferOut": {
+        "properties": {
+          "min_spend_cents": {
+            "type": "integer",
+            "title": "Min Spend Cents"
+          },
+          "started_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Started On"
+          },
+          "deadline_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Deadline On",
+            "description": "The last qualifying day."
+          },
+          "reward_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reward Points"
+          },
+          "reward_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reward Cents"
+          },
+          "program": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Program",
+            "description": "Program name for points bonuses."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "catalog",
+              "yours"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min_spend_cents",
+          "started_on",
+          "deadline_on",
+          "reward_points",
+          "reward_cents",
+          "program",
+          "source"
+        ],
+        "title": "BonusOfferOut"
+      },
+      "BonusProgressOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "met",
+              "on_track",
+              "at_risk",
+              "missed"
+            ],
+            "title": "Status"
+          },
+          "progress_cents": {
+            "type": "integer",
+            "title": "Progress Cents",
+            "description": "Net purchases on the card in the window so far."
+          },
+          "remaining_cents": {
+            "type": "integer",
+            "title": "Remaining Cents"
+          },
+          "met_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Met On"
+          },
+          "days_left": {
+            "type": "integer",
+            "title": "Days Left"
+          },
+          "required_daily_cents": {
+            "type": "integer",
+            "title": "Required Daily Cents"
+          },
+          "required_monthly_cents": {
+            "type": "integer",
+            "title": "Required Monthly Cents"
+          },
+          "average_daily_cents": {
+            "type": "integer",
+            "title": "Average Daily Cents",
+            "description": "Your usual pace across all your cards."
+          },
+          "average_monthly_cents": {
+            "type": "integer",
+            "title": "Average Monthly Cents"
+          },
+          "average_window_days": {
+            "type": "integer",
+            "title": "Average Window Days"
+          },
+          "card_daily_cents": {
+            "type": "integer",
+            "title": "Card Daily Cents",
+            "description": "Your pace on this card since the start."
+          },
+          "projected_cents": {
+            "type": "integer",
+            "title": "Projected Cents",
+            "description": "Progress by the deadline at your usual pace."
+          },
+          "projected_met_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projected Met On"
+          },
+          "value_cents": {
+            "type": "integer",
+            "title": "Value Cents",
+            "description": "The bonus's value at your point values."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "progress_cents",
+          "remaining_cents",
+          "met_on",
+          "days_left",
+          "required_daily_cents",
+          "required_monthly_cents",
+          "average_daily_cents",
+          "average_monthly_cents",
+          "average_window_days",
+          "card_daily_cents",
+          "projected_cents",
+          "projected_met_on",
+          "value_cents",
+          "reasons"
+        ],
+        "title": "BonusProgressOut"
+      },
       "CandidateCard": {
         "properties": {
           "slug": {
@@ -5698,6 +6412,32 @@
           "rate_after_cap"
         ],
         "title": "CapOut"
+      },
+      "CardCreditsResponse": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "credits": {
+            "items": {
+              "$ref": "#/components/schemas/CreditOut"
+            },
+            "type": "array",
+            "title": "Credits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "as_of",
+          "credits"
+        ],
+        "title": "CardCreditsResponse"
       },
       "CardDataStatus": {
         "properties": {
@@ -6807,6 +7547,228 @@
         ],
         "title": "ChoiceSummary"
       },
+      "CreditOut": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents",
+            "description": "Per period."
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "monthly",
+              "quarterly",
+              "semiannual",
+              "annual",
+              "every_n_years"
+            ],
+            "title": "Frequency"
+          },
+          "every_n_years": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Every N Years"
+          },
+          "reset_basis": {
+            "type": "string",
+            "enum": [
+              "calendar",
+              "cardmember_year"
+            ],
+            "title": "Reset Basis"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "next_reset": {
+            "type": "string",
+            "format": "date",
+            "title": "Next Reset",
+            "description": "The current period's exclusive end."
+          },
+          "used_cents": {
+            "type": "integer",
+            "title": "Used Cents"
+          },
+          "left_cents": {
+            "type": "integer",
+            "title": "Left Cents"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked",
+            "description": "Spend-unlocked and not unlocked yet this calendar year."
+          },
+          "unlock_spend_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unlock Spend Cents"
+          },
+          "year_spend_cents": {
+            "type": "integer",
+            "title": "Year Spend Cents",
+            "description": "Net purchases on the card this calendar year."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/CreditPeriodOut"
+            },
+            "type": "array",
+            "title": "History",
+            "description": "Recent past periods, newest first."
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "name",
+          "amount_cents",
+          "frequency",
+          "every_n_years",
+          "reset_basis",
+          "period_start",
+          "next_reset",
+          "used_cents",
+          "left_cents",
+          "locked",
+          "unlock_spend_cents",
+          "year_spend_cents",
+          "reasons",
+          "history"
+        ],
+        "title": "CreditOut"
+      },
+      "CreditOverviewItem": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents"
+          },
+          "used_cents": {
+            "type": "integer",
+            "title": "Used Cents"
+          },
+          "left_cents": {
+            "type": "integer",
+            "title": "Left Cents"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "next_reset": {
+            "type": "string",
+            "format": "date",
+            "title": "Next Reset"
+          },
+          "days_until_reset": {
+            "type": "integer",
+            "title": "Days Until Reset"
+          },
+          "resets_soon": {
+            "type": "boolean",
+            "title": "Resets Soon",
+            "description": "Money left and it resets within two weeks."
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "key",
+          "name",
+          "amount_cents",
+          "used_cents",
+          "left_cents",
+          "locked",
+          "period_start",
+          "next_reset",
+          "days_until_reset",
+          "resets_soon"
+        ],
+        "title": "CreditOverviewItem"
+      },
+      "CreditPeriodOut": {
+        "properties": {
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End",
+            "description": "Exclusive: the next reset."
+          },
+          "used_cents": {
+            "type": "integer",
+            "title": "Used Cents"
+          },
+          "left_cents": {
+            "type": "integer",
+            "title": "Left Cents"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "period_start",
+          "period_end",
+          "used_cents",
+          "left_cents",
+          "locked"
+        ],
+        "title": "CreditPeriodOut"
+      },
       "CreditSummary": {
         "properties": {
           "name": {
@@ -6866,6 +7828,64 @@
           "unlock_spend_cents"
         ],
         "title": "CreditSummary"
+      },
+      "CreditUsageIn": {
+        "properties": {
+          "used_cents": {
+            "type": "integer",
+            "maximum": 100000000.0,
+            "minimum": 0.0,
+            "title": "Used Cents",
+            "description": "Total used in the period."
+          },
+          "period_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Start",
+            "description": "A period's first day; defaults to the current period."
+          }
+        },
+        "type": "object",
+        "required": [
+          "used_cents"
+        ],
+        "title": "CreditUsageIn"
+      },
+      "CreditsOverviewResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CreditOverviewItem"
+            },
+            "type": "array",
+            "title": "Items",
+            "description": "Soonest reset first."
+          },
+          "left_soon_cents": {
+            "type": "integer",
+            "title": "Left Soon Cents",
+            "description": "Money left on credits that reset soon."
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "items",
+          "left_soon_cents"
+        ],
+        "title": "CreditsOverviewResponse"
       },
       "DataReportOut": {
         "properties": {
@@ -7068,6 +8088,78 @@
           "no_affiliation"
         ],
         "title": "DisclaimersResponse"
+      },
+      "DowngradeOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "description": "Catalog card slug (links to the card page)."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "fee_cents": {
+            "type": "integer",
+            "title": "Fee Cents"
+          },
+          "marginal_rewards_cents": {
+            "type": "integer",
+            "title": "Marginal Rewards Cents"
+          },
+          "benefits_cents": {
+            "type": "integer",
+            "title": "Benefits Cents",
+            "description": "Credits and awards at the usual usage percentage."
+          },
+          "net_cents": {
+            "type": "integer",
+            "title": "Net Cents"
+          },
+          "gain_cents": {
+            "type": "integer",
+            "title": "Gain Cents",
+            "description": "Positive: better per year than keeping this card."
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes",
+            "description": "What the issuer says about this product change."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "color",
+          "fee_cents",
+          "marginal_rewards_cents",
+          "benefits_cents",
+          "net_cents",
+          "gain_cents",
+          "notes",
+          "reasons"
+        ],
+        "title": "DowngradeOut"
       },
       "EarnSummary": {
         "properties": {
@@ -7405,6 +8497,139 @@
           "disclaimers"
         ],
         "title": "EcosystemResponse"
+      },
+      "FeeCheckResponse": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of",
+            "description": "Today in your time zone."
+          },
+          "next_fee_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Fee Date",
+            "description": "None: the card closes before then."
+          },
+          "next_fee_cents": {
+            "type": "integer",
+            "title": "Next Fee Cents"
+          },
+          "earns_its_fee": {
+            "type": "boolean",
+            "title": "Earns Its Fee",
+            "description": "Beyond next-best, over the last 12 months."
+          },
+          "trailing_12_months": {
+            "$ref": "#/components/schemas/FeeWindowOut",
+            "description": "Uses the NEXT fee."
+          },
+          "cardmember_year": {
+            "$ref": "#/components/schemas/FeeWindowOut",
+            "description": "Since your last anniversary."
+          },
+          "downgrades": {
+            "items": {
+              "$ref": "#/components/schemas/DowngradeOut"
+            },
+            "type": "array",
+            "title": "Downgrades",
+            "description": "Best first."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "as_of",
+          "next_fee_date",
+          "next_fee_cents",
+          "earns_its_fee",
+          "trailing_12_months",
+          "cardmember_year",
+          "downgrades",
+          "reasons"
+        ],
+        "title": "FeeCheckResponse"
+      },
+      "FeeWindowOut": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End",
+            "description": "Inclusive."
+          },
+          "rewards_cents": {
+            "type": "integer",
+            "title": "Rewards Cents",
+            "description": "Rewards actually earned on this card."
+          },
+          "marginal_rewards_cents": {
+            "type": "integer",
+            "title": "Marginal Rewards Cents",
+            "description": "What this card added over your other cards (beyond next-best)."
+          },
+          "credits_cents": {
+            "type": "integer",
+            "title": "Credits Cents",
+            "description": "Credits you marked as used."
+          },
+          "awards_cents": {
+            "type": "integer",
+            "title": "Awards Cents",
+            "description": "Free nights and similar awards, valued in dollars."
+          },
+          "fee_cents": {
+            "type": "integer",
+            "title": "Fee Cents"
+          },
+          "simple_net_cents": {
+            "type": "integer",
+            "title": "Simple Net Cents",
+            "description": "rewards + credits + awards - fee."
+          },
+          "net_cents": {
+            "type": "integer",
+            "title": "Net Cents",
+            "description": "Beyond next-best: marginal + credits + awards - fee."
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "rewards_cents",
+          "marginal_rewards_cents",
+          "credits_cents",
+          "awards_cents",
+          "fee_cents",
+          "simple_net_cents",
+          "net_cents"
+        ],
+        "title": "FeeWindowOut"
       },
       "FitRequest": {
         "properties": {
@@ -7926,6 +9151,369 @@
         ],
         "title": "HouseholdSharing",
         "description": "Who a program's points can be moved to, besides your own accounts."
+      },
+      "ImportBatchOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "source_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Label"
+          },
+          "row_count": {
+            "type": "integer",
+            "title": "Row Count",
+            "description": "Rows imported."
+          },
+          "remaining_count": {
+            "type": "integer",
+            "title": "Remaining Count",
+            "description": "Of those, still in your transactions."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "source_label",
+          "row_count",
+          "remaining_count"
+        ],
+        "title": "ImportBatchOut"
+      },
+      "ImportBatchesResponse": {
+        "properties": {
+          "batches": {
+            "items": {
+              "$ref": "#/components/schemas/ImportBatchOut"
+            },
+            "type": "array",
+            "title": "Batches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "batches"
+        ],
+        "title": "ImportBatchesResponse"
+      },
+      "ImportIn": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ImportRowIn"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "minItems": 1,
+            "title": "Rows"
+          },
+          "source_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Label",
+            "description": "e.g. the file name, for your import history."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "title": "ImportIn"
+      },
+      "ImportPreviewResponse": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ImportRowOut"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "row_count": {
+            "type": "integer",
+            "title": "Row Count"
+          },
+          "error_count": {
+            "type": "integer",
+            "title": "Error Count",
+            "description": "Rows with errors."
+          },
+          "duplicate_count": {
+            "type": "integer",
+            "title": "Duplicate Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows",
+          "row_count",
+          "error_count",
+          "duplicate_count"
+        ],
+        "title": "ImportPreviewResponse"
+      },
+      "ImportRowIn": {
+        "properties": {
+          "occurred_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Occurred On"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "maximum": 100000000.0,
+            "minimum": -100000000.0,
+            "title": "Amount Cents",
+            "description": "Negative = refund (unless `kind` says otherwise). Never 0."
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "purchase",
+                  "refund"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind",
+            "description": "When given, it decides the sign."
+          },
+          "merchant_text": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Merchant Text"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "Category slug or name; blank = from merchant."
+          },
+          "user_card_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Card Id",
+            "description": "None = unknown card."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "occurred_on",
+          "amount_cents",
+          "merchant_text"
+        ],
+        "title": "ImportRowIn"
+      },
+      "ImportRowOut": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index",
+            "description": "Position in the request's rows (0-based)."
+          },
+          "occurred_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Occurred On"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "purchase",
+              "refund"
+            ],
+            "title": "Kind"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents",
+            "description": "Always positive; `kind` says purchase or refund."
+          },
+          "merchant_text": {
+            "type": "string",
+            "title": "Merchant Text"
+          },
+          "merchant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MerchantRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Catalog merchant it matched, if any."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CategoryRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "category_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "merchant",
+                  "user",
+                  "import_rule"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Source",
+            "description": "merchant: the merchant's category; user: from the file; import_rule: guessed from a merchant name inside the description."
+          },
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors",
+            "description": "Fix these before importing."
+          },
+          "duplicate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "existing",
+                  "in_file"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate",
+            "description": "Same date, amount, merchant and card as a logged transaction or an earlier row."
+          },
+          "duplicate_of_row": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate Of Row"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "occurred_on",
+          "kind",
+          "amount_cents",
+          "merchant_text",
+          "merchant",
+          "category",
+          "category_source",
+          "card",
+          "note",
+          "errors",
+          "duplicate",
+          "duplicate_of_row"
+        ],
+        "title": "ImportRowOut"
+      },
+      "ImportUndoResponse": {
+        "properties": {
+          "removed_count": {
+            "type": "integer",
+            "title": "Removed Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "removed_count"
+        ],
+        "title": "ImportUndoResponse"
       },
       "IssuerRuleSummary": {
         "properties": {
@@ -10750,6 +12338,11 @@
             "type": "array",
             "title": "Groups",
             "description": "Months in order (every month in the range); categories and cards by size."
+          },
+          "unused_credits_cents": {
+            "type": "integer",
+            "title": "Unused Credits Cents",
+            "description": "Statement credits left unused in periods that ended in the range. Also missed value, but kept apart from the rewards figures above."
           }
         },
         "type": "object",
@@ -10759,7 +12352,8 @@
           "group_by",
           "totals",
           "unknown_card_count",
-          "groups"
+          "groups",
+          "unused_credits_cents"
         ],
         "title": "RewardsSummaryResponse"
       },
@@ -10926,6 +12520,164 @@
           "is_admin"
         ],
         "title": "SessionUser"
+      },
+      "SignupBonusIn": {
+        "properties": {
+          "started_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started On",
+            "description": "Defaults to the open date."
+          },
+          "deadline_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline On",
+            "description": "The last qualifying day."
+          },
+          "min_spend_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Spend Cents"
+          },
+          "reward_points": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reward Points"
+          },
+          "reward_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reward Cents"
+          },
+          "received_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received On",
+            "description": "When the bonus was paid."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SignupBonusIn",
+        "description": "Start or update tracking. Leave a term out (null) to use the public offer's."
+      },
+      "SignupBonusResponse": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "tracked": {
+            "type": "boolean",
+            "title": "Tracked",
+            "description": "True once you started tracking this bonus."
+          },
+          "received_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received On"
+          },
+          "offer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BonusOfferOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None: no offer on record; enter yours."
+          },
+          "catalog_offer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BonusOfferOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The public offer, if we have one."
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BonusProgressOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "as_of",
+          "tracked",
+          "received_on",
+          "offer",
+          "catalog_offer",
+          "progress"
+        ],
+        "title": "SignupBonusResponse"
       },
       "SignupBonusSummary": {
         "properties": {
