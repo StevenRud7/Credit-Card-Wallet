@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import UTC, date, datetime
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Annotated
 
 from fastapi import APIRouter, Query
@@ -9,7 +10,7 @@ from app.content import disclaimers
 from app.db.session import DbSession
 from app.errors import ProblemError
 from app.models import RewardProgram
-from app.models.enums import CardKind, CardStatus
+from app.models.enums import CardKind, CardStatus, DataStatus
 from app.repositories.catalog import (
     CardFilters,
     CatalogCardRow,
@@ -28,13 +29,20 @@ from app.schemas.catalog import (
     ChoiceSummary,
     CreditSummary,
     EarnSummary,
+    HouseholdSharing,
+    IssuerRuleSummary,
     MerchantInfo,
+    PointAwardSummary,
     PoolingSummary,
+    ProductChangeCard,
+    ProductChangeSummary,
     ProgramInfo,
+    ProgramSharing,
     ProgramSummary,
     RotatingSummary,
     SignupBonusSummary,
     SourceSummary,
+    TransferPartnerSummary,
 )
 from app.schemas.reports import MerchantCoding, MerchantDetail, NamedRef
 from app.services.merchant_codings import merchant_belief
@@ -60,6 +68,7 @@ async def list_cards(
         min_fee_cents=params.min_fee_cents,
         max_fee_cents=params.max_fee_cents,
         query=params.q,
+        sort=params.sort,
     )
     rows = await CatalogRepository(session).verified_cards(today, filters)
     return CatalogCardsResponse(
@@ -71,7 +80,8 @@ async def list_cards(
 
 @router.get("/cards/{slug}", operation_id="getCatalogCard")
 async def get_card(slug: str, session: DbSession) -> CatalogCardResponse:
-    """One verified card: full terms, exclusions, pooling, rotating calendar and sources."""
+    """One verified card: full terms, exclusions, pooling, rotating calendar, sources,
+    transfer partners, issuer rules, product changes, point awards and points sharing."""
     today = _today()
     row = await CatalogRepository(session).card_detail(slug, today)
     if row is None:
@@ -82,13 +92,82 @@ async def get_card(slug: str, session: DbSession) -> CatalogCardResponse:
         upcoming_rotating=[_rotating(r) for r in later],
         exclusions=row.exclusions,
         pooling=[
-            PoolingSummary(pools_into=_program(p.program), requires_any=p.requires_any)
+            PoolingSummary(
+                pools_into=_program(p.program), requires_any=p.requires_any, household=p.household
+            )
             for p in row.pooling
         ],
         choice_options=[
             ChoiceSummary.model_validate(c, from_attributes=True) for c in row.choice_options
         ],
         sources=[SourceSummary.model_validate(s, from_attributes=True) for s in row.sources],
+        transfer_partners=[
+            TransferPartnerSummary(
+                from_program=_program(t.from_program),
+                to_program=_program(t.to_program),
+                ratio_from=t.partner.ratio_from,
+                ratio_to=t.partner.ratio_to,
+                requires_any=t.requires_any,
+                applies_to_this_card=t.applies,
+                notes=t.partner.notes,
+                sources=list(t.partner.sources or []),
+            )
+            for t in row.transfers
+        ],
+        issuer_rules=[
+            IssuerRuleSummary(
+                slug=r.rule.slug,
+                name=r.rule.name,
+                rule_type=r.rule.rule_type.value,
+                explanation=r.rule.explanation,
+                confidence=r.rule.confidence.value,
+                verified=r.rule.data_status is DataStatus.VERIFIED,
+                last_reviewed_on=r.rule.last_reviewed_on,
+                sources=r.sources,
+            )
+            for r in row.issuer_rules
+        ],
+        product_changes=[
+            ProductChangeSummary(
+                direction="to" if p.direction == "to" else "from",
+                card=ProductChangeCard(
+                    slug=p.card.slug,
+                    name=p.card.name,
+                    in_catalog=p.card.data_status is DataStatus.VERIFIED,
+                ),
+                kind=p.path.kind.value if p.path.kind else None,
+                confidence=p.path.confidence.value if p.path.confidence else None,
+                notes=p.path.notes,
+                sources=list(p.path.sources or []),
+            )
+            for p in row.product_changes
+        ],
+        point_awards=[
+            PointAwardSummary(
+                name=a.award.name,
+                points=a.award.points,
+                program=_program(a.program),
+                frequency=a.award.frequency.value,
+                every_n_years=a.award.every_n_years,
+                unlock_spend_cents=a.award.unlock_spend_cents,
+                estimated_cents=int(
+                    (Decimal(a.award.points) * a.program.default_cpp).quantize(
+                        Decimal(1), rounding=ROUND_HALF_UP
+                    )
+                ),
+                notes=a.award.notes,
+            )
+            for a in row.awards
+        ],
+        household_sharing=[
+            ProgramSharing(
+                program=_program(program),
+                sharing=HouseholdSharing.model_validate(program.household_sharing)
+                if program.household_sharing
+                else None,
+            )
+            for program in [row.program, *(p.program for p in row.pooling)]
+        ],
     )
     return CatalogCardResponse(as_of=today, card=detail, disclaimer=disclaimers.VERIFY_WITH_ISSUER)
 

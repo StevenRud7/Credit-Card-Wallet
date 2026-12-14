@@ -18,6 +18,9 @@ class CardQuery(BaseModel):
     min_fee_cents: int | None = Field(default=None, ge=0)
     max_fee_cents: int | None = Field(default=None, ge=0)
     q: str | None = Field(default=None, max_length=100, description="Card or issuer name contains")
+    sort: Literal["issuer", "name", "fee_asc", "fee_desc"] = Field(
+        default="issuer", description="Order: issuer then name (default), name, or annual fee."
+    )
 
 
 class ProgramSummary(BaseModel):
@@ -93,6 +96,90 @@ class CatalogCard(BaseModel):
 class PoolingSummary(BaseModel):
     pools_into: ProgramSummary
     requires_any: list[str] = Field(description="Card names; holding any one unlocks pooling.")
+    household: bool = Field(
+        default=False,
+        description="A household member's qualifying card also unlocks it (the issuer lets "
+        "points move to one household member).",
+    )
+
+
+class HouseholdSharing(BaseModel):
+    """Who a program's points can be moved to, besides your own accounts."""
+
+    allowed: bool
+    scope: Literal["none", "authorized_users", "household", "anyone"]
+    fee_free: bool
+    fee: str | None = None
+    max_recipients: int | None = None
+    annual_limit_points: int | None = None
+    conditions: str | None = None
+    notes: str | None = None
+    effective_from: date | None = None
+    confidence: Literal["official", "widely_reported", "anecdotal"]
+    sources: list[str]
+    last_reviewed_on: date | None = None
+
+
+class ProgramSharing(BaseModel):
+    program: ProgramSummary
+    sharing: HouseholdSharing | None = Field(description="Null: not researched yet.")
+
+
+class TransferPartnerSummary(BaseModel):
+    from_program: ProgramSummary
+    to_program: ProgramSummary
+    ratio_from: int = Field(description="Points you transfer.")
+    ratio_to: int = Field(description="Partner points you get for them.")
+    requires_any: list[str] = Field(
+        description="Card names; this ratio needs one of them. Empty: any card in the program."
+    )
+    applies_to_this_card: bool
+    notes: str | None
+    sources: list[str]
+
+
+class IssuerRuleSummary(BaseModel):
+    slug: str
+    name: str
+    rule_type: str
+    explanation: str
+    confidence: Literal["official", "widely_reported", "anecdotal"] = Field(
+        description="official: on the issuer's pages; widely_reported: reviewers agree; "
+        "anecdotal: one source or sources disagree."
+    )
+    verified: bool = Field(description="False: still being confirmed.")
+    last_reviewed_on: date | None
+    sources: list[str]
+
+
+class ProductChangeCard(BaseModel):
+    slug: str
+    name: str
+    in_catalog: bool = Field(description="Verified, so it has its own page.")
+
+
+class ProductChangeSummary(BaseModel):
+    direction: Literal["to", "from"] = Field(
+        description="'to': this card can change into `card`; 'from': `card` can change into it."
+    )
+    card: ProductChangeCard
+    kind: Literal["downgrade", "upgrade", "lateral"] | None
+    confidence: Literal["official", "widely_reported", "anecdotal"] | None
+    notes: str | None
+    sources: list[str]
+
+
+class PointAwardSummary(BaseModel):
+    name: str
+    points: int
+    program: ProgramSummary
+    frequency: Literal["monthly", "quarterly", "semiannual", "annual", "every_n_years"]
+    every_n_years: int | None
+    unlock_spend_cents: int | None = Field(
+        description="Earned only after this much spend on the card in the period."
+    )
+    estimated_cents: int = Field(description="Points x the program's default value.")
+    notes: str | None
 
 
 class SourceSummary(BaseModel):
@@ -117,6 +204,15 @@ class CatalogCardDetail(CatalogCard):
     pooling: list[PoolingSummary]
     choice_options: list[ChoiceSummary]
     sources: list[SourceSummary] = Field(description="Pages the card was verified against.")
+    transfer_partners: list[TransferPartnerSummary] = Field(
+        description="Partners of the card's program and of programs it can pool into."
+    )
+    issuer_rules: list[IssuerRuleSummary] = Field(description="Issuer rules for applying.")
+    product_changes: list[ProductChangeSummary]
+    point_awards: list[PointAwardSummary]
+    household_sharing: list[ProgramSharing] = Field(
+        description="Points sharing for the card's program and the programs it can pool into."
+    )
 
 
 class CatalogCardsResponse(BaseModel):

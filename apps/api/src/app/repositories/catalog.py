@@ -18,18 +18,22 @@ from app.models import (
     CardCategoryExclusion,
     CardCredit,
     CardFee,
+    CardPointAward,
     Category,
     ChoiceCategoryOption,
     DataSource,
     EarnRule,
     FieldProvenance,
     Issuer,
+    IssuerRule,
     Merchant,
     Network,
     PointPoolingRule,
+    ProductChangePath,
     RewardProgram,
     RotatingCalendar,
     SignupBonus,
+    TransferPartner,
 )
 from app.models.enums import CardKind, CardStatus, DataStatus
 
@@ -70,6 +74,36 @@ class RotatingRow:
 class PoolingRow:
     program: RewardProgram
     requires_any: list[str]  # card names
+    household: bool = False
+
+
+@dataclass
+class TransferRow:
+    partner: TransferPartner
+    from_program: RewardProgram
+    to_program: RewardProgram
+    requires_any: list[str]  # card names; empty = any card earning the program
+    # The ratio applies to this card (no requirement, or this card is one of them).
+    applies: bool
+
+
+@dataclass
+class IssuerRuleRow:
+    rule: IssuerRule
+    sources: list[str]
+
+
+@dataclass
+class ProductChangeRow:
+    path: ProductChangePath
+    direction: str  # "to": this card can change into `card`; "from": `card` can change into it
+    card: Card
+
+
+@dataclass
+class AwardRow:
+    award: CardPointAward
+    program: RewardProgram
 
 
 @dataclass
@@ -101,6 +135,10 @@ class CatalogCardRow:
     pooling: list[PoolingRow] = field(default_factory=list)
     sources: list[SourceRow] = field(default_factory=list)
     choice_options: list[ChoiceRow] = field(default_factory=list)
+    transfers: list[TransferRow] = field(default_factory=list)
+    issuer_rules: list[IssuerRuleRow] = field(default_factory=list)
+    product_changes: list[ProductChangeRow] = field(default_factory=list)
+    awards: list[AwardRow] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,6 +150,30 @@ class CardFilters:
     min_fee_cents: int | None = None
     max_fee_cents: int | None = None
     query: str | None = None  # name contains (case-insensitive)
+    # "issuer" (issuer, then name) | "name" | "fee_asc" | "fee_desc"
+    sort: str = "issuer"
+
+
+def _sort_key(row: CatalogCardRow, sort: str) -> tuple[object, ...]:
+    fee = row.fee.annual_fee_cents if row.fee else 0
+    name = row.card.name.lower()
+    if sort == "name":
+        return (name,)
+    if sort == "fee_asc":
+        return (fee, name)
+    if sort == "fee_desc":
+        return (-fee, name)
+    return (row.issuer.name.lower(), name)
+
+
+def rule_applies(scope: dict[str, Any], card: Card) -> bool:
+    """Whether an issuer rule's `scope` covers applications for `card` (same issuer)."""
+    if card.slug in (scope.get("cards") or []):
+        return True
+    if not scope.get("all_issuer_cards"):
+        return False
+    kind = scope.get("card_kind")
+    return kind is None or kind == card.card_kind.value
 
 
 def _apply_filters(stmt: Any, f: CardFilters) -> Any:
@@ -194,7 +256,7 @@ class CatalogRepository:
         for card_id, earn_rows in by_card.items():
             rows[card_id].earn = earn_rows
         await self._rotating(rows, on)
-        return list(rows.values())
+        return sorted(rows.values(), key=lambda r: _sort_key(r, f.sort))
 
     async def card_detail(self, slug: str, on: date) -> CatalogCardRow | None:
         found = await self.verified_cards(on, slug=slug)
@@ -233,7 +295,9 @@ class CatalogRepository:
                 .all()
             )
             if program is not None:
-                row.pooling.append(PoolingRow(program=program, requires_any=list(names)))
+                row.pooling.append(
+                    PoolingRow(program=program, requires_any=list(names), household=rule.household)
+                )
 
         options = (
             (
@@ -265,7 +329,117 @@ class CatalogRepository:
         )
         for url, kind in sources:
             row.sources.append(SourceRow(url=url, kind=str(kind)))
+        await self._explorer_details(row, on)
         return row
+
+    async def _explorer_details(self, row: CatalogCardRow, on: date) -> None:
+        """Transfer partners, issuer rules, product changes and point awards."""
+        card = row.card
+        # Partners of the card's own program and of the programs its points can pool into.
+        program_ids = [row.program.id, *(p.program.id for p in row.pooling)]
+        partners = (
+            (
+                await self.session.execute(
+                    select(TransferPartner).where(
+                        TransferPartner.from_program_id.in_(program_ids),
+                        in_force(TransferPartner, on),
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        wanted = {t.to_program_id for t in partners} | set(program_ids)
+        programs = {
+            p.id: p
+            for p in (
+                await self.session.execute(
+                    select(RewardProgram).where(RewardProgram.id.in_(wanted))
+                )
+            ).scalars()
+        }
+        card_names = await self._card_names({c for t in partners for c in t.requires_any_card_ids})
+        for t in partners:
+            row.transfers.append(
+                TransferRow(
+                    partner=t,
+                    from_program=programs[t.from_program_id],
+                    to_program=programs[t.to_program_id],
+                    requires_any=[
+                        card_names[c] for c in t.requires_any_card_ids if c in card_names
+                    ],
+                    applies=not t.requires_any_card_ids or card.id in t.requires_any_card_ids,
+                )
+            )
+        row.transfers.sort(
+            key=lambda r: (
+                r.from_program.id != row.program.id,
+                r.from_program.name,
+                r.to_program.name.lower(),
+                not r.applies,
+            )
+        )
+
+        rules = (
+            (
+                await self.session.execute(
+                    select(IssuerRule)
+                    .where(
+                        IssuerRule.issuer_id == card.issuer_id,
+                        IssuerRule.data_status.in_([DataStatus.VERIFIED, DataStatus.NEEDS_REVIEW]),
+                    )
+                    .order_by(IssuerRule.name)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        applying = [r for r in rules if rule_applies(r.scope or {}, card)]
+        source_ids = {s for r in applying for s in r.source_ids}
+        urls: dict[UUID, str] = {}
+        if source_ids:
+            result = await self.session.execute(
+                select(DataSource.id, DataSource.url).where(DataSource.id.in_(source_ids))
+            )
+            urls = {source_id: url for source_id, url in result}
+        row.issuer_rules = [
+            IssuerRuleRow(rule=r, sources=[urls[s] for s in r.source_ids if s in urls])
+            for r in applying
+        ]
+
+        paths = await self.session.execute(
+            select(ProductChangePath, Card)
+            .join(
+                Card,
+                or_(
+                    (ProductChangePath.from_card_id == card.id)
+                    & (Card.id == ProductChangePath.to_card_id),
+                    (ProductChangePath.to_card_id == card.id)
+                    & (Card.id == ProductChangePath.from_card_id),
+                ),
+            )
+            .order_by(Card.name)
+        )
+        row.product_changes = [
+            ProductChangeRow(
+                path=path, direction="to" if path.from_card_id == card.id else "from", card=other
+            )
+            for path, other in paths
+        ]
+
+        awards = await self.session.execute(
+            select(CardPointAward, RewardProgram)
+            .join(RewardProgram, CardPointAward.program_id == RewardProgram.id)
+            .where(CardPointAward.card_id == card.id, in_force(CardPointAward, on))
+            .order_by(CardPointAward.name)
+        )
+        row.awards = [AwardRow(award=a, program=p) for a, p in awards]
+
+    async def _card_names(self, ids: set[UUID]) -> dict[UUID, str]:
+        if not ids:
+            return {}
+        result = await self.session.execute(select(Card.id, Card.name).where(Card.id.in_(ids)))
+        return {card_id: name for card_id, name in result}
 
     async def programs(self) -> Sequence[tuple[RewardProgram, str | None]]:
         result = await self.session.execute(
