@@ -25,6 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.domain.best_card import explain
 from app.domain.scoring import ScoredTransaction
 from app.models import Card, UserCard
+from app.services.credits_tracker import unused_credits_cents
 from app.services.lookup import humanize, slug_names
 from app.services.rewards import score_user
 from app.services.spending import CardInfo, SpendingService, TxFilters, TxRow
@@ -78,6 +79,8 @@ class Summary:
     totals: Tally
     unknown_card_count: int
     groups: list[Group]
+    # Credits left unused in periods that ended in the range (separate from `missed`).
+    unused_credits_cents: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -161,7 +164,8 @@ class DashboardService:
         ordered = list(groups.values())
         if group_by != "month":
             ordered.sort(key=lambda g: (-g.tally.earned - g.tally.missed, g.label))
-        return Summary(date_from, date_to, group_by, totals, unknown, ordered)
+        unused = await unused_credits_cents(self.session, self.user_id, date_from, date_to)
+        return Summary(date_from, date_to, group_by, totals, unknown, ordered, unused)
 
     @staticmethod
     def _group_for(row: TxRow, group_by: GroupBy, groups: dict[str, Group]) -> Group:

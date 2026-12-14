@@ -73,6 +73,7 @@ async def get_summary(
             RewardGroup(key=g.key, label=g.label, color=g.color, **_figures(g.tally))
             for g in summary.groups
         ],
+        unused_credits_cents=summary.unused_credits_cents,
     )
 
 

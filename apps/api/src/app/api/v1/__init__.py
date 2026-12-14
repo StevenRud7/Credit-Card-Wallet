@@ -16,6 +16,7 @@ from app.api.v1 import (
     changelog,
     health,
     household,
+    imports,
     me,
     meta,
     mfa,
@@ -25,6 +26,7 @@ from app.api.v1 import (
     reports,
     rewards,
     spending,
+    trackers,
     wallet,
 )
 from app.errors import PROBLEM_JSON, Problem
@@ -46,6 +48,7 @@ api_router.include_router(catalog.router)
 api_router.include_router(auth.router)
 api_router.include_router(me.router)
 api_router.include_router(wallet.router)
+api_router.include_router(imports.router)
 api_router.include_router(spending.router)
 api_router.include_router(recurring.router)
 api_router.include_router(rewards.router)
@@ -56,3 +59,4 @@ api_router.include_router(changelog.router)
 api_router.include_router(admin.router)
 api_router.include_router(planner.router)
 api_router.include_router(household.router)
+api_router.include_router(trackers.router)

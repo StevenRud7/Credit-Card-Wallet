@@ -52,6 +52,10 @@ class RewardsSummaryResponse(BaseModel):
     groups: list[RewardGroup] = Field(
         description="Months in order (every month in the range); categories and cards by size."
     )
+    unused_credits_cents: int = Field(
+        description="Statement credits left unused in periods that ended in the range. Also "
+        "missed value, but kept apart from the rewards figures above."
+    )
 
 
 class MissedItem(BaseModel):

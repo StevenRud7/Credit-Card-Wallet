@@ -128,22 +128,41 @@ class CreditUsage(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
 
 
 class SignupBonusTracker(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
+    """One per wallet card. The offer is the catalog's (`signup_bonus_id`) unless the user
+    entered their own (a targeted offer): `min_spend_cents` and one of `reward_points` /
+    `reward_cents` override it, and `deadline_on` is always the last qualifying day."""
+
     __tablename__ = "signup_bonus_trackers"
 
     user_card_id: Mapped[UUID] = mapped_column(index=True)
-    signup_bonus_id: Mapped[UUID] = mapped_column(
-        ForeignKey("signup_bonuses.id", ondelete="RESTRICT")
+    # NULL: no catalog offer (the user's own offer terms are used).
+    signup_bonus_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("signup_bonuses.id", ondelete="SET NULL")
     )
     started_on: Mapped[date]
     deadline_on: Mapped[date]
+    # Progress when the tracker was last saved (the live figure is computed).
     spend_counted_cents: Mapped[Cents] = mapped_column(default=0)
     status: Mapped[BonusTrackerStatus] = mapped_column(
         str_enum(BonusTrackerStatus), default=BonusTrackerStatus.IN_PROGRESS
     )
+    # Targeted-offer overrides (NULL: the catalog offer's).
+    min_spend_cents: Mapped[Cents | None]
+    reward_points: Mapped[int | None]
+    reward_cents: Mapped[Cents | None]
+    # When the issuer paid the bonus (the user marks it received).
+    received_on: Mapped[date | None]
 
     __table_args__ = (
         *owned_ref("signup_bonus_trackers", "user_card_id", "user_cards", on_delete="CASCADE"),
+        UniqueConstraint("user_card_id"),
         CheckConstraint("deadline_on >= started_on", name="deadline_after_start"),
+        CheckConstraint(
+            "min_spend_cents IS NULL OR min_spend_cents >= 0", name="min_spend_non_negative"
+        ),
+        CheckConstraint("reward_points IS NULL OR reward_points > 0", name="points_positive"),
+        CheckConstraint("reward_cents IS NULL OR reward_cents > 0", name="cents_positive"),
+        CheckConstraint("reward_points IS NULL OR reward_cents IS NULL", name="points_or_cents"),
     )
 
 
