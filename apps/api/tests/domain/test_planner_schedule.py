@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Mapping
 from datetime import date, timedelta
 from decimal import Decimal
@@ -21,9 +22,10 @@ from app.domain.planner.schedule import (
     plan,
     score_ok,
 )
-from app.domain.planner.value import fit_valuer, yearly_spending
+from app.domain.planner.value import compact, fit_valuer, yearly_spending
 from app.domain.types import Spend, Transaction
-from tests.domain.builders import base, card, ctx, wallet_card
+from tests.domain import typical_wallet as tw
+from tests.domain.builders import base, card, ctx, rule, wallet_card
 
 ON = date(2026, 12, 14)
 A = Product("a-card", "A Card", "bank-a")
@@ -181,3 +183,66 @@ def test_fit_valuer_values_against_wallet_and_picks() -> None:
     after = valuer(("three",))
     assert set(after) == {"two"}
     assert after["two"].marginal_rewards_cents == Decimal(0)
+
+
+def test_compact_merges_purchases_per_month_and_keeps_refunds() -> None:
+    txns = [
+        Transaction("a", Spend(date(2026, 3, 5), 1000, "dining"), "w1"),
+        Transaction("b", Spend(date(2026, 3, 2), 2500, "dining"), "w1"),
+        Transaction("c", Spend(date(2026, 4, 1), 700, "dining"), "w1"),
+        Transaction("r", Spend(date(2026, 3, 9), -400, "dining"), "w1"),
+    ]
+    merged = sorted((t.spend.occurred_on, t.spend.amount_cents) for t in compact(txns))
+    assert merged == [
+        (date(2026, 3, 2), 3500),
+        (date(2026, 3, 9), -400),
+        (date(2026, 4, 1), 700),
+    ]
+
+
+def test_revalue_top_keeps_first_values_for_the_rest() -> None:
+    one = card(base(1), slug="one")
+    terms = {s: card(base(m), slug=s) for s, m in (("two", 2), ("three", 3), ("four", 4))}
+    valuer = fit_valuer(
+        terms,
+        [wallet_card(one, "W", date(2020, 1, 1))],
+        ctx(),
+        ON,
+        member_id=None,
+        profile={"dining": 1200000},
+        revalue_top=2,
+    )
+    first = valuer(())
+    after = valuer(("four",))
+    # "three" is in the top 2 and drops to 0 behind the 4% card; "two" keeps its value.
+    assert after["three"].marginal_rewards_cents == 0
+    assert after["two"] == first["two"]
+
+
+def test_planner_benchmark_typical_wallet() -> None:
+    """A year of ~1,500 transactions, 12 candidates, 24 months."""
+    wallet, txns, c = tw.wallet(), tw.transactions(), tw.context()
+    categories = ["dining", "groceries", "gas", "airfare", "hotels", "streaming"] * 2
+    terms = {
+        f"cand-{i}": card(base(1), rule("category", 2 + i % 4, category=cat), slug=f"cand-{i}")
+        for i, cat in enumerate(categories)
+    }
+    start = time.perf_counter()
+    compacted = compact(txns)
+    valuer = fit_valuer(
+        terms, wallet, c, tw.AS_OF, member_id=None, transactions=compacted, revalue_top=8
+    )
+    result = plan(
+        candidates=[Candidate(Product(s, s, "bank-x")) for s in terms],
+        valuer=valuer,
+        history=History(),
+        rules=[],
+        settings=PlannerSettings(),
+        as_of=tw.AS_OF,
+        months=24,
+        yearly_spend_cents=yearly_spending(compacted, None, tw.AS_OF).yearly_cents,
+    )
+    elapsed = time.perf_counter() - start
+    print(f"\nplanner on {len(txns)} transactions ({len(compacted)} compacted): {elapsed:.2f} s")
+    assert result.picks
+    assert elapsed < 10

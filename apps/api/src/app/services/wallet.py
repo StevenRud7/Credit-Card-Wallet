@@ -12,10 +12,20 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Card, CardFee, HouseholdMember, Issuer, Network, RewardProgram, UserCard
+from app.models import (
+    Card,
+    CardFee,
+    HouseholdMember,
+    Issuer,
+    Network,
+    RecurringExpense,
+    RewardProgram,
+    Transaction,
+    UserCard,
+)
 from app.models.enums import DataStatus, UserCardStatus
 from app.repositories.catalog import in_force
 from app.repositories.wallet import HouseholdMemberRepository, UserCardRepository
@@ -134,8 +144,22 @@ class WalletService:
                 setattr(user_card, field, _check_text(changes[field], field.capitalize()))
         if changes.get("counts_toward_524") is not None:
             user_card.counts_toward_524 = changes["counts_toward_524"]
+        if changes.get("member_id") is not None and changes["member_id"] != user_card.member_id:
+            await self._move(user_card, changes["member_id"])
         await self.session.commit()
         return await self.get(user_card_id, on)
+
+    async def _move(self, user_card: UserCard, member_id: UUID) -> None:
+        """Give the card to another member; its spending and bills follow it."""
+        if await self.members.get(member_id) is None:
+            raise WalletError(422, "Unknown household member.")
+        user_card.member_id = member_id
+        for model in (Transaction, RecurringExpense):
+            await self.session.execute(
+                update(model)
+                .where(model.user_id == self.user_id, model.user_card_id == user_card.id)
+                .values(member_id=member_id)
+            )
 
     async def remove(self, user_card_id: UUID) -> None:
         if not await self.cards.delete(user_card_id):

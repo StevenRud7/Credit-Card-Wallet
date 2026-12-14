@@ -29,11 +29,16 @@ class CreditProfile(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     upcoming_loan_type: Mapped[LoanType | None] = mapped_column(str_enum(LoanType))
     upcoming_loan_date: Mapped[date | None]
     pause_months_before_loan: Mapped[int] = mapped_column(default=6)
-    max_new_cards_per_year: Mapped[int | None]
+    max_new_cards_per_year: Mapped[int] = mapped_column(default=4)
+    # Minimum days between applications (the planner's spacing).
+    spacing_days: Mapped[int] = mapped_column(default=90)
 
     __table_args__ = (
         *owned_ref("credit_profiles", "member_id", "household_members", on_delete="CASCADE"),
         CheckConstraint("pause_months_before_loan >= 0", name="pause_non_negative"),
+        CheckConstraint("pause_months_before_loan <= 24", name="pause_at_most_24"),
+        CheckConstraint("max_new_cards_per_year BETWEEN 0 AND 24", name="max_new_cards_range"),
+        CheckConstraint("spacing_days BETWEEN 0 AND 365", name="spacing_range"),
     )
 
 
@@ -49,10 +54,16 @@ class ApplicationHistory(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     issuer_id: Mapped[UUID | None] = mapped_column(ForeignKey("issuers.id", ondelete="SET NULL"))
     applied_on: Mapped[date]
     result: Mapped[ApplicationResult] = mapped_column(str_enum(ApplicationResult))
+    # When the card's sign-up bonus was paid (bonus cooldown rules count from it).
+    bonus_received_on: Mapped[date | None]
 
     __table_args__ = (
         *owned_ref("application_history", "member_id", "household_members", on_delete="CASCADE"),
         CheckConstraint("card_id IS NOT NULL OR card_text IS NOT NULL", name="card_or_text"),
+        CheckConstraint(
+            "bonus_received_on IS NULL OR bonus_received_on >= applied_on",
+            name="bonus_after_applying",
+        ),
     )
 
 

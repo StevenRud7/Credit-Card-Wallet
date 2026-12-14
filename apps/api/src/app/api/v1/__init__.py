@@ -15,9 +15,11 @@ from app.api.v1 import (
     catalog,
     changelog,
     health,
+    household,
     me,
     meta,
     mfa,
+    planner,
     recommendations,
     recurring,
     reports,
@@ -52,3 +54,5 @@ api_router.include_router(mfa.router)
 api_router.include_router(reports.router)
 api_router.include_router(changelog.router)
 api_router.include_router(admin.router)
+api_router.include_router(planner.router)
+api_router.include_router(household.router)

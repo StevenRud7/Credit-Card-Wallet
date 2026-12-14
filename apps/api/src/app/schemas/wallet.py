@@ -93,6 +93,9 @@ class WalletCardUpdate(BaseModel):
     nickname: str | None = Field(default=None, max_length=100)
     notes: str | None = Field(default=None, max_length=2000)
     counts_toward_524: bool | None = None
+    member_id: UUID | None = Field(
+        default=None, description="Move the card (and its spending and bills) to this member."
+    )
 
 
 # ---- Personal card edits (only ever change the signed-in user's own card) ----

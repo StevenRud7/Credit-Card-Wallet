@@ -25,6 +25,7 @@ from app.domain.types import (
     CardTerms,
     EngineContext,
     SignupBonus,
+    Spend,
     Transaction,
     WalletCard,
     in_effect,
@@ -78,9 +79,13 @@ def fit_valuer(
     household: Sequence[WalletCard] = (),
     usage_pct: Decimal = DEFAULT_USAGE_PCT,
     scale: Decimal = Decimal(1),
+    revalue_top: int | None = None,
 ) -> Valuer:
     """A memoized valuer over `candidates` (slug -> terms). `wallet` holds every card the
-    values are measured against; candidates and picks belong to `member_id`."""
+    values are measured against; candidates and picks belong to `member_id`.
+
+    With `revalue_top`, only that many candidates (the most valuable before any pick) are
+    valued again once cards are planned; the rest keep their first values (for speed)."""
     period = period_transactions(transactions, profile, as_of)
     start, _ = analysis_period(as_of)
     memo: dict[tuple[str, ...], dict[str, CandidateValue]] = {}
@@ -96,8 +101,16 @@ def fit_valuer(
         ]
         cards = [*wallet, *planned]
         out: dict[str, CandidateValue] = {}
+        first = memo.get(())
+        top = None
+        if first is not None and revalue_top is not None:
+            ranked = sorted(first, key=lambda k: (-_upper(first[k]), k))
+            top = set(ranked[:revalue_top])
         for slug, terms in candidates.items():
             if slug in picked:
+                continue
+            if first is not None and top is not None and slug not in top:
+                out[slug] = first[slug]
                 continue
             f = fit(
                 terms,
@@ -126,3 +139,53 @@ def fit_valuer(
         return out
 
     return values
+
+
+def _upper(value: CandidateValue) -> Decimal:
+    bonus = value.bonus.value_cents if value.bonus else Decimal(0)
+    return value.marginal_rewards_cents - value.first_year_fee_cents + value.benefits_cents + bonus
+
+
+type _Key = tuple[int, int, str, str | None, str | None, bool, str | None]
+
+
+def compact(transactions: Iterable[Transaction]) -> list[Transaction]:
+    """Purchases merged per (month, category, merchant, merchant category, portal, card),
+    dated on the group's first day of spending; refunds stay as they are. Makes planner
+    valuations fast on a year of spending. Per-purchase minimums (e.g. "over $150") and
+    the order of purchases inside a month are approximated."""
+    groups: dict[_Key, tuple[date, int]] = {}
+    out: list[Transaction] = []
+    for t in transactions:
+        s = t.spend
+        if s.amount_cents <= 0:
+            out.append(t)
+            continue
+        key = (
+            s.occurred_on.year,
+            s.occurred_on.month,
+            s.category,
+            s.merchant,
+            s.merchant_category,
+            s.via_portal,
+            t.user_card_id,
+        )
+        on, total = groups.get(key, (s.occurred_on, 0))
+        groups[key] = (min(on, s.occurred_on), total + s.amount_cents)
+    for i, (key, (on, total)) in enumerate(sorted(groups.items(), key=lambda kv: str(kv[0]))):
+        _, _, category, merchant, merchant_category, portal, card = key
+        out.append(
+            Transaction(
+                id=f"compact-{i}",
+                spend=Spend(
+                    on,
+                    total,
+                    category,
+                    merchant=merchant,
+                    merchant_category=merchant_category,
+                    via_portal=portal,
+                ),
+                user_card_id=card,
+            )
+        )
+    return out
