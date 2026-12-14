@@ -26,6 +26,8 @@ from app.models import (
     CapGroup,
     Card,
     CardCategoryExclusion,
+    CardCredit,
+    CardFee,
     Category,
     ChoiceCategoryOption,
     ChoiceCategorySelection,
@@ -35,6 +37,7 @@ from app.models import (
     RewardProgram,
     RotatingActivation,
     RotatingCalendar,
+    SignupBonus,
     UserCard,
     UserEarnRule,
     UserHiddenEarnRule,
@@ -173,6 +176,48 @@ async def load_card_terms(
             )
         )
 
+    fees: dict[UUID, list[d.Fee]] = defaultdict(list)
+    for f in (await session.execute(select(CardFee).where(CardFee.card_id.in_(ids)))).scalars():
+        fees[f.card_id].append(
+            d.Fee(f.annual_fee_cents, f.first_year_fee_cents, f.valid_from, f.valid_to)
+        )
+    credits: dict[UUID, list[d.Credit]] = defaultdict(list)
+    for c in (
+        await session.execute(select(CardCredit).where(CardCredit.card_id.in_(ids)))
+    ).scalars():
+        credits[c.card_id].append(
+            d.Credit(
+                key=c.key,
+                name=c.name,
+                amount_cents=c.amount_cents,
+                frequency=d.CreditFrequency(c.frequency.value),
+                reset_basis=d.ResetBasis(c.reset_basis.value),
+                every_n_years=c.every_n_years,
+                unlock_spend_cents=c.unlock_spend_cents,
+                valid_from=c.valid_from,
+                valid_to=c.valid_to,
+            )
+        )
+    bonuses: dict[UUID, list[d.SignupBonus]] = defaultdict(list)
+    for b in (
+        await session.execute(
+            select(SignupBonus).where(
+                SignupBonus.card_id.in_(ids), SignupBonus.is_public_offer.is_(True)
+            )
+        )
+    ).scalars():
+        bonuses[b.card_id].append(
+            d.SignupBonus(
+                min_spend_cents=b.min_spend_cents,
+                window_days=b.window_days,
+                points=b.reward_points,
+                cents=b.reward_cents,
+                program=program_slug.get(b.program_id) if b.program_id else None,
+                valid_from=b.valid_from,
+                valid_to=b.valid_to,
+            )
+        )
+
     out: dict[UUID, d.CardTerms] = {}
     for card, program in cards:
         out[card.id] = d.CardTerms(
@@ -195,6 +240,9 @@ async def load_card_terms(
             rotating=tuple(rotating[card.id]),
             pooling=tuple(pooling[card.id]),
             auto_choice=frozenset(auto_choice[card.id]),
+            fees=tuple(fees[card.id]),
+            credits=tuple(credits[card.id]),
+            signup_bonuses=tuple(bonuses[card.id]),
         )
     return {card_id: backfill_first_terms(t) for card_id, t in out.items()}
 
@@ -210,16 +258,20 @@ def backfill_first_terms(terms: d.CardTerms) -> d.CardTerms:
     if not terms.earn_rules:
         return terms
     first = min(r.valid_from for r in terms.earn_rules)
+
+    def back[T: (d.EarnRule, d.CapGroup, d.Fee, d.Credit, d.SignupBonus, d.PointsAward)](
+        rows: tuple[T, ...],
+    ) -> tuple[T, ...]:
+        return tuple(replace(r, valid_from=date.min) if r.valid_from == first else r for r in rows)
+
     return replace(
         terms,
-        earn_rules=tuple(
-            replace(r, valid_from=date.min) if r.valid_from == first else r
-            for r in terms.earn_rules
-        ),
-        cap_groups=tuple(
-            replace(c, valid_from=date.min) if c.valid_from == first else c
-            for c in terms.cap_groups
-        ),
+        earn_rules=back(terms.earn_rules),
+        cap_groups=back(terms.cap_groups),
+        fees=back(terms.fees),
+        credits=back(terms.credits),
+        signup_bonuses=back(terms.signup_bonuses),
+        awards=back(terms.awards),
     )
 
 
@@ -370,6 +422,7 @@ async def load_wallet(session: AsyncSession, user_id: UUID) -> list[d.WalletCard
             activations=frozenset(activations[uc.id]),
             choice_selections=tuple(choices[uc.id]),
             nickname=uc.nickname,
+            member_id=str(uc.member_id),
         )
         for uc in user_cards
         if uc.card_id in terms
