@@ -37,6 +37,11 @@ def test_required_scenarios_exist() -> None:
         "fit_cap_aware",
         "what_if_remove",
         "ecosystem_household",
+        "planner_524_block",
+        "planner_mortgage_pause",
+        "planner_bonus_unreachable",
+        "planner_once_per_card",
+        "planner_household_524",
     } <= names
 
 
@@ -85,3 +90,29 @@ def test_checker_reports_unknown_result_fields() -> None:
     data["expect"]["fit"][0]["not_a_field"] = 1
     failures = check_scenario(load_scenario(data))
     assert any("not_a_field: no such result field" in f for f in failures)
+
+
+@pytest.mark.parametrize(
+    ("field", "wrong", "fragment"),
+    [
+        (
+            "picks",
+            [{"card": "a-double", "apply_on": "2027-03-11"}],
+            "apply_on: expected 2027-03-11",
+        ),
+        ("month_status", {"2027-01": "pick"}, "month_status.2027-01: expected pick"),
+        ("new_cards_24", 4, "new_cards_24: expected 4, got 5"),
+        (
+            "candidate_results",
+            {"a-double": {"why_not_include": ["nope"]}},
+            "lack 'nope'",
+        ),
+    ],
+)
+def test_checker_reports_wrong_planner_expectations(
+    field: str, wrong: object, fragment: str
+) -> None:
+    data = _load(GOLDEN_DIR / "planner_524_block.yaml")
+    data["expect"]["planner"][0][field] = wrong
+    failures = check_scenario(load_scenario(data))
+    assert any(fragment in f for f in failures), failures

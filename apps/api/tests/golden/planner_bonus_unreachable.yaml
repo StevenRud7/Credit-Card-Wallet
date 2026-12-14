@@ -1,0 +1,72 @@
+name: planner-bonus-unreachable
+description: >
+  A big sign-up bonus that needs more spending than the member usually does in the
+  window isn't counted. Without it the card loses money after its fee, so the planner
+  skips it and says why. A small bonus that fits the spending wins instead.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  dining: null
+cards:
+  base:
+    name: Base 1%
+    issuer: bank-z
+    program: cash
+    earn: [{ type: base, multiplier: 1 }]
+  big-bonus:
+    name: Big Bonus
+    issuer: bank-a
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+    fees: [{ annual_fee_cents: 9500 }]
+    signup_bonuses: [{ cents: 100000, min_spend_cents: 1000000, window_days: 90 }]
+  small-bonus:
+    name: Small Bonus
+    issuer: bank-b
+    program: cash
+    earn: [{ type: base, multiplier: 1.5 }]
+    signup_bonuses: [{ cents: 15000, min_spend_cents: 50000, window_days: 90 }]
+wallet:
+  - { id: B, card: base, opened_on: 2020-01-01 }
+transactions: []
+expect:
+  planner:
+    - as_of: 2026-12-14
+      horizon: 12
+      # $500 of dining a month: $6,000 a year.
+      profile: { dining: 600000 }
+      candidates: [big-bonus, small-bonus]
+      yearly_spend: 600000
+      # big-bonus: needs $10,000 in 90 days.
+      #   600,000 x 90 = 54,000,000 < 1,000,000 x 365 = 365,000,000: not reachable.
+      #   Usual spend in 90 days: 600,000 x 90 / 365 = 147,945.2 cents -> about $1,479.
+      #   Value: 1% x 600,000 = 6000 - fee 9500 = -3500 (no bonus): never picked.
+      # small-bonus: 50,000 x 365 = 18,250,000 <= 54,000,000: reachable.
+      #   Value: 0.5% x 600,000 = 3000 + 15000 = 18000. Picked on as_of.
+      # After it, big-bonus adds 0.5% x 600,000 = 3000 - 9500 = -6500: still skipped.
+      picks:
+        - card: small-bonus
+          apply_on: 2026-12-14
+          marginal_rewards: "3000"
+          bonus: "15000"
+          value: "18000"
+          reasons_include: ["Sign-up bonus worth about $150: $500 in 90 days fits"]
+      month_status:
+        "2026-12": pick
+        # Spacing until 2027-03-14 (17 + 31 + 28 + 14 = 90 days).
+        "2027-01": spacing
+        "2027-02": spacing
+        "2027-03": no_pick
+      candidate_results:
+        big-bonus:
+          status: allowed
+          bonus_reachable: false
+          value: "-3500"
+          planned_on: null
+          why_not_include:
+            - "Sign-up bonus not counted: it needs $10,000 in 90 days; you usually spend about $1,479 in that time."
+            - "Doesn't add value: about -$35 in the first year after fees."
+        small-bonus:
+          bonus_reachable: true
+          value: "18000"
+          planned_on: 2026-12-14

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any
 
@@ -18,6 +18,19 @@ from app.domain.credits import DEFAULT_USAGE_PCT, credit_statuses
 from app.domain.ecosystem import ecosystem
 from app.domain.fees import fee_check
 from app.domain.fit import CategoryChange, PoolingChange, fit, what_if
+from app.domain.planner.rules import (
+    Account,
+    Application,
+    ApplicationResult,
+    CardKind,
+    History,
+    IssuerRule,
+    Product,
+    build_history,
+    new_accounts,
+)
+from app.domain.planner.schedule import Candidate, Plan, PlannerSettings, plan
+from app.domain.planner.value import fit_valuer, yearly_spending
 from app.domain.scoring import ScoreReport, score
 from app.domain.signup_bonus import bonus_progress
 from app.domain.types import (
@@ -59,6 +72,11 @@ class Scenario:
     household: tuple[WalletCard, ...] = ()
     # Every card product in the scenario, by slug (fit / what-if / downgrade candidates).
     cards: Mapping[str, CardTerms] = field(default_factory=dict)
+    # Planner: each card's issuer and kind (`issuer`, `card_kind`, `min_score_range` on a
+    # card), and wallet cards whose `counts_toward_524` is false.
+    products: Mapping[str, Product] = field(default_factory=dict)
+    min_scores: Mapping[str, str] = field(default_factory=dict)
+    not_counted: frozenset[str] = frozenset()
 
 
 def _dec(value: object) -> Decimal:
@@ -268,6 +286,23 @@ def load_scenario(data: Data) -> Scenario:
         expect=data.get("expect", {}),
         household=household,
         cards=cards,
+        products={
+            slug: Product(
+                slug,
+                str(c.get("name", slug)),
+                _opt_str(c.get("issuer")),
+                CardKind(c.get("card_kind", "personal")),
+            )
+            for slug, c in data["cards"].items()
+        },
+        min_scores={
+            slug: str(c["min_score_range"])
+            for slug, c in data["cards"].items()
+            if c.get("min_score_range")
+        },
+        not_counted=frozenset(
+            str(w["id"]) for w in data["wallet"] if w.get("counts_toward_524") is False
+        ),
     )
 
 
@@ -630,6 +665,171 @@ def _check_ecosystem(scenario: Scenario, where: str, q: Data, failures: list[str
     _check_reasons(failures, where, result.reasons, q.get("reasons_include"))
 
 
+# ---------------------------------------------------------------- planner
+# A `planner` block runs the next-card planner for one member (`member`, or the cards
+# without a member). Inputs: as_of, horizon (months, default 12), profile (spending;
+# default: the scenario's transactions), candidates (card slugs), settings, rules (issuer
+# rules as in issuer-rules.yaml, plus `enforced`), applications. Values are measured
+# against every wallet card in the scenario (the household), as the API does. Wallet
+# `closed_on` is exclusive (engine dates); the planner's last open day is the day before.
+
+
+def _planner_rule(d: Data) -> IssuerRule:
+    return IssuerRule(
+        slug=str(d["slug"]),
+        issuer=str(d["issuer"]),
+        name=str(d.get("name", d["slug"])),
+        rule_type=str(d["rule_type"]),
+        params=dict(d.get("params", {})),
+        scope=dict(d.get("scope", {})),
+        explanation=str(d.get("explanation", "")),
+        enforced=bool(d.get("enforced", True)),
+    )
+
+
+def _application(scenario: Scenario, d: Data) -> Application:
+    slug = _opt_str(d.get("card"))
+    product = (
+        scenario.products[slug]
+        if slug is not None
+        else Product(
+            None,
+            str(d.get("name", "Other card")),
+            _opt_str(d.get("issuer")),
+            CardKind(d.get("card_kind", "personal")),
+        )
+    )
+    return Application(
+        applied_on=_date(d["applied_on"]),
+        result=ApplicationResult(d.get("result", "approved")),
+        product=product,
+        bonus_received_on=_opt_date(d.get("bonus_received_on")),
+    )
+
+
+def _planner_settings(s: Data) -> PlannerSettings:
+    return PlannerSettings(
+        score_range=_opt_str(s.get("score_range")),
+        loan_date=_opt_date(s.get("loan_date")),
+        loan_type=_opt_str(s.get("loan_type")),
+        pause_months=int(s.get("pause_months", 6)),
+        max_new_per_year=int(s.get("max_new_per_year", 4)),
+        spacing_days=int(s.get("spacing_days", 90)),
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class PlannerRun:
+    plan: Plan
+    history: History
+
+
+def run_planner(scenario: Scenario, q: Data) -> PlannerRun:
+    """Run a `planner` block's inputs (see above)."""
+    as_of = _date(q["as_of"])
+    member = _opt_str(q.get("member"))
+    every = (*scenario.wallet, *scenario.household)
+    accounts = [
+        Account(
+            scenario.products[w.card.slug],
+            w.opened_on,
+            None if w.closed_on is None else w.closed_on - timedelta(days=1),
+            counts_toward_new_accounts=w.id not in scenario.not_counted,
+        )
+        for w in every
+        if w.member_id == member
+    ]
+    applications = [_application(scenario, a) for a in q.get("applications", [])]
+    history = build_history(accounts, applications)
+    profile = _profile(q)
+    txns = None if profile is not None else scenario.transactions
+    spending = yearly_spending(txns, profile, as_of)
+    slugs = [str(s) for s in q["candidates"]]
+    valuer = fit_valuer(
+        {slug: scenario.cards[slug] for slug in slugs},
+        every,
+        scenario.ctx,
+        as_of,
+        member_id=member,
+        transactions=txns,
+        profile=profile,
+        scale=spending.scale,
+    )
+    result = plan(
+        candidates=[
+            Candidate(scenario.products[slug], scenario.min_scores.get(slug)) for slug in slugs
+        ],
+        valuer=valuer,
+        history=history,
+        rules=[_planner_rule(r) for r in q.get("rules", [])],
+        settings=_planner_settings(q.get("settings", {})),
+        as_of=as_of,
+        months=int(q.get("horizon", 12)),
+        yearly_spend_cents=spending.yearly_cents,
+    )
+    return PlannerRun(result, history)
+
+
+def _check_planner_picks(failures: list[str], where: str, q: Data, result: Plan) -> None:
+    got = [p.slug for p in result.picks]
+    want = [str(p["card"]) for p in q["picks"]]
+    if got != want:
+        failures.append(f"{where}.picks: expected {want}, got {got}")
+    for exp, pick in zip(q["picks"], result.picks, strict=False):
+        pw = f"{where}.picks.{pick.slug}"
+        _fields(failures, pw, exp, pick, _INPUTS | {"card"})
+        _check_reasons(failures, pw, pick.why, exp.get("reasons_include"))
+
+
+def _check_planner_months(failures: list[str], where: str, q: Data, result: Plan) -> None:
+    by_month = {f"{m.month:%Y-%m}": m for m in result.months}
+    for month, status in q.get("month_status", {}).items():
+        got = by_month.get(str(month))
+        if got is None:
+            failures.append(f"{where}.month_status.{month}: not in the plan")
+        elif got.status != status:
+            failures.append(f"{where}.month_status.{month}: expected {status}, got {got.status}")
+    for slug, months in q.get("candidate_months", {}).items():
+        for month, status in months.items():
+            got = by_month.get(str(month))
+            row = next((c for c in got.candidates if c.slug == slug), None) if got else None
+            if row is None:
+                failures.append(f"{where}.candidate_months.{slug}.{month}: missing")
+            elif row.status != status:
+                failures.append(
+                    f"{where}.candidate_months.{slug}.{month}: expected {status}, got {row.status}"
+                )
+
+
+def _check_planner(scenario: Scenario, where: str, q: Data, failures: list[str]) -> None:
+    run = run_planner(scenario, q)
+    result = run.plan
+    if "new_cards_24" in q:
+        got = len(new_accounts(run.history, result.as_of, 24, frozenset({CardKind.PERSONAL})))
+        if got != int(q["new_cards_24"]):
+            failures.append(f"{where}.new_cards_24: expected {q['new_cards_24']}, got {got}")
+    if "yearly_spend" in q:
+        _cmp(
+            failures,
+            f"{where}.yearly_spend",
+            q["yearly_spend"],
+            Decimal(result.yearly_spend_cents),
+        )
+    if "picks" in q:
+        _check_planner_picks(failures, where, q, result)
+    _check_planner_months(failures, where, q, result)
+    summaries = {c.slug: c for c in result.candidates}
+    for slug, exp in q.get("candidate_results", {}).items():
+        cw = f"{where}.candidates.{slug}"
+        summary = summaries.get(str(slug))
+        if summary is None:
+            failures.append(f"{cw}: missing")
+            continue
+        _fields(failures, cw, exp, summary, frozenset({"why_not_include", "cautions_include"}))
+        _check_reasons(failures, cw, summary.why_not_now, exp.get("why_not_include"))
+        _check_reasons(failures, cw, summary.cautions, exp.get("cautions_include"))
+
+
 type _Check = Callable[[Scenario, str, Data, list[str]], None]
 
 _PLANNING_CHECKS: dict[str, _Check] = {
@@ -639,6 +839,7 @@ _PLANNING_CHECKS: dict[str, _Check] = {
     "what_if": _check_what_if,
     "fit": _check_fit,
     "ecosystem": _check_ecosystem,
+    "planner": _check_planner,
 }
 
 

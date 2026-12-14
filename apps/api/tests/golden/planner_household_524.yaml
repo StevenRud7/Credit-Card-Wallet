@@ -1,0 +1,75 @@
+name: planner-household-524
+description: >
+  Two household members, each with their own cards and 5/24 count. The same candidate
+  is blocked for p1 (5 new cards) until 2027-02-01, and allowed now for p2 (3 new
+  cards). Values are measured against the whole household's cards.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+cards:
+  base:
+    name: Base 1%
+    issuer: bank-z
+    program: cash
+    earn: [{ type: base, multiplier: 1 }]
+  a-double:
+    name: A Double
+    issuer: bank-a
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+    signup_bonuses: [{ cents: 20000, min_spend_cents: 300000, window_days: 90 }]
+wallet:
+  - { id: P1A, card: base, opened_on: 2025-02-01, member: p1 }
+  - { id: P1B, card: base, opened_on: 2025-05-01, member: p1 }
+  - { id: P1C, card: base, opened_on: 2025-08-01, member: p1 }
+  - { id: P1D, card: base, opened_on: 2025-11-01, member: p1 }
+  - { id: P1E, card: base, opened_on: 2026-02-01, member: p1 }
+  - { id: P2A, card: base, opened_on: 2025-07-01, member: p2 }
+  - { id: P2B, card: base, opened_on: 2026-01-10, member: p2 }
+  - { id: P2C, card: base, opened_on: 2026-06-01, member: p2 }
+transactions: []
+x-rules: &rules
+  - slug: a-5-24
+    issuer: bank-a
+    name: Bank A 5/24
+    rule_type: max_new_accounts_in_window
+    params:
+      effect: no_approval
+      max_accounts: 4
+      window: { months: 24 }
+      counts: { issuers: all, card_kinds: [personal], include_authorized_users: true }
+    scope: { all_issuer_cards: true, card_kind: personal }
+expect:
+  planner:
+    # Both: value vs. the household's 1% cards = 1% x 2,400,000 = 24000 + bonus 20000.
+    - as_of: 2026-12-14
+      member: p1
+      profile: { groceries: 2400000 }
+      candidates: [a-double]
+      rules: *rules
+      # p1: 5 cards in the last 24 months; 5 > 4, blocked. Oldest ends 2025-02-01 + 24
+      # months = 2027-02-01. Spacing: 2026-02-01 + 90 = 2026-05-02 (past). Yearly: 1.
+      new_cards_24: 5
+      picks:
+        - { card: a-double, apply_on: 2027-02-01, value: "44000" }
+      month_status: { "2026-12": no_pick, "2027-01": no_pick, "2027-02": pick }
+      candidate_results:
+        a-double:
+          status: blocked
+          clears_on: 2027-02-01
+          why_not_include:
+            - "Bank A 5/24: 5 new personal cards in the last 24 months (4 or fewer needed). Clears on 2027-02-01."
+    - as_of: 2026-12-14
+      member: p2
+      profile: { groceries: 2400000 }
+      candidates: [a-double]
+      rules: *rules
+      # p2: 3 cards in the last 24 months, allowed. Spacing: 2026-06-01 + 90 = 2026-08-30
+      # (past). Yearly: 2026-01-10 and 2026-06-01 = 2 < 4.
+      new_cards_24: 3
+      picks:
+        - { card: a-double, apply_on: 2026-12-14, value: "44000" }
+      month_status: { "2026-12": pick }
+      candidate_results:
+        a-double: { status: allowed, clears_on: null, planned_on: 2026-12-14 }

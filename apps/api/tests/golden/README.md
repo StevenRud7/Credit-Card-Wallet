@@ -69,7 +69,7 @@ Required starter cases (PROJECT_BRIEF.md 8):
 - pooling unlock: `pooling_unlock.yaml`
 - rule change mid-year: `rule_change_midyear.yaml`
 - refund: `refund.yaml`
-- 5/24 block and mortgage pause: Phase 2, with the planner.
+- 5/24 block and mortgage pause: `planner_524_block.yaml`, `planner_mortgage_pause.yaml`
 
 ## Phase 2: value and planning blocks
 
@@ -107,3 +107,14 @@ Each block below is a list. An item mixes inputs (`card`, `as_of`, ...) with exp
 | `ecosystem`    | `as_of`, `profile`                                                                                                      | `programs` (program -> card ids), `links`, `rewards`, `pooling_value`, `opportunities` (card id -> fields, with `into_program`)                                                                           |
 
 Phase 2 scenarios: `household_pooling_same_member`, `household_pooling_shared`, `fee_check_feb29`, `credits_tracker`, `signup_bonus_refund`, `fit_cap_aware`, `what_if_remove`, `ecosystem_household`. Every expected number is worked out by hand in the YAML comments.
+
+### Planner block
+
+`planner` runs the next-card planner for one household member. Cards can name an `issuer`, a `card_kind` (default `personal`) and a `min_score_range`; wallet cards can set `counts_toward_524: false`. A wallet `closed_on` is exclusive, so the planner's last open day is the day before.
+
+- **Inputs:** `as_of`, `member` (default: cards without a member), `horizon` (months, default 12), `profile` (default: the transactions), `candidates` (slugs), `settings` (`score_range`, `loan_date`, `loan_type`, `pause_months`, `max_new_per_year`, `spacing_days`), `rules` (as in `issuer-rules.yaml`, plus `enforced`; quote the `"on"` key, which YAML 1.1 reads as `true`), `applications` (`card` or `name`/`issuer`, `applied_on`, `result`, `bonus_received_on`).
+- **Checks:** `new_cards_24`, `yearly_spend`, `picks` (in order: `card`, `apply_on`, `value`, `marginal_rewards`, `bonus`, `bonus_reachable`, `reasons_include`), `month_status` (`YYYY-MM` -> `pick` | `no_pick` | `spacing` | `yearly_limit` | `loan_pause`), `candidate_months` (slug -> month -> `allowed` | `bonus_ineligible` | `blocked`), `candidate_results` (slug -> `status`, `clears_on`, `bonus_clears_on`, `value`, `bonus_reachable`, `planned_on`, `why_not_include`, `cautions_include`).
+
+Values are measured against every wallet card in the scenario (the household), as the API does.
+
+Planner scenarios: `planner_524_block`, `planner_mortgage_pause`, `planner_bonus_unreachable`, `planner_once_per_card`, `planner_household_524`.

@@ -1,0 +1,113 @@
+name: planner-once-per-card
+description: >
+  Bonus rules from data. bank-c pays its Gold bonus once per card ("not if you have or
+  had this card"): the member had the Gold, so it is valued without the bonus. bank-c's
+  Double has a 48-month rule from the last bonus: it is paid again on 2027-04-02, inside
+  the horizon, so the planner waits for it instead of applying now.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+cards:
+  base:
+    name: Base 1%
+    issuer: bank-z
+    program: cash
+    earn: [{ type: base, multiplier: 1 }]
+  c-gold:
+    name: C Gold
+    issuer: bank-c
+    program: cash
+    earn: [{ type: base, multiplier: 3 }]
+    fees: [{ annual_fee_cents: 25000 }]
+    signup_bonuses: [{ cents: 60000, min_spend_cents: 400000, window_days: 90 }]
+  c-double:
+    name: C Double
+    issuer: bank-c
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+    signup_bonuses: [{ cents: 20000, min_spend_cents: 150000, window_days: 90 }]
+wallet:
+  - { id: B, card: base, opened_on: 2020-01-01 }
+  # Held the Gold from 2022-03-01; closed_on is exclusive, so the last day was 2024-02-29.
+  - { id: G, card: c-gold, opened_on: 2022-03-01, closed_on: 2024-03-01 }
+  - { id: D, card: c-double, opened_on: 2023-01-10, closed_on: 2023-07-01 }
+transactions: []
+expect:
+  planner:
+    - as_of: 2026-12-14
+      horizon: 12
+      profile: { groceries: 2400000 }
+      candidates: [c-gold, c-double]
+      # The Double application (5 days before its open date: the same account) records
+      # the bonus date.
+      applications:
+        - {
+            card: c-double,
+            applied_on: 2023-01-05,
+            result: approved,
+            bonus_received_on: 2023-04-02,
+          }
+      # "on" is quoted: the test loader (YAML 1.1) would read a bare on as true.
+      rules:
+        - slug: c-gold-once
+          issuer: bank-c
+          name: "Bank C: one bonus per card"
+          rule_type: bonus_once_per_lifetime
+          params: { effect: no_bonus, trigger: held, "on": this_card }
+          scope: { cards: [c-gold] }
+        - slug: c-double-48
+          issuer: bank-c
+          name: "Bank C Double: 48 months since its bonus"
+          rule_type: bonus_cooldown_months
+          params: { effect: no_bonus, months: 48, trigger: bonus_received, "on": this_card }
+          scope: { cards: [c-double] }
+      # c-gold: bonus never paid again. Value: 2% x 2,400,000 = 48000 - 25000 = 23000.
+      # c-double: bonus paid again on 2023-04-02 + 48 months = 2027-04-02 (in the
+      #   horizon, reachable: 2,400,000 x 90 >= 150,000 x 365) -> wait.
+      #   Without the bonus now: 1% x 2,400,000 = 24000 (more than c-gold, but waiting).
+      # Dec: pick c-gold (23000).
+      # With c-gold (3%), c-double adds 0 rewards; with the bonus: 20000.
+      # Spacing to 2027-03-14. March: bonus still unpaid until 04-02 (after March): wait.
+      # April: opens 04-01, bonus paid from 04-02 -> pick c-double on 2027-04-02.
+      picks:
+        - card: c-gold
+          apply_on: 2026-12-14
+          marginal_rewards: "48000"
+          bonus: "0"
+          value: "23000"
+          reasons_include:
+            - "No sign-up bonus: Bank C: one bonus per card: you have or had the C Gold. No end date."
+            - "Annual fee $250."
+        - card: c-double
+          apply_on: 2027-04-02
+          marginal_rewards: "0"
+          bonus: "20000"
+          value: "20000"
+      month_status:
+        "2026-12": pick
+        "2027-01": spacing
+        "2027-02": spacing
+        "2027-03": no_pick
+        "2027-04": pick
+      candidate_months:
+        c-double:
+          "2026-12": bonus_ineligible
+          "2027-03": bonus_ineligible
+          "2027-04": allowed
+        c-gold:
+          "2026-12": bonus_ineligible
+      candidate_results:
+        c-gold:
+          status: bonus_ineligible
+          bonus_clears_on: null
+          value: "23000"
+        c-double:
+          status: bonus_ineligible
+          bonus_clears_on: 2027-04-02
+          # Without the bonus on as_of.
+          value: "24000"
+          planned_on: 2027-04-02
+          why_not_include:
+            - "No sign-up bonus: Bank C Double: 48 months since its bonus: you got the C Double bonus on 2023-04-02; 48 months must pass. Clears on 2027-04-02."
+            - "Planned for April 2027."

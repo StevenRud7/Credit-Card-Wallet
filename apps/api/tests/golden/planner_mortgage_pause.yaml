@@ -1,0 +1,91 @@
+name: planner-mortgage-pause
+description: >
+  "Before your mortgage" mode: a mortgage on 2027-05-20 with the default 6-month pause
+  means no new cards from 2026-11-20 through 2027-05-20. The plan resumes the day after,
+  then waits 90 days (spacing) before the next card. The second card is valued again
+  with the first in the wallet, so it only counts what it adds on top.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+  dining: null
+cards:
+  base:
+    name: Base 1%
+    issuer: bank-z
+    program: cash
+    earn: [{ type: base, multiplier: 1 }]
+  flat2:
+    name: Flat 2%
+    issuer: bank-a
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+    signup_bonuses: [{ cents: 20000, min_spend_cents: 300000, window_days: 90 }]
+  diner:
+    name: Diner 3%
+    issuer: bank-b
+    program: cash
+    earn:
+      - { type: category, category: dining, multiplier: 3 }
+      - { type: base, multiplier: 1 }
+wallet:
+  - { id: B, card: base, opened_on: 2020-01-01 }
+transactions: []
+expect:
+  planner:
+    - as_of: 2026-12-14
+      horizon: 12
+      # $1,000 of groceries and $1,000 of dining a month: $24,000 a year.
+      profile: { groceries: 1200000, dining: 1200000 }
+      candidates: [flat2, diner]
+      settings: { loan_date: 2027-05-20, loan_type: mortgage }
+      # Pause: 2027-05-20 - 6 months = 2026-11-20, through 2027-05-20.
+      # as_of 2026-12-14 is inside the pause: earliest = 2027-05-21.
+      # Dec-Apr: the whole month is paused. May: opens 2027-05-21.
+      # Values before any pick (vs. the 1% card):
+      #   flat2: 1% x 2,400,000 = 24000 + bonus 20000 = 44000
+      #   diner: 2% x 1,200,000 dining = 24000 (no bonus)
+      # May pick: flat2 (44000 > 24000).
+      # With flat2 in the wallet, diner beats 2% only on dining: 1% x 1,200,000 = 12000.
+      # Spacing: 2027-05-21 + 90 days = 2027-08-19 (10 + 30 + 31 + 19).
+      # Jun, Jul: spacing. Aug: pick diner on 2027-08-19.
+      # Next spacing ends 2027-11-17: Sep, Oct spacing; Nov open, nothing left.
+      picks:
+        - card: flat2
+          apply_on: 2027-05-21
+          value: "44000"
+          reasons_include:
+            - "Apply on or after 2027-05-21. Loan pause: no new cards from 2026-11-20 until your mortgage on 2027-05-20."
+        - card: diner
+          apply_on: 2027-08-19
+          marginal_rewards: "12000"
+          bonus: "0"
+          value: "12000"
+          reasons_include:
+            - "Adds about $120 a year in rewards."
+            - "No sign-up bonus in our data."
+            - "Apply on or after 2027-08-19. Spacing: 90 days after your last application (2027-05-21), so not before 2027-08-19."
+      month_status:
+        "2026-12": loan_pause
+        "2027-01": loan_pause
+        "2027-04": loan_pause
+        "2027-05": pick
+        "2027-06": spacing
+        "2027-07": spacing
+        "2027-08": pick
+        "2027-09": spacing
+        "2027-10": spacing
+        "2027-11": no_pick
+      candidate_results:
+        flat2:
+          status: allowed
+          planned_on: 2027-05-21
+          value: "44000"
+          why_not_include:
+            - "Loan pause: no new cards from 2026-11-20 until your mortgage on 2027-05-20."
+            - "Planned for May 2027."
+        diner:
+          planned_on: 2027-08-19
+          # Valued before any pick.
+          value: "24000"
+          why_not_include: ["Planned for August 2027."]

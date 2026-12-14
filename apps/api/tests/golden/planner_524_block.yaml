@@ -1,0 +1,105 @@
+name: planner-524-block
+description: >
+  A "5/24"-style rule (made-up issuer bank-a: no approval with 5+ new personal cards from
+  any issuer in 24 months) blocks the candidate until the oldest counted card ages out.
+  An authorized-user card marked "doesn't count toward 5/24" is left out. The planner
+  schedules the card on the day the block clears.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+cards:
+  base:
+    name: Base 1%
+    issuer: bank-z
+    program: cash
+    earn: [{ type: base, multiplier: 1 }]
+  a-double:
+    name: A Double
+    issuer: bank-a
+    program: cash
+    earn: [{ type: base, multiplier: 2 }]
+    signup_bonuses: [{ cents: 20000, min_spend_cents: 300000, window_days: 90 }]
+wallet:
+  # Old card: outside every window.
+  - { id: OLD, card: base, opened_on: 2020-01-01 }
+  # Five new personal cards in the 24 months before 2026-12-14.
+  - { id: N1, card: base, opened_on: 2025-03-10 }
+  - { id: N2, card: base, opened_on: 2025-06-01 }
+  - { id: N3, card: base, opened_on: 2025-09-01 }
+  - { id: N4, card: base, opened_on: 2026-01-15 }
+  - { id: N5, card: base, opened_on: 2026-04-01 }
+  # Authorized-user card the user marked as not counting: not a 6th card, and not an
+  # application for spacing.
+  - { id: AU, card: base, opened_on: 2026-05-01, counts_toward_524: false }
+transactions: []
+expect:
+  planner:
+    - as_of: 2026-12-14
+      horizon: 12
+      # $2,000 of groceries a month.
+      profile: { groceries: 2400000 }
+      candidates: [a-double]
+      rules:
+        - slug: a-5-24
+          issuer: bank-a
+          name: Bank A 5/24
+          rule_type: max_new_accounts_in_window
+          params:
+            effect: no_approval
+            max_accounts: 4
+            window: { months: 24 }
+            counts: { issuers: all, card_kinds: [personal], include_authorized_users: true }
+          scope: { all_issuer_cards: true, card_kind: personal }
+      # Default limits: 90 days spacing, 4 a year, no loan.
+      # N1..N5 opened in (2024-12-14, 2026-12-14]: 5 (AU excluded).
+      new_cards_24: 5
+      yearly_spend: 2400000
+      # Spacing: last application N5 2026-04-01 + 90 days = 2026-06-30 < as_of (the AU card
+      # on 2026-05-01 isn't an application). Yearly: N4, N5 in the last 12 months = 2 < 4.
+      # 5/24: 5 > 4 counted, so blocked. Ends (open date + 24 months), oldest first:
+      #   2027-03-10, 2027-06-01, 2027-09-01, 2028-01-15, 2028-04-01.
+      # It passes when at most 4 count: after the first one ends -> 2027-03-10.
+      # Dec, Jan, Feb: blocked all month, no other candidate -> no pick.
+      # March: opens 2027-03-01, still blocked, clears 2027-03-10 inside March -> pick.
+      picks:
+        - card: a-double
+          apply_on: 2027-03-10
+          # Value vs. the 1% cards: 2% - 1% of $24,000 = 24000; no fee.
+          marginal_rewards: "24000"
+          # Bonus reachable: 2,400,000 x 90 = 216,000,000 >= 300,000 x 365 = 109,500,000.
+          bonus: "20000"
+          bonus_reachable: true
+          # 24000 + 20000
+          value: "44000"
+          reasons_include:
+            - "Adds about $240 a year in rewards."
+            - "No annual fee."
+            # 2,400,000 x 90 / 365 = 591,780.8 cents -> about $5,918
+            - "Sign-up bonus worth about $200: $3,000 in 90 days fits your usual spending (about $5,918 in that time)."
+            - "First-year value about $440 after fees."
+            - "Passes Bank A 5/24."
+            - "Apply on or after 2027-03-10."
+      month_status:
+        "2026-12": no_pick
+        "2027-01": no_pick
+        "2027-02": no_pick
+        "2027-03": pick
+        # Spacing after 2027-03-10: 2027-06-08 (21 + 30 + 31 + 8 = 90 days).
+        "2027-04": spacing
+        "2027-05": spacing
+      candidate_months:
+        a-double:
+          "2026-12": blocked
+          "2027-02": blocked
+          # Evaluated on the pick date.
+          "2027-03": allowed
+      candidate_results:
+        a-double:
+          status: blocked
+          clears_on: 2027-03-10
+          planned_on: 2027-03-10
+          value: "44000"
+          why_not_include:
+            - "Bank A 5/24: 5 new personal cards in the last 24 months (4 or fewer needed). Clears on 2027-03-10."
+            - "Planned for March 2027."
