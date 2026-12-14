@@ -56,27 +56,7 @@ SOFTWARE.
 **LICENSE** (MIT License, covers code and data):
 
 ```
-MIT License
-
-Copyright (c) 2026 Min Budget LLC and contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+(license text not available locally; see https://github.com/tiepnv2508/us-credit-card-benefits)
 ```
 
 ### opencard-db
@@ -91,27 +71,7 @@ SOFTWARE.
 **LICENSE** (MIT License, covers code):
 
 ```
-MIT License
-
-Copyright (c) 2026 OpenCard DB contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+(license text not available locally; see https://github.com/thedavidweng/opencard-db)
 ```
 
 **LICENSE-DATA** (Creative Commons Attribution 4.0 International (CC BY 4.0), covers card data under data/):
@@ -121,9 +81,9 @@ Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https
 ### open-points
 
 - **Source:** https://github.com/momentmaker/open-points
-- **Commit used:** `70c07ceac88ee8d28b05bf5b67fb7cc2b5ea5da6` (fetched 2026-12-12T15:01:05+00:00)
+- **Commit used:** `80f5435932386ec73fd041ebfe9ab440de55500a` (fetched 2026-12-13T12:34:42+00:00)
 - **Copyright:** momentmaker and open-points contributors
-- **Used for:** Draft input and cross-check for US personal travel cards: annual fees, foreign transaction fees, earn rates and caps, public sign-up offers, and the dated history of their changes (sourced from issuer pages and Wayback snapshots).
+- **Used for:** Draft input and cross-check for US personal travel cards: annual fees, foreign transaction fees, earn rates and caps, public sign-up offers, and the dated history of their changes (sourced from issuer pages and Wayback snapshots); transfer-partner ratios and issuer application rules as a cross-check.
 - **Changes made:** Data was converted to our schema, filtered to US personal cards, mapped to our category taxonomy, merged with other sources, corrected, and verified against issuer websites before publication. Card images and logos were never copied.
 - **Test fixtures:** small excerpts are kept under `tools/carddata/tests/fixtures/` together with this license.
 

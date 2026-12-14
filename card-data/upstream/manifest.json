@@ -30,8 +30,8 @@
     },
     "openpoints": {
       "branch": "main",
-      "commit_sha": "70c07ceac88ee8d28b05bf5b67fb7cc2b5ea5da6",
-      "fetched_at": "2026-12-12T15:01:05+00:00",
+      "commit_sha": "80f5435932386ec73fd041ebfe9ab440de55500a",
+      "fetched_at": "2026-12-13T12:34:42+00:00",
       "license_sha256": {
         "LICENSE": "f5a6ef769780ac40448e3c18dd54bb76a2b69807b28055f87e958f841317a98b",
         "LICENSE-DATA": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"

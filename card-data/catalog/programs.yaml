@@ -1,53 +1,338 @@
 # Reward currencies. Default cents-per-point values live in valuations.yaml.
+#
+# household_sharing (researched 2026-12-13; DATA_DECISIONS.md "Household points sharing"):
+# who can RECEIVE points besides your own accounts. scope: none | authorized_users |
+# household | anyone. Pooling across household members makes sense only for household /
+# anyone with fee_free: true. Not present = not researched (cash back is money in your own
+# account; the transfer-partner programs added for transfers aren't researched yet).
 programs:
   - { slug: cash, name: Cash back, kind: cash }
-  - {
-      slug: chase-ur-cash,
-      name: Chase Ultimate Rewards (cash-back cards),
-      kind: points,
-      issuer: chase,
-    }
-  - {
-      slug: chase-ur,
-      name: Chase Ultimate Rewards,
-      kind: points,
-      issuer: chase,
-      is_transferable: true,
-    }
-  - {
-      slug: amex-mr,
-      name: American Express Membership Rewards,
-      kind: points,
-      issuer: amex,
-      is_transferable: true,
-    }
-  - {
-      slug: citi-thankyou,
-      name: Citi ThankYou Points,
-      kind: points,
-      issuer: citi,
-      is_transferable: true,
-    }
-  - {
-      slug: capital-one-miles,
-      name: Capital One Miles,
-      kind: miles,
-      issuer: capital-one,
-      is_transferable: true,
-    }
-  - { slug: bilt-rewards, name: Bilt Points, kind: points, is_transferable: true }
-  - { slug: wells-fargo-rewards, name: Wells Fargo Rewards, kind: points, issuer: wells-fargo }
-  - { slug: us-bank-rewards, name: U.S. Bank Rewards, kind: points, issuer: us-bank }
-  - { slug: boa-points, name: Bank of America Points, kind: points, issuer: bank-of-america }
-  - { slug: united-mileageplus, name: United MileagePlus, kind: miles }
-  - { slug: delta-skymiles, name: Delta SkyMiles, kind: miles }
-  - { slug: aa-aadvantage, name: American Airlines AAdvantage, kind: miles }
-  - { slug: southwest-rapid-rewards, name: Southwest Rapid Rewards, kind: points }
-  - { slug: alaska-atmos, name: Atmos Rewards (Alaska / Hawaiian), kind: points }
-  - { slug: jetblue-trueblue, name: JetBlue TrueBlue, kind: points }
-  - { slug: avios, name: Avios, kind: points }
-  - { slug: marriott-bonvoy, name: Marriott Bonvoy, kind: points }
-  - { slug: hilton-honors, name: Hilton Honors, kind: points }
-  - { slug: ihg-one-rewards, name: IHG One Rewards, kind: points }
-  - { slug: world-of-hyatt, name: World of Hyatt, kind: points }
+  - slug: chase-ur-cash
+    name: Chase Ultimate Rewards (cash-back cards)
+    kind: points
+    issuer: chase
+    household_sharing:
+      allowed: true
+      scope: household
+      max_recipients: 1
+      conditions: The receiving household member needs a Chase card that earns Ultimate
+        Rewards. Freedom points become transferable only in an account with a Sapphire
+        Preferred, Sapphire Reserve or Ink Business Preferred.
+      notes: Same Ultimate Rewards rules as chase-ur. Chase's program agreement (Freedom Rise
+        version) - points can move "only to another Chase card with Ultimate Rewards belonging
+        to you or one member of your household".
+      confidence: official
+      sources:
+        - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+        - https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0540_Web.pdf
+      last_reviewed_on: 2026-12-13
+  - slug: chase-ur
+    name: Chase Ultimate Rewards
+    kind: points
+    issuer: chase
+    is_transferable: true
+    household_sharing:
+      allowed: true
+      scope: household
+      max_recipients: 1
+      conditions: The receiving household member needs a Chase card that earns Ultimate
+        Rewards.
+      notes: Chase - "with an eligible Chase credit card, you may be able to transfer points to
+        a spouse or somebody else in your household." Chase's published program agreement says
+        "only to another Chase card with Ultimate Rewards belonging to you or one member of
+        your household". No fee or annual limit.
+      confidence: official
+      sources:
+        - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+        - https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0540_Web.pdf
+      last_reviewed_on: 2026-12-13
+  - slug: amex-mr
+    name: American Express Membership Rewards
+    kind: points
+    issuer: amex
+    is_transferable: true
+    household_sharing:
+      allowed: true
+      scope: authorized_users
+      conditions: Only into an airline or hotel partner account in the name of an Additional
+        Card Member on your account, issued at least 90 days before linking. U.S. airline
+        transfers carry the excise tax offset fee ($0.0006 per point, up to $99) like your own.
+      notes: Amex's Membership Rewards terms (November 2026) - points "can't" be transferred
+        "to someone else's Rewards Account". There is no member-to-member pooling.
+      confidence: official
+      sources:
+        - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      last_reviewed_on: 2026-12-13
+  - slug: citi-thankyou
+    name: Citi ThankYou Points
+    kind: points
+    issuer: citi
+    is_transferable: true
+    household_sharing:
+      allowed: false
+      scope: none
+      effective_from: 2026-05-17
+      notes: Citi ended Points Sharing (up to 100,000 points a year to any ThankYou member) on
+        2026-05-17. You can still combine your own ThankYou accounts. Citi's public terms PDF
+        (last updated 2022) still describes sharing, so it is out of date.
+      confidence: widely_reported
+      sources:
+        - https://thepointsguy.com/news/citi-ending-thankyou-points-sharing-may-2026/
+        - https://onemileatatime.com/news/citi-thankyou-ends-points-sharing/
+        - https://upgradedpoints.com/news/citi-points-sharing-end-2026/
+      last_reviewed_on: 2026-12-13
+  - slug: capital-one-miles
+    name: Capital One Miles
+    kind: miles
+    issuer: capital-one
+    is_transferable: true
+    household_sharing:
+      allowed: true
+      scope: anyone
+      conditions: The recipient needs a Capital One card that earns miles (Venture, VentureOne,
+        Venture X, Spark Miles). Done by phone.
+      notes: No fee, no limit and no household requirement, per reviewers. Capital One's public
+        pages don't describe it.
+      confidence: widely_reported
+      sources:
+        - https://onemileatatime.com/guides/transfer-combine-share-capital-one-miles/
+        - https://awardwallet.com/blog/share-capital-one-miles-with-anyone
+      last_reviewed_on: 2026-12-13
+  - slug: bilt-rewards
+    name: Bilt Points
+    kind: points
+    is_transferable: true
+    household_sharing:
+      allowed: false
+      scope: none
+      notes: Bilt points can go only to your own airline and hotel accounts; there is no
+        member-to-member transfer. Marriott's Bilt terms say you "may not transfer Bilt Points
+        to the account of another Marriott Bonvoy member".
+      confidence: widely_reported
+      sources:
+        - https://bilt.marriott.com/en-us/terms
+        - https://pointsnav.com/reward-programs/bilt-rewards
+      last_reviewed_on: 2026-12-13
+  - slug: wells-fargo-rewards
+    name: Wells Fargo Rewards
+    kind: points
+    issuer: wells-fargo
+    is_transferable: true
+    household_sharing:
+      allowed: false
+      scope: none
+      effective_from: 2026-09-25
+      notes: Wells Fargo ended gifting rewards to other Wells Fargo customers on 2026-09-25
+        (statement notice). You can still move rewards between your own accounts, including
+        Active Cash cash rewards into an Autograph account's points.
+      confidence: widely_reported
+      sources:
+        - https://frequentmiler.com/wells-fargo-changes-transfers-to-other-users-ending-points-will-no-longer-automatically-be-combined/
+        - https://upgradedpoints.com/news/wells-fargo-points-pooling-change/
+      last_reviewed_on: 2026-12-13
+  - slug: us-bank-rewards
+    name: U.S. Bank Rewards
+    kind: points
+    issuer: us-bank
+    household_sharing:
+      allowed: true
+      scope: anyone
+      annual_limit_points: 20000
+      conditions: The receiving account must be an Altitude Connect or Altitude Go account in
+        good standing; it can receive at most 20,000 points a calendar year.
+      notes: U.S. Bank's Altitude Connect program rules allow transfers "to other qualifying U.S.
+        Bank Altitude Connect or Altitude Go Accounts" without requiring the same owner.
+      confidence: official
+      sources:
+        - https://rewards.usbank.com/benefits/card/AltitudeConnectBenefits/program-rules
+      last_reviewed_on: 2026-12-13
+  - slug: boa-points
+    name: Bank of America Points
+    kind: points
+    issuer: bank-of-america
+    household_sharing:
+      allowed: false
+      scope: none
+      notes: Bank of America's Premium Rewards program rules - "You can't transfer or sell
+        Points to another person"; transfers between your own Bank of America accounts are
+        available on certain programs only. (The published rules PDF is the 2020 version.)
+      confidence: official
+      sources:
+        - https://www.managerewardsonline.bankofamerica.com/cms/published/root/duo/sharedContent/pdf/premium/PZ_202010_D_v003_ADA.pdf
+        - https://www.nerdwallet.com/credit-cards/learn/guide-to-combining-credit-card-points
+      last_reviewed_on: 2026-12-13
+  - slug: united-mileageplus
+    name: United MileagePlus
+    kind: miles
+    household_sharing:
+      allowed: true
+      scope: anyone
+      max_recipients: 4
+      conditions: Pooling with a leader (18+) and up to 4 others; pooled miles book United and
+        United Express flights. Leaving a pool starts a 90-day cooling-off period.
+      notes: Paid member-to-member transfers also exist; pooling is free.
+      confidence: widely_reported
+      sources:
+        - https://upgradedpoints.com/travel/airlines-hotels-pool-points-miles/
+      last_reviewed_on: 2026-12-13
+  - slug: delta-skymiles
+    name: Delta SkyMiles
+    kind: miles
+    household_sharing:
+      allowed: true
+      scope: anyone
+      fee_free: false
+      fee: $0.01 per mile plus a $30 processing fee per transfer, plus taxes
+      annual_limit_points: 60000
+      conditions: Both accounts open at least 10 days with at least 1 mile earned.
+      notes: No free pooling.
+      confidence: official
+      sources:
+        - https://content.delta.com/content/www/en_US/support/faqs/skymiles/transfer-miles-faqs.html
+        - https://www.delta.com/us/en/skymiles/how-to-use-miles/buy-gift-transfer-donate-miles
+      last_reviewed_on: 2026-12-13
+  - slug: aa-aadvantage
+    name: American Airlines AAdvantage
+    kind: miles
+    household_sharing:
+      allowed: true
+      scope: anyone
+      fee_free: false
+      fee: $5 per 1,000 miles
+      annual_limit_points: 200000
+      notes: No free pooling. Most sources give a 200,000-mile yearly limit (one 2026 page says
+        300,000).
+      confidence: widely_reported
+      sources:
+        - https://thepointsguy.com/loyalty-programs/transfer-american-airlines-aadvantage-miles/
+        - https://awardwallet.com/news/american-aadvantage/transfer-aa-miles-fee-reduced/
+      last_reviewed_on: 2026-12-13
+  - slug: southwest-rapid-rewards
+    name: Southwest Rapid Rewards
+    kind: points
+    household_sharing:
+      allowed: true
+      scope: anyone
+      fee_free: false
+      fee: $5 per 500 points
+      notes: No free pooling.
+      confidence: widely_reported
+      sources:
+        - https://www.nerdwallet.com/blog/travel/southwest-matches-elite-status-airlines/
+        - https://wallethub.com/edu/rp/southwest-rapid-rewards-review/90578
+      last_reviewed_on: 2026-12-13
+  - slug: alaska-atmos
+    name: Atmos Rewards (Alaska / Hawaiian)
+    kind: points
+    household_sharing:
+      allowed: true
+      scope: anyone
+      conditions: Fee-free pooling per Upgraded Points; the Atmos Rewards Summit card's primary
+        cardholder can pool with up to 10 others. Not confirmed on Atmos's own pages.
+      confidence: anecdotal
+      sources:
+        - https://upgradedpoints.com/travel/airlines-hotels-pool-points-miles/
+      last_reviewed_on: 2026-12-13
+  - slug: jetblue-trueblue
+    name: JetBlue TrueBlue
+    kind: points
+    household_sharing:
+      allowed: true
+      scope: anyone
+      max_recipients: 7
+      conditions: Points Pooling - a leader (21+) and up to 7 others; members contribute all of
+        their points.
+      confidence: widely_reported
+      sources:
+        - https://upgradedpoints.com/travel/airlines-hotels-pool-points-miles/
+      last_reviewed_on: 2026-12-13
+  - slug: avios
+    name: Avios
+    kind: points
+    household_sharing:
+      allowed: true
+      scope: household
+      max_recipients: 6
+      conditions: British Airways Household Account - up to 6 others living at your address.
+        Iberia and Qatar have their own family accounts.
+      confidence: widely_reported
+      sources:
+        - https://upgradedpoints.com/travel/airlines-hotels-pool-points-miles/
+      last_reviewed_on: 2026-12-13
+  - slug: marriott-bonvoy
+    name: Marriott Bonvoy
+    kind: points
+    household_sharing:
+      allowed: true
+      scope: anyone
+      annual_limit_points: 100000
+      conditions: Up to 100,000 points sent (500,000 received) per calendar year, at most two
+        transfers a month, 1,000 points minimum; both accounts open 30+ days with activity.
+      confidence: official
+      sources:
+        - https://www.marriott.com/loyalty/terms/default.mi
+      last_reviewed_on: 2026-12-13
+  - slug: hilton-honors
+    name: Hilton Honors
+    kind: points
+    household_sharing:
+      allowed: true
+      scope: anyone
+      max_recipients: 10
+      annual_limit_points: 500000
+      conditions: Points Pooling with up to 10 invited members; 500,000 points sent and
+        2,000,000 received per year.
+      confidence: widely_reported
+      sources:
+        - https://upgradedpoints.com/travel/airlines-hotels-pool-points-miles/
+      last_reviewed_on: 2026-12-13
+  - slug: ihg-one-rewards
+    name: IHG One Rewards
+    kind: points
+    household_sharing:
+      allowed: true
+      scope: anyone
+      annual_limit_points: 500000
+      conditions: Only Diamond Elite and IHG Business Rewards members can send points (up to
+        500,000 a calendar year). Most members can't.
+      notes: Older sources mention a $5 per 1,000 fee; current sources say transfers are free.
+      confidence: widely_reported
+      sources:
+        - https://upgradedpoints.com/travel/airlines-hotels-pool-points-miles/
+        - https://thepointsguy.com/loyalty-programs/transfer-ihg-points-other-members
+      last_reviewed_on: 2026-12-13
+  - slug: world-of-hyatt
+    name: World of Hyatt
+    kind: points
+    household_sharing:
+      allowed: true
+      scope: anyone
+      annual_limit_points: 525000
+      conditions: Online since 2026-10-15 - one transfer a month, six a year, 1,000 points
+        minimum, 525,000 points a year sent and received.
+      confidence: widely_reported
+      sources:
+        - https://frequentmiler.com/awesome-news-hyatt-points-transfers-can-be-done-online/
+        - https://milesopedia.com/en/news/programs/world-of-hyatt-points-transfer-online/
+      last_reviewed_on: 2026-12-13
   - { slug: wyndham-rewards, name: Wyndham Rewards, kind: points }
+  # Transfer partners added 2026-12-13 (transfer-partners.yaml). Household sharing not
+  # researched yet.
+  - { slug: aeroplan, name: Air Canada Aeroplan, kind: points }
+  - { slug: flying-blue, name: Air France-KLM Flying Blue, kind: miles }
+  - { slug: singapore-krisflyer, name: Singapore Airlines KrisFlyer, kind: miles }
+  - { slug: virgin-atlantic-flying-club, name: Virgin Atlantic Flying Club, kind: points }
+  - { slug: cathay-asia-miles, name: Cathay Asia Miles, kind: miles }
+  - { slug: qantas-frequent-flyer, name: Qantas Frequent Flyer, kind: points }
+  - { slug: emirates-skywards, name: Emirates Skywards, kind: miles }
+  - { slug: etihad-guest, name: Etihad Guest, kind: miles }
+  - { slug: avianca-lifemiles, name: Avianca LifeMiles, kind: miles }
+  - { slug: aeromexico-rewards, name: Aeromexico Rewards, kind: points }
+  - { slug: ana-mileage-club, name: ANA Mileage Club, kind: miles }
+  - { slug: turkish-miles-and-smiles, name: Turkish Airlines Miles&Smiles, kind: miles }
+  - { slug: jal-mileage-bank, name: Japan Airlines Mileage Bank, kind: miles }
+  - { slug: choice-privileges, name: Choice Privileges, kind: points }
+  - { slug: accor-live-limitless, name: Accor Live Limitless, kind: points }
+  - { slug: i-prefer-hotel-rewards, name: I Prefer Hotel Rewards, kind: points }
+  - { slug: leaders-club, name: Leading Hotels of the World Leaders Club, kind: points }
+  - { slug: amtrak-guest-rewards, name: Amtrak Guest Rewards, kind: points }

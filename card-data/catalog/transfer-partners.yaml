@@ -1,3 +1,811 @@
-# Transferable-points partners (from_program -> to_program at ratio_from:ratio_to).
-# Added as programs are verified.
-transfer_partners: []
+# Transferable-points partners: from_program -> to_program at ratio_from:ratio_to
+# (1,000 points -> 1,000 * ratio_to / ratio_from). Researched 2026-12-13; every choice is in
+# docs/DATA_DECISIONS.md ("Transfer partners").
+#
+# - Issuer pages first (Chase and Bilt list partners, Capital One prints every ratio, Amex's
+#   Membership Rewards terms give the rules and fees). Where the issuer doesn't print a ratio,
+#   the ratio is the one reviewers and open-points agree on (Data: open-points (ODbL),
+#   https://github.com/momentmaker/open-points, used as a cross-check; `carddata transfers`
+#   compares this file with it).
+# - Avios: British Airways, Iberia, Aer Lingus, Qatar and Finnair all use Avios, so they are
+#   one partner (`avios`); the note says which programs.
+# - requires_any: the ratio applies only when the account holds one of those cards.
+# - Partners without a published valuation (TAP, EVA Air, Copa, Virgin Red, Royal Orchid
+#   Plus, Ethiopian, Lufthansa Miles & More) aren't listed yet: every program needs a
+#   default value first.
+transfer_partners:
+  - from_program: chase-ur
+    to_program: avios
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Via British Airways Club, Iberia Club or Aer Lingus AerClub (all Avios)"
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: aeroplan
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: flying-blue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: jetblue-trueblue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: singapore-krisflyer
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: southwest-rapid-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: united-mileageplus
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: virgin-atlantic-flying-club
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: ihg-one-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: marriott-bonvoy
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: wyndham-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/
+  - from_program: chase-ur
+    to_program: world-of-hyatt
+    ratio_from: 1
+    ratio_to: 1
+    requires_any: [chase-sapphire-reserve]
+    valid_from: 2026-12-13
+    notes: "1:1 with a Sapphire Reserve (and Sapphire Reserve for Business)"
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://thepointsguy.com/news/chase-hyatt-transfer-ratio-change/
+      - https://www.nerdwallet.com/travel/news/chase-sapphire-preferred-hyatt-transfer-changes
+  - from_program: chase-ur
+    to_program: world-of-hyatt
+    ratio_from: 4
+    ratio_to: 3
+    requires_any: [chase-sapphire-preferred]
+    valid_from: 2026-12-13
+    notes: "4:3 with a Sapphire Preferred (Ink Business Preferred too): new accounts from 2026-06-15, existing accounts from 2026-10-01"
+    sources:
+      - https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points
+      - https://thepointsguy.com/news/chase-hyatt-transfer-ratio-change/
+      - https://www.nerdwallet.com/travel/news/chase-sapphire-preferred-hyatt-transfer-changes
+  - from_program: amex-mr
+    to_program: avios
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Via British Airways Club, Iberia Club, Aer Lingus AerClub or Qatar Privilege Club (all Avios)"
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: aeroplan
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: ana-mileage-club
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: avianca-lifemiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: cathay-asia-miles
+    ratio_from: 5
+    ratio_to: 4
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: delta-skymiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "U.S. airline: excise tax offset fee $0.0006 per point, up to $99 per transfer"
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: emirates-skywards
+    ratio_from: 5
+    ratio_to: 4
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: flying-blue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: jetblue-trueblue
+    ratio_from: 5
+    ratio_to: 4
+    valid_from: 2026-12-13
+    notes: "U.S. airline: excise tax offset fee $0.0006 per point, up to $99 per transfer"
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: qantas-frequent-flyer
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: singapore-krisflyer
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: virgin-atlantic-flying-club
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: aeromexico-rewards
+    ratio_from: 5
+    ratio_to: 8
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: choice-privileges
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: hilton-honors
+    ratio_from: 1
+    ratio_to: 2
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: leaders-club
+    ratio_from: 4
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: amex-mr
+    to_program: marriott-bonvoy
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf
+      - https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/
+  - from_program: capital-one-miles
+    to_program: aeromexico-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: aeroplan
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: avianca-lifemiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: avios
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Via British Airways Club, Finnair Plus or Qatar Privilege Club (all Avios)"
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: cathay-asia-miles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: etihad-guest
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: flying-blue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: qantas-frequent-flyer
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: singapore-krisflyer
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: turkish-miles-and-smiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: emirates-skywards
+    ratio_from: 4
+    ratio_to: 3
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: jal-mileage-bank
+    ratio_from: 4
+    ratio_to: 3
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: jetblue-trueblue
+    ratio_from: 5
+    ratio_to: 3
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: choice-privileges
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: wyndham-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: i-prefer-hotel-rewards
+    ratio_from: 1
+    ratio_to: 2
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: capital-one-miles
+    to_program: accor-live-limitless
+    ratio_from: 2
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+  - from_program: citi-thankyou
+    to_program: aa-aadvantage
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: accor-live-limitless
+    ratio_from: 2
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: avianca-lifemiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: cathay-asia-miles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: choice-privileges
+    ratio_from: 2
+    ratio_to: 3
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: emirates-skywards
+    ratio_from: 5
+    ratio_to: 4
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: etihad-guest
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: flying-blue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: i-prefer-hotel-rewards
+    ratio_from: 1
+    ratio_to: 2
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: jal-mileage-bank
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: jetblue-trueblue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: leaders-club
+    ratio_from: 5
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: qantas-frequent-flyer
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: avios
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier. Via Qatar Privilege Club (Avios)"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: singapore-krisflyer
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: turkish-miles-and-smiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: virgin-atlantic-flying-club
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: wyndham-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: avios
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Via British Airways Club, Iberia Plus, Aer Lingus AerClub or Qatar Privilege Club (all Avios)"
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: aeroplan
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: flying-blue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: alaska-atmos
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: avianca-lifemiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: cathay-asia-miles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: emirates-skywards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: etihad-guest
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: jal-mileage-bank
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: jetblue-trueblue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: southwest-rapid-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: turkish-miles-and-smiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: united-mileageplus
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: hilton-honors
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: ihg-one-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: marriott-bonvoy
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: wyndham-rewards
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: accor-live-limitless
+    ratio_from: 3
+    ratio_to: 2
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: i-prefer-hotel-rewards
+    ratio_from: 1
+    ratio_to: 2
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: amtrak-guest-rewards
+    ratio_from: 2
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: world-of-hyatt
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    valid_to: 2027-01-01
+    notes: "Changes to 4:3 on 2027-01-01 (Bilt)"
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: bilt-rewards
+    to_program: world-of-hyatt
+    ratio_from: 4
+    ratio_to: 3
+    valid_from: 2027-01-01
+    notes: "Announced by Bilt for 2027-01-01"
+    sources:
+      - https://www.bilt.com/rewards/travel
+      - https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/
+  - from_program: wells-fargo-rewards
+    to_program: avios
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    notes: "Via British Airways Club, Iberia Club or Aer Lingus AerClub (all Avios)"
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/
+  - from_program: wells-fargo-rewards
+    to_program: avianca-lifemiles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/
+  - from_program: wells-fargo-rewards
+    to_program: cathay-asia-miles
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/
+  - from_program: wells-fargo-rewards
+    to_program: flying-blue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/
+  - from_program: wells-fargo-rewards
+    to_program: jetblue-trueblue
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/
+  - from_program: wells-fargo-rewards
+    to_program: virgin-atlantic-flying-club
+    ratio_from: 1
+    ratio_to: 1
+    valid_from: 2026-12-13
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/
+  - from_program: wells-fargo-rewards
+    to_program: choice-privileges
+    ratio_from: 1
+    ratio_to: 2
+    valid_from: 2026-12-13
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/
+  - from_program: wells-fargo-rewards
+    to_program: wyndham-rewards
+    ratio_from: 1
+    ratio_to: 2
+    valid_from: 2026-12-13
+    sources:
+      - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+      - https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/

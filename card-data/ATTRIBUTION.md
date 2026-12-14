@@ -25,8 +25,8 @@ Our card database is curated by hand and verified against issuer websites. Open 
 - Source: https://github.com/momentmaker/open-points
 - License: [Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 - Copyright: momentmaker and open-points contributors
-- Version used: `70c07ceac88ee8d28b05bf5b67fb7cc2b5ea5da6`
-- Used for: Draft input and cross-check for US personal travel cards: annual fees, foreign transaction fees, earn rates and caps, public sign-up offers, and the dated history of their changes (sourced from issuer pages and Wayback snapshots).
+- Version used: `80f5435932386ec73fd041ebfe9ab440de55500a`
+- Used for: Draft input and cross-check for US personal travel cards: annual fees, foreign transaction fees, earn rates and caps, public sign-up offers, and the dated history of their changes (sourced from issuer pages and Wayback snapshots); transfer-partner ratios and issuer application rules as a cross-check.
 - Modified: yes. Data: open-points (ODbL) Data was converted to our schema, filtered to US personal cards, mapped to our category taxonomy, merged with other sources, corrected, and verified against issuer websites before publication. Card images and logos were never copied. Contains information from this database, made available under the Open Database License (ODbL) v1.0. Databases derived from it are offered under the ODbL.
 
 ## Not used
