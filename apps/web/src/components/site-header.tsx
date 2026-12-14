@@ -14,6 +14,8 @@ const NAV = [
   { href: "/fit", label: "Fit" },
   { href: "/what-if", label: "What-if" },
   { href: "/ecosystem", label: "Ecosystem" },
+  { href: "/planner", label: "Planner" },
+  { href: "/household", label: "Household" },
   { href: "/settings", label: "Settings" },
   { href: "/dev/cards", label: "Card visuals" },
   { href: "/dev/overlap", label: "Overlap prototypes" },

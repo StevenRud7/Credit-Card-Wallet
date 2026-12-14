@@ -1193,6 +1193,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/planner": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Plan
+         * @description A 12- or 24-month plan for one household member: which card to get and when, with
+         *     a "why" for each pick and a "why not now" for every other card.
+         */
+        get: operations["getPlan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/planner/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Profile */
+        get: operations["getPlannerProfile"];
+        /** Put Profile */
+        put: operations["putPlannerProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/planner/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Applications
+         * @description Applications you entered (all members unless `member_id` is given), newest first.
+         */
+        get: operations["listApplications"];
+        put?: never;
+        /** Add Application */
+        post: operations["addApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/planner/applications/{application_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Application */
+        delete: operations["deleteApplication"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/household/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Members
+         * @description Members with their card counts, new cards in 24 months and household pooling.
+         */
+        get: operations["listHouseholdMembers"];
+        put?: never;
+        /** Add Member */
+        post: operations["addHouseholdMember"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/household/members/{member_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove Member
+         * @description Only a member with no cards, spending or bills; never the primary member.
+         */
+        delete: operations["removeHouseholdMember"];
+        options?: never;
+        head?: never;
+        /** Update Member */
+        patch: operations["updateHouseholdMember"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1342,6 +1461,68 @@ export interface components {
             /** Threshold */
             threshold: number;
         };
+        /** ApplicationIn */
+        ApplicationIn: {
+            /**
+             * Member Id
+             * @description Defaults to your primary member.
+             */
+            member_id?: string | null;
+            /** Card Slug */
+            card_slug?: string | null;
+            /**
+             * Card Text
+             * @description A card that isn't in our catalog.
+             */
+            card_text?: string | null;
+            /** Issuer Slug */
+            issuer_slug?: string | null;
+            /**
+             * Applied On
+             * Format: date
+             */
+            applied_on: string;
+            /**
+             * Result
+             * @default approved
+             * @enum {string}
+             */
+            result: "approved" | "denied" | "pending";
+            /** Bonus Received On */
+            bonus_received_on?: string | null;
+        };
+        /** ApplicationOut */
+        ApplicationOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            member: components["schemas"]["MemberRef"];
+            /** @description None for a card that isn't in our catalog. */
+            card: components["schemas"]["CardSummary"] | null;
+            /** Card Text */
+            card_text: string | null;
+            /** Issuer */
+            issuer: string | null;
+            /**
+             * Applied On
+             * Format: date
+             */
+            applied_on: string;
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "approved" | "denied" | "pending";
+            /** Bonus Received On */
+            bonus_received_on: string | null;
+        };
+        /** ApplicationsResponse */
+        ApplicationsResponse: {
+            /** Applications */
+            applications: components["schemas"]["ApplicationOut"][];
+        };
         /** Attribution */
         Attribution: {
             /** Slug */
@@ -1454,6 +1635,48 @@ export interface components {
             /** Last Verified On */
             last_verified_on: string | null;
         };
+        /** CandidateMonthOut */
+        CandidateMonthOut: {
+            /** Slug */
+            slug: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "allowed" | "bonus_ineligible" | "blocked";
+            /** Clears On */
+            clears_on: string | null;
+            /** Rules */
+            rules: string[];
+        };
+        /** CandidateOut */
+        CandidateOut: {
+            card: components["schemas"]["CardSummary"];
+            /**
+             * Status
+             * @description Issuer rules today.
+             * @enum {string}
+             */
+            status: "allowed" | "bonus_ineligible" | "blocked";
+            /** Clears On */
+            clears_on: string | null;
+            /** Bonus Clears On */
+            bonus_clears_on: string | null;
+            /** Value Cents */
+            value_cents: number;
+            /** Bonus Reachable */
+            bonus_reachable: boolean | null;
+            /** Planned On */
+            planned_on: string | null;
+            /** Why Not Now */
+            why_not_now: string[];
+            /** Cautions */
+            cautions: string[];
+            /** Blocks */
+            blocks: components["schemas"]["RuleHitOut"][];
+            /** Bonus Blocks */
+            bonus_blocks: components["schemas"]["RuleHitOut"][];
+        };
         /** CapOut */
         CapOut: {
             /** Amount Cents */
@@ -1537,6 +1760,21 @@ export interface components {
             nickname: string | null;
             /** Color */
             color: string;
+        };
+        /** CardSummary */
+        CardSummary: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer: string;
+            /** Color */
+            color: string;
+            /** Annual Fee Cents */
+            annual_fee_cents: number | null;
+            /** Last Verified On */
+            last_verified_on: string | null;
         };
         /** CardTermsResponse */
         CardTermsResponse: {
@@ -2221,6 +2459,49 @@ export interface components {
                 [key: string]: "ok" | "error";
             };
         };
+        /** HouseholdMemberIn */
+        HouseholdMemberIn: {
+            /** Name */
+            name: string;
+        };
+        /** HouseholdMemberOut */
+        HouseholdMemberOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Is Primary */
+            is_primary: boolean;
+            /** Open Cards */
+            open_cards: number;
+            /** Total Cards */
+            total_cards: number;
+            /**
+             * New Cards 24
+             * @description Personal cards opened in the last 24 months.
+             */
+            new_cards_24: number;
+            /**
+             * Next Drop On
+             * @description When the oldest of those stops counting.
+             */
+            next_drop_on: string | null;
+            /** Pooling */
+            pooling: components["schemas"]["PoolingNoteOut"][];
+        };
+        /** HouseholdMemberUpdate */
+        HouseholdMemberUpdate: {
+            /** Name */
+            name: string;
+        };
+        /** HouseholdResponse */
+        HouseholdResponse: {
+            /** Members */
+            members: components["schemas"]["HouseholdMemberOut"][];
+        };
         /**
          * HouseholdSharing
          * @description Who a program's points can be moved to, besides your own accounts.
@@ -2651,6 +2932,31 @@ export interface components {
             /** Note */
             note?: string | null;
         };
+        /** MonthOut */
+        MonthOut: {
+            /**
+             * Month
+             * Format: date
+             * @description First day of the month.
+             */
+            month: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pick" | "no_pick" | "spacing" | "yearly_limit" | "loan_pause";
+            /**
+             * Opens On
+             * Format: date
+             * @description Earliest date the plan limits allow an application.
+             */
+            opens_on: string;
+            pick: components["schemas"]["PickOut"] | null;
+            /** Notes */
+            notes: string[];
+            /** Candidates */
+            candidates: components["schemas"]["CandidateMonthOut"][];
+        };
         /** NamedRef */
         NamedRef: {
             /** Slug */
@@ -2700,6 +3006,133 @@ export interface components {
             /** Email */
             email: string;
         };
+        /** PickOut */
+        PickOut: {
+            card: components["schemas"]["CardSummary"];
+            /**
+             * Apply On
+             * Format: date
+             */
+            apply_on: string;
+            /**
+             * Value Cents
+             * @description First-year value after fees, whole cents.
+             */
+            value_cents: number;
+            /**
+             * Marginal Rewards Cents
+             * @description Extra rewards a year.
+             */
+            marginal_rewards_cents: number;
+            /** Annual Fee Cents */
+            annual_fee_cents: number;
+            /** First Year Fee Cents */
+            first_year_fee_cents: number;
+            /** Benefits Cents */
+            benefits_cents: number;
+            /**
+             * Bonus Cents
+             * @description The sign-up bonus counted (0 if not reachable).
+             */
+            bonus_cents: number;
+            /** Bonus Reachable */
+            bonus_reachable: boolean | null;
+            /** Why */
+            why: string[];
+            /** Cautions */
+            cautions: string[];
+        };
+        /** PlanResponse */
+        PlanResponse: {
+            member: components["schemas"]["MemberRef"];
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Months */
+            months: components["schemas"]["MonthOut"][];
+            /**
+             * Candidates
+             * @description Most valuable first.
+             */
+            candidates: components["schemas"]["CandidateOut"][];
+            /** Pause Starts On */
+            pause_starts_on: string | null;
+            /** Pause Ends On */
+            pause_ends_on: string | null;
+            /** Yearly Spend Cents */
+            yearly_spend_cents: number;
+            /**
+             * New Cards 24
+             * @description Personal cards opened in the last 24 months.
+             */
+            new_cards_24: number;
+            profile: components["schemas"]["PlannerProfile"];
+            /** Notes */
+            notes: string[];
+            /** Disclaimers */
+            disclaimers: string[];
+        };
+        /** PlannerProfile */
+        PlannerProfile: {
+            member: components["schemas"]["MemberRef"];
+            /**
+             * Score Range
+             * @description A range only, never an exact score.
+             * @enum {string}
+             */
+            score_range: "<580" | "580-669" | "670-739" | "740-799" | "800+" | "unknown";
+            /** Loan Type */
+            loan_type: ("mortgage" | "auto" | "other") | null;
+            /** Loan Date */
+            loan_date: string | null;
+            /**
+             * Pause Months
+             * @description New cards pause this many months before the loan.
+             */
+            pause_months: number;
+            /** Max New Per Year */
+            max_new_per_year: number;
+            /**
+             * Spacing Days
+             * @description Minimum days between applications.
+             */
+            spacing_days: number;
+            /**
+             * Saved
+             * @description False: the defaults, nothing saved yet.
+             */
+            saved: boolean;
+        };
+        /** PlannerProfileIn */
+        PlannerProfileIn: {
+            /**
+             * Score Range
+             * @default unknown
+             * @enum {string}
+             */
+            score_range: "<580" | "580-669" | "670-739" | "740-799" | "800+" | "unknown";
+            /** Loan Type */
+            loan_type?: ("mortgage" | "auto" | "other") | null;
+            /** Loan Date */
+            loan_date?: string | null;
+            /**
+             * Pause Months
+             * @default 6
+             */
+            pause_months: number;
+            /**
+             * Max New Per Year
+             * @default 4
+             */
+            max_new_per_year: number;
+            /**
+             * Spacing Days
+             * @default 90
+             */
+            spacing_days: number;
+        };
         /** PointAwardSummary */
         PointAwardSummary: {
             /** Name */
@@ -2743,6 +3176,32 @@ export interface components {
              * @description Extra yearly value of the card's points.
              */
             extra_cents: number;
+        };
+        /** PoolingNoteOut */
+        PoolingNoteOut: {
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
+            /** Card Name */
+            card_name: string;
+            /**
+             * Partner Member Id
+             * Format: uuid
+             */
+            partner_member_id: string;
+            /** Partner Card Name */
+            partner_card_name: string;
+            /** Program */
+            program: string;
+            /**
+             * Shared
+             * @description True: the points pool across members.
+             */
+            shared: boolean;
+            /** Text */
+            text: string;
         };
         /** PoolingSummary */
         PoolingSummary: {
@@ -3227,6 +3686,25 @@ export interface components {
             /** Activation Deadline */
             activation_deadline: string | null;
         };
+        /** RuleHitOut */
+        RuleHitOut: {
+            /** Rule Slug */
+            rule_slug: string;
+            /** Rule Name */
+            rule_name: string;
+            /**
+             * Effect
+             * @enum {string}
+             */
+            effect: "no_approval" | "no_bonus";
+            /**
+             * Clears On
+             * @description None: no end date (close a card, or never).
+             */
+            clears_on: string | null;
+            /** Detail */
+            detail: string;
+        };
         /** SessionResponse */
         SessionResponse: {
             user: components["schemas"]["SessionUser"];
@@ -3524,6 +4002,11 @@ export interface components {
             notes?: string | null;
             /** Counts Toward 524 */
             counts_toward_524?: boolean | null;
+            /**
+             * Member Id
+             * @description Move the card (and its spending and bills) to this member.
+             */
+            member_id?: string | null;
         };
         /** WalletCardsResponse */
         WalletCardsResponse: {
@@ -6239,6 +6722,338 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CardDataStatusResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPlan: {
+        parameters: {
+            query?: {
+                /** @description Household member (default: your primary member). */
+                member_id?: string | null;
+                /** @description Months to plan: 12 or 24. */
+                months?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPlannerProfile: {
+        parameters: {
+            query?: {
+                /** @description Household member (default: your primary member). */
+                member_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlannerProfile"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putPlannerProfile: {
+        parameters: {
+            query?: {
+                /** @description Household member (default: your primary member). */
+                member_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlannerProfileIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlannerProfile"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listApplications: {
+        parameters: {
+            query?: {
+                /** @description Household member (default: your primary member). */
+                member_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicationsResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApplicationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicationOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listHouseholdMembers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HouseholdResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addHouseholdMember: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HouseholdMemberIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HouseholdMemberOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeHouseholdMember: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                member_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateHouseholdMember: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                member_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HouseholdMemberUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HouseholdMemberOut"];
                 };
             };
             /** @description Problem details (RFC 9457) */

@@ -4097,6 +4097,522 @@
           }
         }
       }
+    },
+    "/api/v1/planner": {
+      "get": {
+        "tags": [
+          "planner"
+        ],
+        "summary": "Get Plan",
+        "description": "A 12- or 24-month plan for one household member: which card to get and when, with\na \"why\" for each pick and a \"why not now\" for every other card.",
+        "operationId": "getPlan",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Household member (default: your primary member).",
+              "title": "Member Id"
+            },
+            "description": "Household member (default: your primary member)."
+          },
+          {
+            "name": "months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 24,
+              "minimum": 12,
+              "description": "Months to plan: 12 or 24.",
+              "default": 12,
+              "title": "Months"
+            },
+            "description": "Months to plan: 12 or 24."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/profile": {
+      "get": {
+        "tags": [
+          "planner"
+        ],
+        "summary": "Get Profile",
+        "operationId": "getPlannerProfile",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Household member (default: your primary member).",
+              "title": "Member Id"
+            },
+            "description": "Household member (default: your primary member)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlannerProfile"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "planner"
+        ],
+        "summary": "Put Profile",
+        "operationId": "putPlannerProfile",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Household member (default: your primary member).",
+              "title": "Member Id"
+            },
+            "description": "Household member (default: your primary member)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlannerProfileIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlannerProfile"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/applications": {
+      "get": {
+        "tags": [
+          "planner"
+        ],
+        "summary": "List Applications",
+        "description": "Applications you entered (all members unless `member_id` is given), newest first.",
+        "operationId": "listApplications",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Household member (default: your primary member).",
+              "title": "Member Id"
+            },
+            "description": "Household member (default: your primary member)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "planner"
+        ],
+        "summary": "Add Application",
+        "operationId": "addApplication",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationOut"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/applications/{application_id}": {
+      "delete": {
+        "tags": [
+          "planner"
+        ],
+        "summary": "Delete Application",
+        "operationId": "deleteApplication",
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/household/members": {
+      "get": {
+        "tags": [
+          "household"
+        ],
+        "summary": "List Members",
+        "description": "Members with their card counts, new cards in 24 months and household pooling.",
+        "operationId": "listHouseholdMembers",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HouseholdResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "household"
+        ],
+        "summary": "Add Member",
+        "operationId": "addHouseholdMember",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HouseholdMemberIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HouseholdMemberOut"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/household/members/{member_id}": {
+      "patch": {
+        "tags": [
+          "household"
+        ],
+        "summary": "Update Member",
+        "operationId": "updateHouseholdMember",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Member Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HouseholdMemberUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HouseholdMemberOut"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "household"
+        ],
+        "summary": "Remove Member",
+        "description": "Only a member with no cards, spending or bills; never the primary member.",
+        "operationId": "removeHouseholdMember",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Member Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4521,6 +5037,191 @@
         ],
         "title": "AdminMerchantReportsResponse"
       },
+      "ApplicationIn": {
+        "properties": {
+          "member_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Member Id",
+            "description": "Defaults to your primary member."
+          },
+          "card_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Slug"
+          },
+          "card_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Text",
+            "description": "A card that isn't in our catalog."
+          },
+          "issuer_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer Slug"
+          },
+          "applied_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Applied On"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "denied",
+              "pending"
+            ],
+            "title": "Result",
+            "default": "approved"
+          },
+          "bonus_received_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bonus Received On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "applied_on"
+        ],
+        "title": "ApplicationIn"
+      },
+      "ApplicationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "member": {
+            "$ref": "#/components/schemas/MemberRef"
+          },
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None for a card that isn't in our catalog."
+          },
+          "card_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Text"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "applied_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Applied On"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "denied",
+              "pending"
+            ],
+            "title": "Result"
+          },
+          "bonus_received_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bonus Received On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "member",
+          "card",
+          "card_text",
+          "issuer",
+          "applied_on",
+          "result",
+          "bonus_received_on"
+        ],
+        "title": "ApplicationOut"
+      },
+      "ApplicationsResponse": {
+        "properties": {
+          "applications": {
+            "items": {
+              "$ref": "#/components/schemas/ApplicationOut"
+            },
+            "type": "array",
+            "title": "Applications"
+          }
+        },
+        "type": "object",
+        "required": [
+          "applications"
+        ],
+        "title": "ApplicationsResponse"
+      },
       "Attribution": {
         "properties": {
           "slug": {
@@ -4813,6 +5514,161 @@
         ],
         "title": "CandidateCard"
       },
+      "CandidateMonthOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "allowed",
+              "bonus_ineligible",
+              "blocked"
+            ],
+            "title": "Status"
+          },
+          "clears_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clears On"
+          },
+          "rules": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rules"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "status",
+          "clears_on",
+          "rules"
+        ],
+        "title": "CandidateMonthOut"
+      },
+      "CandidateOut": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardSummary"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "allowed",
+              "bonus_ineligible",
+              "blocked"
+            ],
+            "title": "Status",
+            "description": "Issuer rules today."
+          },
+          "clears_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clears On"
+          },
+          "bonus_clears_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bonus Clears On"
+          },
+          "value_cents": {
+            "type": "integer",
+            "title": "Value Cents"
+          },
+          "bonus_reachable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bonus Reachable"
+          },
+          "planned_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned On"
+          },
+          "why_not_now": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Why Not Now"
+          },
+          "cautions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cautions"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/RuleHitOut"
+            },
+            "type": "array",
+            "title": "Blocks"
+          },
+          "bonus_blocks": {
+            "items": {
+              "$ref": "#/components/schemas/RuleHitOut"
+            },
+            "type": "array",
+            "title": "Bonus Blocks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "status",
+          "clears_on",
+          "bonus_clears_on",
+          "value_cents",
+          "bonus_reachable",
+          "planned_on",
+          "why_not_now",
+          "cautions",
+          "blocks",
+          "bonus_blocks"
+        ],
+        "title": "CandidateOut"
+      },
       "CapOut": {
         "properties": {
           "amount_cents": {
@@ -5004,6 +5860,59 @@
           "color"
         ],
         "title": "CardRef"
+      },
+      "CardSummary": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "issuer": {
+            "type": "string",
+            "title": "Issuer"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "annual_fee_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Fee Cents"
+          },
+          "last_verified_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "color",
+          "annual_fee_cents",
+          "last_verified_on"
+        ],
+        "title": "CardSummary"
       },
       "CardTermsResponse": {
         "properties": {
@@ -6783,6 +7692,114 @@
         ],
         "title": "HealthResponse"
       },
+      "HouseholdMemberIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "HouseholdMemberIn"
+      },
+      "HouseholdMemberOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_primary": {
+            "type": "boolean",
+            "title": "Is Primary"
+          },
+          "open_cards": {
+            "type": "integer",
+            "title": "Open Cards"
+          },
+          "total_cards": {
+            "type": "integer",
+            "title": "Total Cards"
+          },
+          "new_cards_24": {
+            "type": "integer",
+            "title": "New Cards 24",
+            "description": "Personal cards opened in the last 24 months."
+          },
+          "next_drop_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Drop On",
+            "description": "When the oldest of those stops counting."
+          },
+          "pooling": {
+            "items": {
+              "$ref": "#/components/schemas/PoolingNoteOut"
+            },
+            "type": "array",
+            "title": "Pooling"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "is_primary",
+          "open_cards",
+          "total_cards",
+          "new_cards_24",
+          "next_drop_on",
+          "pooling"
+        ],
+        "title": "HouseholdMemberOut"
+      },
+      "HouseholdMemberUpdate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "HouseholdMemberUpdate"
+      },
+      "HouseholdResponse": {
+        "properties": {
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/HouseholdMemberOut"
+            },
+            "type": "array",
+            "title": "Members"
+          }
+        },
+        "type": "object",
+        "required": [
+          "members"
+        ],
+        "title": "HouseholdResponse"
+      },
       "HouseholdSharing": {
         "properties": {
           "allowed": {
@@ -7841,6 +8858,67 @@
         "type": "object",
         "title": "ModerationNote"
       },
+      "MonthOut": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "format": "date",
+            "title": "Month",
+            "description": "First day of the month."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pick",
+              "no_pick",
+              "spacing",
+              "yearly_limit",
+              "loan_pause"
+            ],
+            "title": "Status"
+          },
+          "opens_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Opens On",
+            "description": "Earliest date the plan limits allow an application."
+          },
+          "pick": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PickOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateMonthOut"
+            },
+            "type": "array",
+            "title": "Candidates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "status",
+          "opens_on",
+          "pick",
+          "notes",
+          "candidates"
+        ],
+        "title": "MonthOut"
+      },
       "NamedRef": {
         "properties": {
           "slug": {
@@ -7975,6 +9053,324 @@
         ],
         "title": "PasswordResetRequest"
       },
+      "PickOut": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardSummary"
+          },
+          "apply_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Apply On"
+          },
+          "value_cents": {
+            "type": "integer",
+            "title": "Value Cents",
+            "description": "First-year value after fees, whole cents."
+          },
+          "marginal_rewards_cents": {
+            "type": "integer",
+            "title": "Marginal Rewards Cents",
+            "description": "Extra rewards a year."
+          },
+          "annual_fee_cents": {
+            "type": "integer",
+            "title": "Annual Fee Cents"
+          },
+          "first_year_fee_cents": {
+            "type": "integer",
+            "title": "First Year Fee Cents"
+          },
+          "benefits_cents": {
+            "type": "integer",
+            "title": "Benefits Cents"
+          },
+          "bonus_cents": {
+            "type": "integer",
+            "title": "Bonus Cents",
+            "description": "The sign-up bonus counted (0 if not reachable)."
+          },
+          "bonus_reachable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bonus Reachable"
+          },
+          "why": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Why"
+          },
+          "cautions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cautions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "apply_on",
+          "value_cents",
+          "marginal_rewards_cents",
+          "annual_fee_cents",
+          "first_year_fee_cents",
+          "benefits_cents",
+          "bonus_cents",
+          "bonus_reachable",
+          "why",
+          "cautions"
+        ],
+        "title": "PickOut"
+      },
+      "PlanResponse": {
+        "properties": {
+          "member": {
+            "$ref": "#/components/schemas/MemberRef"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/MonthOut"
+            },
+            "type": "array",
+            "title": "Months"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateOut"
+            },
+            "type": "array",
+            "title": "Candidates",
+            "description": "Most valuable first."
+          },
+          "pause_starts_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pause Starts On"
+          },
+          "pause_ends_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pause Ends On"
+          },
+          "yearly_spend_cents": {
+            "type": "integer",
+            "title": "Yearly Spend Cents"
+          },
+          "new_cards_24": {
+            "type": "integer",
+            "title": "New Cards 24",
+            "description": "Personal cards opened in the last 24 months."
+          },
+          "profile": {
+            "$ref": "#/components/schemas/PlannerProfile"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "disclaimers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disclaimers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "member",
+          "as_of",
+          "months",
+          "candidates",
+          "pause_starts_on",
+          "pause_ends_on",
+          "yearly_spend_cents",
+          "new_cards_24",
+          "profile",
+          "notes",
+          "disclaimers"
+        ],
+        "title": "PlanResponse"
+      },
+      "PlannerProfile": {
+        "properties": {
+          "member": {
+            "$ref": "#/components/schemas/MemberRef"
+          },
+          "score_range": {
+            "type": "string",
+            "enum": [
+              "<580",
+              "580-669",
+              "670-739",
+              "740-799",
+              "800+",
+              "unknown"
+            ],
+            "title": "Score Range",
+            "description": "A range only, never an exact score."
+          },
+          "loan_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "mortgage",
+                  "auto",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loan Type"
+          },
+          "loan_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loan Date"
+          },
+          "pause_months": {
+            "type": "integer",
+            "title": "Pause Months",
+            "description": "New cards pause this many months before the loan."
+          },
+          "max_new_per_year": {
+            "type": "integer",
+            "title": "Max New Per Year"
+          },
+          "spacing_days": {
+            "type": "integer",
+            "title": "Spacing Days",
+            "description": "Minimum days between applications."
+          },
+          "saved": {
+            "type": "boolean",
+            "title": "Saved",
+            "description": "False: the defaults, nothing saved yet."
+          }
+        },
+        "type": "object",
+        "required": [
+          "member",
+          "score_range",
+          "loan_type",
+          "loan_date",
+          "pause_months",
+          "max_new_per_year",
+          "spacing_days",
+          "saved"
+        ],
+        "title": "PlannerProfile"
+      },
+      "PlannerProfileIn": {
+        "properties": {
+          "score_range": {
+            "type": "string",
+            "enum": [
+              "<580",
+              "580-669",
+              "670-739",
+              "740-799",
+              "800+",
+              "unknown"
+            ],
+            "title": "Score Range",
+            "default": "unknown"
+          },
+          "loan_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "mortgage",
+                  "auto",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loan Type"
+          },
+          "loan_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loan Date"
+          },
+          "pause_months": {
+            "type": "integer",
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Pause Months",
+            "default": 6
+          },
+          "max_new_per_year": {
+            "type": "integer",
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Max New Per Year",
+            "default": 4
+          },
+          "spacing_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Spacing Days",
+            "default": 90
+          }
+        },
+        "type": "object",
+        "title": "PlannerProfileIn"
+      },
       "PointAwardSummary": {
         "properties": {
           "name": {
@@ -8084,6 +9480,52 @@
           "extra_cents"
         ],
         "title": "PoolingChange"
+      },
+      "PoolingNoteOut": {
+        "properties": {
+          "user_card_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Card Id"
+          },
+          "card_name": {
+            "type": "string",
+            "title": "Card Name"
+          },
+          "partner_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Partner Member Id"
+          },
+          "partner_card_name": {
+            "type": "string",
+            "title": "Partner Card Name"
+          },
+          "program": {
+            "type": "string",
+            "title": "Program"
+          },
+          "shared": {
+            "type": "boolean",
+            "title": "Shared",
+            "description": "True: the points pool across members."
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_card_id",
+          "card_name",
+          "partner_member_id",
+          "partner_card_name",
+          "program",
+          "shared",
+          "text"
+        ],
+        "title": "PoolingNoteOut"
       },
       "PoolingSummary": {
         "properties": {
@@ -9385,6 +10827,52 @@
         ],
         "title": "RotatingSummary"
       },
+      "RuleHitOut": {
+        "properties": {
+          "rule_slug": {
+            "type": "string",
+            "title": "Rule Slug"
+          },
+          "rule_name": {
+            "type": "string",
+            "title": "Rule Name"
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "no_approval",
+              "no_bonus"
+            ],
+            "title": "Effect"
+          },
+          "clears_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clears On",
+            "description": "None: no end date (close a card, or never)."
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule_slug",
+          "rule_name",
+          "effect",
+          "clears_on",
+          "detail"
+        ],
+        "title": "RuleHitOut"
+      },
       "SessionResponse": {
         "properties": {
           "user": {
@@ -10264,6 +11752,19 @@
               }
             ],
             "title": "Counts Toward 524"
+          },
+          "member_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Member Id",
+            "description": "Move the card (and its spending and bills) to this member."
           }
         },
         "type": "object",

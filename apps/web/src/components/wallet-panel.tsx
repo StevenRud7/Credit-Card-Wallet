@@ -9,6 +9,7 @@ import { useMemo, useState, type SyntheticEvent } from "react";
 import { Field } from "@/components/auth-forms";
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
+import { MemberPicker, useHouseholdMembers } from "@/components/member-picker";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,6 +20,7 @@ import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
 import { feeText } from "@/lib/card-format";
 import { formatDate } from "@/lib/format";
+import { HOUSEHOLD_KEY, PLANNER_KEY } from "@/lib/planner";
 
 type WalletCard = components["schemas"]["WalletCard"];
 type Status = WalletCard["status"];
@@ -53,6 +55,7 @@ function AddCard({ ownedCount }: { ownedCount: number }) {
   const [filter, setFilter] = useState("");
   const [slug, setSlug] = useState(preselect);
   const [open, setOpen] = useState(Boolean(preselect) || ownedCount === 0);
+  const [memberId, setMemberId] = useState("");
   const catalog = useQuery({
     queryKey: ["catalog", "cards", {}],
     queryFn: () => unwrap(api.GET("/api/v1/catalog/cards")),
@@ -81,6 +84,7 @@ function AddCard({ ownedCount }: { ownedCount: number }) {
       opened_on: formText(form, "opened_on"),
       status: "open",
       counts_toward_524: true,
+      member_id: memberId || null,
       nickname: optional(form, "nickname"),
       notes: optional(form, "notes"),
     });
@@ -146,6 +150,12 @@ function AddCard({ ownedCount }: { ownedCount: number }) {
             </select>
           </div>
           <Field name="opened_on" label="Opened on" type="date" required max={today()} />
+          <MemberPicker
+            id="wallet-member"
+            label="Held by"
+            value={memberId}
+            onChange={setMemberId}
+          />
           <Field
             name="nickname"
             label="Nickname (optional)"
@@ -183,6 +193,7 @@ function AddCard({ ownedCount }: { ownedCount: number }) {
 function EditCard({ item, onDone }: { item: WalletCard; onDone: () => void }) {
   const queryClient = useQueryClient();
   const [status, setStatus] = useState<Status>(item.status);
+  const [memberId, setMemberId] = useState(item.member.id);
   const save = useMutation({
     mutationFn: (body: components["schemas"]["WalletCardUpdate"]) =>
       unwrap(
@@ -193,6 +204,8 @@ function EditCard({ item, onDone }: { item: WalletCard; onDone: () => void }) {
       ),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: WALLET_KEY });
+      await queryClient.invalidateQueries({ queryKey: HOUSEHOLD_KEY });
+      await queryClient.invalidateQueries({ queryKey: PLANNER_KEY });
       onDone();
     },
   });
@@ -205,6 +218,7 @@ function EditCard({ item, onDone }: { item: WalletCard; onDone: () => void }) {
       closed_on: status === "open" ? null : optional(form, "closed_on"),
       nickname: optional(form, "nickname"),
       notes: optional(form, "notes"),
+      member_id: memberId,
     });
   };
   const id = `edit-${item.id}`;
@@ -251,6 +265,12 @@ function EditCard({ item, onDone }: { item: WalletCard; onDone: () => void }) {
         hint={NO_NUMBERS_HINT}
       />
       <Field name="notes" label="Notes" defaultValue={item.notes ?? ""} maxLength={2000} />
+      <MemberPicker
+        id={`${id}-member`}
+        label="Held by (its spending moves too)"
+        value={memberId}
+        onChange={setMemberId}
+      />
       {save.isError ? (
         <p role="alert" className="text-sm text-destructive">
           {errorMessage(save.error)}
@@ -380,6 +400,7 @@ function WalletItem({ item }: { item: WalletCard }) {
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
+  const household = (useHouseholdMembers().data?.members.length ?? 0) > 1;
   const remove = useMutation({
     mutationFn: () =>
       unwrap(
@@ -407,6 +428,12 @@ function WalletItem({ item }: { item: WalletCard }) {
         {item.customized ? <Badge variant="outline">Your edits</Badge> : null}
       </div>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+        {household ? (
+          <>
+            <dt className="text-muted-foreground">Held by</dt>
+            <dd>{item.member.name}</dd>
+          </>
+        ) : null}
         <dt className="text-muted-foreground">Opened</dt>
         <dd>{formatDate(item.opened_on)}</dd>
         {item.closed_on ? (
