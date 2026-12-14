@@ -348,7 +348,13 @@ def _check_best_card(scenario: Scenario, i: int, query: Data, failures: list[str
     history = [t for t in scenario.transactions if t.spend.occurred_on <= spend.occurred_on]
     so_far = score(history, scenario.wallet, scenario.ctx, household=scenario.household)
     ranking = rank_cards(
-        spend, list(so_far.wallet), scenario.ctx, so_far.ledger, household=scenario.household
+        spend,
+        list(so_far.wallet),
+        scenario.ctx,
+        so_far.ledger,
+        household=scenario.household,
+        # Confirmed merchant codings: wallet card id -> category.
+        category_overrides={str(k): str(v) for k, v in query.get("coded_as", {}).items()},
     )
     where = f"{scenario.name}/best_card[{i}]"
     order = [r.user_card_id for r in ranking]

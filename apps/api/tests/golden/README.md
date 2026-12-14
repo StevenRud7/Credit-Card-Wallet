@@ -59,6 +59,7 @@ expect:
       top_value: "500"
       reasons_include: ["activated"]
       card_reasons_include: { A: ["cap left"] }
+      coded_as: { A: groceries } # optional: confirmed merchant codings (card id -> category)
 ```
 
 Required starter cases (PROJECT_BRIEF.md 8):

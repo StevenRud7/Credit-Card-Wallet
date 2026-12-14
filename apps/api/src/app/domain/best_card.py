@@ -4,12 +4,19 @@ Ranks by dollar value for a nominal spend (default $100), taking into account ca
 so far this period, rotating activation, exclusions, and pooling. Every ranking comes
 with plain-language reasons, e.g. "5x rotating 2026 Q4 category", "activated",
 "$420 of $1,500 cap left".
+
+Confirmed codings
+  When moderators confirmed how a merchant codes on a specific card (or its network),
+  the services pass `category_overrides` (wallet card id -> category). That card is then
+  ranked as if the purchase were in that category (the merchant's default category too,
+  so a category exclusion doesn't block a confirmed coding). Merchant-specific rules and
+  merchant exclusions still apply. Other cards are unaffected.
 """
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, replace
 from decimal import Decimal
 
 from app.domain.earn import CapLedger, EarnResult, earn, fmt_multiplier
@@ -66,12 +73,16 @@ def rank_cards(
     ctx: EngineContext,
     ledger: CapLedger | None = None,
     household: Sequence[WalletCard] = (),
+    *,
+    category_overrides: Mapping[str, str] | None = None,
 ) -> list[CardRanking]:
     """Rank the cards open on `spend.occurred_on`, best first.
 
     `spend.amount_cents` is the hypothetical purchase size (use DEFAULT_QUERY_CENTS for
     "which card for X?"). `ledger` holds cap usage so far (e.g. from `score(...).ledger`).
     `household` holds other members' cards (they only unlock household pooling).
+    `category_overrides` maps a wallet card id to the category the merchant is confirmed
+    to code as on that card (see the module docstring).
     """
     if spend.amount_cents <= 0:
         raise ValueError("best-card queries need a positive amount")
@@ -81,7 +92,13 @@ def rank_cards(
     for wallet_card in wallet:
         if not wallet_card.is_open_on(spend.occurred_on):
             continue
-        result = earn(spend, wallet_card, pool, ctx, ledger)
+        card_spend = spend
+        confirmed: tuple[str, ...] = ()
+        coded = (category_overrides or {}).get(wallet_card.id)
+        if coded is not None and (coded != spend.category or coded != spend.merchant_category):
+            card_spend = replace(spend, category=coded, merchant_category=coded)
+            confirmed = (f"Confirmed coding with this card: on {coded}",)
+        result = earn(card_spend, wallet_card, pool, ctx, ledger)
         rankings.append(
             CardRanking(
                 user_card_id=wallet_card.id,
@@ -90,7 +107,7 @@ def rank_cards(
                 value_cents=result.value_cents,
                 cents_per_dollar=result.value_cents * 100 / Decimal(spend.amount_cents),
                 effective_multiplier=result.effective_multiplier,
-                reasons=explain(result),
+                reasons=confirmed + explain(result),
                 result=result,
             )
         )

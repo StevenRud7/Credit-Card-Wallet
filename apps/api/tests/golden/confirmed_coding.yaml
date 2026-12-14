@@ -1,0 +1,87 @@
+name: confirmed-coding
+description: >
+  Moderators confirmed that a superstore codes as groceries on one card (a confirmed
+  merchant coding). The best-card lookup then ranks THAT card as if the purchase were
+  groceries, lifting its superstore category exclusion; the other card is unaffected, and a
+  merchant exclusion still wins. Without the coding, the ranking is the plain one. Points
+  are worth 2 cents.
+programs:
+  pts: { name: Test Points, kind: points, cpp: "2" }
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  groceries: null
+  superstores: null
+cards:
+  gold:
+    name: Gold Card
+    program: pts
+    earn:
+      - { type: category, category: groceries, multiplier: 4 }
+      - { type: base, multiplier: 1 }
+    exclusions:
+      - { category: superstores }
+      - { merchant: target }
+  flat:
+    name: Flat 3%
+    program: cash
+    earn:
+      - { type: base, multiplier: 3 }
+wallet:
+  - { id: G, card: gold, opened_on: 2025-01-01 }
+  - { id: F, card: flat, opened_on: 2025-01-01 }
+transactions:
+  # Scoring is not changed by codings: a superstore purchase on Gold earns base.
+  # 1x on $100 = 100 pts x 2c = $2.00; Flat 3% = $3.00 -> missed $1.00.
+  - {
+      id: t1,
+      date: 2026-04-01,
+      amount_cents: 10000,
+      category: superstores,
+      merchant: walmart,
+      merchant_category: superstores,
+      card: G,
+    }
+expect:
+  transactions:
+    t1: { earned: "200", optimal: "300", missed: "100", best_card: F }
+  totals: { earned: "200", optimal: "300", missed: "100" }
+  best_card:
+    # No coding: Gold is excluded at a superstore -> 1x = 100 pts x 2c = $2.00 ($100
+    # query); Flat 3% = $3.00. Flat first.
+    - query:
+        {
+          date: 2026-04-05,
+          category: superstores,
+          merchant: walmart,
+          merchant_category: superstores,
+          amount_cents: 10000,
+        }
+      ranking: [F, G]
+      top_value: "300"
+    # Walmart confirmed as groceries on Gold: 4x = 400 pts x 2c = $8.00 beats Flat $3.00.
+    - query:
+        {
+          date: 2026-04-05,
+          category: superstores,
+          merchant: walmart,
+          merchant_category: superstores,
+          amount_cents: 10000,
+        }
+      coded_as: { G: groceries }
+      ranking: [G, F]
+      top_value: "800"
+      reasons_include: ["Confirmed coding with this card: on groceries", "4x on groceries"]
+    # A merchant exclusion (Target) still applies: Gold 1x = $2.00 < Flat $3.00.
+    - query:
+        {
+          date: 2026-04-05,
+          category: superstores,
+          merchant: target,
+          merchant_category: superstores,
+          amount_cents: 10000,
+        }
+      coded_as: { G: groceries }
+      ranking: [F, G]
+      top_value: "300"
+      card_reasons_include:
+        G: ["Confirmed coding with this card", "exclude target"]

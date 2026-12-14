@@ -8,7 +8,7 @@ import pytest
 
 from app.domain.best_card import format_usd, rank_cards
 from app.domain.scoring import score
-from app.domain.types import RotatingQuarter, Transaction
+from app.domain.types import Exclusion, RotatingQuarter, Transaction
 from tests.domain.builders import D, base, cap, card, ctx, rule, spend, wallet_card
 
 DAY = date(2026, 5, 15)
@@ -82,6 +82,50 @@ def test_best_card_ranking_and_reasons() -> None:
     assert "5x rotating 2026 Q2 category" in top.reasons
     assert "activated" in top.reasons
     assert "$420 of $1,500 cap left" in top.reasons
+
+
+def test_confirmed_coding_overrides_the_category_for_that_card_only() -> None:
+    # Groceries 4x with a superstore exclusion; a flat 2x card.
+    grocer = card(
+        rule("category", 4, category="groceries"),
+        base(),
+        exclusions=(Exclusion(category="superstores"),),
+        slug="grocer",
+    )
+    g, f = wallet_card(grocer, "g"), wallet_card(FLAT, "f")
+    walmart = spend(DAY, 100, "superstores", merchant="walmart", merchant_category="superstores")
+
+    plain = rank_cards(walmart, [g, f], ctx())
+    assert [r.user_card_id for r in plain] == ["f", "g"]
+
+    # Reports confirm Walmart codes as groceries on the grocer card: 4x, beating flat 2x.
+    ranking = rank_cards(walmart, [g, f], ctx(), category_overrides={"g": "groceries"})
+    assert [r.user_card_id for r in ranking] == ["g", "f"]
+    assert ranking[0].value_cents == D(400)
+    assert ranking[0].reasons[0] == "Confirmed coding with this card: on groceries"
+    assert "4x on groceries" in ranking[0].reasons
+    # The flat card is unaffected (no override for it).
+    assert ranking[1].value_cents == D(200)
+    assert not any("Confirmed" in r for r in ranking[1].reasons)
+
+
+def test_confirmed_coding_lifts_a_category_exclusion_but_not_a_merchant_one() -> None:
+    grocer = card(
+        rule("category", 4, category="groceries"),
+        base(),
+        exclusions=(Exclusion(category="superstores"), Exclusion(merchant="target")),
+        slug="grocer",
+    )
+    g = wallet_card(grocer, "g")
+    # The user asks for groceries at a superstore: excluded without a confirmed coding.
+    at_walmart = spend(DAY, 100, "groceries", merchant="walmart", merchant_category="superstores")
+    assert rank_cards(at_walmart, [g], ctx())[0].value_cents == D(100)
+    confirmed = rank_cards(at_walmart, [g], ctx(), category_overrides={"g": "groceries"})
+    assert confirmed[0].value_cents == D(400)
+    # A merchant exclusion still wins over a confirmed category.
+    at_target = spend(DAY, 100, "superstores", merchant="target", merchant_category="superstores")
+    blocked = rank_cards(at_target, [g], ctx(), category_overrides={"g": "groceries"})
+    assert blocked[0].value_cents == D(100)
 
 
 def test_best_card_needs_positive_amount() -> None:
