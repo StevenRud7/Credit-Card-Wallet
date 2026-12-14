@@ -129,7 +129,6 @@ class ProductChangeKind(StrEnum):
     LATERAL = "lateral"
 
 
-
 # ---------------------------------------------------------------- reference files
 
 
