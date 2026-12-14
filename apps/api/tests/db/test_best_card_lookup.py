@@ -10,12 +10,23 @@ from decimal import Decimal
 import httpx
 import pytest
 from fastapi import FastAPI
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.models import CapGroup, Card, CardCategoryExclusion, CardFee, Category, EarnRule, Merchant
+from app.models import (
+    CapGroup,
+    Card,
+    CardCategoryExclusion,
+    CardFee,
+    Category,
+    EarnRule,
+    Merchant,
+    MerchantCardCoding,
+)
 from app.models.enums import (
     BaseOrBonus,
     CapPeriod,
+    CodingStatus,
     DataStatus,
     EarnMatchType,
     MerchantConfidence,
@@ -183,6 +194,51 @@ async def test_merchant_coding_and_exclusions(client: httpx.AsyncClient) -> None
     assert grocery["value_cents"] == 125
     assert "Groceries exclude Superstores" in grocery["reasons"]
     assert any("usually codes as Superstores" in n for n in as_groceries["notes"])
+
+
+async def test_confirmed_coding_ranks_that_card_by_it(
+    client: httpx.AsyncClient, session: AsyncSession
+) -> None:
+    await _wallet(client)
+    merchant = (
+        await session.execute(select(Merchant).where(Merchant.slug == "bigmart"))
+    ).scalar_one()
+    grocery = (await session.execute(select(Card).where(Card.slug == "grocery-card"))).scalar_one()
+    groceries = (
+        await session.execute(select(Category).where(Category.slug == "groceries"))
+    ).scalar_one()
+    session.add_all(
+        [
+            # Confirmed: BigMart codes as groceries on the grocery card.
+            MerchantCardCoding(
+                merchant_id=merchant.id,
+                card_id=grocery.id,
+                observed_category_id=groceries.id,
+                report_count=3,
+                status=CodingStatus.CONFIRMED,
+            ),
+            # A merely reported network coding is ignored.
+            MerchantCardCoding(
+                merchant_id=merchant.id,
+                network_id=grocery.network_id,
+                observed_category_id=groceries.id,
+                report_count=1,
+                status=CodingStatus.REPORTED,
+            ),
+        ]
+    )
+    await session.commit()
+
+    body = (await client.get("/api/v1/rewards/best-card?merchant=bigmart")).json()
+    # 5x on $100 at 1.25 cents = $6.25, ahead of Flat's 2x ($2.50).
+    assert _order(body)[0] == ("Grocery Card", 625)
+    top = body["rankings"][0]
+    assert top["reasons"][0] == "Confirmed coding with this card: on Groceries"
+    assert all("Confirmed" not in " ".join(r["reasons"]) for r in body["rankings"][1:])
+
+    # A category the user picks themselves isn't overridden.
+    picked = (await client.get("/api/v1/rewards/best-card?merchant=bigmart&category=dining")).json()
+    assert _order(picked)[0] == ("Dining Card", 375)
 
 
 async def test_errors_and_empty_wallet(client: httpx.AsyncClient) -> None:

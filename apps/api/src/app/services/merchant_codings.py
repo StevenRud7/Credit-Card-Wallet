@@ -7,13 +7,15 @@ Unmoderated reports are never shown publicly.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
+from uuid import UUID
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Card, Category, Merchant, MerchantCardCoding, Network
+from app.models import Card, Category, Merchant, MerchantCardCoding, Network, UserCard
 from app.models.enums import CodingStatus, DataStatus
 
 PUBLIC_CARD_STATUSES = (DataStatus.VERIFIED, DataStatus.RETIRED)
@@ -70,3 +72,56 @@ async def merchant_belief(session: AsyncSession, slug: str) -> MerchantBelief | 
         for coding, card, network, category in result
     ]
     return MerchantBelief(merchant, default_category, codings)
+
+
+async def confirmed_overrides(
+    session: AsyncSession, merchant_id: UUID, wallet: Mapping[str, tuple[UUID, UUID]]
+) -> dict[str, str]:
+    """Wallet card id -> the category the merchant is CONFIRMED to code as on that card.
+
+    `wallet` maps a wallet card id to its (catalog card id, network id). A per-card coding
+    wins over a per-network one; among several, the most reported (then the most recently
+    confirmed) wins. Cards without a confirmed coding are left out.
+    """
+    if not wallet:
+        return {}
+    card_ids = {card for card, _ in wallet.values()}
+    network_ids = {network for _, network in wallet.values()}
+    rows = (
+        await session.execute(
+            select(MerchantCardCoding, Category.slug)
+            .join(Category, Category.id == MerchantCardCoding.observed_category_id)
+            .where(
+                MerchantCardCoding.merchant_id == merchant_id,
+                MerchantCardCoding.status == CodingStatus.CONFIRMED,
+                or_(
+                    MerchantCardCoding.card_id.in_(card_ids),
+                    MerchantCardCoding.network_id.in_(network_ids),
+                ),
+            )
+            .order_by(MerchantCardCoding.report_count.desc(), MerchantCardCoding.updated_at.desc())
+        )
+    ).all()
+    by_card: dict[UUID, str] = {}
+    by_network: dict[UUID, str] = {}
+    for coding, slug in rows:
+        if coding.card_id is not None:
+            by_card.setdefault(coding.card_id, slug)
+        elif coding.network_id is not None:
+            by_network.setdefault(coding.network_id, slug)
+    out: dict[str, str] = {}
+    for wallet_id, (card_id, network_id) in wallet.items():
+        found = by_card.get(card_id) or by_network.get(network_id)
+        if found is not None:
+            out[wallet_id] = found
+    return out
+
+
+async def wallet_cards(session: AsyncSession, user_id: UUID) -> dict[str, tuple[UUID, UUID]]:
+    """Wallet card id -> (catalog card id, network id), for `confirmed_overrides`."""
+    rows = await session.execute(
+        select(UserCard.id, Card.id, Card.network_id)
+        .join(Card, Card.id == UserCard.card_id)
+        .where(UserCard.user_id == user_id)
+    )
+    return {str(uc): (card, network) for uc, card, network in rows.all()}

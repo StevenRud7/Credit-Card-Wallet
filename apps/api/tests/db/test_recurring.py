@@ -18,11 +18,13 @@ from app.models import (
     Category,
     EarnRule,
     Merchant,
+    MerchantCardCoding,
     Transaction,
     User,
 )
 from app.models.enums import (
     BaseOrBonus,
+    CodingStatus,
     DataStatus,
     EarnMatchType,
     MerchantConfidence,
@@ -223,6 +225,55 @@ async def test_pause_resume_and_delete_keep_history(
     assert await tx_count(session) == 1  # logged charges stay
     assert (await client.get("/api/v1/recurring")).json()["bills"] == []
     assert (await client.delete(f"/api/v1/recurring/{bill['id']}")).status_code == 404
+
+
+async def test_advice_uses_confirmed_merchant_codings(
+    client: httpx.AsyncClient, session: AsyncSession, setup: Catalog
+) -> None:
+    plain = await wallet(client, "plain-card")
+    streaming_card_id = await wallet(client, "streaming-card")
+    # A merchant that usually codes as dining (neither card earns more there)...
+    box = Merchant(
+        slug="music-box",
+        name="Music Box",
+        default_category_id=setup.category.id,
+        confidence=MerchantConfidence.MEDIUM,
+    )
+    session.add(box)
+    await session.commit()
+    resp = await client.post(
+        "/api/v1/recurring",
+        json={
+            "merchant_slug": "music-box",
+            "amount_cents": 1000,
+            "frequency": "monthly",
+            "first_charge_on": (TODAY + timedelta(days=3)).isoformat(),
+            "user_card_id": plain,
+        },
+    )
+    assert resp.status_code == 201, resp.text
+    assert resp.json()["advice"] is None
+
+    # ...but is confirmed to code as streaming on the streaming card (3x).
+    streaming = (
+        await session.execute(select(Category).where(Category.slug == "streaming"))
+    ).scalar_one()
+    card = (await session.execute(select(Card).where(Card.slug == "streaming-card"))).scalar_one()
+    session.add(
+        MerchantCardCoding(
+            merchant_id=box.id,
+            card_id=card.id,
+            observed_category_id=streaming.id,
+            report_count=3,
+            status=CodingStatus.CONFIRMED,
+        )
+    )
+    await session.commit()
+    [bill] = (await client.get("/api/v1/recurring")).json()["bills"]
+    advice = bill["advice"]
+    assert advice["better_card"]["id"] == streaming_card_id
+    assert advice["better_cents_per_dollar"] == "3.75"
+    assert "Confirmed" not in advice["reason"]
 
 
 async def test_closed_card_charges_log_as_unknown_card(

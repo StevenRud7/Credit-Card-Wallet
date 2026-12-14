@@ -2,8 +2,9 @@
 
 Ranks the cards open today for a merchant and/or category, using the engine with
 everything the user has logged so far: cap usage this period, rotating activations,
-choice picks (and automatic top categories), the merchant's catalog coding, exclusions
-and pooling.
+choice picks (and automatic top categories), the merchant's catalog coding (and how it
+is confirmed to code on each card or network, from moderated reports), exclusions and
+pooling.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from app.domain import types as d
 from app.domain.best_card import CardRanking, rank_cards
 from app.models import Card, Category, Merchant, User, UserCard
 from app.models.enums import MerchantConfidence
+from app.services.merchant_codings import confirmed_overrides, wallet_cards
 from app.services.recurring import user_today
 from app.services.rewards import score_user
 from app.services.spending import CardInfo
@@ -125,7 +127,15 @@ class LookupService:
             merchant_category=merchant_category,
             via_portal=via_portal,
         )
-        rankings = rank_cards(spend, scored.wallet, scored.ctx, scored.ledger)
+        # Confirmed codings apply unless the user picked a category of their own.
+        overrides: dict[str, str] = {}
+        if merchant is not None and category.id == merchant.default_category_id:
+            overrides = await confirmed_overrides(
+                self.session, merchant.id, await wallet_cards(self.session, self.user_id)
+            )
+        rankings = rank_cards(
+            spend, scored.wallet, scored.ctx, scored.ledger, category_overrides=overrides
+        )
 
         cards = {
             str(uc.id): CardInfo(uc, card)

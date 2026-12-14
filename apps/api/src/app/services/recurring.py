@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
@@ -30,6 +31,7 @@ from app.domain.types import EarnMatchType, Spend
 from app.models import Card, Category, Merchant, RecurringExpense, Transaction, User, UserCard
 from app.models.enums import CategorySource, RecurringFrequency, TransactionSource
 from app.services import schedule
+from app.services.merchant_codings import confirmed_overrides, wallet_cards
 from app.services.rewards import UserScore, score_user
 from app.services.spending import SpendingError, SpendingService, clean_text
 
@@ -72,12 +74,18 @@ def _rate(cents_per_dollar: Decimal) -> str:
 
 
 def advise(
-    bill: RecurringExpense, spend: Spend, scored: UserScore, merchant_name: str | None = None
+    bill: RecurringExpense,
+    spend: Spend,
+    scored: UserScore,
+    merchant_name: str | None = None,
+    coded_as: Mapping[str, str] | None = None,
 ) -> Advice | None:
     """Flag a bill on a base-rate card (or no card) when a better open card exists.
     Cap usage so far counts: a card whose bonus cap is used up isn't suggested at its
-    bonus rate."""
-    rankings = rank_cards(spend, scored.wallet, scored.ctx, scored.ledger)
+    bonus rate. `coded_as` holds confirmed merchant codings (wallet card id -> category)."""
+    rankings = rank_cards(
+        spend, scored.wallet, scored.ctx, scored.ledger, category_overrides=coded_as
+    )
     if not rankings:
         return None
     best = rankings[0]
@@ -89,7 +97,8 @@ def advise(
             return None
         gain_per_charge = best.value_cents - current.value_cents
         current_rate = current.cents_per_dollar
-        why = best.reasons[0] if best.reasons else "a higher rate"
+        rates = [r for r in best.reasons if not r.startswith("Confirmed coding")]
+        why = rates[0] if rates else "a higher rate"
         if spend.merchant and merchant_name:
             # Engine labels use catalog slugs ("3x at netflix"); show the merchant's name.
             why = why.replace(f"at {spend.merchant}", f"at {merchant_name}")
@@ -158,8 +167,16 @@ class RecurringService:
         }
         cards = {c.id: c for c in (await self.session.execute(select(Card))).scalars()}
         cat_slug = dict((await self.session.execute(select(Category.id, Category.slug))).all())
+        held = await wallet_cards(self.session, self.user_id)
+        coded: dict[UUID, dict[str, str]] = {}
         out = []
         for bill, category, merchant in rows:
+            # Confirmed codings apply when the bill uses the merchant's own category.
+            overrides: dict[str, str] = {}
+            if merchant is not None and bill.category_id == merchant.default_category_id:
+                if merchant.id not in coded:
+                    coded[merchant.id] = await confirmed_overrides(self.session, merchant.id, held)
+                overrides = coded[merchant.id]
             uc = user_cards.get(bill.user_card_id) if bill.user_card_id else None
             spend = Spend(
                 occurred_on=today,
@@ -169,7 +186,7 @@ class RecurringService:
                 merchant_category=cat_slug.get(merchant.default_category_id) if merchant else None,
             )
             advice = (
-                advise(bill, spend, scored, merchant.name if merchant else None)
+                advise(bill, spend, scored, merchant.name if merchant else None, overrides)
                 if bill.active
                 else None
             )
