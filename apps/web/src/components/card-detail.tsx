@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
+import { SharingText } from "@/components/ecosystem-view";
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
 import { ReportDataButton } from "@/components/report-data";
@@ -22,7 +23,8 @@ import {
   rotatingText,
   yearlyCreditCents,
 } from "@/lib/card-format";
-import { formatUsd } from "@/lib/format";
+import { formatDate, formatUsd } from "@/lib/format";
+import { CONFIDENCE } from "@/lib/recommendations";
 
 type Detail = components["schemas"]["CatalogCardDetail"];
 type Source = Detail["sources"][number];
@@ -33,6 +35,14 @@ const SOURCE_KIND: Record<Source["kind"], string> = {
   upstream_dataset: "Open dataset",
   press_release: "Press release",
   user_report: "User report",
+};
+
+const AWARD_FREQUENCY: Record<Detail["point_awards"][number]["frequency"], string> = {
+  monthly: "each month",
+  quarterly: "each quarter",
+  semiannual: "every six months",
+  annual: "each year",
+  every_n_years: "every few years",
 };
 
 function hostOf(url: string): string {
@@ -89,6 +99,15 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
               className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground hover:bg-primary/80"
             >
               Add to my wallet
+            </Link>
+            <Link
+              href={`/fit?card=${card.slug}`}
+              className="rounded-lg border px-3 py-1.5 font-medium hover:bg-muted"
+            >
+              How would this card fit me?
+            </Link>
+            <Link href={`/what-if?add=${card.slug}`} className="self-center underline">
+              Try it in the what-if simulator
             </Link>
             {card.public_url ? (
               <a href={card.public_url} rel="noopener noreferrer" className="self-center underline">
@@ -195,16 +214,54 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
         {card.credits.length > 0 ? (
           <Section title="Credits and benefits">
             <ul className="flex flex-col gap-1">
-              {card.credits.map((c) => (
-                <li key={c.name}>
-                  {c.name}: <span className="text-muted-foreground">{creditText(c)}</span>
-                </li>
-              ))}
+              {card.credits
+                .filter((c) => c.unlock_spend_cents == null)
+                .map((c) => (
+                  <li key={c.name}>
+                    {c.name}: <span className="text-muted-foreground">{creditText(c)}</span>
+                  </li>
+                ))}
             </ul>
             <p className="mt-2 text-muted-foreground">
               Up to {formatUsd(yearlyCreditCents(card.credits))} a year if every recurring credit is
               fully used (not counting credits you unlock by spending).
             </p>
+            {card.credits.some((c) => c.unlock_spend_cents != null) ? (
+              <>
+                <h3 className="mt-3 font-medium">Unlocked by spending</h3>
+                <ul className="flex flex-col gap-1">
+                  {card.credits
+                    .filter((c) => c.unlock_spend_cents != null)
+                    .map((c) => (
+                      <li key={c.name}>
+                        {c.name}: <span className="text-muted-foreground">{creditText(c)}</span>
+                      </li>
+                    ))}
+                </ul>
+              </>
+            ) : null}
+          </Section>
+        ) : null}
+
+        {card.point_awards.length > 0 ? (
+          <Section title="Point awards">
+            <ul className="flex flex-col gap-1">
+              {card.point_awards.map((a) => (
+                <li key={a.name}>
+                  {a.name}: {a.points.toLocaleString("en-US")} {a.program.name} points{" "}
+                  {AWARD_FREQUENCY[a.frequency]}
+                  {a.unlock_spend_cents != null
+                    ? ` after ${formatUsd(a.unlock_spend_cents)} of spending`
+                    : ""}{" "}
+                  <span className="text-muted-foreground">
+                    (about {formatUsd(a.estimated_cents)} at {a.program.default_cpp}¢ per point)
+                  </span>
+                  {a.notes ? (
+                    <span className="block text-xs text-muted-foreground">{a.notes}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
           </Section>
         ) : null}
 
@@ -222,9 +279,136 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
             {card.pooling.map((p) => (
               <p key={p.pools_into.slug}>
                 Points become {p.pools_into.name} (valued at {p.pools_into.default_cpp}¢) when you
-                also hold {p.requires_any.join(" or ")}.
+                also hold {p.requires_any.join(" or ")}
+                {p.household ? ", or a household member does" : ""}.
               </p>
             ))}
+          </Section>
+        ) : null}
+
+        {card.household_sharing.length > 0 ? (
+          <Section title="Sharing points with your household">
+            <ul className="flex flex-col gap-3">
+              {card.household_sharing.map((s) => (
+                <li key={s.program.slug}>
+                  <span className="block font-medium">{s.program.name}</span>
+                  <SharingText sharing={s.sharing ?? null} />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ) : null}
+
+        {card.transfer_partners.length > 0 ? (
+          <Section title="Transfer partners">
+            <table className="w-full">
+              <caption className="sr-only">Transfer partners and ratios</caption>
+              <thead className="text-left text-muted-foreground">
+                <tr>
+                  <th scope="col" className="py-1 pr-3 font-medium">
+                    Partner
+                  </th>
+                  <th scope="col" className="py-1 pr-3 font-medium">
+                    Ratio
+                  </th>
+                  <th scope="col" className="py-1 font-medium">
+                    Needs
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {card.transfer_partners.map((t) => (
+                  <tr
+                    key={`${t.from_program.slug}-${t.to_program.slug}-${t.ratio_from}-${t.ratio_to}`}
+                    className={
+                      t.applies_to_this_card ? "border-t" : "border-t text-muted-foreground"
+                    }
+                  >
+                    <th scope="row" className="py-1 pr-3 text-left font-normal">
+                      {t.to_program.name}
+                      {t.from_program.slug !== card.program.slug ? (
+                        <span className="block text-xs text-muted-foreground">
+                          via {t.from_program.name}
+                        </span>
+                      ) : null}
+                      {t.notes ? (
+                        <span className="block text-xs text-muted-foreground">{t.notes}</span>
+                      ) : null}
+                    </th>
+                    <td className="py-1 pr-3 tabular-nums">
+                      {t.ratio_from}:{t.ratio_to}
+                    </td>
+                    <td className="py-1">
+                      {t.requires_any.length ? t.requires_any.join(" or ") : "Any card"}
+                      {t.applies_to_this_card ? null : (
+                        <span className="block text-xs">Not with this card</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-2 text-muted-foreground">
+              1,000 points become 1,000 × the second number ÷ the first in partner points.
+            </p>
+          </Section>
+        ) : null}
+
+        {card.issuer_rules.length > 0 ? (
+          <Section title={`${card.issuer} application rules`}>
+            <ul className="flex flex-col gap-3">
+              {card.issuer_rules.map((r) => (
+                <li key={r.slug}>
+                  <span className="font-medium">{r.name}</span>{" "}
+                  <Badge variant="outline">{CONFIDENCE[r.confidence]}</Badge>
+                  {r.verified ? null : (
+                    <Badge variant="outline" className="ml-1">
+                      Still being confirmed
+                    </Badge>
+                  )}
+                  <span className="block">{r.explanation}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {r.last_reviewed_on ? `Reviewed ${formatDate(r.last_reviewed_on)}` : null}
+                    {r.sources.map((url) => (
+                      <a key={url} href={url} rel="noopener noreferrer" className="ml-2 underline">
+                        {hostOf(url)}
+                      </a>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ) : null}
+
+        {card.product_changes.length > 0 ? (
+          <Section title="Product changes">
+            <ul className="flex flex-col gap-2">
+              {card.product_changes.map((p) => (
+                <li key={`${p.direction}-${p.card.slug}`}>
+                  {p.direction === "to" ? "Can change to " : "Can be changed from "}
+                  {p.card.in_catalog ? (
+                    <Link href={`/cards/${p.card.slug}`} className="underline">
+                      {p.card.name}
+                    </Link>
+                  ) : (
+                    p.card.name
+                  )}
+                  {p.kind ? ` (${p.kind})` : ""}
+                  {p.confidence ? (
+                    <Badge variant="outline" className="ml-2">
+                      {CONFIDENCE[p.confidence]}
+                    </Badge>
+                  ) : null}
+                  {p.notes ? (
+                    <span className="block text-xs text-muted-foreground">{p.notes}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-muted-foreground">
+              Issuers decide case by case; a product change never earns a welcome bonus.
+            </p>
           </Section>
         ) : null}
 

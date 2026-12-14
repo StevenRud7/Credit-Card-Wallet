@@ -519,6 +519,19 @@ export function WalletPanel() {
   return (
     <div className="flex flex-col gap-6">
       <AddCard ownedCount={cards.length} />
+      {cards.length > 0 ? (
+        <nav aria-label="Plan with your wallet" className="flex flex-wrap gap-4 text-sm">
+          <Link href="/what-if" className="underline">
+            What-if simulator
+          </Link>
+          <Link href="/ecosystem" className="underline">
+            Your points ecosystem
+          </Link>
+          <Link href="/fit" className="underline">
+            How would a new card fit?
+          </Link>
+        </nav>
+      ) : null}
       {cards.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           Your wallet is empty. Add the cards you hold to see which one to use and what you&apos;re

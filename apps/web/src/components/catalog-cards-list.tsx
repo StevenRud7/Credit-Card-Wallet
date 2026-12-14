@@ -33,6 +33,14 @@ const FEE_RANGES = {
 } as const;
 type FeeRange = keyof typeof FEE_RANGES;
 
+const SORTS = {
+  issuer: "Issuer",
+  name: "Name",
+  fee_asc: "Lowest fee",
+  fee_desc: "Highest fee",
+} as const;
+type Sort = keyof typeof SORTS;
+
 const SELECT_CLASS =
   "h-9 rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30";
 
@@ -101,6 +109,9 @@ function CatalogCardItem({ card }: { card: CatalogCard }) {
         <Link href={`/cards/${card.slug}`} className="underline">
           Full details
         </Link>
+        <Link href={`/fit?card=${card.slug}`} className="underline">
+          How would it fit me?
+        </Link>
         {card.public_url ? (
           <a href={card.public_url} rel="noopener noreferrer" className="underline">
             Issuer&apos;s card page
@@ -115,6 +126,7 @@ export function CatalogCardsList() {
   const [search, setSearch] = useState("");
   const [issuer, setIssuer] = useState("");
   const [fee, setFee] = useState<FeeRange>("any");
+  const [sort, setSort] = useState<Sort>("issuer");
   // Typing updates the box at once; the (re)fetch follows the deferred value.
   const deferredSearch = useDeferredValue(search);
 
@@ -127,6 +139,7 @@ export function CatalogCardsList() {
     ...(deferredSearch.trim() ? { q: deferredSearch.trim() } : {}),
     ...(issuer ? { issuer } : {}),
     ...FEE_RANGES[fee],
+    ...(sort === "issuer" ? {} : { sort }),
   };
   const query = useQuery({
     queryKey: ["catalog", "cards", filters],
@@ -200,6 +213,23 @@ export function CatalogCardsList() {
             <option value="under100">Up to $100</option>
             <option value="100to400">$100 to $400</option>
             <option value="over400">Over $400</option>
+          </select>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="card-sort">Sort by</Label>
+          <select
+            id="card-sort"
+            className={SELECT_CLASS}
+            value={sort}
+            onChange={(e) => {
+              setSort(e.target.value as Sort);
+            }}
+          >
+            {Object.entries(SORTS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
         </div>
       </form>

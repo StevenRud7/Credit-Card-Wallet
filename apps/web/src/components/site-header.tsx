@@ -11,8 +11,12 @@ const NAV = [
   { href: "/recurring", label: "Recurring" },
   { href: "/wallet", label: "Wallet" },
   { href: "/cards", label: "Cards" },
+  { href: "/fit", label: "Fit" },
+  { href: "/what-if", label: "What-if" },
+  { href: "/ecosystem", label: "Ecosystem" },
   { href: "/settings", label: "Settings" },
   { href: "/dev/cards", label: "Card visuals" },
+  { href: "/dev/overlap", label: "Overlap prototypes" },
   { href: "/credits", label: "Data sources" },
   { href: "/changelog", label: "Changelog" },
 ] as const;
@@ -24,7 +28,10 @@ export function SiteHeader() {
         <Link href="/" className="font-semibold tracking-tight">
           Rewards Planner
         </Link>
-        <nav aria-label="Main" className="flex flex-1 gap-4 text-sm">
+        <nav
+          aria-label="Main"
+          className="flex flex-1 gap-4 overflow-x-auto whitespace-nowrap text-sm"
+        >
           {NAV.map((item) => (
             <Link
               key={item.href}
