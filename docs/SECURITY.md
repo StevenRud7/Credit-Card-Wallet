@@ -124,6 +124,12 @@ No card numbers, last-4 digits, CVVs, expiration dates, account numbers, or bank
 - **Admin access:** admins read reports across users only through `repositories/moderation.py`, which opts out of the user-scope guard explicitly and sits behind `require_admin` (404 for others). It never returns a reporter's identity.
 - **Audit:** every moderation action writes an `audit_events` row with the report id only.
 
+### CSV import
+
+- **In the browser:** files are parsed there and never uploaded. Columns whose header names a card or account number, CVV, expiry or last 4 are refused, and number-like runs are scrubbed from descriptions.
+- **API:** accepts only normalized rows (unknown fields refused), at most 1,000 per request. Text with a 12–19 digit run or a masked card number is refused with a 422 that never echoes the value.
+- **Undo:** an import is undone as a whole batch.
+
 ## Logging (`app/logging_config.py`, `app/security/redaction.py`)
 
 - Every handler formats through a redacting formatter.

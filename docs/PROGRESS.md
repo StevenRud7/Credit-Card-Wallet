@@ -585,6 +585,33 @@ I act as the **lead**: I plan, set file boundaries, review every change, integra
 
 **[CHECKPOINT]** after Wave B is merged.
 
+### Wave B results (merged 2026-12-14) **[CHECKPOINT]**
+
+- **B1 · Recommendations:**
+  - `/recommendations/fit`, `/what-if` and `/ecosystem` per household member, on the last 12 months or a yearly budget. Only verified personal cards can be candidates.
+  - **Card explorer:** transfer partners (card-specific ratios), issuer rules that apply, product changes, point awards, household sharing, sorting.
+  - **Pages:** `/fit`, `/what-if` (live), `/ecosystem`, and `/dev/overlap` with three overlap prototypes for you to choose from (brief 17.8).
+- **B2 · Planner and household** (migration `0009`):
+  - **Engine:** issuer-rule evaluators in `domain/planner/`, driven only by rule data. Unverified rules become cautions, not blocks.
+  - **Plan:** a 12/24-month plan per member with loan pause, yearly limit, spacing and bonus reachability, plus "why" and "why not now".
+  - **Tests:** five planner golden scenarios.
+  - **API:** profile, applications and household endpoints. A card's holder can be changed, and its spending moves with it.
+  - **Pages:** Planner and Household.
+- **B3 · Trackers and import** (migration `0010`):
+  - **Trackers:** fee check (with downgrades), credits (usage per period, overview) and sign-up bonus tracker (targeted offers, received date) per wallet card. Unused credits appear in the rewards summary as `unused_credits_cents`.
+  - **CSV import:** browser parsing, preview, duplicate flags, undo by batch.
+  - **Confirmed merchant codings** now drive the best-card lookup and recurring advice (`rank_cards(category_overrides=...)`, plus a golden scenario).
+- **Lead:**
+  - Rebased each branch, resolved the additive conflicts, chained `0010` after `0009`, and ran the full suites per merge (455 API tests at the end).
+  - Migrated the dev database. Smoke-tested every new endpoint against the replayed November month: fit, what-if, ecosystem, planner (4 picks in 12 months at 90-day spacing), fee check, credits, bonus, household and unused credits.
+- **Flagged:**
+  - Planner values are household-level: each member's plan is computed separately, so two members may be advised the same card.
+  - An unreachable bonus isn't counted; the card isn't hidden.
+  - The planner is greedy month by month.
+  - Card data has no score ranges yet, so that filter never applies.
+  - The planner ranks by value, so hotel cards with big bonuses can rank high.
+  - Nobody has looked at the new pages in a browser yet.
+
 ### Wave C: integration and wrap-up (lead)
 
 - End-to-end checks:
