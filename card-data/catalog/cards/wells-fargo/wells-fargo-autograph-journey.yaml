@@ -1,0 +1,92 @@
+slug: wells-fargo-autograph-journey
+name: Wells Fargo Autograph Journey Card
+issuer: wells-fargo
+network: visa
+card_kind: personal
+program: wells-fargo-rewards
+color: "#264653"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: hotels
+    multiplier: "5"
+    notes: Hotels and motels
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: airfare
+    multiplier: "4"
+    notes: Airlines and air carriers
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: travel_general
+    multiplier: "3"
+    notes: Other travel - timeshares, car rentals, cruise lines, travel agencies, discount travel
+      sites, campgrounds
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    notes: Restaurants, drinking places, fast food, caterers
+credits:
+  - valid_from: "2026-12-13"
+    id: airline-credit
+    name: Airline credit
+    amount_cents: 5000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      categories:
+        - airfare
+    notes: A $50 statement credit once a year on the first airline purchase of at least $50 (charter
+      and private jets excluded). Periods start the month after the annual fee posts.
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 60000
+      program: wells-fargo-rewards
+    min_spend_cents: 400000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 60,000 points after $4,000 in purchases in 3 months. Not if you have this
+      card or opened one in the last 48 months; you may not qualify for another Wells Fargo card if
+      you opened one in the last 4 months.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  credits:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/

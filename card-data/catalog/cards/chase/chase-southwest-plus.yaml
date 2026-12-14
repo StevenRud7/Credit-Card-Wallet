@@ -1,0 +1,128 @@
+slug: chase-southwest-plus
+name: Southwest Rapid Rewards Plus
+issuer: chase
+network: visa
+card_kind: personal
+program: southwest-rapid-rewards
+color: "#5b2a86"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/southwest/plus
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-13"
+    match:
+      type: merchant
+      merchant: southwest
+    multiplier: "2"
+    notes: Southwest purchases (flights, inflight, gift cards, Getaways packages); Cruises, Charters
+      and Cargo excluded
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: gas
+    multiplier: "2"
+    cap_group: gas-grocery-5k
+    notes: "Combined gas and grocery: first $5,000 each anniversary year, then 1x"
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: groceries
+    multiplier: "2"
+    cap_group: gas-grocery-5k
+    notes: "Combined gas and grocery: first $5,000 each anniversary year, then 1x"
+  - valid_from: "2026-12-13"
+    valid_to: "2028-01-01"
+    match:
+      type: merchant
+      merchant: lyft
+    multiplier: "2"
+    notes: Limited-time through 2027-12-31. Lyft rides, bikes, scooters and subscriptions incl. Lyft
+      Cash; gift cards, car rentals and vehicle service centers excluded.
+cap_groups:
+  - valid_from: "2026-12-13"
+    id: gas-grocery-5k
+    amount_cents: 500000
+    period: cardmember_year
+credits:
+  - valid_from: "2026-12-13"
+    valid_to: "2028-01-01"
+    id: doordash-promo
+    name: DoorDash non-restaurant promo
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - doordash
+    enrollment_required: true
+    notes: Up to $10 off one non-restaurant DoorDash order each month with DashPass activated from
+      2026-09-01 (each quarter if activated 2025-02-01 to 2026-08-31), through 2027-12-31.
+  - valid_from: "2026-12-13"
+    valid_to: "2028-01-01"
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - instacart
+    enrollment_required: true
+    notes: $10 each month on a $10+ order with an Instacart+ membership (3 months complimentary when
+      activated by 2027-12-31, then $99/year).
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 80000
+      program: southwest-rapid-rewards
+    min_spend_cents: 100000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 80,000 points after $1,000 in 3 months. Not if you have any Southwest Rapid
+      Rewards card or received a Southwest card bonus in the last 24 months. Bonus points count
+      toward the Companion Pass.
+point_awards:
+  - valid_from: "2026-12-13"
+    id: anniversary-points
+    name: Anniversary bonus points
+    program: southwest-rapid-rewards
+    points: 3000
+    reset_basis: cardmember_year
+    notes: 3,000 bonus points each account anniversary.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  credits:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  point_awards:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/southwest/plus
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64433.html

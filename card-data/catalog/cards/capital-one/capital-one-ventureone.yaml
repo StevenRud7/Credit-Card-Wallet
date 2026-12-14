@@ -1,0 +1,73 @@
+slug: capital-one-ventureone
+name: Capital One VentureOne Rewards
+issuer: capital-one
+network: visa
+card_kind: personal
+program: capital-one-miles
+color: "#1b3b5f"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/ventureone/
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "1.25"
+  - valid_from: "2026-12-13"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "5"
+    notes: Hotels booked through Capital One Travel
+  - valid_from: "2026-12-13"
+    match:
+      type: portal
+      category: vacation_rentals
+    multiplier: "5"
+    notes: Vacation rentals booked through Capital One Travel
+  - valid_from: "2026-12-13"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "5"
+    notes: Rental cars booked through Capital One Travel
+  - valid_from: "2026-12-13"
+    match:
+      type: merchant
+      merchant: capital-one-entertainment
+    multiplier: "5"
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 20000
+      program: capital-one-miles
+    min_spend_cents: 50000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 20,000 miles after $500 in purchases in the first 3 months.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://www.capitalone.com/credit-cards/ventureone/

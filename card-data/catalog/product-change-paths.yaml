@@ -1,2 +1,101 @@
-# Known product-change (downgrade/upgrade) paths between card slugs, used by the fee check.
-product_change_paths: []
+# Product-change (downgrade/upgrade) paths between verified cards of the same issuer, used by
+# the fee check to suggest a downgrade. Researched 2026-12-13 (DATA_DECISIONS.md).
+#
+# Issuers rarely publish these: most come from Frequent Miler's downgrade-path guide
+# (2026-09-25). confidence: official (issuer page) | widely_reported | anecdotal (the guide
+# says offers are targeted or unpredictable). Accounts usually need to be open 12 months,
+# a product change never earns a welcome bonus, and the issuer can say no.
+product_change_paths:
+  # ---- Chase
+  - from_card: chase-sapphire-reserve
+    to_card: chase-sapphire-preferred
+    kind: downgrade
+    confidence: widely_reported
+    sources: &fm
+      - https://frequentmiler.com/downgrade-paths-how-to-keep-your-card-but-break-up-with-your-annual-fee-or-find-a-better-fit/
+  - from_card: chase-sapphire-reserve
+    to_card: chase-freedom-unlimited
+    kind: downgrade
+    confidence: widely_reported
+    sources: *fm
+  - from_card: chase-sapphire-reserve
+    to_card: chase-freedom-flex
+    kind: downgrade
+    confidence: widely_reported
+    notes: Reported refusals when the network changes (Visa to Mastercard).
+    sources: *fm
+  - from_card: chase-sapphire-preferred
+    to_card: chase-freedom-unlimited
+    kind: downgrade
+    confidence: widely_reported
+    sources: *fm
+  - from_card: chase-sapphire-preferred
+    to_card: chase-freedom-flex
+    kind: downgrade
+    confidence: widely_reported
+    notes: Reported refusals when the network changes (Visa to Mastercard).
+    sources: *fm
+  - from_card: chase-freedom-rise
+    to_card: chase-freedom-unlimited
+    kind: upgrade
+    confidence: official
+    notes: Chase reviews Freedom Rise accounts each year for an automatic upgrade (account open,
+      a purchase in the past 12 months, payments on time).
+    sources:
+      - https://creditcards.chase.com/cash-back-credit-cards/freedom/rise
+  - from_card: chase-united-quest
+    to_card: chase-united-explorer
+    kind: downgrade
+    confidence: widely_reported
+    sources: *fm
+  # ---- American Express
+  - from_card: amex-platinum
+    to_card: amex-gold
+    kind: downgrade
+    confidence: widely_reported
+    notes: The Platinum's only downgrade; there is no no-fee option.
+    sources: *fm
+  - from_card: amex-blue-cash-preferred
+    to_card: amex-blue-cash-everyday
+    kind: downgrade
+    confidence: widely_reported
+    sources: *fm
+  # ---- Capital One
+  - from_card: capital-one-venture-x
+    to_card: capital-one-venture
+    kind: downgrade
+    confidence: anecdotal
+    notes: Capital One's product changes are targeted ("Offers and Upgrades" online).
+    sources: *fm
+  - from_card: capital-one-venture
+    to_card: capital-one-ventureone
+    kind: downgrade
+    confidence: anecdotal
+    notes: Capital One's product changes are targeted ("Offers and Upgrades" online).
+    sources: *fm
+  # ---- Citi
+  - from_card: citi-strata-premier
+    to_card: citi-double-cash
+    kind: downgrade
+    confidence: anecdotal
+    notes: Citi's options are unpredictable and change over time.
+    sources: *fm
+  # ---- Bank of America
+  - from_card: bank-of-america-premium-rewards
+    to_card: bank-of-america-travel-rewards
+    kind: downgrade
+    confidence: anecdotal
+    notes: Bank of America lets cards change between reward types; this exact path is
+      reported, not published.
+    sources:
+      - https://frequentmiler.com/downgrade-paths-how-to-keep-your-card-but-break-up-with-your-annual-fee-or-find-a-better-fit/
+      - https://onemileatatime.com/reviews/credit-cards/downgrade-product-change-credit-cards/
+  - from_card: bank-of-america-premium-rewards
+    to_card: bank-of-america-customized-cash-rewards
+    kind: downgrade
+    confidence: anecdotal
+    notes: Frequent Miler lists Customized Cash as the no-fee downgrade for Bank of America's
+      premium travel cards.
+    sources:
+      - https://frequentmiler.com/downgrade-paths-how-to-keep-your-card-but-break-up-with-your-annual-fee-or-find-a-better-fit/
+      - https://onemileatatime.com/reviews/credit-cards/downgrade-product-change-credit-cards/

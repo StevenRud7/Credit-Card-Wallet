@@ -1,0 +1,125 @@
+slug: chase-world-of-hyatt
+name: World of Hyatt Credit Card
+issuer: chase
+network: visa
+card_kind: personal
+program: world-of-hyatt
+color: "#2f4858"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-13"
+    match:
+      type: merchant
+      merchant: hyatt
+    multiplier: "4"
+    notes: Participating Hyatt hotels and World of Hyatt Experiences (the 'up to 9x' headline adds
+      up to 5 base points Hyatt awards to members)
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: dining
+    multiplier: "2"
+    notes: Restaurants (Hyatt dining earns 4x)
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: airfare
+    multiplier: "2"
+    notes: Airline tickets bought directly from the airline
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: transit
+    multiplier: "2"
+    notes: Local transit and commuting - taxis, mass transit, tolls, parking and rideshare
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: fitness_clubs
+    multiplier: "2"
+    notes: Fitness clubs and gym memberships
+credits:
+  - valid_from: "2026-12-13"
+    valid_to: "2028-01-01"
+    id: doordash-promo
+    name: DoorDash non-restaurant promo
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - doordash
+    enrollment_required: true
+    notes: Up to $10 off one non-restaurant DoorDash order each month with DashPass activated from
+      2026-09-01 (each quarter if activated 2025-02-01 to 2026-08-31), through 2027-12-31.
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 80000
+      program: world-of-hyatt
+    min_spend_cents: 500000
+    window_days: 90
+    conditions:
+      window_months: 3
+      free_nights: 4
+      free_night_category: 1-4
+    eligibility_notes: 4 Free Nights at Category 1-4 Hyatt hotels after $5,000 in 3 months, modelled
+      as 4 x 20,000 points (the Category 4 'moderate' price since Hyatt's May 2026 chart). Not for
+      current cardmembers or anyone with this bonus in the last 24 months.
+point_awards:
+  - valid_from: "2026-12-13"
+    id: anniversary-free-night
+    name: Anniversary Free Night (Category 1-4)
+    program: world-of-hyatt
+    points: 20000
+    reset_basis: cardmember_year
+    notes: One night at a Category 1-4 Hyatt hotel after each account anniversary, valid 12 months.
+      Valued at 20,000 points (Category 4 'moderate' price; the top tier is 25,000).
+  - valid_from: "2026-12-13"
+    id: spend-15k-free-night
+    name: Free Night after $15,000 (Category 1-4)
+    program: world-of-hyatt
+    points: 20000
+    reset_basis: calendar
+    unlock_spend_cents: 1500000
+    notes: One more Category 1-4 free night after $15,000 in purchases in a calendar year (once a
+      year). Valued like the anniversary night.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  credits:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  point_awards:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65549.html
+  - https://frequentmiler.com/what-are-hotel-free-night-certificates-worth/

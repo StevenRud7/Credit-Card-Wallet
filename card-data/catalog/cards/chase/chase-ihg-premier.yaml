@@ -1,0 +1,199 @@
+slug: chase-ihg-premier
+name: IHG One Rewards Premier
+issuer: chase
+network: mastercard
+card_kind: personal
+program: ihg-one-rewards
+color: "#2e5e4e"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 15000
+    first_year_fee_cents: 15000
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "3"
+  - valid_from: "2026-12-13"
+    match:
+      type: merchant
+      merchant: ihg
+    multiplier: "10"
+    notes: Qualifying purchases at hotels participating in IHG One Rewards (the 'up to 26x' headline
+      adds points IHG awards to members)
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: groceries
+    multiplier: "5"
+    notes: Grocery stores
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: gas
+    multiplier: "5"
+    notes: Gas stations
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: dining
+    multiplier: "5"
+    notes: Dining at restaurants, including takeout and eligible delivery services
+  - valid_from: "2026-12-13"
+    valid_to: "2027-01-01"
+    match:
+      type: category
+      category: travel_general
+    multiplier: "5"
+    notes: All travel through 2026-12-31 (IHG hotels earn 10x). From 2027-01-01 only airline tickets
+      bought directly from the airline and car rental agencies earn 5x; other travel 3x.
+  - valid_from: "2027-01-01"
+    match:
+      type: category
+      category: airfare
+    multiplier: "5"
+    notes: Airline tickets bought directly from the airline (from 2027-01-01)
+  - valid_from: "2027-01-01"
+    match:
+      type: category
+      category: car_rental
+    multiplier: "5"
+    notes: Car rental agencies (from 2027-01-01)
+credits:
+  - valid_from: "2026-12-13"
+    valid_to: "2028-01-01"
+    id: airline-credit
+    name: Airline credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - airfare
+    notes: Up to $100 each calendar year after at least $250 in flights booked directly with the
+      airline, through 2027-12-31.
+  - valid_from: "2026-12-13"
+    id: food-beverage-reward
+    name: IHG Food & Beverage Reward
+    amount_cents: 2500
+    frequency: quarterly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - ihg
+    notes: A $25 voucher each quarter (up to $100 a year) for food and beverage charged to your room
+      at participating IHG hotels; it expires at the end of the quarter. A voucher in your IHG
+      account, not a statement credit.
+  - valid_from: "2026-12-13"
+    id: united-travelbank
+    name: United TravelBank cash
+    amount_cents: 2500
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - united
+    enrollment_required: true
+    notes: $25 in United TravelBank cash for January-June and $25 for July-December (one-time
+      registration and a MileagePlus account needed).
+  - valid_from: "2026-12-13"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck / NEXUS
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+        - nexus
+    notes: Up to $120 for the application fee charged to the card, once every four years.
+  - valid_from: "2026-12-13"
+    valid_to: "2028-01-01"
+    id: doordash-promo
+    name: DoorDash non-restaurant promo
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - doordash
+    enrollment_required: true
+    notes: Up to $10 off one non-restaurant DoorDash order each month with DashPass activated from
+      2026-09-01 (each quarter if activated 2025-02-01 to 2026-08-31), through 2027-12-31.
+  - valid_from: "2026-12-13"
+    valid_to: "2028-01-01"
+    id: instacart-credit
+    name: Instacart credit
+    amount_cents: 1000
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - instacart
+    enrollment_required: true
+    notes: $10 each month with an active Instacart+ membership (3 months complimentary, then
+      $99/year), through 2027-12-31.
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 140000
+      program: ihg-one-rewards
+    min_spend_cents: 300000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 140,000 points after $3,000 in 3 months, plus 10,000 points for the first
+      authorized user added in 3 months (not modelled). Not if you have any personal IHG card or
+      received a personal IHG card bonus in the last 24 months.
+point_awards:
+  - valid_from: "2026-12-13"
+    id: anniversary-free-night
+    name: Anniversary Free Night
+    program: ihg-one-rewards
+    points: 50000
+    reset_basis: cardmember_year
+    notes: One standard room night (and tax) at a hotel costing up to 50,000 points, after each
+      account anniversary; you can add points for pricier hotels. Valued at its 50,000-point cap.
+      Use within 12 months.
+  - valid_from: "2026-12-13"
+    id: spend-15k-bonus-points
+    name: 15,000 bonus points after $15,000
+    program: ihg-one-rewards
+    points: 15000
+    reset_basis: calendar
+    unlock_spend_cents: 1500000
+    notes: After $15,000 in purchases in a calendar year, with Platinum Elite status and 5 Elite
+      Night Credits. One IHG card per member qualifies.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  credits:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  point_awards:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65909.html

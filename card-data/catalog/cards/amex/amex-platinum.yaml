@@ -7,7 +7,7 @@ program: amex-mr
 color: "#3d4451"
 status: available
 data_status: verified
-last_verified_on: "2026-12-12"
+last_verified_on: "2026-12-13"
 priority: top
 public_url: https://www.americanexpress.com/us/credit-cards/card/platinum/
 fees:
@@ -34,6 +34,13 @@ earn:
       category: hotels
     multiplier: "5"
     notes: Prepaid hotels booked on American Express Travel
+  - valid_from: "2026-12-13"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "2"
+    notes: Prepaid car rentals booked on AmexTravel.com or the Amex Travel App. Cruises booked on
+      AmexTravel.com also earn 2x (Platinum gets 1 additional point on cruises; no cruise category).
 cap_groups:
   - valid_from: "2026-12-12"
     id: flights-500k
@@ -209,26 +216,27 @@ signup_bonuses:
 provenance:
   name:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   fees:
     source: openpoints@70c07ceac88e
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   earn:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   cap_groups:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   credits:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   signup_bonuses:
     source: openpoints@70c07ceac88e
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   verification:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
 sources:
+  - https://www.americanexpress.com/en-us/travel/terms-and-conditions
   - https://www.americanexpress.com/us/credit-cards/card/platinum/
   - https://global.americanexpress.com/card-benefits/detail/credit-equinox/platinum
   - https://global.americanexpress.com/card-benefits/detail/oura-credit/platinum

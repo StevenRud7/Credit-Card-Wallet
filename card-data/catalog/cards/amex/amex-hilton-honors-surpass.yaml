@@ -7,7 +7,7 @@ program: hilton-honors
 color: "#2f4858"
 status: available
 data_status: verified
-last_verified_on: "2026-12-12"
+last_verified_on: "2026-12-13"
 priority: top
 public_url: https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/
 fees:
@@ -81,25 +81,38 @@ signup_bonuses:
       window_months: 6
     eligibility_notes: 130,000 points plus 1 Free Night Reward (not modelled) after $3,000 in 6
       months; offer ends 2027-01-13. Not if you have or had this card or the Hilton Ascend.
+point_awards:
+  - valid_from: "2026-12-13"
+    id: spend-15k-free-night
+    name: Free Night Reward after $15,000
+    program: hilton-honors
+    points: 148750
+    reset_basis: calendar
+    unlock_spend_cents: 1500000
+    notes: A Free Night Reward (one standard room, any night, most Hilton hotels; no points cap)
+      after $15,000 in purchases in a calendar year; expires one year after issue. Valued at 148,750
+      points = Frequent Miler's 175,000-point practical cap x its 0.85 flexibility factor
+      (2026-07-06), because the award has no cap of its own.
 provenance:
   name:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   fees:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   earn:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   credits:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   signup_bonuses:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   verification:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
 sources:
-  - https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/
   - https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/hilton-honors-surpass-credit-card/26129-10-0
+  - https://frequentmiler.com/what-are-hotel-free-night-certificates-worth/
+  - https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/

@@ -7,7 +7,7 @@ program: chase-ur-cash
 color: "#1f4e79"
 status: available
 data_status: verified
-last_verified_on: "2026-12-12"
+last_verified_on: "2026-12-13"
 priority: top
 public_url: https://creditcards.chase.com/cash-back-credit-cards/freedom/flex
 fees:
@@ -94,24 +94,26 @@ pooling:
     requires_any:
       - chase-sapphire-preferred
       - chase-sapphire-reserve
+    household: true
 provenance:
   name:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   fees:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   earn:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   credits:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   signup_bonuses:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   verification:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
 sources:
+  - https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0540_Web.pdf
   - https://creditcards.chase.com/cash-back-credit-cards/freedom/flex

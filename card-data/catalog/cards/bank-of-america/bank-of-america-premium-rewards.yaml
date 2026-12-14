@@ -1,0 +1,93 @@
+slug: bank-of-america-premium-rewards
+name: Bank of America Premium Rewards
+issuer: bank-of-america
+network: visa
+card_kind: personal
+program: boa-points
+color: "#4a3f6b"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 9500
+    first_year_fee_cents: 9500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "1.5"
+    notes: BofA Rewards members earn a relationship bonus on every purchase (not modelled)
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: travel_general
+    multiplier: "2"
+    notes: Travel purchases
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: dining
+    multiplier: "2"
+    notes: Dining purchases
+credits:
+  - valid_from: "2026-12-13"
+    id: airline-incidental-credit
+    name: Airline incidental credit
+    amount_cents: 10000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - baggage
+        - seat upgrade
+      categories:
+        - airfare
+    notes: Up to $100 each calendar year for airline incidentals (seat upgrades, baggage fees,
+      in-flight services, lounge fees); tickets don't count.
+  - valid_from: "2026-12-13"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 10000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+    notes: Up to $100 for the TSA PreCheck or Global Entry application fee, every four years.
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 60000
+      program: boa-points
+    min_spend_cents: 400000
+    window_days: 90
+    eligibility_notes: 60,000 online bonus points ($600) after $4,000 in purchases in the first 90
+      days.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  credits:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/
+  - https://www.managerewardsonline.bankofamerica.com/cms/published/root/duo/sharedContent/pdf/premium/PZ_202010_D_v003_ADA.pdf

@@ -1,0 +1,124 @@
+slug: us-bank-altitude-connect
+name: U.S. Bank Altitude Connect Visa Signature Card
+issuer: us-bank
+network: visa
+card_kind: personal
+program: us-bank-rewards
+color: "#5b2a86"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-13"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "5"
+    notes: Prepaid hotels booked in the U.S. Bank Travel Center
+  - valid_from: "2026-12-13"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "5"
+    notes: Prepaid car rentals booked in the U.S. Bank Travel Center
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: airfare
+    multiplier: "4"
+    notes: Bought directly with airlines. Taxis, limousines, passenger trains and cruise lines also
+      earn 4x (not modelled; no matching categories)
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: hotels
+    multiplier: "4"
+    notes: Bought directly with hotels
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: car_rental
+    multiplier: "4"
+    notes: Bought directly with car rental companies
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: gas
+    multiplier: "4"
+    cap_group: gas-ev-1k-quarterly
+    notes: "Gas and EV charging: first $1,000 combined each quarter, then 1x"
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: ev_charging
+    multiplier: "4"
+    cap_group: gas-ev-1k-quarterly
+    notes: "Gas and EV charging: first $1,000 combined each quarter, then 1x"
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: groceries
+    multiplier: "2"
+    notes: Grocery stores and supermarkets
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: dining
+    multiplier: "2"
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: streaming
+    multiplier: "2"
+    notes: Qualifying streaming subscriptions
+cap_groups:
+  - valid_from: "2026-12-13"
+    id: gas-ev-1k-quarterly
+    amount_cents: 100000
+    period: quarter
+exclusions:
+  - category: superstores
+    note: Discount stores and supercenters (e.g. Target, Walmart) earn 1x
+  - category: wholesale_clubs
+    note: Wholesale clubs earn 1x
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 20000
+      program: us-bank-rewards
+    min_spend_cents: 100000
+    window_days: 90
+    eligibility_notes: 20,000 points after $1,000 in net purchases in the first 90 days. Not for
+      existing or previous cardmembers who received this card's bonus in the last five years. A TSA
+      PreCheck / Global Entry fee credit is offered, but the page gives no amount or frequency (not
+      modelled).
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html
+  - https://rewards.usbank.com/benefits/card/AltitudeConnectBenefits/program-rules

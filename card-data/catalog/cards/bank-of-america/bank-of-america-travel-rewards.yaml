@@ -1,0 +1,59 @@
+slug: bank-of-america-travel-rewards
+name: Bank of America Travel Rewards
+issuer: bank-of-america
+network: visa
+card_kind: personal
+program: boa-points
+color: "#5c3d2e"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "1.5"
+    notes: BofA Rewards members earn a relationship bonus on every purchase (not modelled)
+  - valid_from: "2026-12-13"
+    match:
+      type: portal
+      category: travel_general
+    multiplier: "3"
+    notes: Travel booked through the Bank of America Travel Center (reviewers; the product page
+      lists only the 1.5x rate)
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 25000
+      program: boa-points
+    min_spend_cents: 100000
+    window_days: 90
+    eligibility_notes: 25,000 online bonus points ($250 toward travel and dining) after $1,000 in
+      purchases in the first 90 days.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/
+  - https://www.nerdwallet.com/credit-cards/reviews/bank-of-america-travel-rewards
+  - https://thepointsguy.com/credit-cards/bank-of-america-travel-rewards-credit-card

@@ -1,0 +1,206 @@
+slug: chase-united-quest
+name: United Quest Card
+issuer: chase
+network: visa
+card_kind: personal
+program: united-mileageplus
+color: "#22314f"
+status: available
+data_status: verified
+last_verified_on: "2026-12-13"
+priority: normal
+public_url: https://creditcards.chase.com/travel-credit-cards/united/united-quest
+fees:
+  - valid_from: "2026-12-13"
+    annual_fee_cents: 35000
+    first_year_fee_cents: 35000
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-13"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-13"
+    match:
+      type: merchant
+      merchant: united
+    multiplier: "4"
+    notes: All eligible United purchases (tickets, upgrades, Economy Plus, inflight, bag fees). The
+      '10x on United flights' headline adds 6x MileagePlus member miles on the fare, which United
+      awards, not the card.
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: travel_general
+    multiplier: "2"
+    notes: Other travel (airfare, trains, cruises, hotels, car rentals, resorts). Prepaid hotels
+      booked through Renowned Hotels and Resorts for United Cardmembers earn 5x (not modelled).
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: transit
+    multiplier: "2"
+    notes: Transit, taxis, rideshare and tolls (part of 'other travel')
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: dining
+    multiplier: "2"
+    notes: Dining, incl. eligible delivery services
+  - valid_from: "2026-12-13"
+    match:
+      type: category
+      category: streaming
+    multiplier: "2"
+    notes: Select streaming services
+credits:
+  - valid_from: "2026-12-13"
+    id: united-travel-credit
+    name: United travel credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      merchants:
+        - united
+    notes: $200 in United TravelBank cash after account opening and each anniversary, for United and
+      United Express flights; expires after 12 months.
+  - valid_from: "2026-12-13"
+    id: renowned-hotels-credit
+    name: Renowned Hotels and Resorts credit
+    amount_cents: 15000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - renowned hotels
+      categories:
+        - hotels
+    notes: Up to $150 each account year on prepaid ('Pay Now') stays booked through Renowned Hotels
+      and Resorts for United Cardmembers.
+  - valid_from: "2026-12-13"
+    id: rideshare-credit
+    name: Rideshare credit
+    amount_cents: 800
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - rideshare
+    enrollment_required: true
+    notes: $8 each month January-November and $12 in December (up to $100 a calendar year; the extra
+      $4 in December is a separate credit). Enrollment required.
+  - valid_from: "2026-12-13"
+    id: rideshare-credit-december
+    name: Rideshare credit December extra
+    amount_cents: 400
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      categories:
+        - rideshare
+    enrollment_required: true
+    notes: The December rideshare credit is $12 instead of $8.
+  - valid_from: "2026-12-13"
+    id: avis-budget-credit
+    name: Avis/Budget TravelBank cash
+    amount_cents: 8000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      merchants:
+        - avis
+        - budget
+    notes: $40 in United TravelBank cash on each of the first two Avis or Budget rentals (2+ days)
+      booked through MileagePlus Travel, up to $80 each account year.
+  - valid_from: "2026-12-13"
+    valid_to: "2028-01-01"
+    id: instacart-credit
+    name: Instacart credits
+    amount_cents: 1500
+    frequency: monthly
+    reset_basis: calendar
+    match_hints:
+      merchants:
+        - instacart
+    enrollment_required: true
+    notes: One $10 and one $5 credit each month (each on a $10+ order) with the complimentary
+      Instacart+ membership, through 2027-12-31.
+  - valid_from: "2026-12-13"
+    id: jsx-credit
+    name: JSX credit
+    amount_cents: 15000
+    frequency: annual
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - jsx
+    notes: Up to $150 each account year on purchases made directly with JSX.
+  - valid_from: "2026-12-13"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck / NEXUS
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+        - nexus
+    notes: Up to $120 for the application fee, once every four years.
+signup_bonuses:
+  - valid_from: "2026-12-13"
+    reward:
+      points: 80000
+      program: united-mileageplus
+    min_spend_cents: 400000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 80,000 miles after $4,000 in 3 months, plus 10,000 miles for the first
+      authorized user added in 3 months and 500 PQP after the first purchase (not modelled). Not for
+      current cardmembers or anyone with this bonus in the last 24 months.
+point_awards:
+  - valid_from: "2026-12-13"
+    id: anniversary-award-discount
+    name: 10,000-mile award flight discount
+    program: united-mileageplus
+    points: 10000
+    reset_basis: cardmember_year
+    notes: Each anniversary, 10,000 miles off one award of more than 10,000 miles with a United or
+      United Express segment; expires after 12 months.
+  - valid_from: "2026-12-13"
+    id: spend-20k-award-discount
+    name: 10,000-mile award discount after $20,000
+    program: united-mileageplus
+    points: 10000
+    reset_basis: calendar
+    unlock_spend_cents: 2000000
+    notes: One more 10,000-mile award flight discount after $20,000 in purchases in a calendar year
+      (one per year).
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-13"
+  fees:
+    source: issuer
+    verified_on: "2026-12-13"
+  earn:
+    source: issuer
+    verified_on: "2026-12-13"
+  credits:
+    source: issuer
+    verified_on: "2026-12-13"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-13"
+  point_awards:
+    source: issuer
+    verified_on: "2026-12-13"
+  verification:
+    source: issuer
+    verified_on: "2026-12-13"
+sources:
+  - https://creditcards.chase.com/travel-credit-cards/united/united-quest
+  - https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65756.html

@@ -7,7 +7,7 @@ program: marriott-bonvoy
 color: "#2f4858"
 status: available
 data_status: verified
-last_verified_on: "2026-12-12"
+last_verified_on: "2026-12-13"
 priority: top
 public_url: https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless
 fees:
@@ -80,24 +80,33 @@ signup_bonuses:
     eligibility_notes: 3 Free Night Awards (each up to 50,000 points) after $3,000 in 3 months;
       modelled at their maximum point value. Not if you hold, or got a bonus in 24 months on,
       several other Marriott cards.
+point_awards:
+  - valid_from: "2026-12-13"
+    id: anniversary-free-night
+    name: Anniversary Free Night Award
+    program: marriott-bonvoy
+    points: 35000
+    reset_basis: cardmember_year
+    notes: One night at a hotel costing up to 35,000 points after each account anniversary, valued
+      at its 35,000-point cap. Expires after 12 months.
 provenance:
   name:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   fees:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   earn:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   credits:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   signup_bonuses:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
   verification:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-13"
 sources:
   - https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless

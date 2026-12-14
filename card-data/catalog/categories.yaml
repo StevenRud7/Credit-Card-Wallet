@@ -43,6 +43,11 @@ categories:
       description: "Department and off-price stores (added 2026-12-12 for Discover's Q1 2027 5% category)",
     }
   - { slug: entertainment, name: Entertainment }
+  - {
+      slug: fitness_clubs,
+      name: Fitness clubs and gyms,
+      description: "Gyms and fitness club memberships (added 2026-12-13 for the World of Hyatt card's 2x)",
+    }
   - { slug: utilities, name: Utilities }
   - { slug: phone_internet, name: "Phone, internet and cable" }
   - { slug: insurance, name: Insurance }
