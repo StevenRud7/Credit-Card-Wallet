@@ -10,7 +10,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain import types as d
 from app.domain.fees import fee_check
-from app.models import CardCredit, CardFee, EarnRule, SignupBonus, UserCard
+from app.models import (
+    CardCredit,
+    CardFee,
+    CardPointAward,
+    EarnRule,
+    PointPoolingRule,
+    SignupBonus,
+    UserCard,
+)
 from app.models.enums import BaseOrBonus, CreditFrequency, DataStatus, EarnMatchType, ResetBasis
 from app.services.engine_loader import load_context, load_wallet
 from tests.db.conftest import make_catalog, make_user
@@ -64,6 +72,22 @@ async def test_loader_carries_value_terms(session: AsyncSession) -> None:
                 is_public_offer=False,
                 valid_from=VERIFIED,
             ),
+            CardPointAward(
+                card_id=card.id,
+                key="anniversary-night",
+                name="Anniversary free night",
+                program_id=cat.program.id,
+                points=35000,
+                frequency=CreditFrequency.ANNUAL,
+                reset_basis=ResetBasis.CARDMEMBER_YEAR,
+                valid_from=VERIFIED,
+            ),
+            PointPoolingRule(
+                card_id=card.id,
+                pools_into_program_id=cat.program.id,
+                requires_any_card_ids=[card.id],
+                household=True,
+            ),
         ]
     )
     user_id, member_id = await make_user(session, "Ada")
@@ -82,6 +106,11 @@ async def test_loader_carries_value_terms(session: AsyncSession) -> None:
     ]
     # Only the public offer.
     assert [(b.points, b.program) for b in terms.signup_bonuses] == [(60000, "test-points")]
+
+    assert [(a.key, a.points, a.program, a.valid_from) for a in terms.awards] == [
+        ("anniversary-night", 35000, "test-points", date.min)
+    ]
+    assert [p.household for p in terms.pooling] == [True]
 
     ctx = await load_context(session, user_id)
     check = fee_check(wallet[0].id, wallet, [], ctx, date(2026, 12, 14))

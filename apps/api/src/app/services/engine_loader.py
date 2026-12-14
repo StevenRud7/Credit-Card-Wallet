@@ -28,6 +28,7 @@ from app.models import (
     CardCategoryExclusion,
     CardCredit,
     CardFee,
+    CardPointAward,
     Category,
     ChoiceCategoryOption,
     ChoiceCategorySelection,
@@ -173,6 +174,8 @@ async def load_card_terms(
                 requires_any=frozenset(
                     card_slug[c] for c in p.requires_any_card_ids if c in card_slug
                 ),
+                # The issuer lets points combine across household members (e.g. Chase UR).
+                household=p.household,
             )
         )
 
@@ -218,6 +221,25 @@ async def load_card_terms(
             )
         )
 
+    awards: dict[UUID, list[d.PointsAward]] = defaultdict(list)
+    for a in (
+        await session.execute(select(CardPointAward).where(CardPointAward.card_id.in_(ids)))
+    ).scalars():
+        awards[a.card_id].append(
+            d.PointsAward(
+                key=a.key,
+                name=a.name,
+                program=program_slug[a.program_id],
+                points=a.points,
+                frequency=d.CreditFrequency(a.frequency.value),
+                reset_basis=d.ResetBasis(a.reset_basis.value),
+                every_n_years=a.every_n_years,
+                unlock_spend_cents=a.unlock_spend_cents,
+                valid_from=a.valid_from,
+                valid_to=a.valid_to,
+            )
+        )
+
     out: dict[UUID, d.CardTerms] = {}
     for card, program in cards:
         out[card.id] = d.CardTerms(
@@ -243,6 +265,7 @@ async def load_card_terms(
             fees=tuple(fees[card.id]),
             credits=tuple(credits[card.id]),
             signup_bonuses=tuple(bonuses[card.id]),
+            awards=tuple(awards[card.id]),
         )
     return {card_id: backfill_first_terms(t) for card_id, t in out.items()}
 
