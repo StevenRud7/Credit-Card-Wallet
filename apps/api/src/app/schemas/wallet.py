@@ -6,7 +6,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from app.schemas.catalog import CategoryRef, ProgramSummary
+from app.schemas.catalog import CapPeriodName, CategoryRef, ProgramSummary
 from app.schemas.spending import MerchantRef
 
 WalletStatus = Literal["open", "closed", "product_changed"]
@@ -101,7 +101,6 @@ class WalletCardUpdate(BaseModel):
 # ---- Personal card edits (only ever change the signed-in user's own card) ----
 
 UserMatchType = Literal["base", "category", "merchant", "portal"]
-CapPeriodName = Literal["month", "quarter", "calendar_year", "cardmember_year", "lifetime"]
 
 
 class CapOut(BaseModel):

@@ -2677,7 +2677,7 @@ export interface components {
              */
             cap_cents: number | null;
             /** Cap Period */
-            cap_period: ("month" | "quarter" | "calendar_year" | "cardmember_year") | null;
+            cap_period: ("month" | "quarter" | "calendar_year" | "cardmember_year" | "lifetime") | null;
             /** Rate After Cap */
             rate_after_cap: string | null;
             /** Requires Activation */

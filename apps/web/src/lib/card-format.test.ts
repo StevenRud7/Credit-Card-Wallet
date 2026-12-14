@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { bonusText, creditText, feeText, rotatingText, yearlyCreditCents } from "@/lib/card-format";
+import {
+  bonusText,
+  capText,
+  creditText,
+  feeText,
+  rotatingText,
+  yearlyCreditCents,
+} from "@/lib/card-format";
 
 const credit = (
   frequency: "monthly" | "quarterly" | "semiannual" | "annual" | "every_n_years",
@@ -51,5 +58,23 @@ describe("card text helpers", () => {
         activation_deadline: "2027-03-14",
       }),
     ).toBe("Q1 2027: Groceries, American Red Cross (activate by Mar 14, 2027)");
+  });
+
+  it("describes caps, including a promo's total (lifetime) limit", () => {
+    const earn = {
+      multiplier: "10",
+      match_type: "merchant" as const,
+      category: null,
+      merchant: "Peloton",
+      cap_cents: 500000,
+      cap_period: "lifetime" as const,
+      rate_after_cap: "1",
+      requires_activation: false,
+      notes: null,
+    };
+    expect(capText(earn, "points")).toBe("on up to $5,000.00 in total, then 1x");
+    expect(capText({ ...earn, cap_period: "quarter" }, "points")).toBe(
+      "on up to $5,000.00 per quarter, then 1x",
+    );
   });
 });

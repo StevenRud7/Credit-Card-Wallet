@@ -5,6 +5,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+# Every cap period the engine knows (lifetime = a promo's total limit, e.g. "up to $5,000").
+CapPeriodName = Literal["month", "quarter", "calendar_year", "cardmember_year", "lifetime"]
+
 
 class CardQuery(BaseModel):
     """Filters for GET /catalog/cards (query parameters)."""
@@ -36,7 +39,7 @@ class EarnSummary(BaseModel):
     category: str | None
     merchant: str | None
     cap_cents: int | None = Field(description="Spend cap for this rate, if any.")
-    cap_period: Literal["month", "quarter", "calendar_year", "cardmember_year"] | None
+    cap_period: CapPeriodName | None
     rate_after_cap: str | None
     requires_activation: bool
     notes: str | None

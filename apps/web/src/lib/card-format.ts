@@ -7,10 +7,11 @@ type Bonus = NonNullable<CatalogCard["signup_bonus"]>;
 export type Rotating = components["schemas"]["RotatingSummary"];
 
 const CAP_PERIOD: Record<NonNullable<EarnSummary["cap_period"]>, string> = {
-  month: "month",
-  quarter: "quarter",
-  calendar_year: "calendar year",
-  cardmember_year: "cardmember year",
+  month: "per month",
+  quarter: "per quarter",
+  calendar_year: "per calendar year",
+  cardmember_year: "per cardmember year",
+  lifetime: "in total",
 };
 
 const FREQUENCY: Record<CreditSummary["frequency"], string> = {
@@ -73,7 +74,7 @@ export function earnLines(earn: EarnSummary[]): EarnLine[] {
 export function capText(e: EarnSummary, kind: Kind): string | null {
   if (e.cap_cents == null || e.cap_period == null) return null;
   const after = e.rate_after_cap == null ? "" : `, then ${rate(e.rate_after_cap, kind)}`;
-  return `on up to ${formatUsd(e.cap_cents)} per ${CAP_PERIOD[e.cap_period]}${after}`;
+  return `on up to ${formatUsd(e.cap_cents)} ${CAP_PERIOD[e.cap_period]}${after}`;
 }
 
 export function creditText(c: CreditSummary): string {
