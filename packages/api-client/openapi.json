@@ -247,6 +247,24 @@
               "title": "Q"
             },
             "description": "Card or issuer name contains"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "issuer",
+                "name",
+                "fee_asc",
+                "fee_desc"
+              ],
+              "type": "string",
+              "description": "Order: issuer then name (default), name, or annual fee.",
+              "default": "issuer",
+              "title": "Sort"
+            },
+            "description": "Order: issuer then name (default), name, or annual fee."
           }
         ],
         "responses": {
@@ -284,7 +302,7 @@
           "catalog"
         ],
         "summary": "Get Card",
-        "description": "One verified card: full terms, exclusions, pooling, rotating calendar and sources.",
+        "description": "One verified card: full terms, exclusions, pooling, rotating calendar, sources,\ntransfer partners, issuer rules, product changes, point awards and points sharing.",
         "operationId": "getCatalogCard",
         "parameters": [
           {
@@ -2875,6 +2893,158 @@
         }
       }
     },
+    "/api/v1/recommendations/fit": {
+      "post": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Post Fit",
+        "description": "How each candidate card would fit your wallet: overlap, what it adds by category,\nnet yearly value after the fee, and first-year extras, with plain-language reasons.",
+        "operationId": "fitCards",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FitResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/what-if": {
+      "post": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Post What If",
+        "description": "Your wallet before and after adding catalog cards and/or removing wallet cards:\nyearly rewards, fees, credits, net value and overlap.",
+        "operationId": "whatIfWallet",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatIfRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatIfResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/ecosystem": {
+      "get": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Get Ecosystem",
+        "description": "Your programs, the pooling in effect (including through household members' cards),\nand pooling you could unlock, valued on your last 12 months of spending.",
+        "operationId": "getEcosystem",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Defaults to your primary member.",
+              "title": "Member Id"
+            },
+            "description": "Defaults to your primary member."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EcosystemResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/mfa": {
       "get": {
         "tags": [
@@ -4593,6 +4763,56 @@
         "title": "BillAdvice",
         "description": "Set when the bill's card earns only its base rate and a better open card exists."
       },
+      "CandidateCard": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "issuer": {
+            "type": "string",
+            "title": "Issuer"
+          },
+          "network": {
+            "type": "string",
+            "title": "Network"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "last_verified_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "network",
+          "color",
+          "program",
+          "last_verified_on"
+        ],
+        "title": "CandidateCard"
+      },
       "CapOut": {
         "properties": {
           "amount_cents": {
@@ -5149,6 +5369,44 @@
             "type": "array",
             "title": "Sources",
             "description": "Pages the card was verified against."
+          },
+          "transfer_partners": {
+            "items": {
+              "$ref": "#/components/schemas/TransferPartnerSummary"
+            },
+            "type": "array",
+            "title": "Transfer Partners",
+            "description": "Partners of the card's program and of programs it can pool into."
+          },
+          "issuer_rules": {
+            "items": {
+              "$ref": "#/components/schemas/IssuerRuleSummary"
+            },
+            "type": "array",
+            "title": "Issuer Rules",
+            "description": "Issuer rules for applying."
+          },
+          "product_changes": {
+            "items": {
+              "$ref": "#/components/schemas/ProductChangeSummary"
+            },
+            "type": "array",
+            "title": "Product Changes"
+          },
+          "point_awards": {
+            "items": {
+              "$ref": "#/components/schemas/PointAwardSummary"
+            },
+            "type": "array",
+            "title": "Point Awards"
+          },
+          "household_sharing": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramSharing"
+            },
+            "type": "array",
+            "title": "Household Sharing",
+            "description": "Points sharing for the card's program and the programs it can pool into."
           }
         },
         "type": "object",
@@ -5175,7 +5433,12 @@
           "exclusions",
           "pooling",
           "choice_options",
-          "sources"
+          "sources",
+          "transfer_partners",
+          "issuer_rules",
+          "product_changes",
+          "point_awards",
+          "household_sharing"
         ],
         "title": "CatalogCardDetail"
       },
@@ -5332,6 +5595,38 @@
         ],
         "title": "CatalogRuleOut"
       },
+      "CategoryGain": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "spend_cents": {
+            "type": "integer",
+            "title": "Spend Cents"
+          },
+          "before_cents": {
+            "type": "integer",
+            "title": "Before Cents"
+          },
+          "after_cents": {
+            "type": "integer",
+            "title": "After Cents"
+          },
+          "gain_cents": {
+            "type": "integer",
+            "title": "Gain Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "spend_cents",
+          "before_cents",
+          "after_cents",
+          "gain_cents"
+        ],
+        "title": "CategoryGain"
+      },
       "CategoryInfo": {
         "properties": {
           "slug": {
@@ -5392,6 +5687,58 @@
           "name"
         ],
         "title": "CategoryRef"
+      },
+      "CategoryShare": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "spend_cents": {
+            "type": "integer",
+            "title": "Spend Cents",
+            "description": "Purchases in this category over the period."
+          },
+          "won_cents": {
+            "type": "integer",
+            "title": "Won Cents",
+            "description": "Purchases where the candidate beats your best card."
+          },
+          "before_cents": {
+            "type": "integer",
+            "title": "Before Cents"
+          },
+          "after_cents": {
+            "type": "integer",
+            "title": "After Cents"
+          },
+          "gain_cents": {
+            "type": "integer",
+            "title": "Gain Cents"
+          },
+          "best_before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Before",
+            "description": "Your card that earned the most here before."
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "spend_cents",
+          "won_cents",
+          "before_cents",
+          "after_cents",
+          "gain_cents",
+          "best_before"
+        ],
+        "title": "CategoryShare"
       },
       "ChangelogEntryOut": {
         "properties": {
@@ -5924,6 +6271,469 @@
         ],
         "title": "EarnSummary"
       },
+      "EcosystemCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "member": {
+            "type": "string",
+            "title": "Member"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "member"
+        ],
+        "title": "EcosystemCard"
+      },
+      "EcosystemLink": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/EcosystemCard"
+          },
+          "from_program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "into_program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "via": {
+            "items": {
+              "$ref": "#/components/schemas/EcosystemCard"
+            },
+            "type": "array",
+            "title": "Via"
+          },
+          "household": {
+            "type": "boolean",
+            "title": "Household",
+            "description": "Works only thanks to another member's card."
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "from_program",
+          "into_program",
+          "via",
+          "household"
+        ],
+        "title": "EcosystemLink"
+      },
+      "EcosystemOpportunity": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/EcosystemCard"
+          },
+          "from_program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "into_program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "needs_any": {
+            "items": {
+              "$ref": "#/components/schemas/NamedRef"
+            },
+            "type": "array",
+            "title": "Needs Any",
+            "description": "Catalog cards; any one works."
+          },
+          "household_ok": {
+            "type": "boolean",
+            "title": "Household Ok",
+            "description": "Another household member's card would also work."
+          },
+          "extra_cents": {
+            "type": "integer",
+            "title": "Extra Cents",
+            "description": "Extra yearly value of pooling alone."
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "from_program",
+          "into_program",
+          "needs_any",
+          "household_ok",
+          "extra_cents"
+        ],
+        "title": "EcosystemOpportunity"
+      },
+      "EcosystemProgram": {
+        "properties": {
+          "program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "points",
+              "miles"
+            ],
+            "title": "Kind"
+          },
+          "cpp": {
+            "type": "string",
+            "title": "Cpp",
+            "description": "Your value of one point, in cents."
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/EcosystemCard"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "household_sharing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HouseholdSharing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: not researched yet."
+          }
+        },
+        "type": "object",
+        "required": [
+          "program",
+          "kind",
+          "cpp",
+          "cards",
+          "household_sharing"
+        ],
+        "title": "EcosystemProgram"
+      },
+      "EcosystemResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "member": {
+            "$ref": "#/components/schemas/MemberRef"
+          },
+          "rewards_cents": {
+            "type": "integer",
+            "title": "Rewards Cents"
+          },
+          "pooling_value_cents": {
+            "type": "integer",
+            "title": "Pooling Value Cents"
+          },
+          "programs": {
+            "items": {
+              "$ref": "#/components/schemas/EcosystemProgram"
+            },
+            "type": "array",
+            "title": "Programs"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/EcosystemLink"
+            },
+            "type": "array",
+            "title": "Links"
+          },
+          "opportunities": {
+            "items": {
+              "$ref": "#/components/schemas/EcosystemOpportunity"
+            },
+            "type": "array",
+            "title": "Opportunities"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "disclaimers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disclaimers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "period_start",
+          "period_end",
+          "member",
+          "rewards_cents",
+          "pooling_value_cents",
+          "programs",
+          "links",
+          "opportunities",
+          "reasons",
+          "disclaimers"
+        ],
+        "title": "EcosystemResponse"
+      },
+      "FitRequest": {
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object",
+                "maxProperties": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile",
+            "description": "Yearly spending by category slug, in cents. Leave out to use your last 12 months of transactions."
+          },
+          "usage_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Usage Pct",
+            "description": "How much of each card's credits you'd realistically use, in percent.",
+            "default": "50"
+          },
+          "member_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Member Id",
+            "description": "Defaults to your primary member."
+          },
+          "card_slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Card Slugs",
+            "description": "Catalog card slugs."
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_slugs"
+        ],
+        "title": "FitRequest"
+      },
+      "FitResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "member": {
+            "$ref": "#/components/schemas/MemberRef"
+          },
+          "spending_source": {
+            "type": "string",
+            "enum": [
+              "transactions",
+              "profile"
+            ],
+            "title": "Spending Source"
+          },
+          "spend_cents": {
+            "type": "integer",
+            "title": "Spend Cents",
+            "description": "Purchases analyzed over the period."
+          },
+          "usage_pct": {
+            "type": "string",
+            "title": "Usage Pct"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/FitResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "disclaimers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disclaimers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "period_start",
+          "period_end",
+          "member",
+          "spending_source",
+          "spend_cents",
+          "usage_pct",
+          "results",
+          "disclaimers"
+        ],
+        "title": "FitResponse"
+      },
+      "FitResult": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CandidateCard"
+          },
+          "overlap_pct": {
+            "type": "string",
+            "title": "Overlap Pct",
+            "description": "Share of your spending where the card does NOT beat your best card."
+          },
+          "marginal_rewards_cents": {
+            "type": "integer",
+            "title": "Marginal Rewards Cents",
+            "description": "Yearly rewards it adds (cap-aware)."
+          },
+          "annual_fee_cents": {
+            "type": "integer",
+            "title": "Annual Fee Cents"
+          },
+          "steady_state_net_cents": {
+            "type": "integer",
+            "title": "Steady State Net Cents",
+            "description": "Rewards added minus the annual fee."
+          },
+          "benefits_cents": {
+            "type": "integer",
+            "title": "Benefits Cents",
+            "description": "Credits and awards a year at usage_pct."
+          },
+          "signup_bonus_cents": {
+            "type": "integer",
+            "title": "Signup Bonus Cents"
+          },
+          "signup_bonus_reachable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signup Bonus Reachable",
+            "description": "Your usual spending reaches the bonus minimum in time (null: no bonus)."
+          },
+          "first_year_fee_cents": {
+            "type": "integer",
+            "title": "First Year Fee Cents"
+          },
+          "first_year_extras_cents": {
+            "type": "integer",
+            "title": "First Year Extras Cents",
+            "description": "Sign-up bonus plus credits and awards."
+          },
+          "first_year_net_cents": {
+            "type": "integer",
+            "title": "First Year Net Cents"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryShare"
+            },
+            "type": "array",
+            "title": "Categories",
+            "description": "Every spending category, largest first."
+          },
+          "new_programs": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramRef"
+            },
+            "type": "array",
+            "title": "New Programs"
+          },
+          "pooling_unlocks": {
+            "items": {
+              "$ref": "#/components/schemas/PoolingChange"
+            },
+            "type": "array",
+            "title": "Pooling Unlocks"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "overlap_pct",
+          "marginal_rewards_cents",
+          "annual_fee_cents",
+          "steady_state_net_cents",
+          "benefits_cents",
+          "signup_bonus_cents",
+          "signup_bonus_reachable",
+          "first_year_fee_cents",
+          "first_year_extras_cents",
+          "first_year_net_cents",
+          "categories",
+          "new_programs",
+          "pooling_unlocks",
+          "reasons"
+        ],
+        "title": "FitResult"
+      },
       "HealthResponse": {
         "properties": {
           "status": {
@@ -5972,6 +6782,199 @@
           "checks"
         ],
         "title": "HealthResponse"
+      },
+      "HouseholdSharing": {
+        "properties": {
+          "allowed": {
+            "type": "boolean",
+            "title": "Allowed"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "none",
+              "authorized_users",
+              "household",
+              "anyone"
+            ],
+            "title": "Scope"
+          },
+          "fee_free": {
+            "type": "boolean",
+            "title": "Fee Free"
+          },
+          "fee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fee"
+          },
+          "max_recipients": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Recipients"
+          },
+          "annual_limit_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Limit Points"
+          },
+          "conditions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conditions"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "effective_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective From"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "official",
+              "widely_reported",
+              "anecdotal"
+            ],
+            "title": "Confidence"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "last_reviewed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Reviewed On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "allowed",
+          "scope",
+          "fee_free",
+          "confidence",
+          "sources"
+        ],
+        "title": "HouseholdSharing",
+        "description": "Who a program's points can be moved to, besides your own accounts."
+      },
+      "IssuerRuleSummary": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "rule_type": {
+            "type": "string",
+            "title": "Rule Type"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "official",
+              "widely_reported",
+              "anecdotal"
+            ],
+            "title": "Confidence",
+            "description": "official: on the issuer's pages; widely_reported: reviewers agree; anecdotal: one source or sources disagree."
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified",
+            "description": "False: still being confirmed."
+          },
+          "last_reviewed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Reviewed On"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "rule_type",
+          "explanation",
+          "confidence",
+          "verified",
+          "last_reviewed_on",
+          "sources"
+        ],
+        "title": "IssuerRuleSummary"
       },
       "LoginRequest": {
         "properties": {
@@ -6972,6 +7975,116 @@
         ],
         "title": "PasswordResetRequest"
       },
+      "PointAwardSummary": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "points": {
+            "type": "integer",
+            "title": "Points"
+          },
+          "program": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "monthly",
+              "quarterly",
+              "semiannual",
+              "annual",
+              "every_n_years"
+            ],
+            "title": "Frequency"
+          },
+          "every_n_years": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Every N Years"
+          },
+          "unlock_spend_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unlock Spend Cents",
+            "description": "Earned only after this much spend on the card in the period."
+          },
+          "estimated_cents": {
+            "type": "integer",
+            "title": "Estimated Cents",
+            "description": "Points x the program's default value."
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "points",
+          "program",
+          "frequency",
+          "every_n_years",
+          "unlock_spend_cents",
+          "estimated_cents",
+          "notes"
+        ],
+        "title": "PointAwardSummary"
+      },
+      "PoolingChange": {
+        "properties": {
+          "user_card_id": {
+            "type": "string",
+            "title": "User Card Id",
+            "description": "Wallet card id."
+          },
+          "card_name": {
+            "type": "string",
+            "title": "Card Name"
+          },
+          "from_program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "to_program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "extra_cents": {
+            "type": "integer",
+            "title": "Extra Cents",
+            "description": "Extra yearly value of the card's points."
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_card_id",
+          "card_name",
+          "from_program",
+          "to_program",
+          "extra_cents"
+        ],
+        "title": "PoolingChange"
+      },
       "PoolingSummary": {
         "properties": {
           "pools_into": {
@@ -6984,6 +8097,12 @@
             "type": "array",
             "title": "Requires Any",
             "description": "Card names; holding any one unlocks pooling."
+          },
+          "household": {
+            "type": "boolean",
+            "title": "Household",
+            "description": "A household member's qualifying card also unlocks it (the issuer lets points move to one household member).",
+            "default": false
           }
         },
         "type": "object",
@@ -7039,6 +8158,106 @@
         ],
         "title": "Problem",
         "description": "OpenAPI schema for problem details responses."
+      },
+      "ProductChangeCard": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "in_catalog": {
+            "type": "boolean",
+            "title": "In Catalog",
+            "description": "Verified, so it has its own page."
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "in_catalog"
+        ],
+        "title": "ProductChangeCard"
+      },
+      "ProductChangeSummary": {
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "to",
+              "from"
+            ],
+            "title": "Direction",
+            "description": "'to': this card can change into `card`; 'from': `card` can change into it."
+          },
+          "card": {
+            "$ref": "#/components/schemas/ProductChangeCard"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "downgrade",
+                  "upgrade",
+                  "lateral"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "official",
+                  "widely_reported",
+                  "anecdotal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "direction",
+          "card",
+          "kind",
+          "confidence",
+          "notes",
+          "sources"
+        ],
+        "title": "ProductChangeSummary"
       },
       "ProgramInfo": {
         "properties": {
@@ -7115,6 +8334,48 @@
           "cpp_updated_on"
         ],
         "title": "ProgramInfo"
+      },
+      "ProgramRef": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name"
+        ],
+        "title": "ProgramRef"
+      },
+      "ProgramSharing": {
+        "properties": {
+          "program": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "sharing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HouseholdSharing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: not researched yet."
+          }
+        },
+        "type": "object",
+        "required": [
+          "program",
+          "sharing"
+        ],
+        "title": "ProgramSharing"
       },
       "ProgramSummary": {
         "properties": {
@@ -8633,6 +9894,68 @@
         ],
         "title": "TransactionsResponse"
       },
+      "TransferPartnerSummary": {
+        "properties": {
+          "from_program": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "to_program": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "ratio_from": {
+            "type": "integer",
+            "title": "Ratio From",
+            "description": "Points you transfer."
+          },
+          "ratio_to": {
+            "type": "integer",
+            "title": "Ratio To",
+            "description": "Partner points you get for them."
+          },
+          "requires_any": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Requires Any",
+            "description": "Card names; this ratio needs one of them. Empty: any card in the program."
+          },
+          "applies_to_this_card": {
+            "type": "boolean",
+            "title": "Applies To This Card"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_program",
+          "to_program",
+          "ratio_from",
+          "ratio_to",
+          "requires_any",
+          "applies_to_this_card",
+          "notes",
+          "sources"
+        ],
+        "title": "TransferPartnerSummary"
+      },
       "ValuationsResponse": {
         "properties": {
           "programs": {
@@ -9024,6 +10347,299 @@
         ],
         "title": "WalletCatalogCard",
         "description": "The catalog product behind a wallet card (never an account: no numbers of any kind)."
+      },
+      "WalletTotals": {
+        "properties": {
+          "rewards_cents": {
+            "type": "integer",
+            "title": "Rewards Cents"
+          },
+          "fees_cents": {
+            "type": "integer",
+            "title": "Fees Cents"
+          },
+          "benefits_cents": {
+            "type": "integer",
+            "title": "Benefits Cents"
+          },
+          "net_cents": {
+            "type": "integer",
+            "title": "Net Cents",
+            "description": "Rewards minus fees."
+          },
+          "net_with_benefits_cents": {
+            "type": "integer",
+            "title": "Net With Benefits Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rewards_cents",
+          "fees_cents",
+          "benefits_cents",
+          "net_cents",
+          "net_with_benefits_cents"
+        ],
+        "title": "WalletTotals"
+      },
+      "WhatIfCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Wallet card id, or a temporary id for an added card."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "kept",
+              "added",
+              "removed"
+            ],
+            "title": "Status"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "before_cents": {
+            "type": "integer",
+            "title": "Before Cents"
+          },
+          "after_cents": {
+            "type": "integer",
+            "title": "After Cents"
+          },
+          "spend_before_cents": {
+            "type": "integer",
+            "title": "Spend Before Cents",
+            "description": "Purchases it wins before."
+          },
+          "spend_after_cents": {
+            "type": "integer",
+            "title": "Spend After Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "slug",
+          "color",
+          "before_cents",
+          "after_cents",
+          "spend_before_cents",
+          "spend_after_cents"
+        ],
+        "title": "WhatIfCard"
+      },
+      "WhatIfRequest": {
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object",
+                "maxProperties": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile",
+            "description": "Yearly spending by category slug, in cents. Leave out to use your last 12 months of transactions."
+          },
+          "usage_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Usage Pct",
+            "description": "How much of each card's credits you'd realistically use, in percent.",
+            "default": "50"
+          },
+          "member_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Member Id",
+            "description": "Defaults to your primary member."
+          },
+          "add_card_slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Add Card Slugs"
+          },
+          "remove_user_card_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Remove User Card Ids",
+            "description": "Wallet card ids to take out."
+          }
+        },
+        "type": "object",
+        "title": "WhatIfRequest"
+      },
+      "WhatIfResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "member": {
+            "$ref": "#/components/schemas/MemberRef"
+          },
+          "spending_source": {
+            "type": "string",
+            "enum": [
+              "transactions",
+              "profile"
+            ],
+            "title": "Spending Source"
+          },
+          "spend_cents": {
+            "type": "integer",
+            "title": "Spend Cents"
+          },
+          "usage_pct": {
+            "type": "string",
+            "title": "Usage Pct"
+          },
+          "before": {
+            "$ref": "#/components/schemas/WalletTotals"
+          },
+          "after": {
+            "$ref": "#/components/schemas/WalletTotals"
+          },
+          "delta": {
+            "$ref": "#/components/schemas/WalletTotals"
+          },
+          "overlap_pct": {
+            "type": "string",
+            "title": "Overlap Pct",
+            "description": "Share of spending the added cards don't win."
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfCard"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "new_categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryGain"
+            },
+            "type": "array",
+            "title": "New Categories"
+          },
+          "lost_categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryGain"
+            },
+            "type": "array",
+            "title": "Lost Categories"
+          },
+          "new_programs": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramRef"
+            },
+            "type": "array",
+            "title": "New Programs"
+          },
+          "lost_programs": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramRef"
+            },
+            "type": "array",
+            "title": "Lost Programs"
+          },
+          "pooling_changes": {
+            "items": {
+              "$ref": "#/components/schemas/PoolingChange"
+            },
+            "type": "array",
+            "title": "Pooling Changes"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "disclaimers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disclaimers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "period_start",
+          "period_end",
+          "member",
+          "spending_source",
+          "spend_cents",
+          "usage_pct",
+          "before",
+          "after",
+          "delta",
+          "overlap_pct",
+          "cards",
+          "new_categories",
+          "lost_categories",
+          "new_programs",
+          "lost_programs",
+          "pooling_changes",
+          "reasons",
+          "disclaimers"
+        ],
+        "title": "WhatIfResponse"
       },
       "YourQuarterIn": {
         "properties": {

@@ -18,6 +18,7 @@ from app.api.v1 import (
     me,
     meta,
     mfa,
+    recommendations,
     recurring,
     reports,
     rewards,
@@ -46,6 +47,7 @@ api_router.include_router(wallet.router)
 api_router.include_router(spending.router)
 api_router.include_router(recurring.router)
 api_router.include_router(rewards.router)
+api_router.include_router(recommendations.router)
 api_router.include_router(mfa.router)
 api_router.include_router(reports.router)
 api_router.include_router(changelog.router)

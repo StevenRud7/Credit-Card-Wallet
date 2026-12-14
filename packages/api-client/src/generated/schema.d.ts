@@ -84,7 +84,8 @@ export interface paths {
         };
         /**
          * Get Card
-         * @description One verified card: full terms, exclusions, pooling, rotating calendar and sources.
+         * @description One verified card: full terms, exclusions, pooling, rotating calendar, sources,
+         *     transfer partners, issuer rules, product changes, point awards and points sharing.
          */
         get: operations["getCatalogCard"];
         put?: never;
@@ -784,6 +785,69 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recommendations/fit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Fit
+         * @description How each candidate card would fit your wallet: overlap, what it adds by category,
+         *     net yearly value after the fee, and first-year extras, with plain-language reasons.
+         */
+        post: operations["fitCards"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recommendations/what-if": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post What If
+         * @description Your wallet before and after adding catalog cards and/or removing wallet cards:
+         *     yearly rewards, fees, credits, net value and overlap.
+         */
+        post: operations["whatIfWallet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recommendations/ecosystem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Ecosystem
+         * @description Your programs, the pooling in effect (including through household members' cards),
+         *     and pooling you could unlock, valued on your last 12 months of spending.
+         */
+        get: operations["getEcosystem"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/mfa": {
         parameters: {
             query?: never;
@@ -1374,6 +1438,22 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** CandidateCard */
+        CandidateCard: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer: string;
+            /** Network */
+            network: string;
+            /** Color */
+            color: string;
+            program: components["schemas"]["ProgramRef"];
+            /** Last Verified On */
+            last_verified_on: string | null;
+        };
         /** CapOut */
         CapOut: {
             /** Amount Cents */
@@ -1589,6 +1669,25 @@ export interface components {
              * @description Pages the card was verified against.
              */
             sources: components["schemas"]["SourceSummary"][];
+            /**
+             * Transfer Partners
+             * @description Partners of the card's program and of programs it can pool into.
+             */
+            transfer_partners: components["schemas"]["TransferPartnerSummary"][];
+            /**
+             * Issuer Rules
+             * @description Issuer rules for applying.
+             */
+            issuer_rules: components["schemas"]["IssuerRuleSummary"][];
+            /** Product Changes */
+            product_changes: components["schemas"]["ProductChangeSummary"][];
+            /** Point Awards */
+            point_awards: components["schemas"]["PointAwardSummary"][];
+            /**
+             * Household Sharing
+             * @description Points sharing for the card's program and the programs it can pool into.
+             */
+            household_sharing: components["schemas"]["ProgramSharing"][];
         };
         /** CatalogCardResponse */
         CatalogCardResponse: {
@@ -1646,6 +1745,18 @@ export interface components {
              */
             hidden: boolean;
         };
+        /** CategoryGain */
+        CategoryGain: {
+            category: components["schemas"]["CategoryRef"];
+            /** Spend Cents */
+            spend_cents: number;
+            /** Before Cents */
+            before_cents: number;
+            /** After Cents */
+            after_cents: number;
+            /** Gain Cents */
+            gain_cents: number;
+        };
         /** CategoryInfo */
         CategoryInfo: {
             /** Slug */
@@ -1666,6 +1777,31 @@ export interface components {
             slug: string;
             /** Name */
             name: string;
+        };
+        /** CategoryShare */
+        CategoryShare: {
+            category: components["schemas"]["CategoryRef"];
+            /**
+             * Spend Cents
+             * @description Purchases in this category over the period.
+             */
+            spend_cents: number;
+            /**
+             * Won Cents
+             * @description Purchases where the candidate beats your best card.
+             */
+            won_cents: number;
+            /** Before Cents */
+            before_cents: number;
+            /** After Cents */
+            after_cents: number;
+            /** Gain Cents */
+            gain_cents: number;
+            /**
+             * Best Before
+             * @description Your card that earned the most here before.
+             */
+            best_before: string | null;
         };
         /** ChangelogEntryOut */
         ChangelogEntryOut: {
@@ -1853,6 +1989,214 @@ export interface components {
             /** Notes */
             notes: string | null;
         };
+        /** EcosystemCard */
+        EcosystemCard: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Member */
+            member: string;
+        };
+        /** EcosystemLink */
+        EcosystemLink: {
+            card: components["schemas"]["EcosystemCard"];
+            from_program: components["schemas"]["ProgramRef"];
+            into_program: components["schemas"]["ProgramRef"];
+            /** Via */
+            via: components["schemas"]["EcosystemCard"][];
+            /**
+             * Household
+             * @description Works only thanks to another member's card.
+             */
+            household: boolean;
+        };
+        /** EcosystemOpportunity */
+        EcosystemOpportunity: {
+            card: components["schemas"]["EcosystemCard"];
+            from_program: components["schemas"]["ProgramRef"];
+            into_program: components["schemas"]["ProgramRef"];
+            /**
+             * Needs Any
+             * @description Catalog cards; any one works.
+             */
+            needs_any: components["schemas"]["NamedRef"][];
+            /**
+             * Household Ok
+             * @description Another household member's card would also work.
+             */
+            household_ok: boolean;
+            /**
+             * Extra Cents
+             * @description Extra yearly value of pooling alone.
+             */
+            extra_cents: number;
+        };
+        /** EcosystemProgram */
+        EcosystemProgram: {
+            program: components["schemas"]["ProgramRef"];
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cash" | "points" | "miles";
+            /**
+             * Cpp
+             * @description Your value of one point, in cents.
+             */
+            cpp: string;
+            /** Cards */
+            cards: components["schemas"]["EcosystemCard"][];
+            /** @description Null: not researched yet. */
+            household_sharing: components["schemas"]["HouseholdSharing"] | null;
+        };
+        /** EcosystemResponse */
+        EcosystemResponse: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            member: components["schemas"]["MemberRef"];
+            /** Rewards Cents */
+            rewards_cents: number;
+            /** Pooling Value Cents */
+            pooling_value_cents: number;
+            /** Programs */
+            programs: components["schemas"]["EcosystemProgram"][];
+            /** Links */
+            links: components["schemas"]["EcosystemLink"][];
+            /** Opportunities */
+            opportunities: components["schemas"]["EcosystemOpportunity"][];
+            /** Reasons */
+            reasons: string[];
+            /** Disclaimers */
+            disclaimers: string[];
+        };
+        /** FitRequest */
+        FitRequest: {
+            /**
+             * Profile
+             * @description Yearly spending by category slug, in cents. Leave out to use your last 12 months of transactions.
+             */
+            profile?: {
+                [key: string]: number;
+            } | null;
+            /**
+             * Usage Pct
+             * @description How much of each card's credits you'd realistically use, in percent.
+             * @default 50
+             */
+            usage_pct: number | string;
+            /**
+             * Member Id
+             * @description Defaults to your primary member.
+             */
+            member_id?: string | null;
+            /**
+             * Card Slugs
+             * @description Catalog card slugs.
+             */
+            card_slugs: string[];
+        };
+        /** FitResponse */
+        FitResponse: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            member: components["schemas"]["MemberRef"];
+            /**
+             * Spending Source
+             * @enum {string}
+             */
+            spending_source: "transactions" | "profile";
+            /**
+             * Spend Cents
+             * @description Purchases analyzed over the period.
+             */
+            spend_cents: number;
+            /** Usage Pct */
+            usage_pct: string;
+            /** Results */
+            results: components["schemas"]["FitResult"][];
+            /** Disclaimers */
+            disclaimers: string[];
+        };
+        /** FitResult */
+        FitResult: {
+            card: components["schemas"]["CandidateCard"];
+            /**
+             * Overlap Pct
+             * @description Share of your spending where the card does NOT beat your best card.
+             */
+            overlap_pct: string;
+            /**
+             * Marginal Rewards Cents
+             * @description Yearly rewards it adds (cap-aware).
+             */
+            marginal_rewards_cents: number;
+            /** Annual Fee Cents */
+            annual_fee_cents: number;
+            /**
+             * Steady State Net Cents
+             * @description Rewards added minus the annual fee.
+             */
+            steady_state_net_cents: number;
+            /**
+             * Benefits Cents
+             * @description Credits and awards a year at usage_pct.
+             */
+            benefits_cents: number;
+            /** Signup Bonus Cents */
+            signup_bonus_cents: number;
+            /**
+             * Signup Bonus Reachable
+             * @description Your usual spending reaches the bonus minimum in time (null: no bonus).
+             */
+            signup_bonus_reachable: boolean | null;
+            /** First Year Fee Cents */
+            first_year_fee_cents: number;
+            /**
+             * First Year Extras Cents
+             * @description Sign-up bonus plus credits and awards.
+             */
+            first_year_extras_cents: number;
+            /** First Year Net Cents */
+            first_year_net_cents: number;
+            /**
+             * Categories
+             * @description Every spending category, largest first.
+             */
+            categories: components["schemas"]["CategoryShare"][];
+            /** New Programs */
+            new_programs: components["schemas"]["ProgramRef"][];
+            /** Pooling Unlocks */
+            pooling_unlocks: components["schemas"]["PoolingChange"][];
+            /** Reasons */
+            reasons: string[];
+        };
         /** HealthResponse */
         HealthResponse: {
             /**
@@ -1876,6 +2220,68 @@ export interface components {
             checks: {
                 [key: string]: "ok" | "error";
             };
+        };
+        /**
+         * HouseholdSharing
+         * @description Who a program's points can be moved to, besides your own accounts.
+         */
+        HouseholdSharing: {
+            /** Allowed */
+            allowed: boolean;
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "none" | "authorized_users" | "household" | "anyone";
+            /** Fee Free */
+            fee_free: boolean;
+            /** Fee */
+            fee?: string | null;
+            /** Max Recipients */
+            max_recipients?: number | null;
+            /** Annual Limit Points */
+            annual_limit_points?: number | null;
+            /** Conditions */
+            conditions?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Effective From */
+            effective_from?: string | null;
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "official" | "widely_reported" | "anecdotal";
+            /** Sources */
+            sources: string[];
+            /** Last Reviewed On */
+            last_reviewed_on?: string | null;
+        };
+        /** IssuerRuleSummary */
+        IssuerRuleSummary: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Rule Type */
+            rule_type: string;
+            /** Explanation */
+            explanation: string;
+            /**
+             * Confidence
+             * @description official: on the issuer's pages; widely_reported: reviewers agree; anecdotal: one source or sources disagree.
+             * @enum {string}
+             */
+            confidence: "official" | "widely_reported" | "anecdotal";
+            /**
+             * Verified
+             * @description False: still being confirmed.
+             */
+            verified: boolean;
+            /** Last Reviewed On */
+            last_reviewed_on: string | null;
+            /** Sources */
+            sources: string[];
         };
         /** LoginRequest */
         LoginRequest: {
@@ -2294,6 +2700,50 @@ export interface components {
             /** Email */
             email: string;
         };
+        /** PointAwardSummary */
+        PointAwardSummary: {
+            /** Name */
+            name: string;
+            /** Points */
+            points: number;
+            program: components["schemas"]["ProgramSummary"];
+            /**
+             * Frequency
+             * @enum {string}
+             */
+            frequency: "monthly" | "quarterly" | "semiannual" | "annual" | "every_n_years";
+            /** Every N Years */
+            every_n_years: number | null;
+            /**
+             * Unlock Spend Cents
+             * @description Earned only after this much spend on the card in the period.
+             */
+            unlock_spend_cents: number | null;
+            /**
+             * Estimated Cents
+             * @description Points x the program's default value.
+             */
+            estimated_cents: number;
+            /** Notes */
+            notes: string | null;
+        };
+        /** PoolingChange */
+        PoolingChange: {
+            /**
+             * User Card Id
+             * @description Wallet card id.
+             */
+            user_card_id: string;
+            /** Card Name */
+            card_name: string;
+            from_program: components["schemas"]["ProgramRef"];
+            to_program: components["schemas"]["ProgramRef"];
+            /**
+             * Extra Cents
+             * @description Extra yearly value of the card's points.
+             */
+            extra_cents: number;
+        };
         /** PoolingSummary */
         PoolingSummary: {
             pools_into: components["schemas"]["ProgramSummary"];
@@ -2302,6 +2752,12 @@ export interface components {
              * @description Card names; holding any one unlocks pooling.
              */
             requires_any: string[];
+            /**
+             * Household
+             * @description A household member's qualifying card also unlocks it (the issuer lets points move to one household member).
+             * @default false
+             */
+            household: boolean;
         };
         /**
          * Problem
@@ -2323,6 +2779,36 @@ export interface components {
             instance?: string | null;
         } & {
             [key: string]: unknown;
+        };
+        /** ProductChangeCard */
+        ProductChangeCard: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * In Catalog
+             * @description Verified, so it has its own page.
+             */
+            in_catalog: boolean;
+        };
+        /** ProductChangeSummary */
+        ProductChangeSummary: {
+            /**
+             * Direction
+             * @description 'to': this card can change into `card`; 'from': `card` can change into it.
+             * @enum {string}
+             */
+            direction: "to" | "from";
+            card: components["schemas"]["ProductChangeCard"];
+            /** Kind */
+            kind: ("downgrade" | "upgrade" | "lateral") | null;
+            /** Confidence */
+            confidence: ("official" | "widely_reported" | "anecdotal") | null;
+            /** Notes */
+            notes: string | null;
+            /** Sources */
+            sources: string[];
         };
         /** ProgramInfo */
         ProgramInfo: {
@@ -2348,6 +2834,19 @@ export interface components {
             cpp_source: string | null;
             /** Cpp Updated On */
             cpp_updated_on: string | null;
+        };
+        /** ProgramRef */
+        ProgramRef: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+        };
+        /** ProgramSharing */
+        ProgramSharing: {
+            program: components["schemas"]["ProgramSummary"];
+            /** @description Null: not researched yet. */
+            sharing: components["schemas"]["HouseholdSharing"] | null;
         };
         /** ProgramSummary */
         ProgramSummary: {
@@ -2897,6 +3396,32 @@ export interface components {
             /** Refunds Cents */
             refunds_cents: number;
         };
+        /** TransferPartnerSummary */
+        TransferPartnerSummary: {
+            from_program: components["schemas"]["ProgramSummary"];
+            to_program: components["schemas"]["ProgramSummary"];
+            /**
+             * Ratio From
+             * @description Points you transfer.
+             */
+            ratio_from: number;
+            /**
+             * Ratio To
+             * @description Partner points you get for them.
+             */
+            ratio_to: number;
+            /**
+             * Requires Any
+             * @description Card names; this ratio needs one of them. Empty: any card in the program.
+             */
+            requires_any: string[];
+            /** Applies To This Card */
+            applies_to_this_card: boolean;
+            /** Notes */
+            notes: string | null;
+            /** Sources */
+            sources: string[];
+        };
         /** ValuationsResponse */
         ValuationsResponse: {
             /** Programs */
@@ -3025,6 +3550,132 @@ export interface components {
             annual_fee_cents: number | null;
             /** Last Verified On */
             last_verified_on: string | null;
+        };
+        /** WalletTotals */
+        WalletTotals: {
+            /** Rewards Cents */
+            rewards_cents: number;
+            /** Fees Cents */
+            fees_cents: number;
+            /** Benefits Cents */
+            benefits_cents: number;
+            /**
+             * Net Cents
+             * @description Rewards minus fees.
+             */
+            net_cents: number;
+            /** Net With Benefits Cents */
+            net_with_benefits_cents: number;
+        };
+        /** WhatIfCard */
+        WhatIfCard: {
+            /**
+             * Id
+             * @description Wallet card id, or a temporary id for an added card.
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "kept" | "added" | "removed";
+            /** Slug */
+            slug: string;
+            /** Color */
+            color: string;
+            /** Before Cents */
+            before_cents: number;
+            /** After Cents */
+            after_cents: number;
+            /**
+             * Spend Before Cents
+             * @description Purchases it wins before.
+             */
+            spend_before_cents: number;
+            /** Spend After Cents */
+            spend_after_cents: number;
+        };
+        /** WhatIfRequest */
+        WhatIfRequest: {
+            /**
+             * Profile
+             * @description Yearly spending by category slug, in cents. Leave out to use your last 12 months of transactions.
+             */
+            profile?: {
+                [key: string]: number;
+            } | null;
+            /**
+             * Usage Pct
+             * @description How much of each card's credits you'd realistically use, in percent.
+             * @default 50
+             */
+            usage_pct: number | string;
+            /**
+             * Member Id
+             * @description Defaults to your primary member.
+             */
+            member_id?: string | null;
+            /** Add Card Slugs */
+            add_card_slugs?: string[];
+            /**
+             * Remove User Card Ids
+             * @description Wallet card ids to take out.
+             */
+            remove_user_card_ids?: string[];
+        };
+        /** WhatIfResponse */
+        WhatIfResponse: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            member: components["schemas"]["MemberRef"];
+            /**
+             * Spending Source
+             * @enum {string}
+             */
+            spending_source: "transactions" | "profile";
+            /** Spend Cents */
+            spend_cents: number;
+            /** Usage Pct */
+            usage_pct: string;
+            before: components["schemas"]["WalletTotals"];
+            after: components["schemas"]["WalletTotals"];
+            delta: components["schemas"]["WalletTotals"];
+            /**
+             * Overlap Pct
+             * @description Share of spending the added cards don't win.
+             */
+            overlap_pct: string;
+            /** Cards */
+            cards: components["schemas"]["WhatIfCard"][];
+            /** New Categories */
+            new_categories: components["schemas"]["CategoryGain"][];
+            /** Lost Categories */
+            lost_categories: components["schemas"]["CategoryGain"][];
+            /** New Programs */
+            new_programs: components["schemas"]["ProgramRef"][];
+            /** Lost Programs */
+            lost_programs: components["schemas"]["ProgramRef"][];
+            /** Pooling Changes */
+            pooling_changes: components["schemas"]["PoolingChange"][];
+            /** Reasons */
+            reasons: string[];
+            /** Disclaimers */
+            disclaimers: string[];
         };
         /** YourQuarterIn */
         YourQuarterIn: {
@@ -3212,6 +3863,8 @@ export interface operations {
                 max_fee_cents?: number | null;
                 /** @description Card or issuer name contains */
                 q?: string | null;
+                /** @description Order: issuer then name (default), name, or annual fee. */
+                sort?: "issuer" | "name" | "fee_asc" | "fee_desc";
             };
             header?: never;
             path?: never;
@@ -4867,6 +5520,107 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BestCardResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    fitCards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FitRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FitResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    whatIfWallet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatIfRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatIfResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getEcosystem: {
+        parameters: {
+            query?: {
+                /** @description Defaults to your primary member. */
+                member_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EcosystemResponse"];
                 };
             };
             /** @description Problem details (RFC 9457) */
