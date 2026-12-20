@@ -46,7 +46,7 @@ See [docs/RUNNING.md](docs/RUNNING.md) for the mobile app, tests and troubleshoo
 
 **Status:** Phase 1 (MVP) is complete. The web app tracks your wallet, spending and recurring
 bills, shows rewards earned vs. missed, finds the best card for a purchase, and lets you set
-your own point values. 35 cards are verified against issuer websites. Phase 2 (planning) is in progress.
+your own point values. 35 cards are verified against issuer websites. Phase 2 (planning) is complete: card fit and what-if, a next-card planner with household members, fee/credit/bonus trackers, CSV import, reports and admin moderation, and two-factor sign-in.
 
 ## Data sources and credits
 

@@ -500,7 +500,7 @@ Mobile core flows are Phase 3. The hello screen stays as is, but the shared API 
 
 ---
 
-## Phase 2: Planning (in progress)
+## Phase 2: Planning (✅ complete, 2026-12-20)
 
 **Scope (brief Section 15):** card explorer, fit, what-if, ecosystem, planner, household, credits, sign-up bonus, fee check, merchant reports, data reports, changelog, admin, CSV import. TOTP was moved here from Phase 1. Phase 1 carry-overs are listed under step 11 above.
 **Done when:** recommendations come with clear "why" explanations, and golden scenarios cover the planner.
@@ -612,6 +612,36 @@ I act as the **lead**: I plan, set file boundaries, review every change, integra
   - The planner ranks by value, so hotel cards with big bonuses can rank high.
   - Nobody has looked at the new pages in a browser yet.
 
+### Wave C results (2026-12-20) **[CHECKPOINT]**
+
+- **Overlap visual:** your choice, design C (cents per dollar by category, now vs. with the card), with design A's summary: overlap %, where the card beats your best card, what it adds, and which card already covers the rest. The prototypes page is gone.
+- **Dashboard:** shows unused statement credits (links to the credits overview).
+- **Engine explanations:** use display names (`EngineContext.names`, filled by the loader). The API's string patching was removed.
+- **Member picker:** the fit and ecosystem pages pick from every household member (`/household/members`).
+- **Household test:** a two-member household runs end to end: add a member, move a card, pooling through their card under a household rule, fit and what-if per member, and the planner per member (`tests/db/test_household_flow.py`).
+- **Fixed with your report (2026-12-14):** lifetime caps crashed card listings. A live sweep of every endpoint over the real 35-card catalog now runs clean.
+- **ADRs:** [0005](adr/0005-data-driven-issuer-rules.md) (issuer rules as data), [0006](adr/0006-parallel-agent-workflow.md) (parallel agents, lead integration).
+
+### Done criteria (brief Section 15)
+
+**"Recommendations come with clear 'why' explanations; golden scenarios cover the planner."**
+
+| Check                              | Evidence                                                                                                                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Recommendations explain themselves | Fit, what-if, ecosystem, planner (why / why not now), fee check, credits and bonus trackers all return plain-language reasons with display names. The best-card lookup and recurring advice keep theirs.                              |
+| Golden scenarios cover the planner | Five hand-computed planner scenarios (5/24 block, mortgage pause, unreachable bonus, once-per-card and cooldown, two-member household) plus fee/credit/bonus/fit/what-if/ecosystem/pooling scenarios. All existing goldens unchanged. |
+| Scope (brief 15)                   | Card explorer, fit, what-if, ecosystem, planner, household, credits, sign-up bonus, fee check, merchant reports, data reports, changelog, admin, CSV import, and TOTP (moved from Phase 1).                                           |
+| Tests and CI                       | 457 API, 65 carddata, 61 web tests; CI green on every Phase 2 push.                                                                                                                                                                   |
+
+**Carried into Phase 3 and later:**
+
+- **Data:** score ranges in card data (the planner's score filter is ready); Bilt's 250-point floor and Bilt Cash option; Citi Custom Cash (still no published terms).
+- **Planner:** it is greedy month by month. Members are planned separately, so both may be advised the same card.
+- **Untested on your side:** the new pages haven't been checked by you on a phone yet.
+- **Tooling:** Node >= 22.22.
+
+<details><summary>Wave C plan (as proposed)</summary>
+
 ### Wave C: integration and wrap-up (lead)
 
 - End-to-end checks:
@@ -619,6 +649,8 @@ I act as the **lead**: I plan, set file boundaries, review every change, integra
   - a replay script like `replay:month` for the planner's golden scenarios
 - The dashboard's "missed" gains unused credits.
 - Docs, LOCAL_GUIDE, ADRs (issuer-rule evaluators, the parallel workflow), CI green. **[CHECKPOINT]**
+
+</details>
 
 ### Decisions (approved 2026-12-13)
 
