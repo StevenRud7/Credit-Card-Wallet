@@ -335,3 +335,9 @@ class EngineContext:
     # Memo of category -> lineage (earn.category_lineage). Treat the context as
     # immutable once built: the memo assumes `category_parents` never changes.
     lineage_memo: dict[str, frozenset[str]] = field(default_factory=dict, compare=False, repr=False)
+    # Display names for category, merchant and card slugs (explanations use them).
+    names: dict[str, str] = field(default_factory=dict, compare=False, repr=False)
+
+    def name(self, slug: str) -> str:
+        """A category/merchant/card slug's display name (the slug if unknown)."""
+        return self.names.get(slug, slug)

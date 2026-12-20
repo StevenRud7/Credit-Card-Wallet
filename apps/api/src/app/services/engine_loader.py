@@ -68,7 +68,12 @@ async def load_context(session: AsyncSession, user_id: UUID) -> d.EngineContext:
             )
         ).all()
     }
-    return d.EngineContext(programs=programs, category_parents=parents, cpp_overrides=overrides)
+    names: dict[str, str] = {}
+    for model in (Merchant, Card, Category):  # later wins: categories over same-named slugs
+        names.update(dict((await session.execute(select(model.slug, model.name))).all()))
+    return d.EngineContext(
+        programs=programs, category_parents=parents, cpp_overrides=overrides, names=names
+    )
 
 
 async def load_card_terms(

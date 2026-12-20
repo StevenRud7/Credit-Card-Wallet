@@ -23,7 +23,6 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain import types as d
-from app.domain.best_card import format_usd
 from app.domain.ecosystem import Ecosystem, ecosystem
 from app.domain.fit import Fit, WhatIf, analysis_period, fit, what_if
 from app.models import (
@@ -135,17 +134,6 @@ class EcosystemReport:
     programs: dict[str, RewardProgram]
     card_names: dict[str, str]  # catalog slug -> name (opportunity requirements)
     reasons: tuple[str, ...]
-
-
-def _names_for(reasons: Sequence[str], categories: Mapping[str, str]) -> tuple[str, ...]:
-    """Category slugs in the engine's category lines ("dining ($12.00)") -> names."""
-    out: list[str] = []
-    for line in reasons:
-        text = line
-        for slug, name in categories.items():
-            text = text.replace(f" {slug} (", f" {name} (").replace(f", {slug} (", f", {name} (")
-        out.append(text)
-    return tuple(out)
 
 
 class RecommendationService:
@@ -344,7 +332,7 @@ class RecommendationService:
                     card=info,
                     fit=f,
                     categories=_category_shares(f.what_if, setup),
-                    reasons=_names_for(f.reasons, setup.category_names),
+                    reasons=f.reasons,
                 )
             )
         return FitReport(setup=setup, results=results)
@@ -401,7 +389,7 @@ class RecommendationService:
             added=added,
             removed=removed,
             colors=colors,
-            reasons=_names_for(result.reasons, setup.category_names),
+            reasons=result.reasons,
         )
 
     # ---- ecosystem ----
@@ -445,7 +433,7 @@ class RecommendationService:
             result=result,
             programs=programs,
             card_names=card_names,
-            reasons=_ecosystem_reasons(result, programs, card_names),
+            reasons=result.reasons,
         )
 
 
@@ -481,20 +469,3 @@ def _category_shares(w: WhatIf, setup: Setup) -> tuple[CategoryShare, ...]:
         )
     out.sort(key=lambda c: (-c.spend_cents, c.category))
     return tuple(out)
-
-
-def _ecosystem_reasons(
-    e: Ecosystem, programs: Mapping[str, RewardProgram], card_names: Mapping[str, str]
-) -> tuple[str, ...]:
-    """The engine's lines, with card names instead of catalog slugs in opportunities."""
-    keep = len(e.links) + (1 if e.links else 0)
-    lines = list(e.reasons[:keep])
-    for o in e.opportunities:
-        cards = " or ".join(card_names.get(s, s) for s in o.needs_any)
-        who = " (yours or a household member's)" if o.household_ok else ""
-        into = programs[o.into_program].name if o.into_program in programs else o.into_program
-        lines.append(
-            f"Adding {cards}{who} would make {o.card_name} points {into}: "
-            f"{format_usd(o.extra_cents)} a year more"
-        )
-    return tuple(lines)

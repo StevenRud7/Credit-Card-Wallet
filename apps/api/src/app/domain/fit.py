@@ -338,8 +338,8 @@ def _program_name(slug: str, ctx: EngineContext) -> str:
     return program.name if program is not None else slug
 
 
-def _category_line(changes: Sequence[CategoryChange], verb: str) -> str:
-    parts = [f"{c.category} ({format_usd(c.gain_cents.copy_abs())})" for c in changes[:3]]
+def _category_line(changes: Sequence[CategoryChange], verb: str, ctx: EngineContext) -> str:
+    parts = [f"{ctx.name(c.category)} ({format_usd(c.gain_cents.copy_abs())})" for c in changes[:3]]
     more = f" and {len(changes) - 3} more" if len(changes) > 3 else ""
     return f"{verb} on {', '.join(parts)}{more}"
 
@@ -358,9 +358,9 @@ def _with_reasons(w: WhatIf, ctx: EngineContext) -> WhatIf:
             f"your spending (overlap {w.overlap_pct}%)"
         )
     if w.new_categories:
-        reasons.append(_category_line(w.new_categories, "Earns more"))
+        reasons.append(_category_line(w.new_categories, "Earns more", ctx))
     if w.lost_categories:
-        reasons.append(_category_line(w.lost_categories, "Earns less"))
+        reasons.append(_category_line(w.lost_categories, "Earns less", ctx))
     for slug in w.new_programs:
         reasons.append(f"New program: {_program_name(slug, ctx)}")
     for slug in w.lost_programs:
@@ -481,7 +481,7 @@ def fit(
         f"(overlap {w.overlap_pct}%)"
     ]
     if w.new_categories:
-        reasons.append(_category_line(w.new_categories, "Adds value"))
+        reasons.append(_category_line(w.new_categories, "Adds value", ctx))
     for slug in w.new_programs:
         reasons.append(f"New program: {_program_name(slug, ctx)}")
     for p in w.pooling_changes:

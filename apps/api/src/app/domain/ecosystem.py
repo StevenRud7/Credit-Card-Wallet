@@ -145,8 +145,9 @@ def ecosystem(
         reasons.append(f"Pooling adds {format_usd(pooling_value)} a year")
     for o in opportunities:
         who = " (yours or a household member's)" if o.household_ok else ""
+        cards = " or ".join(ctx.name(s) for s in o.needs_any)
         reasons.append(
-            f"Adding {' or '.join(o.needs_any)}{who} would make {o.card_name} points "
+            f"Adding {cards}{who} would make {o.card_name} points "
             f"{_name(o.into_program, ctx)}: {format_usd(o.extra_cents)} a year more"
         )
     return Ecosystem(
