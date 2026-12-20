@@ -11,7 +11,7 @@ import {
   SELECT_CLASS,
   SpendingControls,
   spendingInput,
-  useMembers,
+  useWalletCards,
   type SpendingState,
 } from "@/components/spending-controls";
 import { Badge } from "@/components/ui/badge";
@@ -42,7 +42,7 @@ export function WhatIfView() {
   const [removed, setRemoved] = useState<string[]>([]);
   const [picker, setPicker] = useState("");
   const [spending, setSpending] = useState<SpendingState>(DEFAULT_SPENDING);
-  const { wallet } = useMembers();
+  const wallet = useWalletCards();
 
   const catalog = useQuery({
     queryKey: ["catalog", "cards", { sort: "name" }],

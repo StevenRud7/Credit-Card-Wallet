@@ -2,8 +2,8 @@
 
 import { unwrap } from "@rp/api-client";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
 
+import { MemberPicker } from "@/components/member-picker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -49,19 +49,15 @@ export function spendingInput(state: SpendingState): SpendingInput | { error: st
   return { ...base, profile: result.profile };
 }
 
-/** Household members who hold cards (from the wallet), primary first. */
-export function useMembers() {
-  const wallet = useQuery({
+/** The signed-in user's wallet cards (what-if lists them to remove). */
+export function useWalletCards() {
+  return useQuery({
     queryKey: ["wallet", "cards"],
     queryFn: () => unwrap(api.GET("/api/v1/wallet/cards")),
   });
-  return useMemo(() => {
-    const map = new Map<string, string>();
-    for (const c of wallet.data?.cards ?? []) map.set(c.member.id, c.member.name);
-    return { members: [...map.entries()], wallet };
-  }, [wallet]);
 }
 
+/** Household member picker (every member, from /household/members). `null` = primary. */
 export function MemberSelect({
   value,
   onChange,
@@ -71,27 +67,14 @@ export function MemberSelect({
   onChange: (memberId: string | null) => void;
   id?: string;
 }) {
-  const { members } = useMembers();
-  if (members.length < 2) return null;
   return (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id}>Household member</Label>
-      <select
-        id={id}
-        className={SELECT_CLASS}
-        value={value ?? ""}
-        onChange={(e) => {
-          onChange(e.target.value || null);
-        }}
-      >
-        <option value="">Primary member</option>
-        {members.map(([memberId, name]) => (
-          <option key={memberId} value={memberId}>
-            {name}
-          </option>
-        ))}
-      </select>
-    </div>
+    <MemberPicker
+      id={id}
+      value={value ?? ""}
+      onChange={(memberId) => {
+        onChange(memberId || null);
+      }}
+    />
   );
 }
 
