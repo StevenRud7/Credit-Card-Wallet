@@ -18,7 +18,6 @@ const NAV = [
   { href: "/household", label: "Household" },
   { href: "/settings", label: "Settings" },
   { href: "/dev/cards", label: "Card visuals" },
-  { href: "/dev/overlap", label: "Overlap prototypes" },
   { href: "/credits", label: "Data sources" },
   { href: "/changelog", label: "Changelog" },
 ] as const;

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { OverlapShareBar } from "@/components/overlap-visuals";
+import { OverlapChart } from "@/components/overlap-visuals";
 import {
   DEFAULT_SPENDING,
   SELECT_CLASS,
@@ -71,7 +71,7 @@ export function FitResultView({ result }: { result: FitResult }) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <OverlapShareBar result={result} />
+          <OverlapChart result={result} />
         </CardContent>
       </Card>
 
