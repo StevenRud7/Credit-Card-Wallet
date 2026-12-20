@@ -44,7 +44,7 @@ function Totals({ summary }: { summary: Summary }) {
   const t = summary.totals;
   const captured = capturePercent(t.earned_cents, t.optimal_cents);
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
       <Figure label="Earned" value={formatUsd(t.earned_cents)} />
       <Figure label="Missed" value={formatUsd(t.missed_cents)} hint="vs. your best card" />
       <Figure
@@ -57,6 +57,16 @@ function Totals({ summary }: { summary: Summary }) {
         value={formatUsd(t.spend_cents)}
         hint={`${t.transaction_count} transaction${t.transaction_count === 1 ? "" : "s"}`}
       />
+      <Link
+        href="/wallet/credits"
+        className="rounded-lg focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <Figure
+          label="Unused credits"
+          value={formatUsd(summary.unused_credits_cents)}
+          hint="statement credits that reset unused"
+        />
+      </Link>
     </div>
   );
 }
