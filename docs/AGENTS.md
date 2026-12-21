@@ -25,6 +25,27 @@ $env:REQUIRE_DB = '1'
 
 Turbo passes these two variables to `pnpm test`. Never use `rewards` (dev data) or `rewards_test` (the lead's).
 
+## Running the app and looking at it (UI work)
+
+The lead gives you a number N (1-4), a dev database `rewards_ui_uN` (migrated and seeded with the real catalog) and ports API `80N1`, web `30N1`. Never use 8000/3000 or another agent's ports or database.
+
+```powershell
+# API (from apps/api), in the background:
+$env:DATABASE_URL = 'postgresql+asyncpg://rp:rp_dev_password@127.0.0.1:5432/rewards_ui_uN'
+$env:CORS_ORIGINS = 'http://localhost:30N1'
+uv run uvicorn app.main:create_app --factory --host 127.0.0.1 --port 80N1 --reload --reload-dir src
+# Web (from apps/web), in the background:
+$env:NEXT_PUBLIC_API_URL = 'http://localhost:80N1'
+pnpm exec next dev --port 30N1
+# Realistic data (17 purchases on 5 real cards), and remove it again:
+pnpm replay:month --api http://127.0.0.1:80N1 --keep
+pnpm replay:month --api http://127.0.0.1:80N1 --cleanup
+# Screenshots + smoke check (fails on console errors, failed API calls, sideways scrolling):
+pnpm --filter @rp/web shot --base http://localhost:30N1 --out <your scratch dir> / /wallet ...
+```
+
+**Look at your screenshots** (desktop and phone; read the PNGs) for both an empty account and one with data, in light and dark themes, before you report. Stop your servers when you finish.
+
 ## Boundaries
 
 - Edit only the files your task lists. If you need something else, describe it in your report.

@@ -67,3 +67,6 @@ card-data/dist/
 # ---- Playwright ----
 test-results/
 playwright-report/
+
+# Screenshots from pnpm --filter @rp/web shot
+shots/
