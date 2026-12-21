@@ -4,7 +4,7 @@
 // probes), or uncaught page errors.
 //
 // Usage (with the web app and API running):
-//   pnpm --filter @rp/web shot [--base http://localhost:3000] [--out shots] [--only desktop|mobile] / /wallet ...
+//   pnpm --filter @rp/web shot [--base http://localhost:3000] [--out shots] [--only desktop|mobile] [--dark] / /wallet ...
 // With no routes it checks the main ones (ROUTES below).
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -28,6 +28,8 @@ const opt = (name, fallback) => {
 const base = opt("base", "http://localhost:3000").replace(/\/$/, "");
 const out = opt("out", "shots");
 const only = opt("only", null);
+const dark = args.includes("--dark");
+if (dark) args.splice(args.indexOf("--dark"), 1);
 const routes = args.length ? args : ROUTES;
 mkdirSync(out, { recursive: true });
 
@@ -41,6 +43,7 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     isMobile: Boolean(isMobile),
     hasTouch: Boolean(hasTouch),
     deviceScaleFactor: deviceScaleFactor ?? 1,
+    colorScheme: dark ? "dark" : "light",
   });
   for (const route of routes) {
     const page = await context.newPage();
@@ -61,7 +64,7 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
       await page.waitForTimeout(600);
       const file = join(
         out,
-        `${name}${route === "/" ? "-home" : route.replaceAll("/", "-").replace(/[?&=]/g, "_")}.png`,
+        `${name}${dark ? "-dark" : ""}${route === "/" ? "-home" : route.replaceAll("/", "-").replace(/[?&=]/g, "_")}.png`,
       );
       await page.screenshot({ path: file, fullPage: true });
       // Horizontal overflow is a layout bug on phones.
