@@ -3073,6 +3073,64 @@
         }
       }
     },
+    "/api/v1/rewards/coverage": {
+      "get": {
+        "tags": [
+          "rewards"
+        ],
+        "summary": "Get Coverage",
+        "description": "How your open cards cover each spending category: the best card, the runner-up,\nwhere cards overlap, gaps no card covers well, and cards that never come out on top.\nValues use cap room left today and your last 12 months of spending.",
+        "operationId": "getCoverage",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Defaults to your primary member.",
+              "title": "Member Id"
+            },
+            "description": "Defaults to your primary member."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoverageResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/recommendations/fit": {
       "post": {
         "tags": [
@@ -6413,6 +6471,56 @@
         ],
         "title": "CapOut"
       },
+      "CardCategoryValue": {
+        "properties": {
+          "user_card_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Card Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "cents_per_dollar": {
+            "type": "string",
+            "title": "Cents Per Dollar",
+            "description": "Value per $1 in cents, e.g. '4.5'."
+          },
+          "multiplier": {
+            "type": "string",
+            "title": "Multiplier",
+            "description": "Points (or cents) per $1, e.g. '3'."
+          },
+          "base_only": {
+            "type": "boolean",
+            "title": "Base Only",
+            "description": "Only the card's everywhere (base) rate applies."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_card_id",
+          "name",
+          "program",
+          "cents_per_dollar",
+          "multiplier",
+          "base_only",
+          "reasons"
+        ],
+        "title": "CardCategoryValue",
+        "description": "What one card earns in a category, per $1 spent."
+      },
       "CardCreditsResponse": {
         "properties": {
           "card": {
@@ -7244,6 +7352,80 @@
         ],
         "title": "CatalogRuleOut"
       },
+      "CategoryCoverage": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "spend_cents": {
+            "type": "integer",
+            "title": "Spend Cents",
+            "description": "Your spending here over the last 12 months."
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CardCategoryValue"
+            },
+            "type": "array",
+            "title": "Cards",
+            "description": "Your open cards, best first."
+          },
+          "leaders": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Leaders",
+            "description": "The best card and every card within the overlap tolerance of it."
+          },
+          "runner_up_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runner Up Id"
+          },
+          "overlap": {
+            "type": "boolean",
+            "title": "Overlap",
+            "description": "Two or more cards are (about) equally good here."
+          },
+          "gap": {
+            "type": "boolean",
+            "title": "Gap",
+            "description": "The best card earns only a base rate or under the threshold."
+          },
+          "gain_cents_per_dollar": {
+            "type": "string",
+            "title": "Gain Cents Per Dollar",
+            "description": "The best card's edge over the runner-up."
+          },
+          "gain_cents": {
+            "type": "integer",
+            "title": "Gain Cents",
+            "description": "That edge over your spending here."
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "spend_cents",
+          "cards",
+          "leaders",
+          "runner_up_id",
+          "overlap",
+          "gap",
+          "gain_cents_per_dollar",
+          "gain_cents"
+        ],
+        "title": "CategoryCoverage"
+      },
       "CategoryGain": {
         "properties": {
           "category": {
@@ -7546,6 +7728,162 @@
           "change_frequency"
         ],
         "title": "ChoiceSummary"
+      },
+      "CoverageCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "card_slug": {
+            "type": "string",
+            "title": "Card Slug"
+          },
+          "issuer": {
+            "type": "string",
+            "title": "Issuer"
+          },
+          "network": {
+            "type": "string",
+            "title": "Network"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "annual_fee_cents": {
+            "type": "integer",
+            "title": "Annual Fee Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "card_slug",
+          "issuer",
+          "network",
+          "color",
+          "annual_fee_cents"
+        ],
+        "title": "CoverageCard",
+        "description": "One of the member's open cards (a generic visual, never issuer art)."
+      },
+      "CoverageResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "member": {
+            "$ref": "#/components/schemas/MemberRef"
+          },
+          "overlap_tolerance": {
+            "type": "string",
+            "title": "Overlap Tolerance",
+            "description": "Cents per $1 within which cards overlap."
+          },
+          "gap_threshold": {
+            "type": "string",
+            "title": "Gap Threshold",
+            "description": "A best rate under this (cents per $1) is a gap."
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CoverageCard"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryCoverage"
+            },
+            "type": "array",
+            "title": "Categories",
+            "description": "Most spending first."
+          },
+          "top": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Top",
+            "description": "Category slugs with the most spending (up to 5)."
+          },
+          "overlaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Overlaps",
+            "description": "Category slugs where cards overlap."
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gaps",
+            "description": "Category slugs no card covers well."
+          },
+          "redundant": {
+            "items": {
+              "$ref": "#/components/schemas/RedundantCard"
+            },
+            "type": "array",
+            "title": "Redundant",
+            "description": "Cards that lead no category."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "disclaimers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disclaimers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "period_start",
+          "period_end",
+          "member",
+          "overlap_tolerance",
+          "gap_threshold",
+          "cards",
+          "categories",
+          "top",
+          "overlaps",
+          "gaps",
+          "redundant",
+          "reasons",
+          "disclaimers"
+        ],
+        "title": "CoverageResponse"
       },
       "CreditOut": {
         "properties": {
@@ -12126,6 +12464,30 @@
         },
         "type": "object",
         "title": "RecurringUpdate"
+      },
+      "RedundantCard": {
+        "properties": {
+          "user_card_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Card Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "annual_fee_cents": {
+            "type": "integer",
+            "title": "Annual Fee Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_card_id",
+          "name",
+          "annual_fee_cents"
+        ],
+        "title": "RedundantCard"
       },
       "RegisterRequest": {
         "properties": {

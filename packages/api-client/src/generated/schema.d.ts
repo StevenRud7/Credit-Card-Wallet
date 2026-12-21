@@ -865,6 +865,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/rewards/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Coverage
+         * @description How your open cards cover each spending category: the best card, the runner-up,
+         *     where cards overlap, gaps no card covers well, and cards that never come out on top.
+         *     Values use cap room left today and your last 12 months of spending.
+         */
+        get: operations["getCoverage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/recommendations/fit": {
         parameters: {
             query?: never;
@@ -1959,6 +1981,37 @@ export interface components {
             /** Rate After Cap */
             rate_after_cap: string;
         };
+        /**
+         * CardCategoryValue
+         * @description What one card earns in a category, per $1 spent.
+         */
+        CardCategoryValue: {
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
+            /** Name */
+            name: string;
+            program: components["schemas"]["ProgramRef"];
+            /**
+             * Cents Per Dollar
+             * @description Value per $1 in cents, e.g. '4.5'.
+             */
+            cents_per_dollar: string;
+            /**
+             * Multiplier
+             * @description Points (or cents) per $1, e.g. '3'.
+             */
+            multiplier: string;
+            /**
+             * Base Only
+             * @description Only the card's everywhere (base) rate applies.
+             */
+            base_only: boolean;
+            /** Reasons */
+            reasons: string[];
+        };
         /** CardCreditsResponse */
         CardCreditsResponse: {
             card: components["schemas"]["CardRef"];
@@ -2264,6 +2317,47 @@ export interface components {
              */
             hidden: boolean;
         };
+        /** CategoryCoverage */
+        CategoryCoverage: {
+            category: components["schemas"]["CategoryRef"];
+            /**
+             * Spend Cents
+             * @description Your spending here over the last 12 months.
+             */
+            spend_cents: number;
+            /**
+             * Cards
+             * @description Your open cards, best first.
+             */
+            cards: components["schemas"]["CardCategoryValue"][];
+            /**
+             * Leaders
+             * @description The best card and every card within the overlap tolerance of it.
+             */
+            leaders: string[];
+            /** Runner Up Id */
+            runner_up_id: string | null;
+            /**
+             * Overlap
+             * @description Two or more cards are (about) equally good here.
+             */
+            overlap: boolean;
+            /**
+             * Gap
+             * @description The best card earns only a base rate or under the threshold.
+             */
+            gap: boolean;
+            /**
+             * Gain Cents Per Dollar
+             * @description The best card's edge over the runner-up.
+             */
+            gain_cents_per_dollar: string;
+            /**
+             * Gain Cents
+             * @description That edge over your spending here.
+             */
+            gain_cents: number;
+        };
         /** CategoryGain */
         CategoryGain: {
             category: components["schemas"]["CategoryRef"];
@@ -2379,6 +2473,89 @@ export interface components {
              * @enum {string}
              */
             change_frequency: "monthly" | "quarterly" | "anytime" | "annually" | "automatic";
+        };
+        /**
+         * CoverageCard
+         * @description One of the member's open cards (a generic visual, never issuer art).
+         */
+        CoverageCard: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Card Slug */
+            card_slug: string;
+            /** Issuer */
+            issuer: string;
+            /** Network */
+            network: string;
+            /** Color */
+            color: string;
+            /** Annual Fee Cents */
+            annual_fee_cents: number;
+        };
+        /** CoverageResponse */
+        CoverageResponse: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            member: components["schemas"]["MemberRef"];
+            /**
+             * Overlap Tolerance
+             * @description Cents per $1 within which cards overlap.
+             */
+            overlap_tolerance: string;
+            /**
+             * Gap Threshold
+             * @description A best rate under this (cents per $1) is a gap.
+             */
+            gap_threshold: string;
+            /** Cards */
+            cards: components["schemas"]["CoverageCard"][];
+            /**
+             * Categories
+             * @description Most spending first.
+             */
+            categories: components["schemas"]["CategoryCoverage"][];
+            /**
+             * Top
+             * @description Category slugs with the most spending (up to 5).
+             */
+            top: string[];
+            /**
+             * Overlaps
+             * @description Category slugs where cards overlap.
+             */
+            overlaps: string[];
+            /**
+             * Gaps
+             * @description Category slugs no card covers well.
+             */
+            gaps: string[];
+            /**
+             * Redundant
+             * @description Cards that lead no category.
+             */
+            redundant: components["schemas"]["RedundantCard"][];
+            /** Reasons */
+            reasons: string[];
+            /** Disclaimers */
+            disclaimers: string[];
         };
         /** CreditOut */
         CreditOut: {
@@ -4217,6 +4394,18 @@ export interface components {
              * @description False pauses the bill.
              */
             active?: boolean | null;
+        };
+        /** RedundantCard */
+        RedundantCard: {
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
+            /** Name */
+            name: string;
+            /** Annual Fee Cents */
+            annual_fee_cents: number;
         };
         /** RegisterRequest */
         RegisterRequest: {
@@ -6862,6 +7051,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BestCardResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getCoverage: {
+        parameters: {
+            query?: {
+                /** @description Defaults to your primary member. */
+                member_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoverageResponse"];
                 };
             };
             /** @description Problem details (RFC 9457) */

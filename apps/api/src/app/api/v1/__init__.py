@@ -14,6 +14,7 @@ from app.api.v1 import (
     auth,
     catalog,
     changelog,
+    coverage,
     health,
     household,
     imports,
@@ -52,6 +53,7 @@ api_router.include_router(imports.router)
 api_router.include_router(spending.router)
 api_router.include_router(recurring.router)
 api_router.include_router(rewards.router)
+api_router.include_router(coverage.router)
 api_router.include_router(recommendations.router)
 api_router.include_router(mfa.router)
 api_router.include_router(reports.router)
