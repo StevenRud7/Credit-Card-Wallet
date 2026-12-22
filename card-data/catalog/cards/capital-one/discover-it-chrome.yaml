@@ -1,0 +1,78 @@
+slug: discover-it-chrome
+name: Discover it Chrome
+issuer: capital-one
+network: discover
+card_kind: personal
+program: cash
+color: "#cfd5db"
+status: available
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: normal
+public_url: https://www.discover.com/credit-cards/cash-back/chrome/
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "1"
+    notes: New cardholders also get Cashback Match (all cash back earned in the first 365 days is
+      matched dollar-for-dollar at the end of the first year). There is no fixed welcome bonus.
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: gas
+    multiplier: "2"
+    cap_group: gas-restaurants-2-quarterly
+    notes: 2% on up to $1,000 in combined gas station and restaurant purchases each calendar
+      quarter, then 1%. Gas stations tied to supermarkets, supercenters or wholesale clubs may not
+      qualify. U.S. merchants only.
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: ev_charging
+    multiplier: "2"
+    cap_group: gas-restaurants-2-quarterly
+    notes: Some public EV charging stations count as gas stations (same combined $1,000 quarterly
+      cap)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: dining
+    multiplier: "2"
+    cap_group: gas-restaurants-2-quarterly
+    notes: Restaurants (same combined $1,000 quarterly cap). Restaurants inside hotels or stores,
+      food trucks and bakeries may not qualify. U.S. merchants only.
+cap_groups:
+  - valid_from: "2026-12-22"
+    id: gas-restaurants-2-quarterly
+    amount_cents: 100000
+    period: quarter
+exclusions:
+  - category: superstores
+    note: Gas stations affiliated with supercenters may not earn 2%
+  - category: wholesale_clubs
+    note: Gas stations affiliated with wholesale clubs may not earn 2%
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.discover.com/credit-cards/cash-back/chrome/
+  - https://ecm.capitalone.com/WCM/card/credit-card-agreements-q3-2026/credit-card-agreement-for-discover-by-capital-one-n.a.pdf

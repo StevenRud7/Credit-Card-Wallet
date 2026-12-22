@@ -53,6 +53,71 @@ Apple (all purchases, incl. Monthly Installments; Apple's pages don't tie it to 
 | Priority        | `normal`                                         | **`top`**: the 3% merchant list changes often, so it's re-checked weekly                                                                                                                     |
 | Effective dates | 2026-07-25 (opencard)                            | **2026-12-22** (verification date)                                                                                                                                                           |
 
+## 2026-12-22 · Card batch 4: Capital One and Discover (D1)
+
+Four cards verified on the issuer's own pages, read on **2026-12-22**, cross-checked against opencard-db and us-credit-card-benefits. New rows start on that date. Names follow the verified Quicksilver ("Capital One ... Rewards"). Base colors are generic shades of silver that suggest each name. No category or merchant was added.
+
+### Capital One QuicksilverOne (`capital-one-quicksilverone`)
+
+Source: <https://www.capitalone.com/credit-cards/quicksilverone/>
+
+| Field         | Datasets                              | Issuer / research (chosen)                                                                                                                                |
+| ------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Annual fee    | $39 (both)                            | **$39**, also in the first year                                                                                                                           |
+| Foreign fee   | opencard 0                            | **None** ("no hidden or foreign transaction fees")                                                                                                        |
+| Earn          | 1.5% base only (both)                 | **1.5% base, plus 5% on hotels, vacation rentals and rental cars through Capital One Travel and 5% on Capital One Entertainment** (as on the Quicksilver) |
+| Welcome offer | none (both)                           | **None** on the page                                                                                                                                      |
+| Network       | opencard Mastercard; benefits unknown | The page doesn't name it. **Mastercard** (opencard; the Mastercard issuer page it cites refuses automated reads)                                          |
+| Credit level  | —                                     | "Fair credit" on the page. Not modelled (no field)                                                                                                        |
+
+**Product change:** QuicksilverOne → Quicksilver (`upgrade`, **anecdotal**): same 1.5% without the $39 fee. Upgraded Points (2026-09-29) lists it; Frequent Miler says Capital One's product changes are targeted.
+
+### Capital One Quicksilver Rewards for Students (`capital-one-quicksilver-student-cash-rewards`)
+
+Source: <https://www.capitalone.com/credit-cards/quicksilver-student/>
+
+| Field         | Datasets                                                                      | Issuer / research (chosen)                                                                                                                                 |
+| ------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Welcome offer | opencard $100 after $300 in 3 months (July); benefits $50 / $100 (2026-12-01) | **$100 after $300 in the first 3 months** ("limited time offer"). benefits is out of date                                                                  |
+| Foreign fee   | unknown (both)                                                                | **None** ("You won't pay transaction fees when making purchases outside of the United States")                                                             |
+| Earn          | opencard 1.5% base; benefits adds the 5% travel and entertainment             | **1.5% base, 5% hotels, vacation rentals and rental cars through Capital One Travel, 5% Capital One Entertainment.** The page prints "5%%" (a typo for 5%) |
+| Network       | opencard Visa                                                                 | Not on the page. **Visa** (opencard)                                                                                                                       |
+| Bonus rule    | —                                                                             | The page shows no "past 48 months" line, so no issuer rule was added. "No credit score is required to apply" isn't modelled                                |
+
+### Capital One Quicksilver Secured Rewards (`capital-one-quicksilver-secured-cash-rewards`)
+
+Source: <https://www.capitalone.com/credit-cards/quicksilver-secured/>
+
+| Field          | Datasets              | Issuer / research (chosen)                                                                                                                          |
+| -------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foreign fee    | unknown (both)        | **None** ("no hidden or foreign transaction fees")                                                                                                  |
+| Earn           | 1.5% base only (both) | **1.5% base, plus the same 5% Capital One Travel and Capital One Entertainment rates**                                                              |
+| Deposit        | —                     | **$200 minimum refundable deposit** (more deposit, a higher line; maximum $1,000-$3,000). There's no deposit field, so it's in the base rule's note |
+| Welcome offer  | none (both)           | **None**                                                                                                                                            |
+| Network        | opencard Visa         | Not on the page. **Visa** (opencard)                                                                                                                |
+| Product change | —                     | The page says you "could earn back your deposit and upgrade to an unsecured card" without naming the card. **No path added**                        |
+
+### Discover it Chrome (`discover-it-chrome`)
+
+Sources: <https://www.discover.com/credit-cards/cash-back/chrome/>, the Discover by Capital One cardmember agreement (Q3 2026, linked from the page)
+
+| Field              | Datasets                                   | Issuer / research (chosen)                                                                                                                                                                                                                                       |
+| ------------------ | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Issuer             | `discover` (both)                          | **`capital-one`**, like the verified Discover it Cash Back (page: "You are now on a Capital One webpage", © 2026 Capital One). Network stays **Discover**. The card file now lives in `catalog/cards/capital-one/`                                               |
+| Open to applicants | available (both)                           | **Yes**: "Apply Now" and pre-approval links on 2026-12-22, and no closure notice. **`available`**                                                                                                                                                                |
+| Foreign fee        | opencard 0; benefits unknown               | The product page is silent and Discover's foreign-fee article no longer names its cards. The **cardmember agreement** says "We do not adjust the currency exchange rate or charge any currency conversion Fees". **None**                                        |
+| Earn               | opencard 2% gas + dining; benefits adds EV | **2% at gas stations and restaurants on up to $1,000 combined each calendar quarter, then 1%; 1% everything else.** The footnote counts "some public electric vehicle charging stations" as gas, so **EV charging shares the cap** (as on the Autograph)         |
+| Exclusions         | —                                          | Gas stations tied to supermarkets, supercenters or wholesale clubs "may not be eligible"; restaurants inside hotels or stores, food trucks and bakeries may not qualify; U.S. merchants only. Stored as superstore and wholesale-club exclusions plus rule notes |
+| Welcome offer      | none; benefits note: Cashback Match        | **Cashback Match only** (all cash back from the first 365 days matched at the end of the first year, "exclusively for new cardholders"); **no $ bonus**. See below                                                                                               |
+| Product change     | —                                          | Chrome → it Cash Back is reported only in undated forum posts, some saying Discover paused product changes during the move to Capital One. **No path added**                                                                                                     |
+
+**Cashback Match, not modellable as a bonus.** The Discover it Cash Back stores it as `conditions.cashback_match: first_year` on its $200 bonus. The Chrome has no cash bonus to attach it to, and a sign-up bonus needs a fixed reward. Its value is the first year's own cash back, so any fixed amount would be made up. **No sign-up bonus row; the match is in the base rule's note.** Modelling it properly would need a "match first-year rewards" bonus type (for the lead).
+
+### Issuer rules and product changes
+
+- **Issuer rules:** none added. Capital One's two rules (`capital-one-6-months`, `capital-one-two-cards`) cover all its cards, these four included. None of the four pages states a card-specific bonus rule.
+- **Product changes:** one added (QuicksilverOne → Quicksilver, above).
+
 ---
 
 ## 2026-12-14 · Two conservative valuations (your decision after Wave A)

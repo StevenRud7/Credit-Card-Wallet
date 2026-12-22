@@ -1,0 +1,63 @@
+slug: capital-one-quicksilverone
+name: Capital One QuicksilverOne Rewards
+issuer: capital-one
+network: mastercard
+card_kind: personal
+program: cash
+color: "#8c959f"
+status: available
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: normal
+public_url: https://www.capitalone.com/credit-cards/quicksilverone/
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 3900
+    first_year_fee_cents: 3900
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "1.5"
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "5"
+    notes: Hotels booked through Capital One Travel
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: vacation_rentals
+    multiplier: "5"
+    notes: Vacation rentals booked through Capital One Travel
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "5"
+    notes: Rental cars booked through Capital One Travel
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: capital-one-entertainment
+    multiplier: "5"
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.capitalone.com/credit-cards/quicksilverone/

@@ -73,6 +73,15 @@ product_change_paths:
     confidence: anecdotal
     notes: Capital One's product changes are targeted ("Offers and Upgrades" online).
     sources: *fm
+  - from_card: capital-one-quicksilverone
+    to_card: capital-one-quicksilver
+    kind: upgrade
+    confidence: anecdotal
+    notes: Same 1.5% earn without the $39 annual fee. Capital One's product changes are
+      targeted ("Offers and Upgrades" online, or by phone); the network usually stays the same.
+    sources:
+      - https://upgradedpoints.com/credit-cards/how-to-upgrade-capital-one-card/
+      - https://frequentmiler.com/downgrade-paths-how-to-keep-your-card-but-break-up-with-your-annual-fee-or-find-a-better-fit/
   # ---- Citi
   - from_card: citi-strata-premier
     to_card: citi-double-cash
