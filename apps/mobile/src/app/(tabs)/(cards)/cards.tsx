@@ -1,5 +1,3 @@
-import { Placeholder } from "@/components/placeholder";
+import { CardsScreen } from "@/features/cards/cards-screen";
 
-export default function CardsScreen() {
-  return <Placeholder title="Your cards" />;
-}
+export default CardsScreen;
