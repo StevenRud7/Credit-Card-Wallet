@@ -3,6 +3,7 @@
 import { unwrap, type components } from "@rp/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Monitor, Moon, Sun } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 import { SELECT_CLASS } from "@/components/spending-form";
@@ -11,11 +12,17 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
+import { HouseholdPanel } from "@/components/household-panel";
+import { InlineNotice } from "@/components/ui/inline-notice";
+import { PageHeader } from "@/components/ui/page-header";
+import { Section } from "@/components/ui/section";
+import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
+import { UrlTabs, UrlTabsContent, UrlTabsList, UrlTabsTrigger } from "@/components/ui/url-tabs";
 import { api } from "@/lib/api";
 import { errorMessage, ME_QUERY_KEY, useMe, type Me } from "@/lib/auth";
 import { changedOverrides, cppError, timeZones } from "@/lib/settings";
 import { useSavedTheme, type ThemeChoice } from "@/lib/theme";
+import { useHydrated } from "@/lib/use-hydrated";
 
 type Valuation = components["schemas"]["ProgramValuation"];
 
@@ -232,7 +239,7 @@ function PointValues() {
       </CardHeader>
       <CardContent>
         {!values.data ? (
-          <Skeleton className="h-48 w-full" />
+          <LoadingBlock rows={4} label="Loading point values" />
         ) : (
           <form
             onSubmit={(e) => {
@@ -293,31 +300,85 @@ function PointValues() {
   );
 }
 
+const SETTINGS_TABS = ["general", "points", "household"] as const;
+
+function SignedOut({ what }: { what: string }) {
+  return (
+    <InlineNotice
+      tone="info"
+      action={
+        <Button asChild variant="outline" size="sm">
+          <Link href="/login">Sign in</Link>
+        </Button>
+      }
+    >
+      Sign in to {what}.
+    </InlineNotice>
+  );
+}
+
 export function SettingsPanel() {
   const me = useMe();
-  if (me.isPending) return <Skeleton className="h-64 w-full" />;
-  if (me.isError) {
-    return (
-      <p role="alert" className="text-destructive">
+  // The theme, the device's time zone and an already-cached /me are only known in the
+  // browser: render the server's placeholder until hydration is done, so the markup
+  // matches whatever the cache holds by the time this (late) Suspense boundary hydrates.
+  const hydrated = useHydrated();
+  let body;
+  if (!hydrated || me.isPending) {
+    body = <LoadingBlock variant="panel" label="Loading your settings" />;
+  } else if (me.isError) {
+    body = (
+      <ErrorBlock onRetry={() => void me.refetch()} retrying={me.isFetching}>
         {errorMessage(me.error)}
-      </p>
+      </ErrorBlock>
+    );
+  } else {
+    body = (
+      <UrlTabs values={SETTINGS_TABS} defaultValue="general" className="gap-6">
+        <UrlTabsList aria-label="Settings" className="max-w-full justify-start overflow-x-auto">
+          <UrlTabsTrigger value="general" className="flex-none">
+            General
+          </UrlTabsTrigger>
+          <UrlTabsTrigger value="points" className="flex-none">
+            Point values
+          </UrlTabsTrigger>
+          <UrlTabsTrigger value="household" className="flex-none">
+            Household
+          </UrlTabsTrigger>
+        </UrlTabsList>
+        <UrlTabsContent value="general">
+          <div className="grid max-w-3xl gap-6">
+            <Appearance />
+            {me.data ? <TimeZone me={me.data} /> : <SignedOut what="set your time zone" />}
+          </div>
+        </UrlTabsContent>
+        <UrlTabsContent value="points">
+          <div className="max-w-3xl">
+            {me.data ? <PointValues /> : <SignedOut what="set your point values" />}
+          </div>
+        </UrlTabsContent>
+        <UrlTabsContent value="household">
+          {me.data ? (
+            <Section
+              title="Household"
+              description="Each member has their own cards, new-card count and plan. Points pool across members only where the issuer allows it."
+            >
+              <HouseholdPanel />
+            </Section>
+          ) : (
+            <SignedOut what="manage your household" />
+          )}
+        </UrlTabsContent>
+      </UrlTabs>
     );
   }
   return (
-    <div className="grid gap-6 lg:grid-cols-[2fr_3fr]">
-      <div className="flex flex-col gap-6">
-        <Appearance />
-        {me.data ? (
-          <TimeZone me={me.data} />
-        ) : (
-          <p className="text-sm text-muted-foreground">Sign in to set your time zone.</p>
-        )}
-      </div>
-      {me.data ? (
-        <PointValues />
-      ) : (
-        <p className="text-sm text-muted-foreground">Sign in to set your point values.</p>
-      )}
-    </div>
+    <>
+      <PageHeader
+        title="Settings"
+        description="How the app looks, what day it is for you, what your points are worth, and who's in your household."
+      />
+      {body}
+    </>
   );
 }

@@ -10,11 +10,12 @@ import { useHouseholdMembers } from "@/components/member-picker";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 import { HOUSEHOLD_KEY, PLANNER_KEY, newCardsText } from "@/lib/planner";
+import { expectNoContent } from "@/lib/no-content";
 
 type Member = components["schemas"]["HouseholdMemberOut"];
 
@@ -90,7 +91,7 @@ function MemberItem({ member }: { member: Member }) {
   });
   const remove = useMutation({
     mutationFn: () =>
-      unwrap(
+      expectNoContent(
         api.DELETE("/api/v1/household/members/{member_id}", {
           params: { path: { member_id: member.id } },
         }),
@@ -103,7 +104,7 @@ function MemberItem({ member }: { member: Member }) {
   };
   const error = rename.error ?? remove.error;
   return (
-    <li className="flex flex-col gap-3 rounded-xl border p-4">
+    <li className="flex flex-col gap-3 rounded-xl bg-card p-4 shadow-xs ring-1 ring-foreground/8">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-lg font-semibold">{member.name}</h3>
         {member.is_primary ? <Badge variant="secondary">You</Badge> : null}
@@ -224,9 +225,13 @@ function MemberItem({ member }: { member: Member }) {
 
 export function HouseholdPanel() {
   const members = useHouseholdMembers();
-  if (members.isPending) return <Skeleton className="h-64 w-full" />;
+  if (members.isPending) return <LoadingBlock rows={2} label="Loading your household" />;
   if (members.isError) {
-    return <p className="text-sm">{errorMessage(members.error)}</p>;
+    return (
+      <ErrorBlock onRetry={() => void members.refetch()} retrying={members.isFetching}>
+        {errorMessage(members.error)}
+      </ErrorBlock>
+    );
   }
   return (
     <div className="flex flex-col gap-6">
@@ -237,11 +242,12 @@ export function HouseholdPanel() {
       </ul>
       <AddMember />
       <p className="text-sm text-muted-foreground">
-        Give a card to a member from the{" "}
+        Give a card to a member from its page in{" "}
         <Link href="/wallet" className="underline">
-          Wallet
-        </Link>
-        . A member with cards, spending or bills can&apos;t be removed until those move.
+          My cards
+        </Link>{" "}
+        (Details, then Edit). A member with cards, spending or bills can&apos;t be removed until
+        those move.
       </p>
     </div>
   );
