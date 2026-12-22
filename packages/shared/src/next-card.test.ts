@@ -9,7 +9,7 @@ import {
   parseNextQuery,
   searchCards,
   suggestForCategory,
-} from "@/lib/next-card";
+} from "./next-card";
 
 function earn(
   multiplier: string,

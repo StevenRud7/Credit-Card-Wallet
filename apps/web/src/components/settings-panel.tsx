@@ -20,7 +20,7 @@ import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { UrlTabs, UrlTabsContent, UrlTabsList, UrlTabsTrigger } from "@/components/ui/url-tabs";
 import { api } from "@/lib/api";
 import { errorMessage, ME_QUERY_KEY, useMe, type Me } from "@/lib/auth";
-import { changedOverrides, cppError, timeZones } from "@/lib/settings";
+import { changedOverrides, cppError, timeZones } from "@rp/shared/settings";
 import { useSavedTheme, type ThemeChoice } from "@/lib/theme";
 import { useHydrated } from "@/lib/use-hydrated";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { capturePercent, rangeFor } from "@/lib/rewards";
+import { capturePercent, rangeFor } from "./rewards";
 
 describe("rewards dashboard helpers", () => {
   it("turns presets into date ranges", () => {

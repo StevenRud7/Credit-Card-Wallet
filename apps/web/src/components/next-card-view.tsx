@@ -8,7 +8,7 @@ import { PlannerPanel } from "@/components/planner-panel";
 import { LoadingBlock } from "@/components/ui/status-blocks";
 import { UrlTabs, UrlTabsContent, UrlTabsList, UrlTabsTrigger } from "@/components/ui/url-tabs";
 import { WhatIfView } from "@/components/what-if-view";
-import { DEFAULT_NEXT_TAB, NEXT_TABS, parseNextQuery } from "@/lib/next-card";
+import { DEFAULT_NEXT_TAB, NEXT_TABS, parseNextQuery } from "@rp/shared/next-card";
 import { useHydrated } from "@/lib/use-hydrated";
 
 const LABELS: Record<(typeof NEXT_TABS)[number], string> = {

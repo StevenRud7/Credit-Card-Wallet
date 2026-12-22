@@ -23,6 +23,7 @@
 - `apps/api`: FastAPI (Python, uv). `domain/` is the pure rewards engine: no DB, no I/O, mypy strict.
 - `apps/web`: Next.js. `apps/mobile`: Expo.
 - `packages/api-client`: GENERATED from the API's OpenAPI. Don't hand-edit generated files.
+- `packages/shared`: pure display logic shared by web and mobile (formatting, card looks, earn/bonus text, planner and tracker helpers). No React, DOM or network.
 - `packages/design-tokens`, `packages/config`.
 - `card-data/`: card database source of truth (YAML). `tools/carddata`: Typer CLI.
 - `infra/docker-compose.yml`: Postgres, Redis, Mailpit.

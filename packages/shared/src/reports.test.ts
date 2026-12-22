@@ -9,7 +9,7 @@ import {
   reviewText,
   statusLabel,
   unreadLabel,
-} from "@/lib/reports";
+} from "./reports";
 import {
   groupSecret,
   isAnyCode,
@@ -17,7 +17,7 @@ import {
   isTotpCode,
   normalizeCode,
   recoveryCodesText,
-} from "@/lib/mfa";
+} from "./mfa";
 
 describe("isWebLink", () => {
   it("accepts http(s) links and empty input", () => {

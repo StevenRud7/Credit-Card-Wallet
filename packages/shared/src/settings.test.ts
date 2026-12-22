@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { changedOverrides, cppError, timeZones } from "@/lib/settings";
+import { changedOverrides, cppError, timeZones } from "./settings";
 
 describe("settings helpers", () => {
   it("validates cents-per-point values", () => {

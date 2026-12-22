@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import { formatDate } from "@/lib/format";
+import { formatDate } from "@rp/shared/format";
 import { NOTICES_KEY, useNotices } from "@/lib/notices";
 
 const PAGE = 50;

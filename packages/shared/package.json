@@ -1,0 +1,26 @@
+{
+  "name": "@rp/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure display logic shared by web and mobile: formatting, card looks, earn and bonus text, planner and tracker helpers. No React, no DOM, no network.",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@rp/api-client": "workspace:*",
+    "@rp/design-tokens": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@rp/config": "workspace:*",
+    "eslint": "^10.16.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

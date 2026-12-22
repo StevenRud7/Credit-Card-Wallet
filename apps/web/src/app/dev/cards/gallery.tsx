@@ -7,7 +7,7 @@ import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
-import { formatUsd } from "@/lib/format";
+import { formatUsd } from "@rp/shared/format";
 
 function Visual({ card, size }: { card: CatalogCard; size: "sm" | "md" | "lg" }) {
   return (

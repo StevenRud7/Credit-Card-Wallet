@@ -3,8 +3,8 @@
 
 import type { components } from "@rp/api-client";
 
-import { formatDate, formatUsd } from "@/lib/format";
-import { daysText } from "@/lib/trackers";
+import { formatDate, formatUsd } from "./format";
+import { daysText } from "./trackers";
 
 type WalletCard = components["schemas"]["WalletCard"];
 type Coverage = components["schemas"]["CoverageResponse"];

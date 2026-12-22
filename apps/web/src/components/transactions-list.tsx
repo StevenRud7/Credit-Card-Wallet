@@ -16,7 +16,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import { formatDate, formatUsd } from "@/lib/format";
+import { formatDate, formatUsd } from "@rp/shared/format";
 
 export type TxFilters = NonNullable<paths["/api/v1/transactions"]["get"]["parameters"]["query"]>;
 

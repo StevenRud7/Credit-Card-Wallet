@@ -16,9 +16,9 @@ import {
   type CoverageCard,
   type MatrixCell,
   type MatrixRow,
-} from "@/lib/coverage";
-import { formatUsd } from "@/lib/format";
-import { findCardHref } from "@/lib/next-card";
+} from "@rp/shared/coverage";
+import { formatUsd } from "@rp/shared/format";
+import { findCardHref } from "@rp/shared/next-card";
 import { cn } from "@/lib/utils";
 
 function StatusBadge({ row }: { row: MatrixRow }) {

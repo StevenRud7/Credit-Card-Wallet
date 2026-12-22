@@ -13,7 +13,7 @@ import {
   feeText,
   rotatingText,
   yearlyCreditCents,
-} from "@/lib/card-format";
+} from "./card-format";
 
 const credit = (
   frequency: "monthly" | "quarterly" | "semiannual" | "annual" | "every_n_years",

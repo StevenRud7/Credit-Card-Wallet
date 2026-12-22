@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { SELECT_CLASS } from "@/components/spending-form";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
-import { HOUSEHOLD_KEY } from "@/lib/planner";
+import { HOUSEHOLD_KEY } from "@rp/shared/planner";
 
 export function useHouseholdMembers() {
   return useQuery({

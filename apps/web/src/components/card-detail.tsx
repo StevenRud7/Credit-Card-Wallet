@@ -30,10 +30,10 @@ import {
   topEarnLine,
   rotatingText,
   yearlyCreditCents,
-} from "@/lib/card-format";
-import { formatDate, formatUsd } from "@/lib/format";
-import { compareHref, nextHref } from "@/lib/next-card";
-import { CONFIDENCE } from "@/lib/recommendations";
+} from "@rp/shared/card-format";
+import { formatDate, formatUsd } from "@rp/shared/format";
+import { compareHref, nextHref } from "@rp/shared/next-card";
+import { CONFIDENCE } from "@rp/shared/recommendations";
 import { useHydrated } from "@/lib/use-hydrated";
 
 type Detail = components["schemas"]["CatalogCardDetail"];

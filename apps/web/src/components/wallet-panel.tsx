@@ -32,9 +32,9 @@ import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { UrlTabs, UrlTabsContent, UrlTabsList, UrlTabsTrigger } from "@/components/ui/url-tabs";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
-import { activationNeeded, splitByStatus } from "@/lib/card-hub";
-import { feeText } from "@/lib/card-format";
-import { formatDate, todayIso } from "@/lib/format";
+import { activationNeeded, splitByStatus } from "@rp/shared/card-hub";
+import { feeText } from "@rp/shared/card-format";
+import { formatDate, todayIso } from "@rp/shared/format";
 import { useHydrated } from "@/lib/use-hydrated";
 
 type WalletCard = components["schemas"]["WalletCard"];

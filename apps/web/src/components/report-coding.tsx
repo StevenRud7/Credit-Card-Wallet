@@ -13,8 +13,8 @@ import { Label } from "@/components/ui/label";
 import { WALLET_KEY } from "@/components/wallet-panel";
 import { api } from "@/lib/api";
 import { errorMessage, parseForm, useMe, type FieldErrors } from "@/lib/auth";
-import { todayIso } from "@/lib/format";
-import { codingReportSchema, NOTE_MAX, orNull } from "@/lib/reports";
+import { todayIso } from "@rp/shared/format";
+import { codingReportSchema, NOTE_MAX, orNull } from "@rp/shared/reports";
 
 interface MerchantRef {
   slug: string;

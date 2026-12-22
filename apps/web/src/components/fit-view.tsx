@@ -24,15 +24,11 @@ import { StatGrid, StatTile } from "@/components/ui/stat-tile";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import { feeText } from "@/lib/card-format";
-import { formatDate, formatUsd } from "@/lib/format";
-import { nextHref } from "@/lib/next-card";
-import {
-  centsPerDollar,
-  signedUsd,
-  useDebouncedValue,
-  type FitResult,
-} from "@/lib/recommendations";
+import { feeText } from "@rp/shared/card-format";
+import { formatDate, formatUsd } from "@rp/shared/format";
+import { nextHref } from "@rp/shared/next-card";
+import { centsPerDollar, signedUsd, type FitResult } from "@rp/shared/recommendations";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
 
 function tone(cents: number) {
   return cents > 0 ? "success" : cents < 0 ? "warning" : "default";

@@ -5,7 +5,7 @@ import { earnLabel, earnLines, rate } from "@/components/catalog-cards-list";
 import { DraftBanner } from "@/components/draft-banner";
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
-import { formatDate, formatUsd } from "@/lib/format";
+import { formatDate, formatUsd } from "@rp/shared/format";
 
 describe("GenericCard", () => {
   it("shows name, issuer and network as text, with no images", () => {

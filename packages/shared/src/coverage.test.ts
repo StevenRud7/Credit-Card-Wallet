@@ -10,7 +10,7 @@ import {
   type CardCategoryValue,
   type Coverage,
   type CoverageCategory,
-} from "@/lib/coverage";
+} from "./coverage";
 
 const PROGRAM = { slug: "cash", name: "Cash back" };
 

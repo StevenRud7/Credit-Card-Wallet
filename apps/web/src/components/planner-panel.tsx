@@ -22,8 +22,8 @@ import { Section, SectionStack } from "@/components/ui/section";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
-import { formatDate, formatUsd, todayIso } from "@/lib/format";
-import { compareHref } from "@/lib/next-card";
+import { formatDate, formatUsd, todayIso } from "@rp/shared/format";
+import { compareHref } from "@rp/shared/next-card";
 import {
   LOAN_TYPES,
   MONTH_STATUS_LABEL,
@@ -40,7 +40,7 @@ import {
   type PlanMonth,
   type PlannerProfile,
   type ProfileDraft,
-} from "@/lib/planner";
+} from "@rp/shared/planner";
 import { cn } from "@/lib/utils";
 
 type Application = components["schemas"]["ApplicationOut"];

@@ -21,7 +21,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { WALLET_KEY } from "@/components/wallet-panel";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import { formatDate, formatUsd, todayIso } from "@/lib/format";
+import { formatDate, formatUsd, todayIso } from "@rp/shared/format";
 import {
   activationAlerts,
   bonusAlerts,
@@ -32,9 +32,9 @@ import {
   onboardingSteps,
   sortAlerts,
   type Alert,
-} from "@/lib/overview";
-import { PLANNER_KEY } from "@/lib/planner";
-import { capturePercent, rangeFor, type RangePreset } from "@/lib/rewards";
+} from "@rp/shared/overview";
+import { PLANNER_KEY } from "@rp/shared/planner";
+import { capturePercent, rangeFor, type RangePreset } from "@rp/shared/rewards";
 import { useHydrated } from "@/lib/use-hydrated";
 
 type Summary = components["schemas"]["RewardsSummaryResponse"];

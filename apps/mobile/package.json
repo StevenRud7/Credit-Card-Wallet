@@ -17,6 +17,7 @@
   "dependencies": {
     "@rp/api-client": "workspace:*",
     "@rp/design-tokens": "workspace:*",
+    "@rp/shared": "workspace:*",
     "@shopify/react-native-skia": "2.14.0",
     "@tanstack/react-query": "^5.108.7",
     "expo": "~58.1.2",

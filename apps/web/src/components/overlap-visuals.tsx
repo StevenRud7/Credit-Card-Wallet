@@ -10,8 +10,8 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
-import { formatUsd } from "@/lib/format";
-import { overlapSplit, sharePct, type FitResult } from "@/lib/recommendations";
+import { formatUsd } from "@rp/shared/format";
+import { overlapSplit, sharePct, type FitResult } from "@rp/shared/recommendations";
 
 /*
  * The overlap visual (brief 12 and 17.8; design C was chosen): cents earned per dollar by

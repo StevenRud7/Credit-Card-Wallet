@@ -11,7 +11,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
-import { formatUsd } from "@/lib/format";
+import { formatUsd } from "@rp/shared/format";
 
 type Group = components["schemas"]["RewardGroup"];
 

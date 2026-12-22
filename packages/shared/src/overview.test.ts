@@ -11,7 +11,7 @@ import {
   onboardingSteps,
   sortAlerts,
   type Alert,
-} from "@/lib/overview";
+} from "./overview";
 
 type WalletCard = components["schemas"]["WalletCard"];
 type Coverage = components["schemas"]["CoverageResponse"];

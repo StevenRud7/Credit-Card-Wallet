@@ -1,4 +1,4 @@
-import { formatUsd } from "@/lib/format";
+import { formatUsd } from "./format";
 
 export interface CapLike {
   amount_cents: number;

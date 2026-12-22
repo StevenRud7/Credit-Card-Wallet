@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
-import { profileFromRows, type ProfileRow } from "@/lib/recommendations";
+import { profileFromRows, type ProfileRow } from "@rp/shared/recommendations";
 
 /** Native selects (best on phones), sized like `Input` and 44px tall on touch screens. */
 export const SELECT_CLASS =

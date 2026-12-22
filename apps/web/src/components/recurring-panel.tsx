@@ -16,7 +16,13 @@ import { Section, SectionStack } from "@/components/ui/section";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
-import { centsToInput, formatDate, formatUsd, parseDollarsToCents, todayIso } from "@/lib/format";
+import {
+  centsToInput,
+  formatDate,
+  formatUsd,
+  parseDollarsToCents,
+  todayIso,
+} from "@rp/shared/format";
 
 type Bill = components["schemas"]["RecurringOut"];
 type Frequency = Bill["frequency"];

@@ -1,4 +1,4 @@
-import { DRAFT_LEGAL } from "@/lib/disclaimers";
+import { DRAFT_LEGAL } from "@rp/shared/disclaimers";
 
 export function DraftBanner() {
   return (

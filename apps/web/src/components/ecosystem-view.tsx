@@ -10,9 +10,9 @@ import { StatGrid, StatTile } from "@/components/ui/stat-tile";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import { formatUsd } from "@/lib/format";
-import { compareHref } from "@/lib/next-card";
-import { CONFIDENCE, SHARING_SCOPE } from "@/lib/recommendations";
+import { formatUsd } from "@rp/shared/format";
+import { compareHref } from "@rp/shared/next-card";
+import { CONFIDENCE, SHARING_SCOPE } from "@rp/shared/recommendations";
 
 type Sharing = components["schemas"]["HouseholdSharing"];
 

@@ -10,8 +10,8 @@ import { GenericCard } from "@/components/generic-card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
-import { feeText } from "@/lib/card-format";
-import { searchCards, suggestForCategory } from "@/lib/next-card";
+import { feeText } from "@rp/shared/card-format";
+import { searchCards, suggestForCategory } from "@rp/shared/next-card";
 
 /** Every verified catalog card by name (shared cache with the other pickers). */
 export function useCatalogCards() {

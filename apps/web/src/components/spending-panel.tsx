@@ -25,7 +25,7 @@ import { LoadingBlock } from "@/components/ui/status-blocks";
 import { UrlTabs, UrlTabsContent, UrlTabsList, UrlTabsTrigger } from "@/components/ui/url-tabs";
 import { useWallet } from "@/components/wallet-panel";
 import { api } from "@/lib/api";
-import { formatUsd } from "@/lib/format";
+import { formatUsd } from "@rp/shared/format";
 import { useHydrated } from "@/lib/use-hydrated";
 
 function QuickAddBar({ onPick }: { onPick: (q: QuickAdd) => void }) {

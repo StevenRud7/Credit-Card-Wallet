@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { rateError, ruleText, upcomingQuarters } from "@/lib/card-terms";
+import { rateError, ruleText, upcomingQuarters } from "./card-terms";
 
 const base = { category: null, merchant: null, cap: null };
 

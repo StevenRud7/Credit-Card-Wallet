@@ -36,7 +36,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { ME_QUERY_KEY, useMe, type Me } from "@/lib/auth";
 import { useNotices } from "@/lib/notices";
-import { unreadLabel } from "@/lib/reports";
+import { unreadLabel } from "@rp/shared/reports";
 import { isThemeChoice, useSavedTheme } from "@/lib/theme";
 
 /** Menu rows: roomy enough to tap (44px on touch screens). */

@@ -16,8 +16,14 @@ import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { WALLET_KEY } from "@/components/wallet-panel";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import { CAP_PERIODS, periodLabel, rateError, ruleText, upcomingQuarters } from "@/lib/card-terms";
-import { formatUsd, parseDollarsToCents, todayIso } from "@/lib/format";
+import {
+  CAP_PERIODS,
+  periodLabel,
+  rateError,
+  ruleText,
+  upcomingQuarters,
+} from "@rp/shared/card-terms";
+import { formatUsd, parseDollarsToCents, todayIso } from "@rp/shared/format";
 
 type Terms = components["schemas"]["CardTermsResponse"];
 type YourRuleIn = components["schemas"]["YourRuleIn"];

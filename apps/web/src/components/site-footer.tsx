@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER } from "@/lib/disclaimers";
+import { NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER } from "@rp/shared/disclaimers";
 
 const LINKS = [
   { href: "/disclaimer", label: "Disclaimer" },

@@ -28,9 +28,9 @@ import {
   rateText,
   type Coverage,
   type CoverageCard,
-} from "@/lib/coverage";
-import { formatDate, formatUsd } from "@/lib/format";
-import { findCardHref } from "@/lib/next-card";
+} from "@rp/shared/coverage";
+import { formatDate, formatUsd } from "@rp/shared/format";
+import { findCardHref } from "@rp/shared/next-card";
 import { cn } from "@/lib/utils";
 
 function Panel({

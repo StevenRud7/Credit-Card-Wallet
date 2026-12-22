@@ -31,7 +31,7 @@ import {
   useAuthMode,
   type FieldErrors,
 } from "@/lib/auth";
-import { isRecoveryCode, isTotpCode, normalizeCode } from "@/lib/mfa";
+import { isRecoveryCode, isTotpCode, normalizeCode } from "@rp/shared/mfa";
 
 export function Field({
   name,

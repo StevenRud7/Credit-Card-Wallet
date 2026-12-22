@@ -17,7 +17,7 @@ import {
   orNull,
   SUGGESTED_MAX,
   URL_MAX,
-} from "@/lib/reports";
+} from "@rp/shared/reports";
 
 /**
  * "Report outdated or incorrect data" for a card or merchant. Opens an inline form;

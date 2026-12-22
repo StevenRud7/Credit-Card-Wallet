@@ -14,11 +14,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
-import { baseEarn, bonusText, earnLines, feeText, rankEarnLines, rate } from "@/lib/card-format";
-import { compareHref } from "@/lib/next-card";
+import {
+  baseEarn,
+  bonusText,
+  earnLines,
+  feeText,
+  rankEarnLines,
+  rate,
+} from "@rp/shared/card-format";
+import { compareHref } from "@rp/shared/next-card";
 
 // Re-exported for existing imports/tests.
-export { earnLabel, earnLines, rate } from "@/lib/card-format";
+export { earnLabel, earnLines, rate } from "@rp/shared/card-format";
 
 const FEE_RANGES = {
   any: {},

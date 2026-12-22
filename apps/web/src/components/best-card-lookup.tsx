@@ -16,8 +16,8 @@ import { Label } from "@/components/ui/label";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import type { CoverageCard } from "@/lib/coverage";
-import { formatDate, formatUsd, parseDollarsToCents } from "@/lib/format";
+import type { CoverageCard } from "@rp/shared/coverage";
+import { formatDate, formatUsd, parseDollarsToCents } from "@rp/shared/format";
 import { cn } from "@/lib/utils";
 
 type Ranking = components["schemas"]["BestCardRanking"];

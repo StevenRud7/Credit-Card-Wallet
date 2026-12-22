@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { formatDate } from "@/lib/format";
+import { formatDate } from "@rp/shared/format";
 
 /** Required on every card (ground rule 5). */
 export function LastVerifiedBadge({ date }: { date: string | null | undefined }) {

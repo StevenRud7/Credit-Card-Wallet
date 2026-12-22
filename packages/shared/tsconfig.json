@@ -1,0 +1,8 @@
+{
+  "extends": "@rp/config/tsconfig.base.json",
+  "compilerOptions": {
+    // URL, URLSearchParams and Intl exist in browsers and in Hermes (React Native).
+    "lib": ["ES2023", "DOM"]
+  },
+  "include": ["src"]
+}

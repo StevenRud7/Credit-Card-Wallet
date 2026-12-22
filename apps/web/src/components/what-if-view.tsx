@@ -26,8 +26,9 @@ import { StatGrid, StatTile } from "@/components/ui/stat-tile";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import { formatUsd } from "@/lib/format";
-import { signedUsd, toggle, useDebouncedValue } from "@/lib/recommendations";
+import { formatUsd } from "@rp/shared/format";
+import { signedUsd, toggle } from "@rp/shared/recommendations";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
 import { cn } from "@/lib/utils";
 
 type Totals = components["schemas"]["WalletTotals"];

@@ -13,8 +13,8 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { errorMessage, useMe } from "@/lib/auth";
-import { formatDate } from "@/lib/format";
-import { MODERATOR_NOTE_MAX, reviewText, statusLabel } from "@/lib/reports";
+import { formatDate } from "@rp/shared/format";
+import { MODERATOR_NOTE_MAX, reviewText, statusLabel } from "@rp/shared/reports";
 
 type MerchantReport = components["schemas"]["AdminMerchantReport"];
 type DataReport = components["schemas"]["AdminDataReport"];

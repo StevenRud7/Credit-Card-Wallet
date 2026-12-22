@@ -13,8 +13,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
-import { formatDate } from "@/lib/format";
-import { HOUSEHOLD_KEY, PLANNER_KEY, newCardsText } from "@/lib/planner";
+import { formatDate } from "@rp/shared/format";
+import { HOUSEHOLD_KEY, PLANNER_KEY, newCardsText } from "@rp/shared/planner";
 
 type Member = components["schemas"]["HouseholdMemberOut"];
 

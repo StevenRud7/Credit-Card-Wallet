@@ -2,8 +2,8 @@
 
 import type { components } from "@rp/api-client";
 
-import { periodLabel, type RuleLike } from "@/lib/card-terms";
-import { formatUsd } from "@/lib/format";
+import { periodLabel, type RuleLike } from "./card-terms";
+import { formatUsd } from "./format";
 
 type WalletCard = components["schemas"]["WalletCard"];
 type Terms = components["schemas"]["CardTermsResponse"];

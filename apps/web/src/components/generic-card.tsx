@@ -9,7 +9,7 @@ import {
   type CardSize,
   type CardTheme,
   type CardTier,
-} from "@/lib/card-themes";
+} from "@rp/shared/card-themes";
 import { cn } from "@/lib/utils";
 
 export interface GenericCardProps {
@@ -87,7 +87,7 @@ function Contactless() {
 
 /**
  * OUR generic card visual (ground rule 4): an abstract per-issuer look (see
- * lib/card-themes.ts) from the card's `color`, with the card name, issuer and network as
+ * @rp/shared/card-themes) from the card's `color`, with the card name, issuer and network as
  * plain text. Never issuer card art, logos, or any number.
  */
 export function GenericCard({

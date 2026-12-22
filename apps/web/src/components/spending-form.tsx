@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
-import { centsToInput, parseDollarsToCents, todayIso } from "@/lib/format";
+import { centsToInput, parseDollarsToCents, todayIso } from "@rp/shared/format";
 
 export type Tx = components["schemas"]["TransactionOut"];
 export type QuickAdd = components["schemas"]["QuickAddOut"];

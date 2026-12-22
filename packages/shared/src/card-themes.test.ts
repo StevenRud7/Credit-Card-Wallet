@@ -12,7 +12,7 @@ import {
   PREMIUM_FEE_CENTS,
   themeBackground,
   type IssuerKey,
-} from "@/lib/card-themes";
+} from "./card-themes";
 
 const ISSUER_NAMES: Record<IssuerKey, string> = {
   chase: "Chase",

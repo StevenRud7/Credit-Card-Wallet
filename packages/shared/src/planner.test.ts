@@ -10,7 +10,7 @@ import {
   type Plan,
   type PlanCandidate,
   type ProfileDraft,
-} from "@/lib/planner";
+} from "./planner";
 
 const DRAFT: ProfileDraft = {
   scoreRange: "740-799",

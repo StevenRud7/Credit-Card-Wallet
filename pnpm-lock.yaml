@@ -217,6 +217,9 @@ importers:
       '@rp/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@rp/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@shopify/react-native-skia':
         specifier: 2.14.0
         version: 2.14.0(a0d8c9c34aa83de6c93399705fe3d246)
@@ -317,6 +320,9 @@ importers:
       '@rp/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@rp/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@tanstack/react-query':
         specifier: ^5.108.7
         version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
@@ -460,6 +466,31 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@11.0.0))(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15))
+
+  packages/shared:
+    dependencies:
+      '@rp/api-client':
+        specifier: workspace:*
+        version: link:../api-client
+      '@rp/design-tokens':
+        specifier: workspace:*
+        version: link:../design-tokens
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@rp/config':
+        specifier: workspace:*
+        version: link:../config
+      eslint:
+        specifier: ^10.16.0
+        version: 10.16.0(jiti@2.7.0)(supports-color@11.0.0)
       typescript:
         specifier: 6.0.3
         version: 6.0.3

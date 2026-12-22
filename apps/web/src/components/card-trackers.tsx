@@ -15,9 +15,15 @@ import { InlineNotice } from "@/components/ui/inline-notice";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
-import { NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER } from "@/lib/disclaimers";
-import { centsToInput, formatDate, formatUsd, parseDollarsToCents } from "@/lib/format";
-import { BONUS_STATUS_LABEL, daysText, frequencyText, percentOf, signedUsd } from "@/lib/trackers";
+import { NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER } from "@rp/shared/disclaimers";
+import { centsToInput, formatDate, formatUsd, parseDollarsToCents } from "@rp/shared/format";
+import {
+  BONUS_STATUS_LABEL,
+  daysText,
+  frequencyText,
+  percentOf,
+  signedUsd,
+} from "@rp/shared/trackers";
 
 type FeeWindow = components["schemas"]["FeeWindowOut"];
 type CardCredits = components["schemas"]["CardCreditsResponse"];

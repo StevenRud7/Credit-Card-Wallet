@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { formatUsd } from "@/lib/format";
-import { daysText, frequencyText, percentOf, signedUsd } from "@/lib/trackers";
+import { formatUsd } from "./format";
+import { daysText, frequencyText, percentOf, signedUsd } from "./trackers";
 
 describe("tracker helpers", () => {
   it("describes credit frequencies", () => {

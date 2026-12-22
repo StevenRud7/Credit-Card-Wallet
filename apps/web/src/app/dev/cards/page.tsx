@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { CardGallery } from "@/app/dev/cards/gallery";
-import { VERIFY_WITH_ISSUER } from "@/lib/disclaimers";
+import { VERIFY_WITH_ISSUER } from "@rp/shared/disclaimers";
 
 export const metadata: Metadata = { title: "Card visuals (demo)" };
 

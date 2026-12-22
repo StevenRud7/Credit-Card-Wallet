@@ -1,7 +1,6 @@
 import type { components } from "@rp/api-client";
-import { useEffect, useState } from "react";
 
-import { formatUsd, parseDollarsToCents } from "@/lib/format";
+import { formatUsd, parseDollarsToCents } from "./format";
 
 export type FitResult = components["schemas"]["FitResult"];
 export type CategoryShare = components["schemas"]["CategoryShare"];
@@ -83,20 +82,6 @@ export function profileFromRows(
   }
   if (Object.keys(profile).length === 0) return { error: "Add yearly spending for a category." };
   return { profile };
-}
-
-/** `value`, but only after it has stopped changing for `delayMs` (live what-if updates). */
-export function useDebouncedValue<T>(value: T, delayMs = 300): T {
-  const [settled, setSettled] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setSettled(value);
-    }, delayMs);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [value, delayMs]);
-  return settled;
 }
 
 /** Toggle a value in a list, keeping order (what-if add/remove chips). */

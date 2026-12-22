@@ -16,7 +16,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Section, SectionStack } from "@/components/ui/section";
 import { LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
-import { formatDate } from "@/lib/format";
+import { formatDate } from "@rp/shared/format";
 import { useHydrated } from "@/lib/use-hydrated";
 
 const CONFIDENCE: Record<"high" | "medium" | "low", string> = {

@@ -1,7 +1,7 @@
 import type { components } from "@rp/api-client";
 import { describe, expect, it } from "vitest";
 
-import { activationNeeded, earnLines, hubTabs, rateText, splitByStatus } from "@/lib/card-hub";
+import { activationNeeded, earnLines, hubTabs, rateText, splitByStatus } from "./card-hub";
 
 type Terms = components["schemas"]["CardTermsResponse"];
 type CatalogRule = components["schemas"]["CatalogRuleOut"];

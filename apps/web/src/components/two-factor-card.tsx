@@ -12,7 +12,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
-import { groupSecret, isAnyCode, isTotpCode, normalizeCode, recoveryCodesText } from "@/lib/mfa";
+import {
+  groupSecret,
+  isAnyCode,
+  isTotpCode,
+  normalizeCode,
+  recoveryCodesText,
+} from "@rp/shared/mfa";
 
 const MFA_KEY = ["auth", "mfa"] as const;
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { centsToInput, parseDollarsToCents } from "@/lib/format";
+import { centsToInput, parseDollarsToCents } from "./format";
 
 describe("dollar amounts", () => {
   it("parses typed amounts to integer cents", () => {

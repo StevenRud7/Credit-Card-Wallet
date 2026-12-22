@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
-import { NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER } from "@/lib/disclaimers";
+import { NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER } from "@rp/shared/disclaimers";
 
 /** Full disclaimer texts from the API (single source), with short local fallbacks. */
 export function DisclaimersText() {

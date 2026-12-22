@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AddCardDialog } from "@/components/wallet-panel";
-import { HOUSEHOLD_KEY } from "@/lib/planner";
+import { HOUSEHOLD_KEY } from "@rp/shared/planner";
 
 type CatalogCard = components["schemas"]["CatalogCard"];
 

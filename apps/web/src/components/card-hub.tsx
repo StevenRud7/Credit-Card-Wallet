@@ -31,10 +31,10 @@ import {
 } from "@/components/wallet-panel";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
-import { earnLines, HUB_TAB_LABEL, hubTabs } from "@/lib/card-hub";
-import { feeText } from "@/lib/card-format";
-import { formatDate, todayIso } from "@/lib/format";
-import { HOUSEHOLD_KEY, PLANNER_KEY } from "@/lib/planner";
+import { earnLines, HUB_TAB_LABEL, hubTabs } from "@rp/shared/card-hub";
+import { feeText } from "@rp/shared/card-format";
+import { formatDate, todayIso } from "@rp/shared/format";
+import { HOUSEHOLD_KEY, PLANNER_KEY } from "@rp/shared/planner";
 import { useHydrated } from "@/lib/use-hydrated";
 
 type WalletCard = components["schemas"]["WalletCard"];

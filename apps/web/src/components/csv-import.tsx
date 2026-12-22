@@ -27,7 +27,7 @@ import {
   type Field,
   type Mapping,
 } from "@/lib/csv-import";
-import { formatDate, formatUsd } from "@/lib/format";
+import { formatDate, formatUsd } from "@rp/shared/format";
 
 type ImportRowIn = components["schemas"]["ImportRowIn"];
 type Preview = components["schemas"]["ImportPreviewResponse"];

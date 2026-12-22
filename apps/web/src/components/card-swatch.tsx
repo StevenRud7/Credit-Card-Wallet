@@ -1,6 +1,6 @@
 import { CARD_ASPECT_RATIO } from "@rp/design-tokens";
 
-import { cardTheme, themeBackground } from "@/lib/card-themes";
+import { cardTheme, themeBackground } from "@rp/shared/card-themes";
 import { cn } from "@/lib/utils";
 
 /**

@@ -1,6 +1,6 @@
 import type { CatalogCard, CreditSummary, EarnSummary, components } from "@rp/api-client";
 
-import { formatDate, formatUsd } from "@/lib/format";
+import { formatDate, formatUsd } from "./format";
 
 type Kind = CatalogCard["program"]["kind"];
 type Bonus = NonNullable<CatalogCard["signup_bonus"]>;

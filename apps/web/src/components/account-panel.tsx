@@ -14,7 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton";
 import { api, API_URL } from "@/lib/api";
 import { errorMessage, formText, ME_QUERY_KEY, useMe, type Me } from "@/lib/auth";
-import { formatDate } from "@/lib/format";
+import { formatDate } from "@rp/shared/format";
 
 async function downloadExport() {
   const response = await fetch(`${API_URL}/api/v1/me/export`, { credentials: "include" });
