@@ -2,10 +2,13 @@
 
 import { unwrap, type components } from "@rp/api-client";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import { useCatalogCards } from "@/components/card-picker";
+import { CardSwatch } from "@/components/card-swatch";
 import {
   DEFAULT_SPENDING,
   SELECT_CLASS,
@@ -16,13 +19,16 @@ import {
 } from "@/components/spending-controls";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { InlineNotice } from "@/components/ui/inline-notice";
 import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Section, SectionStack } from "@/components/ui/section";
+import { StatGrid, StatTile } from "@/components/ui/stat-tile";
+import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
 import { formatUsd } from "@/lib/format";
 import { signedUsd, toggle, useDebouncedValue } from "@/lib/recommendations";
+import { cn } from "@/lib/utils";
 
 type Totals = components["schemas"]["WalletTotals"];
 
@@ -34,6 +40,9 @@ const ROWS: { key: keyof Totals; label: string }[] = [
   { key: "net_with_benefits_cents", label: "Net with credits" },
 ];
 
+const PANEL = "rounded-xl bg-card p-5 text-card-foreground shadow-xs ring-1 ring-foreground/8";
+
+/** What if: add catalog cards or take yours out; yearly totals update as you go. */
 export function WhatIfView() {
   const params = useSearchParams();
   const [added, setAdded] = useState<string[]>(() =>
@@ -44,13 +53,9 @@ export function WhatIfView() {
   const [spending, setSpending] = useState<SpendingState>(DEFAULT_SPENDING);
   const wallet = useWalletCards();
 
-  const catalog = useQuery({
-    queryKey: ["catalog", "cards", { sort: "name" }],
-    queryFn: () =>
-      unwrap(api.GET("/api/v1/catalog/cards", { params: { query: { sort: "name" } } })),
-  });
-  const catalogNames = useMemo(
-    () => new Map((catalog.data?.cards ?? []).map((c) => [c.slug, c.name])),
+  const catalog = useCatalogCards();
+  const catalogBySlug = useMemo(
+    () => new Map((catalog.data?.cards ?? []).map((c) => [c.slug, c])),
     [catalog.data],
   );
 
@@ -79,112 +84,127 @@ export function WhatIfView() {
   const data = result.data;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              <h2 className="text-base font-semibold">Your cards</h2>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2 text-sm">
-            {memberCards.length === 0 ? (
-              <p className="text-muted-foreground">
-                No open cards for this member.{" "}
-                <Link href="/wallet" className="underline">
-                  Add cards to your wallet
-                </Link>
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {memberCards.map((c) => {
-                  const out = removed.includes(c.id);
-                  return (
-                    <li key={c.id}>
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={!out}
-                          onChange={() => {
-                            setRemoved((r) => toggle(r, c.id));
-                          }}
-                        />
-                        <span className={out ? "text-muted-foreground line-through" : undefined}>
-                          {c.nickname ?? c.card.name}
-                        </span>
-                      </label>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            <p className="text-xs text-muted-foreground">
-              Untick a card to see your wallet without it.
+    <SectionStack>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className={PANEL}>
+          <h2 className="text-lg font-semibold">Your cards</h2>
+          <p className="text-sm text-muted-foreground">
+            Untick a card to see your wallet without it.
+          </p>
+          {memberCards.length === 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">
+              No open cards here yet.{" "}
+              <Link
+                href="/wallet?add=1"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Add a card
+              </Link>
             </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              <h2 className="text-base font-semibold">Cards to add</h2>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3 text-sm">
-            <form
-              className="flex flex-wrap items-end gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (picker && !added.includes(picker)) setAdded([...added, picker]);
-                setPicker("");
-              }}
-            >
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="add-card">Catalog card</Label>
-                <select
-                  id="add-card"
-                  className={SELECT_CLASS}
-                  value={picker}
-                  onChange={(e) => {
-                    setPicker(e.target.value);
-                  }}
-                >
-                  <option value="">Choose a card</option>
-                  {(catalog.data?.cards ?? []).map((c) => (
-                    <option key={c.slug} value={c.slug} disabled={added.includes(c.slug)}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <Button type="submit" size="sm" disabled={!picker}>
-                Add
-              </Button>
-            </form>
-            {added.length > 0 ? (
-              <ul className="flex flex-wrap gap-2">
-                {added.map((slug) => (
-                  <li key={slug}>
-                    <Badge variant="secondary" className="gap-1">
-                      {catalogNames.get(slug) ?? slug}
-                      <button
-                        type="button"
-                        className="ml-1 rounded-sm px-1 hover:bg-muted"
-                        aria-label={`Take ${catalogNames.get(slug) ?? slug} out`}
-                        onClick={() => {
-                          setAdded((a) => a.filter((s) => s !== slug));
+          ) : (
+            <ul className="mt-3 flex flex-col">
+              {memberCards.map((c) => {
+                const out = removed.includes(c.id);
+                return (
+                  <li key={c.id}>
+                    <label className="flex min-h-11 items-center gap-3 rounded-lg text-sm">
+                      <input
+                        type="checkbox"
+                        className="size-4 accent-primary"
+                        checked={!out}
+                        onChange={() => {
+                          setRemoved((r) => toggle(r, c.id));
                         }}
-                      >
-                        ×
-                      </button>
-                    </Badge>
+                      />
+                      <CardSwatch
+                        issuer={c.card.issuer}
+                        color={c.card.color}
+                        name={c.card.name}
+                        annualFeeCents={c.card.annual_fee_cents}
+                        className={cn(out && "opacity-40")}
+                      />
+                      <span className={out ? "text-muted-foreground line-through" : "font-medium"}>
+                        {c.nickname ?? c.card.name}
+                      </span>
+                    </label>
                   </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+
+        <div className={PANEL}>
+          <h2 className="text-lg font-semibold">Cards to add</h2>
+          <p className="text-sm text-muted-foreground">
+            Try cards from the catalog alongside yours.
+          </p>
+          <form
+            className="mt-3 flex items-end gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (picker && !added.includes(picker)) setAdded([...added, picker]);
+              setPicker("");
+            }}
+          >
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <Label htmlFor="add-card">Catalog card</Label>
+              <select
+                id="add-card"
+                className={cn(SELECT_CLASS, "w-full")}
+                value={picker}
+                onChange={(e) => {
+                  setPicker(e.target.value);
+                }}
+              >
+                <option value="">Choose a card</option>
+                {(catalog.data?.cards ?? []).map((c) => (
+                  <option key={c.slug} value={c.slug} disabled={added.includes(c.slug)}>
+                    {c.name}
+                  </option>
                 ))}
-              </ul>
-            ) : (
-              <p className="text-muted-foreground">No cards added yet.</p>
-            )}
-          </CardContent>
-        </Card>
+              </select>
+            </div>
+            <Button type="submit" disabled={!picker} className="pointer-coarse:h-11">
+              Add
+            </Button>
+          </form>
+          {added.length > 0 ? (
+            <ul className="mt-3 flex flex-col">
+              {added.map((slug) => {
+                const card = catalogBySlug.get(slug);
+                const name = card?.name ?? slug;
+                return (
+                  <li key={slug} className="flex min-h-11 items-center gap-3 text-sm">
+                    {card ? (
+                      <CardSwatch
+                        issuer={card.issuer}
+                        color={card.color}
+                        name={card.name}
+                        annualFeeCents={card.annual_fee_cents}
+                      />
+                    ) : null}
+                    <span className="flex-1 font-medium">{name}</span>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="pointer-coarse:size-11"
+                      aria-label={`Take ${name} out`}
+                      onClick={() => {
+                        setAdded((a) => a.filter((s) => s !== slug));
+                      }}
+                    >
+                      <X aria-hidden="true" />
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-3 text-sm text-muted-foreground">No cards added yet.</p>
+          )}
+        </div>
       </div>
 
       <SpendingControls
@@ -196,140 +216,134 @@ export function WhatIfView() {
         }}
       />
       {"error" in input && spending.source === "profile" ? (
-        <p className="text-sm text-muted-foreground">{input.error}</p>
+        <InlineNotice>{input.error}</InlineNotice>
       ) : null}
 
       {result.isPending && body !== null ? (
-        <Skeleton className="h-64 w-full" />
+        <LoadingBlock variant="tiles" rows={3} label="Working it out" />
       ) : result.isError ? (
-        <p role="alert" className="text-sm text-destructive">
+        <ErrorBlock onRetry={() => void result.refetch()} retrying={result.isFetching}>
           {errorMessage(result.error)}
-        </p>
+        </ErrorBlock>
       ) : data ? (
-        <div className="flex flex-col gap-6" aria-busy={result.isFetching} aria-live="polite">
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                <h2 className="text-base font-semibold">Before and after, per year</h2>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="text-left text-muted-foreground">
-                  <tr>
-                    <th scope="col" className="py-1 pr-3 font-medium">
-                      <span className="sr-only">Measure</span>
-                    </th>
-                    <th scope="col" className="py-1 pr-3 text-right font-medium">
-                      Now
-                    </th>
-                    <th scope="col" className="py-1 pr-3 text-right font-medium">
-                      What-if
-                    </th>
-                    <th scope="col" className="py-1 text-right font-medium">
-                      Change
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ROWS.map((row) => (
-                    <tr key={row.key} className="border-t">
-                      <th scope="row" className="py-1.5 pr-3 text-left font-normal">
-                        {row.label}
-                      </th>
-                      <td className="py-1.5 pr-3 text-right tabular-nums">
-                        {formatUsd(data.before[row.key])}
-                      </td>
-                      <td className="py-1.5 pr-3 text-right tabular-nums">
-                        {formatUsd(data.after[row.key])}
-                      </td>
-                      <td className="py-1.5 text-right font-medium tabular-nums">
-                        {signedUsd(data.delta[row.key])}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {added.length > 0 ? (
-                <p className="mt-3 text-sm">
-                  Overlap: <span className="font-medium">{data.overlap_pct}%</span> of your spending
-                  isn&apos;t improved by the added cards.
-                </p>
-              ) : null}
-            </CardContent>
-          </Card>
+        <div className="flex flex-col gap-10" aria-busy={result.isFetching} aria-live="polite">
+          <StatGrid columns={3}>
+            <StatTile
+              label="Net with credits"
+              value={signedUsd(data.delta.net_with_benefits_cents)}
+              tone={
+                data.delta.net_with_benefits_cents > 0
+                  ? "success"
+                  : data.delta.net_with_benefits_cents < 0
+                    ? "warning"
+                    : "default"
+              }
+              hint="change a year"
+            />
+            <StatTile
+              label="Yearly rewards"
+              value={formatUsd(data.after.rewards_cents)}
+              hint={`now ${formatUsd(data.before.rewards_cents)}`}
+            />
+            <StatTile
+              label="Overlap"
+              value={added.length > 0 ? `${data.overlap_pct}%` : "–"}
+              hint={
+                added.length > 0
+                  ? "of your spending the added cards don't improve"
+                  : "add a card to see it"
+              }
+              className="col-span-2 sm:col-span-1"
+            />
+          </StatGrid>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                <h2 className="text-base font-semibold">Each card&apos;s share</h2>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="text-left text-muted-foreground">
-                  <tr>
-                    <th scope="col" className="py-1 pr-3 font-medium">
-                      Card
+          <Section title="Before and after, per year" card>
+            <table className="w-full text-sm">
+              <thead className="text-left text-muted-foreground">
+                <tr>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    <span className="sr-only">Measure</span>
+                  </th>
+                  <th scope="col" className="py-2 pr-3 text-right font-medium">
+                    Now
+                  </th>
+                  <th scope="col" className="py-2 pr-3 text-right font-medium">
+                    What if
+                  </th>
+                  <th scope="col" className="py-2 text-right font-medium">
+                    Change
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map((row) => (
+                  <tr key={row.key} className="border-t">
+                    <th scope="row" className="py-2 pr-3 text-left font-normal">
+                      {row.label}
                     </th>
-                    <th scope="col" className="py-1 pr-3 text-right font-medium">
-                      Rewards now
-                    </th>
-                    <th scope="col" className="py-1 text-right font-medium">
-                      What-if
-                    </th>
+                    <td className="py-2 pr-3 text-right tabular-nums">
+                      {formatUsd(data.before[row.key])}
+                    </td>
+                    <td className="py-2 pr-3 text-right tabular-nums">
+                      {formatUsd(data.after[row.key])}
+                    </td>
+                    <td className="py-2 text-right font-medium tabular-nums">
+                      {signedUsd(data.delta[row.key])}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {data.cards.map((c) => (
-                    <tr key={c.id} className="border-t">
-                      <th scope="row" className="py-1.5 pr-3 text-left font-normal">
-                        <span className="flex items-center gap-2">
-                          <span
-                            aria-hidden
-                            className="size-3 rounded-sm"
-                            style={{ background: c.color }}
-                          />
-                          {c.name}
-                          {c.status !== "kept" ? (
-                            <Badge variant="outline">
-                              {c.status === "added" ? "Added" : "Removed"}
-                            </Badge>
-                          ) : null}
-                        </span>
-                      </th>
-                      <td className="py-1.5 pr-3 text-right tabular-nums">
-                        {formatUsd(c.before_cents)}
-                      </td>
-                      <td className="py-1.5 text-right tabular-nums">{formatUsd(c.after_cents)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                <h2 className="text-base font-semibold">Why</h2>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
-                {data.reasons.map((r) => (
-                  <li key={r}>{r}</li>
                 ))}
-              </ul>
-            </CardContent>
-          </Card>
-          <ul className="text-xs text-muted-foreground">
-            {data.disclaimers.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
+              </tbody>
+            </table>
+          </Section>
+
+          <Section title="Each card's share" card>
+            <table className="w-full text-sm">
+              <thead className="text-left text-muted-foreground">
+                <tr>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    Card
+                  </th>
+                  <th scope="col" className="py-2 pr-3 text-right font-medium">
+                    Rewards now
+                  </th>
+                  <th scope="col" className="py-2 text-right font-medium">
+                    What if
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.cards.map((c) => (
+                  <tr key={c.id} className="border-t">
+                    <th scope="row" className="py-2 pr-3 text-left font-normal">
+                      <span className="flex flex-wrap items-center gap-2">
+                        {c.name}
+                        {c.status !== "kept" ? (
+                          <Badge variant="outline">
+                            {c.status === "added" ? "Added" : "Removed"}
+                          </Badge>
+                        ) : null}
+                      </span>
+                    </th>
+                    <td className="py-2 pr-3 text-right tabular-nums">
+                      {formatUsd(c.before_cents)}
+                    </td>
+                    <td className="py-2 text-right tabular-nums">{formatUsd(c.after_cents)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Section>
+
+          <Section title="Why" card>
+            <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm">
+              {data.reasons.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </Section>
+          <p className="text-xs text-muted-foreground">{data.disclaimers.join(" ")}</p>
         </div>
       ) : null}
-    </div>
+    </SectionStack>
   );
 }

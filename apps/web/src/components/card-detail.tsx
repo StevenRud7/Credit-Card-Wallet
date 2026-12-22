@@ -2,6 +2,7 @@
 
 import { ApiError, unwrap, type components } from "@rp/api-client";
 import { useQuery } from "@tanstack/react-query";
+import { CreditCard, SearchX } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -10,8 +11,11 @@ import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
 import { ReportDataButton } from "@/components/report-data";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Section as PageSection } from "@/components/ui/section";
+import { StatGrid, StatTile } from "@/components/ui/stat-tile";
+import { LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import {
   bonusText,
@@ -24,7 +28,9 @@ import {
   yearlyCreditCents,
 } from "@/lib/card-format";
 import { formatDate, formatUsd } from "@/lib/format";
+import { compareHref, nextHref } from "@/lib/next-card";
 import { CONFIDENCE } from "@/lib/recommendations";
+import { useHydrated } from "@/lib/use-hydrated";
 
 type Detail = components["schemas"]["CatalogCardDetail"];
 type Source = Detail["sources"][number];
@@ -55,23 +61,34 @@ function hostOf(url: string): string {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2 className="text-base font-semibold">{title}</h2>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="text-sm">{children}</CardContent>
-    </Card>
+    <PageSection title={title} card className="text-sm">
+      {children}
+    </PageSection>
   );
+}
+
+/** The card's best earn line (highest rate that isn't the everywhere rate), for the header. */
+function topRate(card: Detail): { value: string; label: string } | null {
+  const lines = earnLines(card.earn);
+  const byRate = (a: (typeof lines)[number], b: (typeof lines)[number]) =>
+    Number(b.earn.multiplier) - Number(a.earn.multiplier);
+  // Portal-only rates come last: they need booking through the issuer's site.
+  const best =
+    lines.filter((l) => !["base", "portal"].includes(l.earn.match_type)).sort(byRate)[0] ??
+    lines.filter((l) => l.earn.match_type === "portal").sort(byRate)[0];
+  const pick = best ?? lines.find((l) => l.earn.match_type === "base");
+  if (!pick) return null;
+  return { value: rate(pick.earn.multiplier, card.program.kind), label: pick.label };
 }
 
 function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) {
   const kind = card.program.kind;
+  const top = topRate(card);
+  const base = card.earn.find((e) => e.match_type === "base");
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-6 md:flex-row md:items-start">
-        <div className="w-full max-w-sm shrink-0">
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-8 md:flex-row md:items-center">
+        <div className="w-full max-w-md shrink-0 md:w-96">
           <GenericCard
             name={card.name}
             issuer={card.issuer}
@@ -81,10 +98,20 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
             size="lg"
           />
         </div>
-        <div className="flex flex-col gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">{card.name}</h1>
+        <div className="flex min-w-0 flex-col gap-3">
+          <Link
+            href={nextHref({ tab: "browse" })}
+            className="text-sm font-medium text-muted-foreground underline-offset-4 hover:underline"
+          >
+            All cards
+          </Link>
+          <h1 className="text-2xl font-semibold sm:text-3xl">{card.name}</h1>
           <p className="text-muted-foreground">
-            {card.issuer} · {card.network} · {card.program.name}
+            {[
+              card.issuer,
+              ...(card.network === card.issuer ? [] : [card.network]),
+              card.program.name,
+            ].join(" · ")}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <LastVerifiedBadge date={card.last_verified_on} />
@@ -94,34 +121,71 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
               </Badge>
             ) : null}
           </div>
-          <p className="text-sm text-muted-foreground">{disclaimer}</p>
-          <div className="flex flex-wrap gap-3 text-sm">
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Button asChild size="lg">
+              <Link href={compareHref(card.slug)}>Compare with my cards</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href={`/wallet?add=${card.slug}`}>I have this card</Link>
+            </Button>
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <Link
-              href={`/wallet?add=${card.slug}`}
-              className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground hover:bg-primary/80"
+              href={nextHref({ tab: "what-if", add: card.slug })}
+              className="inline-flex min-h-9 items-center underline underline-offset-2 pointer-coarse:min-h-11"
             >
-              Add to my wallet
-            </Link>
-            <Link
-              href={`/fit?card=${card.slug}`}
-              className="rounded-lg border px-3 py-1.5 font-medium hover:bg-muted"
-            >
-              How would this card fit me?
-            </Link>
-            <Link href={`/what-if?add=${card.slug}`} className="self-center underline">
-              Try it in the what-if simulator
+              Try it in What if
             </Link>
             {card.public_url ? (
-              <a href={card.public_url} rel="noopener noreferrer" className="self-center underline">
+              <a
+                href={card.public_url}
+                rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center underline underline-offset-2 pointer-coarse:min-h-11"
+              >
                 Issuer&apos;s card page
               </a>
             ) : null}
           </div>
-          <ReportDataButton entityType="card" slug={card.slug} name={card.name} />
+          <p className="text-xs text-muted-foreground">{disclaimer}</p>
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <StatGrid columns={3}>
+        <StatTile
+          label="Annual fee"
+          value={feeText(card.annual_fee_cents)}
+          hint={
+            card.first_year_fee_cents != null && card.first_year_fee_cents !== card.annual_fee_cents
+              ? `${feeText(card.first_year_fee_cents)} the first year`
+              : undefined
+          }
+        />
+        <StatTile
+          label="Top earn rate"
+          value={top?.value ?? "–"}
+          hint={
+            top
+              ? `${top.label}${base && top.label !== "Everything else" ? `; ${rate(base.multiplier, kind)} everything else` : ""}`
+              : undefined
+          }
+        />
+        <StatTile
+          label="Welcome offer"
+          value={
+            card.signup_bonus
+              ? card.signup_bonus.reward_cents != null
+                ? formatUsd(card.signup_bonus.reward_cents)
+                : card.signup_bonus.reward_points != null
+                  ? `${card.signup_bonus.reward_points.toLocaleString("en-US")} points`
+                  : "Yes"
+              : "None"
+          }
+          hint={card.signup_bonus ? bonusText(card.signup_bonus) : undefined}
+          className="col-span-2 sm:col-span-1"
+        />
+      </StatGrid>
+
+      <div className="grid grid-cols-1 items-start gap-x-6 gap-y-8 lg:grid-cols-2">
         <Section title="Fees">
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             <dt className="text-muted-foreground">Annual fee</dt>
@@ -341,7 +405,11 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
                       {t.ratio_from}:{t.ratio_to}
                     </td>
                     <td className="py-1">
-                      {t.requires_any.length ? t.requires_any.join(" or ") : "Any card"}
+                      {t.requires_any.length ? (
+                        t.requires_any.join(" or ")
+                      ) : (
+                        <span className="whitespace-nowrap">Any card</span>
+                      )}
                       {t.applies_to_this_card ? null : (
                         <span className="block text-xs">Not with this card</span>
                       )}
@@ -369,7 +437,7 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
                     </Badge>
                   )}
                   <span className="block">{r.explanation}</span>
-                  <span className="block text-xs text-muted-foreground">
+                  <span className="block text-xs [overflow-wrap:anywhere] text-muted-foreground">
                     {r.last_reviewed_on ? `Reviewed ${formatDate(r.last_reviewed_on)}` : null}
                     {r.sources.map((url) => (
                       <a key={url} href={url} rel="noopener noreferrer" className="ml-2 underline">
@@ -430,28 +498,40 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
           </ul>
         </Section>
       </div>
+
+      <div className="flex flex-col items-start gap-2 border-t pt-6">
+        <p className="text-sm text-muted-foreground">Something here out of date or wrong?</p>
+        <ReportDataButton entityType="card" slug={card.slug} name={card.name} />
+      </div>
     </div>
   );
 }
 
 export function CardDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const hydrated = useHydrated();
   const query = useQuery({
     queryKey: ["catalog", "card", slug],
     queryFn: () => unwrap(api.GET("/api/v1/catalog/cards/{slug}", { params: { path: { slug } } })),
+    retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 2,
   });
-  if (query.isPending) return <Skeleton className="h-96 w-full" />;
+  // Late-hydrating (reads the URL): keep the first client render equal to the server's.
+  if (!hydrated || query.isPending)
+    return <LoadingBlock variant="panel" label="Loading the card" />;
   if (query.isError) {
     const missing = query.error instanceof ApiError && query.error.status === 404;
     return (
-      <div className="flex flex-col gap-2">
-        <p className="text-sm">
-          {missing ? "We don't have a verified card by that name." : "Couldn't load this card."}
-        </p>
-        <Link href="/cards" className="text-sm underline">
-          Back to cards
-        </Link>
-      </div>
+      <EmptyState
+        icon={missing ? SearchX : CreditCard}
+        title={
+          missing ? "We don't have a verified card by that name" : "We couldn't load this card"
+        }
+        action={
+          <Button asChild>
+            <Link href={nextHref({ tab: "browse" })}>Browse all cards</Link>
+          </Button>
+        }
+      />
     );
   }
   return <DetailBody card={query.data.card} disclaimer={query.data.disclaimer} />;

@@ -2,21 +2,28 @@
 
 import { unwrap, type components } from "@rp/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type SyntheticEvent } from "react";
+import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useId, useState, type ReactNode, type SyntheticEvent } from "react";
 
 import { Field } from "@/components/auth-forms";
+import { useCatalogCards } from "@/components/card-picker";
+import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
-import { MemberPicker } from "@/components/member-picker";
-import { SELECT_CLASS } from "@/components/spending-form";
+import { MemberPicker, useHouseholdMembers } from "@/components/member-picker";
+import { SELECT_CLASS } from "@/components/spending-controls";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
+import { InlineNotice } from "@/components/ui/inline-notice";
 import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Section, SectionStack } from "@/components/ui/section";
+import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
 import { formatDate, formatUsd, todayIso } from "@/lib/format";
+import { compareHref } from "@/lib/next-card";
 import {
   LOAN_TYPES,
   MONTH_STATUS_LABEL,
@@ -34,16 +41,58 @@ import {
   type PlannerProfile,
   type ProfileDraft,
 } from "@/lib/planner";
+import { cn } from "@/lib/utils";
 
 type Application = components["schemas"]["ApplicationOut"];
 
 const MONTH_STYLE: Record<PlanMonth["status"], string> = {
-  pick: "border-primary bg-primary/10",
-  no_pick: "border-border",
-  spacing: "border-dashed border-border bg-muted/50",
-  yearly_limit: "border-dashed border-border bg-muted/50",
-  loan_pause: "border-warning bg-warning/10",
+  pick: "bg-primary-soft ring-primary/30",
+  no_pick: "bg-card ring-foreground/8",
+  spacing: "bg-muted/60 ring-foreground/5",
+  yearly_limit: "bg-muted/60 ring-foreground/5",
+  loan_pause: "bg-warning-soft ring-warning/25",
 };
+
+/** A section that starts closed (settings and history the plan reads). */
+function Disclosure({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <section className="rounded-xl bg-card text-card-foreground shadow-xs ring-1 ring-foreground/8">
+      <h2>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          className="flex min-h-11 w-full items-center gap-3 rounded-xl p-5 text-left focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          onClick={() => {
+            setOpen(!open);
+          }}
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-semibold">{title}</span>
+            <span className="block text-sm text-muted-foreground">{description}</span>
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className={cn("size-5 shrink-0 transition-transform", open && "rotate-180")}
+          />
+        </button>
+      </h2>
+      <div id={id} hidden={!open} className="px-5 pb-5">
+        {children}
+      </div>
+    </section>
+  );
+}
 
 function memberParam(memberId: string): { member_id?: string } {
   return memberId ? { member_id: memberId } : {};
@@ -51,18 +100,23 @@ function memberParam(memberId: string): { member_id?: string } {
 
 function Timeline({ plan }: { plan: Plan }) {
   return (
-    <section aria-labelledby="timeline-title" className="flex flex-col gap-3">
-      <h2 id="timeline-title" className="text-lg font-semibold">
-        Timeline
-      </h2>
+    <Section
+      title="Timeline"
+      description="When to apply, month by month, with the gaps issuer rules and your plans need."
+    >
       <ol className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
         {plan.months.map((m) => (
           <li
             key={m.month}
-            className={`flex min-h-20 flex-col gap-1 rounded-lg border p-2 text-xs ${MONTH_STYLE[m.status]}`}
+            className={cn(
+              "flex min-h-20 flex-col gap-1 rounded-lg p-2.5 text-xs ring-1",
+              MONTH_STYLE[m.status],
+            )}
           >
             <span className="font-medium">{monthLabel(m.month)}</span>
-            <span className="text-muted-foreground">{MONTH_STATUS_LABEL[m.status]}</span>
+            <span className={m.status === "pick" ? "text-primary" : "text-muted-foreground"}>
+              {MONTH_STATUS_LABEL[m.status]}
+            </span>
             {m.pick ? (
               <span className="font-semibold">
                 {m.pick.card.name}
@@ -74,79 +128,112 @@ function Timeline({ plan }: { plan: Plan }) {
           </li>
         ))}
       </ol>
-    </section>
+    </Section>
   );
 }
 
 function Picks({ plan }: { plan: Plan }) {
   const list = picks(plan);
+  const catalog = useCatalogCards();
+  const network = new Map((catalog.data?.cards ?? []).map((c) => [c.slug, c.network]));
   return (
-    <section aria-labelledby="picks-title" className="flex flex-col gap-3">
-      <h2 id="picks-title" className="text-lg font-semibold">
-        Recommended cards
-      </h2>
+    <Section title="Recommended cards" description="Best first-year value for how you spend.">
       {list.length === 0 ? (
-        <p className="text-sm text-muted-foreground">
-          No card fits this plan yet. See &ldquo;Why not now&rdquo; below.
-        </p>
+        <EmptyState headingLevel={3} title="No card fits this plan yet">
+          See &ldquo;Why not now&rdquo; below for what&apos;s holding each card back.
+        </EmptyState>
       ) : (
-        <ol className="flex flex-col gap-3">
-          {list.map(({ month, pick }) => (
-            <li key={pick.card.slug} className="rounded-xl border p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  aria-hidden
-                  className="inline-block size-4 rounded"
-                  style={{ background: pick.card.color }}
+        <ol className="flex flex-col gap-4">
+          {list.map(({ month, pick }, i) => (
+            <li
+              key={pick.card.slug}
+              className={cn(
+                "flex flex-col gap-5 rounded-xl bg-card p-5 shadow-xs ring-1 sm:flex-row",
+                i === 0 ? "ring-primary/30" : "ring-foreground/8",
+              )}
+            >
+              <div className="w-full max-w-52 shrink-0">
+                <GenericCard
+                  name={pick.card.name}
+                  issuer={pick.card.issuer}
+                  network={network.get(pick.card.slug) ?? ""}
+                  color={pick.card.color}
+                  annualFeeCents={pick.card.annual_fee_cents}
+                  size="sm"
+                  className="max-w-none"
                 />
-                <h3 className="font-semibold">{pick.card.name}</h3>
-                <span className="text-sm text-muted-foreground">{pick.card.issuer}</span>
-                <Badge variant="secondary">
-                  {monthLabel(month, "long")} · from {formatDate(pick.apply_on)}
-                </Badge>
-                <LastVerifiedBadge date={pick.card.last_verified_on} />
               </div>
-              <p className="mt-2 text-sm">
-                First-year value about <strong>{formatUsd(pick.value_cents)}</strong>
-              </p>
-              <h4 className="mt-2 text-sm font-medium">Why</h4>
-              <ul className="list-disc pl-5 text-sm">
-                {pick.why.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              {pick.cautions.length > 0 ? (
-                <>
-                  <h4 className="mt-2 text-sm font-medium">Good to know</h4>
-                  <ul className="list-disc pl-5 text-sm text-muted-foreground">
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {i === 0 ? <Badge>Top pick</Badge> : null}
+                  <Badge variant="secondary">
+                    {monthLabel(month, "long")} · from {formatDate(pick.apply_on)}
+                  </Badge>
+                  <LastVerifiedBadge date={pick.card.last_verified_on} />
+                </div>
+                <h3 className="text-lg font-semibold">{pick.card.name}</h3>
+                <p className="text-sm">
+                  First-year value about{" "}
+                  <strong className="tabular-nums">{formatUsd(pick.value_cents)}</strong>
+                </p>
+                <ul className="flex list-disc flex-col gap-0.5 pl-5 text-sm">
+                  {pick.why.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                {pick.cautions.length > 0 ? (
+                  <ul className="flex list-disc flex-col gap-0.5 pl-5 text-sm text-muted-foreground">
                     {pick.cautions.map((line) => (
                       <li key={line}>{line}</li>
                     ))}
                   </ul>
-                </>
-              ) : null}
+                ) : null}
+                <div className="mt-1 flex flex-wrap gap-2">
+                  <Button
+                    asChild
+                    variant={i === 0 ? "default" : "outline"}
+                    className="pointer-coarse:h-11"
+                  >
+                    <Link href={compareHref(pick.card.slug)}>Compare with my cards</Link>
+                  </Button>
+                  <Button asChild variant="ghost" className="pointer-coarse:h-11">
+                    <Link href={`/cards/${pick.card.slug}`}>Card details</Link>
+                  </Button>
+                </div>
+              </div>
             </li>
           ))}
         </ol>
       )}
-    </section>
+    </Section>
   );
 }
+
+const NOT_NOW_LIMIT = 4;
 
 function WhyNotNow({ plan }: { plan: Plan }) {
   const [all, setAll] = useState(false);
   const list = notNow(plan);
-  const shown = all ? list : list.slice(0, 8);
+  const shown = all ? list : list.slice(0, NOT_NOW_LIMIT);
+  if (list.length === 0) return null;
   return (
-    <section aria-labelledby="notnow-title" className="flex flex-col gap-3">
-      <h2 id="notnow-title" className="text-lg font-semibold">
-        Why not now
-      </h2>
-      <ul className="grid gap-3 md:grid-cols-2">
+    <Section
+      title="Why not now"
+      description="Other cards, and what's holding each one back right now."
+    >
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {shown.map((c) => (
-          <li key={c.card.slug} className="flex flex-col gap-2 rounded-xl border p-3 text-sm">
+          <li
+            key={c.card.slug}
+            className="flex flex-col gap-2 rounded-xl bg-card p-4 text-sm shadow-xs ring-1 ring-foreground/8"
+          >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-medium">{c.card.name}</span>
+              <Link
+                href={`/cards/${c.card.slug}`}
+                className="font-medium underline-offset-4 hover:underline"
+              >
+                {c.card.name}
+              </Link>
               <Badge variant={c.status === "allowed" ? "secondary" : "outline"}>
                 {RULE_STATUS_LABEL[c.status]}
               </Badge>
@@ -169,11 +256,12 @@ function WhyNotNow({ plan }: { plan: Plan }) {
           </li>
         ))}
       </ul>
-      {list.length > shown.length || all ? (
+      {list.length > NOT_NOW_LIMIT ? (
         <div>
           <Button
             variant="outline"
-            size="sm"
+            className="pointer-coarse:h-11"
+            aria-expanded={all}
             onClick={() => {
               setAll(!all);
             }}
@@ -182,7 +270,7 @@ function WhyNotNow({ plan }: { plan: Plan }) {
           </Button>
         </div>
       ) : null}
-    </section>
+    </Section>
   );
 }
 
@@ -213,104 +301,100 @@ function ProfileForm({ memberId, profile }: { memberId: string; profile: Planner
     save.mutate(result.body);
   };
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2 className="text-base font-semibold">Your planning settings</h2>
-        </CardTitle>
-        <CardDescription>
-          A score range is enough; we never ask for your exact score. A big loan coming up pauses
-          new cards before it (&ldquo;Before your mortgage&rdquo;).
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="profile-score">Credit score range</Label>
-            <select
-              id="profile-score"
-              className={SELECT_CLASS}
-              value={draft.scoreRange}
-              onChange={(e) => {
-                set("scoreRange")(e.target.value);
-              }}
-            >
-              {SCORE_RANGES.map((s) => (
-                <option key={s.value} value={s.value}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
+    <Disclosure
+      title="Your planning settings"
+      description="Score range, a loan coming up, and how often you open cards."
+    >
+      <p className="mb-4 text-sm text-muted-foreground">
+        A score range is enough; we never ask for your exact score. A big loan coming up pauses new
+        cards before it (&ldquo;Before your mortgage&rdquo;).
+      </p>
+      <form onSubmit={onSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2" noValidate>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="profile-score">Credit score range</Label>
+          <select
+            id="profile-score"
+            className={SELECT_CLASS}
+            value={draft.scoreRange}
+            onChange={(e) => {
+              set("scoreRange")(e.target.value);
+            }}
+          >
+            {SCORE_RANGES.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="profile-loan">Upcoming loan</Label>
+          <select
+            id="profile-loan"
+            className={SELECT_CLASS}
+            value={draft.loanType}
+            onChange={(e) => {
+              set("loanType")(e.target.value);
+            }}
+          >
+            <option value="">None</option>
+            {LOAN_TYPES.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <Field
+          name="loan_date"
+          label="Loan date"
+          type="date"
+          value={draft.loanDate}
+          onChange={(e) => {
+            set("loanDate")(e.target.value);
+          }}
+        />
+        <Field
+          name="pause_months"
+          label="Pause before the loan (months)"
+          inputMode="numeric"
+          value={draft.pauseMonths}
+          onChange={(e) => {
+            set("pauseMonths")(e.target.value);
+          }}
+        />
+        <Field
+          name="max_per_year"
+          label="At most new cards a year"
+          inputMode="numeric"
+          value={draft.maxPerYear}
+          onChange={(e) => {
+            set("maxPerYear")(e.target.value);
+          }}
+        />
+        <Field
+          name="spacing_days"
+          label="Days between applications"
+          inputMode="numeric"
+          value={draft.spacingDays}
+          onChange={(e) => {
+            set("spacingDays")(e.target.value);
+          }}
+        />
+        <div className="flex flex-col gap-2 sm:col-span-2">
+          {(error ?? (save.isError ? errorMessage(save.error) : null)) ? (
+            <p role="alert" className="text-sm text-destructive">
+              {error ?? errorMessage(save.error)}
+            </p>
+          ) : null}
+          <div>
+            <Button type="submit" disabled={save.isPending}>
+              {save.isPending ? "Saving…" : "Save and replan"}
+            </Button>
           </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="profile-loan">Upcoming loan</Label>
-            <select
-              id="profile-loan"
-              className={SELECT_CLASS}
-              value={draft.loanType}
-              onChange={(e) => {
-                set("loanType")(e.target.value);
-              }}
-            >
-              <option value="">None</option>
-              {LOAN_TYPES.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <Field
-            name="loan_date"
-            label="Loan date"
-            type="date"
-            value={draft.loanDate}
-            onChange={(e) => {
-              set("loanDate")(e.target.value);
-            }}
-          />
-          <Field
-            name="pause_months"
-            label="Pause before the loan (months)"
-            inputMode="numeric"
-            value={draft.pauseMonths}
-            onChange={(e) => {
-              set("pauseMonths")(e.target.value);
-            }}
-          />
-          <Field
-            name="max_per_year"
-            label="At most new cards a year"
-            inputMode="numeric"
-            value={draft.maxPerYear}
-            onChange={(e) => {
-              set("maxPerYear")(e.target.value);
-            }}
-          />
-          <Field
-            name="spacing_days"
-            label="Days between applications"
-            inputMode="numeric"
-            value={draft.spacingDays}
-            onChange={(e) => {
-              set("spacingDays")(e.target.value);
-            }}
-          />
-          <div className="flex flex-col gap-2 sm:col-span-2">
-            {(error ?? (save.isError ? errorMessage(save.error) : null)) ? (
-              <p role="alert" className="text-sm text-destructive">
-                {error ?? errorMessage(save.error)}
-              </p>
-            ) : null}
-            <div>
-              <Button type="submit" disabled={save.isPending}>
-                {save.isPending ? "Saving…" : "Save and replan"}
-              </Button>
-            </div>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+        </div>
+      </form>
+    </Disclosure>
   );
 }
 
@@ -366,26 +450,31 @@ function Applications({ memberId }: { memberId: string }) {
       },
     );
   };
+  const count = apps.data?.applications.length ?? 0;
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2 className="text-base font-semibold">Applications</h2>
-        </CardTitle>
-        <CardDescription>
-          Recent applications and when each bonus was paid. Issuer rules (like 5/24 and bonus
-          waiting periods) count them. Cards in your wallet already count by their open date.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
+    <Disclosure
+      title="Applications"
+      description={
+        count > 0
+          ? `${count} recent ${count === 1 ? "application" : "applications"}. Issuer rules count them.`
+          : "Recent applications and bonuses. Issuer rules (like 5/24) count them."
+      }
+    >
+      <div className="flex flex-col gap-4">
+        <p className="text-sm text-muted-foreground">
+          Cards in your wallet already count by their open date.
+        </p>
         {apps.isPending ? (
-          <Skeleton className="h-16 w-full" />
+          <LoadingBlock rows={1} label="Loading applications" />
         ) : (apps.data?.applications ?? []).length === 0 ? (
           <p className="text-sm text-muted-foreground">No applications yet.</p>
         ) : (
           <ul className="flex flex-col gap-2 text-sm">
             {apps.data?.applications.map((a) => (
-              <li key={a.id} className="flex flex-wrap items-center gap-2 rounded-lg border p-2">
+              <li
+                key={a.id}
+                className="flex flex-wrap items-center gap-2 rounded-lg p-2 ring-1 ring-foreground/8"
+              >
                 <span className="font-medium">{a.card?.name ?? a.card_text}</span>
                 <span className="text-muted-foreground">applied {formatDate(a.applied_on)}</span>
                 <Badge variant="outline">{a.result}</Badge>
@@ -397,7 +486,7 @@ function Applications({ memberId }: { memberId: string }) {
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="ml-auto"
+                  className="ml-auto pointer-coarse:h-11"
                   disabled={remove.isPending}
                   onClick={() => {
                     remove.mutate(a.id);
@@ -409,7 +498,7 @@ function Applications({ memberId }: { memberId: string }) {
             ))}
           </ul>
         )}
-        <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
+        <form onSubmit={onSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="app-card">Card</Label>
             <select
@@ -459,15 +548,18 @@ function Applications({ memberId }: { memberId: string }) {
             </div>
           </div>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </Disclosure>
   );
 }
 
+/** The Recommended tab: which card to get and when, with the settings the plan uses. */
 export function PlannerPanel() {
   const router = useRouter();
+  const pathname = usePathname();
   const params = useSearchParams();
   const memberId = params.get("member") ?? "";
+  const household = (useHouseholdMembers().data?.members.length ?? 0) > 1;
   const [months, setMonths] = useState<12 | 24>(12);
   const plan = useQuery({
     queryKey: [...PLANNER_KEY, "plan", memberId, months],
@@ -477,27 +569,34 @@ export function PlannerPanel() {
       ),
   });
   const setMember = (id: string) => {
-    router.replace(id ? `/planner?member=${id}` : "/planner");
+    const next = new URLSearchParams(params.toString());
+    if (id) next.set("member", id);
+    else next.delete("member");
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
   return (
-    <div className="flex flex-col gap-8">
+    <SectionStack>
       <div className="flex flex-wrap items-end gap-4">
-        <div className="w-56">
-          <MemberPicker
-            id="planner-member"
-            label="Plan for"
-            value={memberId}
-            onChange={setMember}
-          />
-        </div>
-        <fieldset className="flex items-center gap-2">
+        {household ? (
+          <div className="w-full sm:w-56">
+            <MemberPicker
+              id="planner-member"
+              label="Plan for"
+              value={memberId}
+              onChange={setMember}
+            />
+          </div>
+        ) : null}
+        <fieldset className="flex items-center gap-1 rounded-lg bg-muted p-1">
           <legend className="sr-only">Months to plan</legend>
           {([12, 24] as const).map((n) => (
             <Button
               key={n}
               size="sm"
-              variant={months === n ? "default" : "outline"}
+              variant={months === n ? "outline" : "ghost"}
               aria-pressed={months === n}
+              className={cn("pointer-coarse:h-10", months === n && "shadow-xs")}
               onClick={() => {
                 setMonths(n);
               }}
@@ -508,47 +607,56 @@ export function PlannerPanel() {
         </fieldset>
       </div>
       {plan.isPending ? (
-        <Skeleton className="h-96 w-full" />
+        <LoadingBlock variant="panel" label="Planning" />
       ) : plan.isError ? (
-        <p role="alert" className="text-sm text-destructive">
+        <ErrorBlock onRetry={() => void plan.refetch()} retrying={plan.isFetching}>
           {errorMessage(plan.error)}
-        </p>
+        </ErrorBlock>
       ) : (
         <>
-          <div className="flex flex-wrap gap-2 text-sm">
-            <Badge variant="secondary">{newCardsText(plan.data.new_cards_24)}</Badge>
-            <Badge variant="outline">
-              Spending about {formatUsd(plan.data.yearly_spend_cents)} a year
-            </Badge>
-            {plan.data.pause_starts_on && plan.data.pause_ends_on ? (
-              <Badge variant="outline">
-                Loan pause {formatDate(plan.data.pause_starts_on)} –{" "}
-                {formatDate(plan.data.pause_ends_on)}
+          <div className="-mt-4 flex flex-col gap-3">
+            <div className="flex flex-wrap gap-2 text-sm">
+              <Badge variant="secondary">{newCardsText(plan.data.new_cards_24)}</Badge>
+              <Badge variant="secondary">
+                Spending about {formatUsd(plan.data.yearly_spend_cents)} a year
               </Badge>
-            ) : null}
-          </div>
-          {plan.data.notes.map((n) => (
-            <p key={n} className="text-sm text-muted-foreground">
-              {n}
-            </p>
-          ))}
-          <Timeline plan={plan.data} />
-          <Picks plan={plan.data} />
-          <WhyNotNow plan={plan.data} />
-          {/* Remounts (fresh form values) when the member or the saved profile changes. */}
-          <ProfileForm
-            key={JSON.stringify(plan.data.profile)}
-            memberId={memberId}
-            profile={plan.data.profile}
-          />
-          <Applications memberId={memberId} />
-          <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-            {plan.data.disclaimers.map((d) => (
-              <p key={d}>{d}</p>
+              {plan.data.pause_starts_on && plan.data.pause_ends_on ? (
+                <Badge variant="outline">
+                  Loan pause {formatDate(plan.data.pause_starts_on)} –{" "}
+                  {formatDate(plan.data.pause_ends_on)}
+                </Badge>
+              ) : null}
+            </div>
+            {plan.data.notes.map((n) => (
+              <InlineNotice
+                key={n}
+                action={
+                  plan.data.yearly_spend_cents === 0 ? (
+                    <Button asChild size="sm" variant="outline">
+                      <Link href="/spending">Add spending</Link>
+                    </Button>
+                  ) : undefined
+                }
+              >
+                {n}
+              </InlineNotice>
             ))}
           </div>
+          <Picks plan={plan.data} />
+          <Timeline plan={plan.data} />
+          <WhyNotNow plan={plan.data} />
+          <div className="flex flex-col gap-4">
+            {/* Remounts (fresh form values) when the member or the saved profile changes. */}
+            <ProfileForm
+              key={JSON.stringify(plan.data.profile)}
+              memberId={memberId}
+              profile={plan.data.profile}
+            />
+            <Applications memberId={memberId} />
+          </div>
+          <p className="text-xs text-muted-foreground">{plan.data.disclaimers.join(" ")}</p>
         </>
       )}
-    </div>
+    </SectionStack>
   );
 }

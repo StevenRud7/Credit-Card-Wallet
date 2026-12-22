@@ -1,33 +1,23 @@
-import { Sparkles } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
 
-import { Button } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/empty-state";
+import { NextCardView } from "@/components/next-card-view";
 import { PageHeader } from "@/components/ui/page-header";
+import { LoadingBlock } from "@/components/ui/status-blocks";
 
 export const metadata: Metadata = { title: "Next card" };
 
-// Placeholder: the next-card page (recommendations and the catalog) replaces this.
 export default function NextCardPage() {
   return (
     <>
       <PageHeader
         title="Next card"
-        description="Which card would add the most to your wallet, based on how you spend."
+        description="Which card to get next, how any card would fit with yours, and the full catalog."
       />
-      <EmptyState
-        icon={Sparkles}
-        title="Recommendations are on their way"
-        action={
-          <Button asChild>
-            <Link href="/cards">Browse all cards</Link>
-          </Button>
-        }
-      >
-        This page will rank the cards that would earn you the most on top of the ones you already
-        have, and show what each one adds and what your wallet already covers.
-      </EmptyState>
+      {/* The tab, card and member come from the URL, known only at request time. */}
+      <Suspense fallback={<LoadingBlock variant="panel" label="Loading" />}>
+        <NextCardView />
+      </Suspense>
     </>
   );
 }

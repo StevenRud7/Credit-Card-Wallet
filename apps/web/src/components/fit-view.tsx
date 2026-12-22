@@ -6,20 +6,27 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { CardPicker, useCatalogCards } from "@/components/card-picker";
+import { GenericCard } from "@/components/generic-card";
+import { LastVerifiedBadge } from "@/components/last-verified-badge";
 import { OverlapChart } from "@/components/overlap-visuals";
 import {
   DEFAULT_SPENDING,
-  SELECT_CLASS,
   SpendingControls,
   spendingInput,
+  useWalletCards,
   type SpendingState,
 } from "@/components/spending-controls";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import { InlineNotice } from "@/components/ui/inline-notice";
+import { Section, SectionStack } from "@/components/ui/section";
+import { StatGrid, StatTile } from "@/components/ui/stat-tile";
+import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
+import { feeText } from "@/lib/card-format";
 import { formatDate, formatUsd } from "@/lib/format";
+import { nextHref } from "@/lib/next-card";
 import {
   centsPerDollar,
   signedUsd,
@@ -27,195 +34,177 @@ import {
   type FitResult,
 } from "@/lib/recommendations";
 
-function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return (
-    <div className="flex flex-col gap-0.5 rounded-lg border p-3">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-lg font-semibold tabular-nums">{value}</dd>
-      {hint ? <dd className="text-xs text-muted-foreground">{hint}</dd> : null}
-    </div>
-  );
+function tone(cents: number) {
+  return cents > 0 ? "success" : cents < 0 ? "warning" : "default";
 }
 
 export function FitResultView({ result }: { result: FitResult }) {
   const gains = result.categories.filter((c) => c.gain_cents !== 0);
   return (
-    <div className="flex flex-col gap-6">
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat
+    <SectionStack>
+      <StatGrid columns={4}>
+        <StatTile
           label="Overlap"
           value={`${result.overlap_pct}%`}
           hint="of your spending it doesn't improve"
         />
-        <Stat
+        <StatTile
           label="Rewards it adds"
           value={signedUsd(result.marginal_rewards_cents)}
+          tone={tone(result.marginal_rewards_cents)}
           hint="a year"
         />
-        <Stat
+        <StatTile
           label="After the annual fee"
           value={signedUsd(result.steady_state_net_cents)}
+          tone={tone(result.steady_state_net_cents)}
           hint={`fee ${formatUsd(result.annual_fee_cents)}`}
         />
-        <Stat
+        <StatTile
           label="First year"
           value={signedUsd(result.first_year_net_cents)}
+          tone={tone(result.first_year_net_cents)}
           hint={`with ${formatUsd(result.first_year_extras_cents)} in extras`}
         />
-      </dl>
+      </StatGrid>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h2 className="text-base font-semibold">Overlap with your cards</h2>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <OverlapChart result={result} />
-        </CardContent>
-      </Card>
+      <Section title="Overlap with your cards" card>
+        <OverlapChart result={result} />
+      </Section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h2 className="text-base font-semibold">Why</h2>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
-            {result.reasons.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h2 className="text-base font-semibold">Gains by category</h2>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="overflow-x-auto">
-          {gains.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              It doesn&apos;t earn more than your current cards in any category.
-            </p>
-          ) : (
-            <table className="w-full text-sm">
-              <caption className="sr-only">
-                Yearly value by category, now and with this card
-              </caption>
-              <thead className="text-left text-muted-foreground">
-                <tr>
-                  <th scope="col" className="py-1 pr-3 font-medium">
-                    Category
-                  </th>
-                  <th scope="col" className="py-1 pr-3 text-right font-medium">
-                    Spend
-                  </th>
-                  <th scope="col" className="py-1 pr-3 text-right font-medium">
-                    Now
-                  </th>
-                  <th scope="col" className="py-1 pr-3 text-right font-medium">
-                    With it
-                  </th>
-                  <th scope="col" className="py-1 text-right font-medium">
-                    Change
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {gains.map((c) => (
-                  <tr key={c.category.slug} className="border-t">
-                    <th scope="row" className="py-1.5 pr-3 text-left font-normal">
-                      {c.category.name}
-                      {c.best_before ? (
-                        <span className="block text-xs text-muted-foreground">
-                          now on {c.best_before}
-                        </span>
-                      ) : null}
-                    </th>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">
-                      {formatUsd(c.spend_cents)}
-                    </td>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">
-                      {formatUsd(c.before_cents)}{" "}
-                      <span className="text-xs text-muted-foreground">
-                        {centsPerDollar(c.before_cents, c.spend_cents)}
-                      </span>
-                    </td>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">
-                      {formatUsd(c.after_cents)}{" "}
-                      <span className="text-xs text-muted-foreground">
-                        {centsPerDollar(c.after_cents, c.spend_cents)}
-                      </span>
-                    </td>
-                    <td className="py-1.5 text-right font-medium tabular-nums">
-                      {signedUsd(c.gain_cents)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h2 className="text-base font-semibold">First-year extras</h2>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-            <dt className="text-muted-foreground">Sign-up bonus</dt>
-            <dd>
-              {result.signup_bonus_reachable === null
-                ? "None listed"
-                : `${formatUsd(result.signup_bonus_cents)}${
-                    result.signup_bonus_reachable
-                      ? ""
-                      : " (more than you usually spend in the time allowed)"
-                  }`}
-            </dd>
-            <dt className="text-muted-foreground">Credits and awards</dt>
-            <dd>{formatUsd(result.benefits_cents)} a year at your usage</dd>
-            <dt className="text-muted-foreground">First-year fee</dt>
-            <dd>{formatUsd(result.first_year_fee_cents)}</dd>
-          </dl>
-          {result.new_programs.length > 0 ? (
-            <p className="mt-3 text-sm">
-              New program: {result.new_programs.map((p) => p.name).join(", ")}
-            </p>
-          ) : null}
-          {result.pooling_unlocks.map((p) => (
-            <p key={p.user_card_id} className="mt-1 text-sm">
-              Your {p.card_name} would earn {p.to_program.name} instead of {p.from_program.name} (
-              {signedUsd(p.extra_cents)} a year).
-            </p>
+      <Section title="Why" card>
+        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm">
+          {result.reasons.map((r) => (
+            <li key={r}>{r}</li>
           ))}
-        </CardContent>
-      </Card>
-    </div>
+        </ul>
+      </Section>
+
+      <Section title="Gains by category" card>
+        {gains.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            It doesn&apos;t earn more than your current cards in any category.
+          </p>
+        ) : (
+          <table className="w-full text-sm">
+            <caption className="sr-only">Yearly value by category, now and with this card</caption>
+            <thead className="text-left text-muted-foreground">
+              <tr>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  Category
+                </th>
+                <th scope="col" className="hidden py-2 pr-3 text-right font-medium sm:table-cell">
+                  Spend
+                </th>
+                <th scope="col" className="py-2 pr-3 text-right font-medium">
+                  Now
+                </th>
+                <th scope="col" className="py-2 pr-3 text-right font-medium">
+                  With it
+                </th>
+                <th scope="col" className="py-2 text-right font-medium">
+                  Change
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {gains.map((c) => (
+                <tr key={c.category.slug} className="border-t">
+                  <th scope="row" className="py-2 pr-3 text-left font-normal">
+                    {c.category.name}
+                    {c.best_before ? (
+                      <span className="block text-xs text-muted-foreground">
+                        now on {c.best_before}
+                      </span>
+                    ) : null}
+                  </th>
+                  <td className="hidden py-2 pr-3 text-right tabular-nums sm:table-cell">
+                    {formatUsd(c.spend_cents)}
+                  </td>
+                  <td className="py-2 pr-3 text-right tabular-nums">
+                    {formatUsd(c.before_cents)}
+                    <span className="block text-xs text-muted-foreground">
+                      {centsPerDollar(c.before_cents, c.spend_cents)}
+                    </span>
+                  </td>
+                  <td className="py-2 pr-3 text-right tabular-nums">
+                    {formatUsd(c.after_cents)}
+                    <span className="block text-xs text-muted-foreground">
+                      {centsPerDollar(c.after_cents, c.spend_cents)}
+                    </span>
+                  </td>
+                  <td className="py-2 text-right font-medium tabular-nums">
+                    {signedUsd(c.gain_cents)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </Section>
+
+      <Section title="First-year extras" card>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+          <dt className="text-muted-foreground">Sign-up bonus</dt>
+          <dd>
+            {result.signup_bonus_reachable === null
+              ? "None listed"
+              : `${formatUsd(result.signup_bonus_cents)}${
+                  result.signup_bonus_reachable
+                    ? ""
+                    : " (more than you usually spend in the time allowed)"
+                }`}
+          </dd>
+          <dt className="text-muted-foreground">Credits and awards</dt>
+          <dd>{formatUsd(result.benefits_cents)} a year at your usage</dd>
+          <dt className="text-muted-foreground">First-year fee</dt>
+          <dd>{formatUsd(result.first_year_fee_cents)}</dd>
+        </dl>
+        {result.new_programs.length > 0 ? (
+          <p className="mt-3 text-sm">
+            New program: {result.new_programs.map((p) => p.name).join(", ")}
+          </p>
+        ) : null}
+        {result.pooling_unlocks.map((p) => (
+          <p key={p.user_card_id} className="mt-1 text-sm">
+            Your {p.card_name} would earn {p.to_program.name} instead of {p.from_program.name} (
+            {signedUsd(p.extra_cents)} a year).
+          </p>
+        ))}
+      </Section>
+    </SectionStack>
   );
 }
 
+/**
+ * Compare a card: what one catalog card adds to the cards you hold, on your spending.
+ * The card is `?card=<slug>`; `?category=<slug>` suggests cards strong there.
+ */
 export function FitView() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const slug = params.get("card") ?? "";
+  const category = params.get("category") ?? "";
   const [spending, setSpending] = useState<SpendingState>(DEFAULT_SPENDING);
   const settled = useDebouncedValue(spending, 400);
   const input = spendingInput(settled);
 
-  const catalog = useQuery({
-    queryKey: ["catalog", "cards", { sort: "name" }],
-    queryFn: () =>
-      unwrap(api.GET("/api/v1/catalog/cards", { params: { query: { sort: "name" } } })),
-  });
+  const catalog = useCatalogCards();
+  const wallet = useWalletCards();
+  const held = (wallet.data?.cards ?? [])
+    .filter((c) => c.status === "open")
+    .map((c) => c.card.slug);
+  const card = catalog.data?.cards.find((c) => c.slug === slug);
+
+  const setCard = (next: string) => {
+    const query = new URLSearchParams(params.toString());
+    query.set("tab", "compare");
+    if (next) query.set("card", next);
+    else query.delete("card");
+    router.replace(`${pathname}?${query.toString()}`, { scroll: false });
+  };
+
   const body = "error" in input || !slug ? null : { ...input, card_slugs: [slug] };
   const fit = useQuery({
     queryKey: ["recommendations", "fit", body],
@@ -226,74 +215,97 @@ export function FitView() {
     enabled: body !== null,
     placeholderData: keepPreviousData,
   });
-
   const result = fit.data?.results[0];
+
+  if (!slug) {
+    return (
+      <Section
+        title="Compare a card with yours"
+        description="Pick any card to see what it would add to the cards you already have, on your own spending."
+        card
+      >
+        <CardPicker onPick={setCard} category={category} exclude={held} />
+      </Section>
+    );
+  }
+
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="fit-card">Card</Label>
-          <select
-            id="fit-card"
-            className={SELECT_CLASS}
-            value={slug}
-            onChange={(e) => {
-              const next = new URLSearchParams(params);
-              next.set("card", e.target.value);
-              router.replace(`${pathname}?${next.toString()}`);
-            }}
-          >
-            <option value="">Choose a card</option>
-            {(catalog.data?.cards ?? []).map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        {slug ? (
-          <div className="flex gap-3 text-sm">
-            <Link href={`/cards/${slug}`} className="underline">
-              Card details
-            </Link>
-            <Link href={`/what-if?add=${slug}`} className="underline">
-              Try it in the what-if simulator
-            </Link>
+    <SectionStack>
+      <div className="flex flex-col gap-5 rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:flex-row sm:items-center">
+        {card ? (
+          <div className="w-full max-w-56 shrink-0">
+            <GenericCard
+              name={card.name}
+              issuer={card.issuer}
+              network={card.network}
+              color={card.color}
+              annualFeeCents={card.annual_fee_cents}
+              size="md"
+            />
           </div>
         ) : null}
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <h2 className="text-lg font-semibold">{card?.name ?? "This card"} with your cards</h2>
+          {card ? (
+            <p className="text-sm text-muted-foreground">
+              {card.issuer} · {feeText(card.annual_fee_cents)}
+            </p>
+          ) : null}
+          {card ? <LastVerifiedBadge date={card.last_verified_on} /> : null}
+          <div className="mt-1 flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              className="pointer-coarse:h-11"
+              onClick={() => {
+                setCard("");
+              }}
+            >
+              Choose another card
+            </Button>
+            <Button asChild variant="ghost" className="pointer-coarse:h-11">
+              <Link href={`/cards/${slug}`}>Card details</Link>
+            </Button>
+            <Button asChild variant="ghost" className="pointer-coarse:h-11">
+              <Link href={nextHref({ tab: "what-if", add: slug })}>Try it in What if</Link>
+            </Button>
+          </div>
+        </div>
       </div>
+
       <SpendingControls value={spending} onChange={setSpending} />
       {"error" in input && spending.source === "profile" ? (
-        <p className="text-sm text-muted-foreground">{input.error}</p>
+        <InlineNotice>{input.error}</InlineNotice>
       ) : null}
-      {!slug ? (
-        <p className="text-sm text-muted-foreground">Choose a card to see how it fits.</p>
-      ) : fit.isPending && body !== null ? (
-        <Skeleton className="h-64 w-full" />
+
+      {fit.isPending && body !== null ? (
+        <LoadingBlock variant="tiles" rows={4} label="Comparing" />
       ) : fit.isError ? (
-        <p role="alert" className="text-sm text-destructive">
+        <ErrorBlock onRetry={() => void fit.refetch()} retrying={fit.isFetching}>
           {errorMessage(fit.error)}
-        </p>
+        </ErrorBlock>
       ) : result && fit.data ? (
-        <div className="flex flex-col gap-4" aria-busy={fit.isFetching}>
+        <div className="flex flex-col gap-6" aria-busy={fit.isFetching}>
           <p className="text-sm text-muted-foreground">
-            {result.card.name} for {fit.data.member.name}, on {formatUsd(fit.data.spend_cents)} of{" "}
+            For {fit.data.member.name}, on {formatUsd(fit.data.spend_cents)} of{" "}
             {fit.data.spending_source === "profile" ? "yearly budget" : "spending"} from{" "}
             {formatDate(fit.data.period_start)} to {formatDate(fit.data.period_end)}.
           </p>
           {fit.data.spend_cents === 0 ? (
-            <p className="text-sm">
-              No spending to analyze yet. Log some spending, or enter a yearly budget above.
-            </p>
+            <InlineNotice
+              title="No spending to compare yet"
+              action={
+                <Button asChild size="sm" variant="outline">
+                  <Link href="/spending">Add spending</Link>
+                </Button>
+              }
+            >
+              Add your spending, or switch to a yearly budget above.
+            </InlineNotice>
           ) : null}
           <FitResultView result={result} />
-          <ul className="text-xs text-muted-foreground">
-            {fit.data.disclaimers.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
+          <p className="text-xs text-muted-foreground">{fit.data.disclaimers.join(" ")}</p>
         </div>
       ) : null}
-    </div>
+    </SectionStack>
   );
 }
