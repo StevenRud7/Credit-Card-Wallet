@@ -111,6 +111,7 @@ def _key(entry: BaseModel) -> Any:
             m.get("merchant"),
             data.get("portal_only"),
             data.get("intro_months"),
+            data.get("apple_pay_only", False),
         )
     if "id" in data:
         return ("id", data["id"])
@@ -144,7 +145,9 @@ def _evolve[E: Effective](
             out.append(e.model_copy(update={"valid_to": today}))
         if replacement is None:
             log.append(
-                ChangelogEntry(date=today, card=slug, summary=f"{label} removed: {_describe(e)}")
+                ChangelogEntry(
+                    date=today, card=slug, summary=_clip(f"{label} removed: {_describe(e)}")
+                )
             )
     for key, e in new_by_key.items():
         prev = open_old.get(key)
@@ -152,17 +155,37 @@ def _evolve[E: Effective](
             continue
         out.append(e.model_copy(update={"valid_from": today}))
         summary = (
-            f"{label} changed: {_describe(prev)} -> {_describe(e)}"
+            f"{label} changed ({_describe(e)}): {_changed_fields(prev, e)}"
             if prev
             else f"{label} added: {_describe(e)}"
         )
-        log.append(ChangelogEntry(date=today, card=slug, summary=summary))
+        log.append(ChangelogEntry(date=today, card=slug, summary=_clip(summary)))
     return out
 
 
-def _describe(entry: BaseModel | None) -> str:
-    if entry is None:
-        return "—"
+# The database's changelog summary column holds 300 characters.
+SUMMARY_MAX = 300
+_SHORT = 40
+
+
+def _clip(text: str) -> str:
+    return text if len(text) <= SUMMARY_MAX else text[: SUMMARY_MAX - 1].rstrip() + "…"
+
+
+def _changed_fields(old: BaseModel, new: BaseModel) -> str:
+    """Which fields changed; short values show old -> new (long ones, like notes, don't)."""
+    before, after = _values(old), _values(new)
+    parts = []
+    for name in sorted(before.keys() | after.keys()):
+        a, b = before.get(name), after.get(name)
+        if a == b:
+            continue
+        shown = f"{name}: {a} -> {b}"
+        parts.append(shown if len(str(a)) <= _SHORT and len(str(b)) <= _SHORT else name)
+    return "; ".join(parts)
+
+
+def _describe(entry: BaseModel) -> str:
     data = _values(entry)
     if "match" in data:
         m = data["match"]
@@ -173,7 +196,25 @@ def _describe(entry: BaseModel | None) -> str:
         return f"{data['name']} ${data['amount_cents'] / 100:,.2f}"
     if "points" in data and "name" in data:
         return f"{data['name']} ({data['points']:,} points)"
+    if "min_spend_cents" in data:
+        return _describe_bonus(data)
     return str({k: v for k, v in data.items() if v not in (None, [], {})})
+
+
+def _describe_bonus(data: dict[str, Any]) -> str:
+    reward = data.get("reward") or {}
+    parts = []
+    if reward.get("points"):
+        parts.append(f"{reward['points']:,} points")
+    elif reward.get("cents"):
+        parts.append(f"${reward['cents'] / 100:,.2f}")
+    if data.get("rewards_match"):
+        m = data["rewards_match"]
+        parts.append(f"{m['multiplier']}x rewards match for {m['days']} days")
+    return (
+        f"{' + '.join(parts)} after ${data['min_spend_cents'] / 100:,.2f} "
+        f"in {data['window_days']} days"
+    )
 
 
 def promote(

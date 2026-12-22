@@ -131,7 +131,7 @@ def check_card(
             if cat not in categories:
                 problems.append(f"credit {c.id} hints unknown category {cat!r}")
     for b in card.signup_bonuses:
-        if b.reward.program and b.reward.program not in catalog.program_slugs:
+        if b.reward and b.reward.program and b.reward.program not in catalog.program_slugs:
             problems.append(f"sign-up bonus uses unknown program {b.reward.program!r}")
     for opt in card.choice_options:
         for cat in opt.categories:
@@ -167,6 +167,7 @@ def check_card(
                         e.match.merchant,
                         e.portal_only,
                         e.intro_months,
+                        e.apple_pay_only,
                     ),
                     e,
                 )

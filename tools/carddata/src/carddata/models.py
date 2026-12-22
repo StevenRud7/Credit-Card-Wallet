@@ -419,6 +419,9 @@ class Earn(Effective):
     min_transaction_cents: int | None = Field(default=None, gt=0)
     # Only during the first N months after account opening (intro rates).
     intro_months: int | None = Field(default=None, gt=0)
+    # Only when paying with Apple Pay (Apple Card's 2% and most of its 3% merchants). Users
+    # who don't pay with Apple Pay can switch these rules off for their card.
+    apple_pay_only: bool = False
     # The rate is set by the card's other spend in the billing cycle as a % of this
     # category's spend (Bilt housing). Below the lowest tier: 0x.
     ratio_tiers: list[RatioTier] = Field(default_factory=list)
@@ -485,13 +488,30 @@ class BonusReward(Strict):
         return self
 
 
+class RewardsMatch(Strict):
+    """A first-year rewards match (Discover's Cashback Match): `multiplier` x every reward
+    the card earns in its first `days` days (the open date is day 1), paid after that."""
+
+    multiplier: Decimal = Field(gt=0)
+    days: int = Field(default=365, gt=0)
+
+
 class SignupBonus(Effective):
-    reward: BonusReward
+    # A fixed reward, a rewards match, or both. A match alone has no minimum spend
+    # (min_spend_cents 0) and its window is the match period.
+    reward: BonusReward | None = None
+    rewards_match: RewardsMatch | None = None
     min_spend_cents: int = Field(ge=0)
     window_days: int = Field(gt=0)
     conditions: dict[str, Any] = Field(default_factory=dict)
     eligibility_notes: str | None = None
     is_public_offer: bool = True
+
+    @model_validator(mode="after")
+    def _has_reward(self) -> SignupBonus:
+        if self.reward is None and self.rewards_match is None:
+            raise ValueError("a sign-up bonus needs a reward, a rewards_match, or both")
+        return self
 
 
 class ChangeFrequency(StrEnum):

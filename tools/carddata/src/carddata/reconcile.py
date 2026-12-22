@@ -81,7 +81,12 @@ def _bonus(snapshot: UpstreamSnapshot) -> str | None:
     b = snapshot.signup_bonus
     if b is None:
         return None
-    reward = f"{b.reward.points:,} pts" if b.reward.points else _cents(b.reward.cents)
+    if b.reward is None:
+        reward = "a rewards match"
+    elif b.reward.points:
+        reward = f"{b.reward.points:,} pts"
+    else:
+        reward = _cents(b.reward.cents)
     return f"{reward} after {_cents(b.min_spend_cents)} in {b.window_days} days"
 
 

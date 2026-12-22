@@ -349,12 +349,14 @@ async def _seed_card(
              "merchant_id": need("merchant", e.match.merchant),
              "cap_group_id": cap_id(e.cap_group, e.valid_from),
              "requires_activation": e.requires_activation, "portal_only": e.portal_only,
+             "apple_pay_only": e.apple_pay_only,
              "min_transaction_cents": e.min_transaction_cents, "intro_months": e.intro_months,
              "ratio_tiers": [t.model_dump(mode="json") for t in e.ratio_tiers],
              "notes": e.notes, "valid_from": e.valid_from, "valid_to": e.valid_to}
             for e in spec.earn
         ],
-        ("match_type", "category_id", "merchant_id", "portal_only", "intro_months", "valid_from"),
+        ("match_type", "category_id", "merchant_id", "portal_only", "intro_months",
+         "apple_pay_only", "valid_from"),
         append_only, report, "earn rule", spec.last_verified_on,
     )  # fmt: skip
     await _sync_rows(
@@ -383,8 +385,11 @@ async def _seed_card(
     await _sync_rows(
         session, SignupBonus, card,
         [
-            {"reward_points": b.reward.points, "reward_cents": b.reward.cents,
-             "program_id": need("program", b.reward.program),
+            {"reward_points": b.reward.points if b.reward else None,
+             "reward_cents": b.reward.cents if b.reward else None,
+             "program_id": need("program", b.reward.program if b.reward else None),
+             "match_multiplier": b.rewards_match.multiplier if b.rewards_match else None,
+             "match_days": b.rewards_match.days if b.rewards_match else None,
              "min_spend_cents": b.min_spend_cents, "window_days": b.window_days,
              "extra_conditions": b.conditions, "eligibility_notes": b.eligibility_notes,
              "is_public_offer": b.is_public_offer,

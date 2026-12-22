@@ -200,11 +200,16 @@ def review(
     for c in draft.credits:
         typer.echo(f"  credit: {c.name} ${c.amount_cents / 100:,.2f} {c.frequency.value}")
     for b in draft.signup_bonuses:
-        reward = (
-            f"{b.reward.points:,} pts"
-            if b.reward.points
-            else f"${(b.reward.cents or 0) / 100:,.2f}"
-        )
+        parts = []
+        if b.reward and b.reward.points:
+            parts.append(f"{b.reward.points:,} pts")
+        elif b.reward:
+            parts.append(f"${(b.reward.cents or 0) / 100:,.2f}")
+        if b.rewards_match:
+            parts.append(
+                f"{b.rewards_match.multiplier}x rewards match ({b.rewards_match.days} days)"
+            )
+        reward = " + ".join(parts)
         typer.echo(
             f"  bonus: {reward} after ${b.min_spend_cents / 100:,.2f} in {b.window_days} days"
         )

@@ -380,6 +380,11 @@
           "default": null,
           "title": "Intro Months"
         },
+        "apple_pay_only": {
+          "default": false,
+          "title": "Apple Pay Only",
+          "type": "boolean"
+        },
         "ratio_tiers": {
           "items": {
             "$ref": "#/$defs/RatioTier"
@@ -790,6 +795,35 @@
       "title": "ResetBasis",
       "type": "string"
     },
+    "RewardsMatch": {
+      "additionalProperties": false,
+      "description": "A first-year rewards match (Discover's Cashback Match): `multiplier` x every reward\nthe card earns in its first `days` days (the open date is day 1), paid after that.",
+      "properties": {
+        "multiplier": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Multiplier"
+        },
+        "days": {
+          "default": 365,
+          "exclusiveMinimum": 0,
+          "title": "Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "multiplier"
+      ],
+      "title": "RewardsMatch",
+      "type": "object"
+    },
     "SignupBonus": {
       "additionalProperties": false,
       "properties": {
@@ -812,7 +846,26 @@
           "title": "Valid To"
         },
         "reward": {
-          "$ref": "#/$defs/BonusReward"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BonusReward"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rewards_match": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RewardsMatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "min_spend_cents": {
           "minimum": 0,
@@ -849,7 +902,6 @@
       },
       "required": [
         "valid_from",
-        "reward",
         "min_spend_cents",
         "window_days"
       ],

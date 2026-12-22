@@ -192,12 +192,13 @@ def merge_draft(card: CardFile, known_issuers: set[str], today: date) -> CardFil
     bonus_snaps = [s for _, s in ordered if s.signup_bonus is not None]
     bonus_snap = max(bonus_snaps, key=lambda s: s.signup_bonus.valid_from) if bonus_snaps else None  # type: ignore[union-attr]
     bonuses = [bonus_snap.signup_bonus] if bonus_snap and bonus_snap.signup_bonus else []
-    if bonuses and bonuses[0].reward.points is not None and bonuses[0].reward.program != program:
+    first_reward = bonuses[0].reward if bonuses else None
+    if first_reward and first_reward.points is not None and first_reward.program != program:
         notes.append(
-            f"bonus program {bonuses[0].reward.program!r} from {bonus_snap.ref.split(':')[0]} "  # type: ignore[union-attr]
+            f"bonus program {first_reward.program!r} from {bonus_snap.ref.split(':')[0]} "  # type: ignore[union-attr]
             f"aligned to the card's program {program!r}"
         )
-        reward = bonuses[0].reward.model_copy(update={"program": program})
+        reward = first_reward.model_copy(update={"program": program})
         bonuses = [bonuses[0].model_copy(update={"reward": reward})]
     if bonus_snap is not None:
         prov["signup_bonuses[0]"] = _prov(bonus_snap)

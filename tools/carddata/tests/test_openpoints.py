@@ -52,6 +52,7 @@ def test_import_maps_cards_and_filters_business(paths: DataPaths) -> None:
     assert targets["portal:travel_general"] == Decimal(5)
     assert targets["category:online_groceries"] == Decimal(3)
     assert snap.signup_bonus is not None
+    assert snap.signup_bonus.reward is not None
     assert snap.signup_bonus.reward.points == 75000
     # Sources are plain issuer URLs, never Wayback or tracking links.
     assert snap.sources
