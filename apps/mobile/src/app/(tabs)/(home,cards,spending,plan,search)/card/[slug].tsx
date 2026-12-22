@@ -1,5 +1,3 @@
-import { Placeholder } from "@/components/placeholder";
+import { CardDetailScreen } from "@/features/catalog/card-detail-screen";
 
-export default function CatalogCardScreen() {
-  return <Placeholder title="Card details" />;
-}
+export default CardDetailScreen;
