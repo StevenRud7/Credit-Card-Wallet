@@ -39,6 +39,18 @@ describe("design tokens", () => {
         [c.destructive, c.background],
         [c.success, c.background],
         [c.warning, c.background],
+        [c.success, c.card],
+        [c.warning, c.card],
+        [c.destructive, c.card],
+        [c.mutedForeground, c.card],
+        [c.primary, c.card],
+        [c.primary, c.background],
+        [c.mutedForeground, c.secondary],
+        [c.primary, c.primarySoft],
+        [c.success, c.successSoft],
+        [c.warning, c.warningSoft],
+        [c.destructive, c.destructiveSoft],
+        [c.foreground, c.primarySoft],
       ];
       for (const [fg, bg] of pairs) {
         expect(contrastRatio(fg, bg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(AA_TEXT);
@@ -52,6 +64,13 @@ describe("design tokens", () => {
       }
     });
   }
+
+  it("earned, missed and optimal are three distinct hues", () => {
+    for (const theme of Object.values(themes)) {
+      const { earned, missed, optimal } = theme.chart;
+      expect(new Set([earned, missed, optimal]).size).toBe(3);
+    }
+  });
 
   it("light and dark define the same keys", () => {
     expect(Object.keys(dark.colors).sort()).toEqual(Object.keys(light.colors).sort());
