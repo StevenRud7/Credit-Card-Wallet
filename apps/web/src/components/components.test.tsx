@@ -16,7 +16,29 @@ describe("GenericCard", () => {
     expect(card).toHaveTextContent("Gold Card");
     expect(card).toHaveTextContent("American Express");
     expect(card).toHaveTextContent("Amex");
-    expect(container.querySelector("img, svg, picture")).toBeNull();
+    expect(container.querySelector("img, picture, image")).toBeNull();
+    // Only decorative glyphs (the contactless mark), hidden from assistive tech.
+    for (const svg of container.querySelectorAll("svg")) {
+      expect(svg).toHaveAttribute("aria-hidden");
+      expect(svg.querySelector("text")).toBeNull();
+    }
+  });
+
+  it.each(["sm", "md", "lg"] as const)("renders at size %s with the new optional props", (size) => {
+    const { container } = render(
+      <GenericCard
+        name="Venture X"
+        issuer="Capital One"
+        network="Visa"
+        color="#2f4858"
+        annualFeeCents={39500}
+        size={size}
+      />,
+    );
+    const card = screen.getByRole("img", { name: "Venture X by Capital One, Visa" });
+    expect(card).toHaveAttribute("data-issuer", "capital-one");
+    expect(card).toHaveAttribute("data-material", "metal");
+    expect(container.textContent).not.toMatch(/\d/);
   });
 
   it("never renders digits that could look like a card number", () => {

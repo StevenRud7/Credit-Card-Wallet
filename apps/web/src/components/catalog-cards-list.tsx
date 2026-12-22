@@ -54,6 +54,7 @@ function CatalogCardItem({ card }: { card: CatalogCard }) {
           issuer={card.issuer}
           network={card.network}
           color={card.color}
+          annualFeeCents={card.annual_fee_cents}
         />
       </Link>
       <div className="flex flex-wrap items-center gap-2">

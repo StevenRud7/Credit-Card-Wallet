@@ -77,6 +77,8 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
             issuer={card.issuer}
             network={card.network}
             color={card.color}
+            annualFeeCents={card.annual_fee_cents}
+            size="lg"
           />
         </div>
         <div className="flex flex-col gap-3">

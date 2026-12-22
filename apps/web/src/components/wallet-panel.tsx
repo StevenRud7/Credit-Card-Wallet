@@ -421,6 +421,7 @@ function WalletItem({ item }: { item: WalletCard }) {
         network={item.card.network}
         color={item.card.color}
         nickname={item.nickname ?? undefined}
+        annualFeeCents={item.card.annual_fee_cents}
       />
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={closed ? "outline" : "secondary"}>{STATUS_LABEL[item.status]}</Badge>
