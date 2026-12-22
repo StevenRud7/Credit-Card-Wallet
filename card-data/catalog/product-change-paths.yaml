@@ -108,3 +108,18 @@ product_change_paths:
     sources:
       - https://frequentmiler.com/downgrade-paths-how-to-keep-your-card-but-break-up-with-your-annual-fee-or-find-a-better-fit/
       - https://onemileatatime.com/reviews/credit-cards/downgrade-product-change-credit-cards/
+  - from_card: bank-of-america-premium-rewards-elite
+    to_card: bank-of-america-customized-cash-rewards
+    kind: downgrade
+    confidence: widely_reported
+    notes: Frequent Miler (2026-09-25) - "You can downgrade to the Bank of America Customized
+      Cash card or the Bank of America Unlimited Cash card"; not to a co-branded card.
+    sources:
+      - https://frequentmiler.com/downgrade-paths-how-to-keep-your-card-but-break-up-with-your-annual-fee-or-find-a-better-fit/
+  - from_card: bank-of-america-premium-rewards-elite
+    to_card: bank-of-america-unlimited-cash-rewards
+    kind: downgrade
+    confidence: widely_reported
+    notes: Frequent Miler (2026-09-25), as above.
+    sources:
+      - https://frequentmiler.com/downgrade-paths-how-to-keep-your-card-but-break-up-with-your-annual-fee-or-find-a-better-fit/

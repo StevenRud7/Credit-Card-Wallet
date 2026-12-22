@@ -1,0 +1,111 @@
+slug: bank-of-america-premium-rewards-elite
+name: Bank of America Premium Rewards Elite
+issuer: bank-of-america
+network: visa
+card_kind: personal
+program: boa-points
+color: "#3a3324"
+status: available
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 55000
+    first_year_fee_cents: 55000
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "1.5"
+    notes: BofA Rewards members earn a relationship bonus on every purchase (not modelled)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: travel_general
+    multiplier: "2"
+    notes: Travel purchases, unlimited
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: dining
+    multiplier: "2"
+    notes: Dining purchases, unlimited
+credits:
+  - valid_from: "2026-12-22"
+    id: airline-incidental-credit
+    name: Airline incidental credit
+    amount_cents: 30000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - baggage
+        - seat upgrade
+        - lounge
+      categories:
+        - airfare
+    notes: Up to $300 a year for airline incidentals (seat upgrades, baggage fees, airline lounge
+      fees, in-flight services) on qualifying U.S. airlines; tickets don't count. Resets each
+      calendar year.
+  - valid_from: "2026-12-22"
+    id: lifestyle-credit
+    name: Lifestyle credit
+    amount_cents: 15000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - food delivery
+        - fitness
+      categories:
+        - streaming
+        - rideshare
+        - fitness_clubs
+    notes: Up to $150 a year for video streaming, food delivery, fitness subscriptions and
+      rideshare. Resets each calendar year.
+  - valid_from: "2026-12-22"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+    notes: Up to $120 for the TSA PreCheck or Global Entry application fee, every four years.
+signup_bonuses:
+  - valid_from: "2026-12-22"
+    reward:
+      points: 75000
+      program: boa-points
+    min_spend_cents: 500000
+    window_days: 90
+    eligibility_notes: 75,000 online bonus points ($750) after $5,000 in purchases in the first 90
+      days of account opening.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  credits:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/
+  - https://files.consumerfinance.gov/f/documents/cfpb_tccp-data_2025-12-31.xlsx

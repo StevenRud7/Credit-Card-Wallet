@@ -759,6 +759,48 @@ rules:
       (not in our catalog); Upgraded Points' "16 months" doesn't match the issuer pages.
     data_status: verified
 
+  - slug: wells-fargo-one-key-one-account
+    issuer: wells-fargo
+    name: "Wells Fargo One Key: one One Key card at a time"
+    rule_type: not_while_holding
+    params:
+      effect: no_approval
+      on: [wells-fargo-expedia-one-key, wells-fargo-expedia-one-key-plus]
+    scope: { cards: [wells-fargo-expedia-one-key, wells-fargo-expedia-one-key-plus] }
+    confidence: official
+    sources: &wf-one-key-sources
+      - https://www.wellsfargo.com/credit-cards/terms/onekey/
+      - https://www.wellsfargo.com/credit-cards/terms/onekeyplus/
+      - https://creditcards.wellsfargo.com/one-key-credit-card/
+    last_reviewed_on: 2026-12-22
+    explanation: >
+      You can't open a One Key card while you have a One Key, One Key+ or Hotels.com Rewards
+      card from Wells Fargo: only one account is allowed.
+    notes: >
+      The Hotels.com Rewards Visa (no longer offered, not in our catalog) also counts.
+    data_status: verified
+
+  - slug: wells-fargo-one-key-48-months
+    issuer: wells-fargo
+    name: "Wells Fargo One Key: 48 months since opening any One Key card"
+    rule_type: bonus_cooldown_months
+    params:
+      effect: no_bonus
+      months: 48
+      trigger: opened
+      on: [wells-fargo-expedia-one-key, wells-fargo-expedia-one-key-plus]
+    scope: { cards: [wells-fargo-expedia-one-key, wells-fargo-expedia-one-key-plus] }
+    confidence: official
+    sources: *wf-one-key-sources
+    last_reviewed_on: 2026-12-22
+    explanation: >
+      You may not get the welcome offer if you opened a One Key, One Key+ or Hotels.com card
+      in the last 48 months, even if it's closed.
+    notes: >
+      The family version of wells-fargo-48-months-same-card. The Hotels.com Rewards Visa
+      (not in our catalog) also counts.
+    data_status: verified
+
   # ------------------------------------------------------------------ Column (Bilt)
   - slug: bilt-welcome-offer-new-cardholders
     issuer: column

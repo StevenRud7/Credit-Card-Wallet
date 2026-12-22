@@ -1,0 +1,54 @@
+slug: bank-of-america-unlimited-cash-rewards
+name: Bank of America Unlimited Cash Rewards
+issuer: bank-of-america
+network: visa
+card_kind: personal
+program: cash
+color: "#3f7d3a"
+status: available
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: normal
+public_url: https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "1.5"
+    notes: Unlimited 1.5% cash back on all purchases. BofA Rewards members earn a relationship bonus
+      on every purchase (not modelled)
+signup_bonuses:
+  - valid_from: "2026-12-22"
+    reward:
+      cents: 25000
+    min_spend_cents: 100000
+    window_days: 90
+    eligibility_notes: Limited-time online $250 cash rewards bonus after at least $1,000 in
+      purchases in the first 90 days of account opening.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  credits:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/
+  - https://files.consumerfinance.gov/f/documents/cfpb_tccp-data_2025-12-31.xlsx

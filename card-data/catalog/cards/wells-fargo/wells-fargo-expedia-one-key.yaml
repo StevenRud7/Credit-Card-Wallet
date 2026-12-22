@@ -1,0 +1,106 @@
+slug: wells-fargo-expedia-one-key
+name: One Key Card
+issuer: wells-fargo
+network: mastercard
+card_kind: personal
+program: onekeycash
+color: "#6b7480"
+status: available
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: normal
+public_url: https://creditcards.wellsfargo.com/one-key-credit-card/
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "1.5"
+    notes: 1.5% in OneKeyCash (Expedia's One Key rewards; 1 point = 1 cent of OneKeyCash), usable
+      only on Expedia, Hotels.com and Vrbo, not as cash
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: expedia
+    multiplier: "3"
+    notes: Flights, hotels, car rentals, cruises, activities and packages booked through the U.S.
+      Expedia site, logged in to your One Key account. Charges made later by the travel supplier
+      (resort fees, upgrades, change fees) and PayPal payments earn 1.5%
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: hotels-com
+    multiplier: "3"
+    notes: Bookings through the U.S. Hotels.com site, logged in to your One Key account
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: vrbo
+    multiplier: "3"
+    notes: Bookings through the U.S. Vrbo site, logged in to your One Key account; damage deposits
+      and damage protection don't earn the bonus
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: gas
+    multiplier: "3"
+    notes: Gas stations and automated fuel dispensers (gas at superstores, warehouse clubs, car
+      washes or auto repair shops usually codes elsewhere)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: ev_charging
+    multiplier: "3"
+    notes: Electric vehicle charging stations
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: groceries
+    multiplier: "3"
+    notes: Grocery stores, supermarkets, bakeries, delis and convenience stores (warehouse clubs and
+      meal-kit deliveries usually don't count)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    notes: Restaurants, fast food, drinking places and caterers
+signup_bonuses:
+  - valid_from: "2026-12-22"
+    reward:
+      points: 25000
+      program: onekeycash
+    min_spend_cents: 200000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: $250 in OneKeyCash (25,000 points at 1 cent) after $2,000 in purchases in the
+      first 3 months. Not if you opened a One Key, One Key+ or Hotels.com card in the last 48
+      months; only one One Key or Hotels.com card account is allowed.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  credits:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://creditcards.wellsfargo.com/one-key-credit-card/
+  - https://www.wellsfargo.com/credit-cards/terms/onekey/
+  - https://www.expedia.com/one-key-terms

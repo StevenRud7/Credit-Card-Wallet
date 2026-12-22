@@ -1,0 +1,117 @@
+slug: wells-fargo-expedia-one-key-plus
+name: One Key+ Card
+issuer: wells-fargo
+network: mastercard
+card_kind: personal
+program: onekeycash
+color: "#a07d2a"
+status: closed_to_new_applicants
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: normal
+public_url: https://www.wellsfargo.com/credit-cards/terms/onekeyplus/
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 9900
+    first_year_fee_cents: 9900
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "2"
+    notes: 2% in OneKeyCash (Expedia's One Key rewards; 1 point = 1 cent of OneKeyCash), usable only
+      on Expedia, Hotels.com and Vrbo, not as cash
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: expedia
+    multiplier: "3"
+    notes: Flights, hotels, car rentals, cruises, activities and packages booked through the U.S.
+      Expedia site, logged in to your One Key account. Charges made later by the travel supplier
+      (resort fees, upgrades, change fees) and PayPal payments earn 2%
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: hotels-com
+    multiplier: "3"
+    notes: Bookings through the U.S. Hotels.com site, logged in to your One Key account
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: vrbo
+    multiplier: "3"
+    notes: Bookings through the U.S. Vrbo site, logged in to your One Key account; damage deposits
+      and damage protection don't earn the bonus
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: gas
+    multiplier: "3"
+    notes: Gas stations and automated fuel dispensers (gas at superstores, warehouse clubs, car
+      washes or auto repair shops usually codes elsewhere)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: ev_charging
+    multiplier: "3"
+    notes: Electric vehicle charging stations
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: groceries
+    multiplier: "3"
+    notes: Grocery stores, supermarkets, bakeries, delis and convenience stores (warehouse clubs and
+      meal-kit deliveries usually don't count)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    notes: Restaurants, fast food, drinking places and caterers
+credits:
+  - valid_from: "2026-12-22"
+    id: global-entry-credit
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+    notes: One statement credit of up to $120 for a Trusted Traveler Program application or renewal
+      fee (Global Entry, TSA PreCheck) every four years.
+point_awards:
+  - valid_from: "2026-12-22"
+    id: anniversary-onekeycash
+    name: Anniversary OneKeyCash
+    program: onekeycash
+    points: 10000
+    reset_basis: cardmember_year
+    notes: $100 in OneKeyCash (10,000 points at 1 cent) each account anniversary while the account
+      is open and in good standing; it expires 12 months after it's issued.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  credits:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.wellsfargo.com/credit-cards/terms/onekeyplus/
+  - https://web.archive.org/web/20261018035653/https://creditcards.wellsfargo.com/one-key-plus-credit-card/
+  - https://www.expedia.com/one-key-terms
