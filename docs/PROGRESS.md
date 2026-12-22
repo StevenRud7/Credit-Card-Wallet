@@ -190,12 +190,21 @@ The site was cluttered (16 nav links scrolling sideways) and drifted from the co
 
 - **Add a card fix:** picking a card no longer jumps to a blank area. The hidden radios were positioned against the scrolling dialog; each row is now positioned, and a click brings the open date and nickname into view (regression test).
 - **12 cards verified** by four data agents (D1–D4, no shared files), each logged in DATA_DECISIONS.md. The catalog now has **47 verified cards**.
-  - **Capital One / Discover (D1):** QuicksilverOne, Quicksilver Student, Quicksilver Secured, Discover it Chrome (issuer Capital One, like Discover it Cash Back). Chrome's Cashback Match is described in its notes; there's no "match" bonus type yet.
+  - **Capital One / Discover (D1):** QuicksilverOne, Quicksilver Student, Quicksilver Secured, Discover it Chrome (issuer Capital One, like Discover it Cash Back). Chrome's Cashback Match is now a rewards-match bonus (see below).
   - **Citi (D2):** Strata, Strata Elite, and **Custom Cash** (finally verified from Citi's CFPB filings and page data; closed to new applicants). Strata's Self-Select category is a quarterly choice; Strata Elite's weekend-evening 6x dining is modelled at 3x with the condition in its note. Full-rate ThankYou transfers now require a Strata Premier or Elite; the no-fee Strata gets its own 70% rows. Double Cash and Custom Cash pool into a Strata Premier or Elite (widely reported). New categories: `personal_care`, `pet_supplies`.
   - **Bank of America / Wells Fargo (D3):** Unlimited Cash Rewards, Premium Rewards Elite, One Key, One Key+ (closed to new applicants). New **OneKeyCash** program at 0.9¢ (`needs_review`, one published value). Two official One Key application rules.
   - **Apple Card (D4):** a new **Goldman Sachs Bank USA** issuer (Chase's announced takeover logged, not modelled). The 2% Apple Pay rate is the base rule with the note "With Apple Pay. 1% with the titanium card or the card number", and 3% merchant rules for Apple and 10 select merchants.
 - **Housekeeping:** finished agent worktrees removed; `.claude/` added to `.prettierignore` (a root `pnpm format` was reformatting files inside agent worktrees).
 - **Open for you:** the ThankYou valuation (1.6¢) assumes full-rate transfers, which overstates the no-fee Strata.
+
+## Apple Pay, rewards match, titanium look (✅ 2026-12-22, before Phase 3)
+
+- **Apple Pay switch:** earn rules can be Apple Pay only. Each wallet card has an "I pay with Apple Pay on this card" switch, shown only on cards with such rates (on by default). Turned off, Apple Card earns 1% everywhere and 3% at Apple. The switch drives the engine, the earn list and the badges. Golden scenario `apple_pay.yaml`.
+- **Rewards match bonus type:** a first-year match of everything a card earns (Discover's Cashback Match), alone or on top of a fixed bonus. The tracker shows the match so far and when the period ends; fit and the welcome-offer tile value it. Golden scenario `rewards_match.yaml`. Discover it Cash Back was re-verified ($200 + match); Discover it Chrome got a match-only bonus.
+- **Titanium look:** very light, near-neutral card colors (Apple Card) render as brushed silver whatever the fee. Light but tinted silvers (Discover it Chrome) and mid grays (Quicksilver) stay plastic.
+- **Top earn rate:** names the merchant a card is named after first ("Apple and 10 more merchants"). A category beats a single merchant at the same rate, and portal rates come last. Earn lists use the same order.
+- **Fix:** `carddata review` changelog summaries are short (they overflowed on seed).
+- Schema additions (flagged): `apple_pay_only`, `pays_with_apple_pay`, `rewards_match`; migration `0011`. Details in DATA_DECISIONS.md.
 
 ## Phase 1: MVP (✅ complete, 2026-12-13)
 

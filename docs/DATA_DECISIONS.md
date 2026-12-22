@@ -9,6 +9,28 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-22 · Apple Pay rates and rewards matches (schema additions)
+
+**Schema additions (additive, vision-preserving; flagged):**
+
+- `earn[].apple_pay_only` (default false) and a per-wallet-card `pays_with_apple_pay` switch (default on). No account linking: it's a user choice, like activation.
+- `signup_bonuses[].rewards_match` `{multiplier, days}`. A bonus may now be a match alone (no `reward`). Migration `0011`.
+
+**Apple Card (re-modelled, no new values):**
+
+- The 2% "everything else" rule is now `apple_pay_only`, and a plain 1% base covers the titanium card and the card number.
+- Ten of the 3% merchant rules (Ace Hardware, Booking.com, ChargePoint, Duane Reade, Exxon, Hertz, Nike, Uber, Uber Eats, Walgreens) are Apple Pay only, as their verified notes already said. The 3% at Apple stays card-agnostic: Apple's terms give 3% on Apple purchases however you pay.
+- With the switch off, Apple Card earns 3% at Apple and 1% elsewhere.
+
+**Discover Cashback Match (Capital One):**
+
+- Issuer terms (discover.com, checked 2026-12-22): "We'll match all the cash back you've earned on your credit card from the day your new account is approved through your first 365 days". No limit, new cardholders only, paid within two billing periods. Statement credits, rewards transfers and closed accounts aren't matched.
+- **Discover it Cash Back:** re-verified through `carddata review`. The $200 after $500 in 90 days stays, and the match is now `rewards_match` 1x for 365 days. The old row was closed on 2026-12-22.
+- **Discover it Chrome:** the match moved out of the base-rule note into its own match-only bonus row. There is no fixed welcome bonus.
+- **Modelling:** the match equals this card's own rewards from opening day through day 365, scored by the engine (rotating 5% included). The fixed $200 isn't matched, matching Discover's rule that statement credits aren't. Day 365 counts as opened_on + 364.
+
+**Tooling fix:** `carddata review` used to write whole dicts into the changelog summary, which overflowed the 300-character column on seed. It now writes a short "what changed" line, clipped at 300.
+
 ## 2026-12-22 · Card batch 4: Apple Card (D4)
 
 Researched on Apple's own pages (Apple publishes the card's terms for the issuer), cross-checked against opencard-db. Effective dates are the verification date, **2026-12-22**. Sources: <https://www.apple.com/apple-card/>, <https://support.apple.com/en-us/120400> (3% merchants, published 2026-09-25), <https://support.apple.com/en-us/HT209227> (Daily Cash, published 2026-09-14), <https://learn.applecard.apple/transition>.
