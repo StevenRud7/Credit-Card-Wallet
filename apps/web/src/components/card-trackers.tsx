@@ -2,91 +2,40 @@
 
 import { unwrap, type components } from "@rp/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ChevronRight, Ticket } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useState, type ReactNode, type SyntheticEvent } from "react";
+import { useState, type SyntheticEvent } from "react";
 
 import { Field } from "@/components/auth-forms";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/ui/empty-state";
+import { InlineNotice } from "@/components/ui/inline-notice";
+import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
 import { NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER } from "@/lib/disclaimers";
 import { centsToInput, formatDate, formatUsd, parseDollarsToCents } from "@/lib/format";
 import { BONUS_STATUS_LABEL, daysText, frequencyText, percentOf, signedUsd } from "@/lib/trackers";
+import { expectNoContent } from "@/lib/no-content";
 
 type FeeWindow = components["schemas"]["FeeWindowOut"];
 type CardCredits = components["schemas"]["CardCreditsResponse"];
 type Credit = components["schemas"]["CreditOut"];
 type Bonus = components["schemas"]["SignupBonusResponse"];
 type BonusIn = components["schemas"]["SignupBonusIn"];
-type CardRef = components["schemas"]["CardRef"];
 
 export const CREDITS_KEY = ["credits"] as const;
-const feeKey = (id: string) => ["cards", id, "fee-check"] as const;
-const creditsKey = (id: string) => [...CREDITS_KEY, "card", id] as const;
-const bonusKey = (id: string) => ["cards", id, "signup-bonus"] as const;
+export const feeKey = (id: string) => ["cards", id, "fee-check"] as const;
+export const creditsKey = (id: string) => [...CREDITS_KEY, "card", id] as const;
+export const bonusKey = (id: string) => ["cards", id, "signup-bonus"] as const;
 
-function useCardId(): string {
-  const params = useParams<{ id: string }>();
-  return params.id;
-}
-
-const TABS = [
-  ["fee-check", "Fee check"],
-  ["credits", "Credits"],
-  ["bonus", "Sign-up bonus"],
-] as const;
-
-/** Title + links between a wallet card's tracker pages. */
-function TrackerHeader({
-  card,
-  current,
-  children,
-}: {
-  card: CardRef | undefined;
-  current: (typeof TABS)[number][0];
-  children?: ReactNode;
-}) {
-  const id = useCardId();
-  return (
-    <div className="flex flex-col gap-3">
-      <Link href="/wallet" className="text-sm underline">
-        Back to wallet
-      </Link>
-      <h1 className="text-2xl font-semibold tracking-tight">
-        {card ? (card.nickname ?? card.name) : "Your card"}
-      </h1>
-      <nav aria-label="Card trackers" className="flex flex-wrap gap-2">
-        {TABS.map(([slug, label]) => (
-          <Link
-            key={slug}
-            href={`/wallet/${id}/${slug}`}
-            aria-current={slug === current ? "page" : undefined}
-            className={`rounded-md border px-3 py-1 text-sm ${
-              slug === current ? "bg-primary text-primary-foreground" : "hover:bg-muted"
-            }`}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
-      {children}
-    </div>
-  );
-}
-
-function Loading({ error }: { error: unknown }) {
+function Loading({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   if (error) {
-    return (
-      <p role="alert" className="text-destructive">
-        {errorMessage(error)}
-      </p>
-    );
+    return <ErrorBlock onRetry={onRetry}>{errorMessage(error)}</ErrorBlock>;
   }
-  return <Skeleton className="h-64 w-full" />;
+  return <LoadingBlock variant="panel" label="Loading" />;
 }
 
 function Reasons({ items }: { items: string[] }) {
@@ -152,8 +101,7 @@ function WindowTable({ title, w }: { title: string; w: FeeWindow }) {
   );
 }
 
-export function FeeCheckView() {
-  const id = useCardId();
+export function FeeCheckView({ id }: { id: string }) {
   const query = useQuery({
     queryKey: feeKey(id),
     queryFn: () =>
@@ -166,9 +114,8 @@ export function FeeCheckView() {
   const data = query.data;
   return (
     <div className="flex flex-col gap-6">
-      <TrackerHeader card={data?.card} current="fee-check" />
       {!data ? (
-        <Loading error={query.error} />
+        <Loading error={query.error} onRetry={() => void query.refetch()} />
       ) : (
         <>
           <Card>
@@ -265,7 +212,8 @@ function UsageForm({
       setError(null);
       queryClient.setQueryData(creditsKey(cardId), data);
       await queryClient.invalidateQueries({ queryKey: CREDITS_KEY });
-      await queryClient.invalidateQueries({ queryKey: ["rewards"] });
+      // Unused credits feed the overview's numbers (under ["transactions", "rewards"]).
+      await queryClient.invalidateQueries({ queryKey: ["transactions", "rewards"] });
       await queryClient.invalidateQueries({ queryKey: feeKey(cardId) });
     },
     onError: (e) => {
@@ -399,8 +347,7 @@ function CreditCard({ cardId, credit }: { cardId: string; credit: Credit }) {
   );
 }
 
-export function CardCreditsView() {
-  const id = useCardId();
+export function CardCreditsView({ id }: { id: string }) {
   const query = useQuery({
     queryKey: creditsKey(id),
     queryFn: (): Promise<CardCredits> =>
@@ -413,16 +360,12 @@ export function CardCreditsView() {
   const data = query.data;
   return (
     <div className="flex flex-col gap-6">
-      <TrackerHeader card={data?.card} current="credits">
-        <p className="text-muted-foreground">
-          Mark what you used each period. Credits left unused when a period ends count as missed
-          value on your dashboard.
-        </p>
-      </TrackerHeader>
       {!data ? (
-        <Loading error={query.error} />
+        <Loading error={query.error} onRetry={() => void query.refetch()} />
       ) : data.credits.length === 0 ? (
-        <p className="text-muted-foreground">This card has no statement credits.</p>
+        <EmptyState icon={Ticket} title="No statement credits" headingLevel={3}>
+          This card doesn&apos;t come with statement credits, so there&apos;s nothing to track here.
+        </EmptyState>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {data.credits.map((c) => (
@@ -440,54 +383,57 @@ export function CreditsOverview() {
     queryFn: () => unwrap(api.GET("/api/v1/credits")),
   });
   const data = query.data;
-  if (!data) return <Loading error={query.error} />;
+  if (!data) return <Loading error={query.error} onRetry={() => void query.refetch()} />;
   if (data.items.length === 0) {
     return (
-      <p className="text-muted-foreground">
-        None of your open cards has statement credits.{" "}
-        <Link href="/wallet" className="underline">
-          Go to your wallet
-        </Link>
-        .
-      </p>
+      <EmptyState icon={Ticket} title="No credits to track" headingLevel={3}>
+        Statement credits (like a monthly dining or travel credit) show up here once you add a card
+        that has them. Mark what you use so nothing resets unused.
+      </EmptyState>
     );
   }
-  const soon = data.items.filter((i) => i.resets_soon);
   return (
     <div className="flex flex-col gap-4">
-      {soon.length > 0 ? (
-        <p role="status" className="rounded-md border border-warning p-3 text-sm">
-          {formatUsd(data.left_soon_cents)} in credits resets in the next two weeks. Use it or lose
-          it.
-        </p>
+      {data.left_soon_cents > 0 ? (
+        <InlineNotice tone="warn" title="Use it or lose it">
+          {formatUsd(data.left_soon_cents)} in credits resets in the next two weeks.
+        </InlineNotice>
       ) : null}
-      <ul className="flex flex-col divide-y rounded-xl border">
+      <ul className="flex flex-col divide-y rounded-xl bg-card shadow-xs ring-1 ring-foreground/8">
         {data.items.map((i) => (
-          <li
-            key={`${i.card.id}-${i.key}`}
-            className="flex flex-wrap items-center justify-between gap-3 p-3"
-          >
-            <div className="flex flex-col">
-              <span className="font-medium">{i.name}</span>
-              <Link href={`/wallet/${i.card.id}/credits`} className="text-sm underline">
-                {i.card.nickname ?? i.card.name}
-              </Link>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              {i.locked ? (
-                <Badge variant="outline">Locked</Badge>
-              ) : (
-                <span>
-                  {formatUsd(i.left_cents)} of {formatUsd(i.amount_cents)} left
+          <li key={`${i.card.id}-${i.key}`}>
+            <Link
+              href={`/wallet/${i.card.id}?tab=credits`}
+              className="flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <span className="flex min-w-0 flex-col">
+                  <span className="font-medium">{i.name}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {i.card.nickname ?? i.card.name}
+                  </span>
                 </span>
-              )}
-              <Badge variant={i.resets_soon ? "destructive" : "secondary"}>
-                Resets {daysText(i.days_until_reset)} ({formatDate(i.next_reset)})
-              </Badge>
-            </div>
+                <span className="flex flex-wrap items-center gap-2 text-sm">
+                  {i.locked ? (
+                    <Badge variant="outline">Locked</Badge>
+                  ) : (
+                    <span className="tabular-nums">
+                      {formatUsd(i.left_cents)} of {formatUsd(i.amount_cents)} left
+                    </span>
+                  )}
+                  <Badge variant={i.resets_soon ? "destructive" : "secondary"}>
+                    Resets {daysText(i.days_until_reset)} ({formatDate(i.next_reset)})
+                  </Badge>
+                </span>
+              </span>
+              <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+            </Link>
           </li>
         ))}
       </ul>
+      <p className="text-xs text-muted-foreground">
+        Soonest reset first. Credits left unused when a period ends count as missed value.
+      </p>
     </div>
   );
 }
@@ -660,8 +606,7 @@ function BonusProgress({ data }: { data: Bonus }) {
   );
 }
 
-export function BonusTrackerView() {
-  const id = useCardId();
+export function BonusTrackerView({ id }: { id: string }) {
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
   const query = useQuery({
@@ -698,7 +643,7 @@ export function BonusTrackerView() {
   });
   const stop = useMutation({
     mutationFn: () =>
-      unwrap(
+      expectNoContent(
         api.DELETE("/api/v1/cards/{user_card_id}/signup-bonus", {
           params: { path: { user_card_id: id } },
         }),
@@ -710,13 +655,11 @@ export function BonusTrackerView() {
   const data = query.data;
   return (
     <div className="flex flex-col gap-6">
-      <TrackerHeader card={data?.card} current="bonus">
-        <p className="text-muted-foreground">
-          Net purchases on this card count toward the minimum; refunds take them back.
-        </p>
-      </TrackerHeader>
+      <p className="text-muted-foreground">
+        Net purchases on this card count toward the minimum; refunds take them back.
+      </p>
       {!data ? (
-        <Loading error={query.error} />
+        <Loading error={query.error} onRetry={() => void query.refetch()} />
       ) : (
         <>
           {data.offer ? (

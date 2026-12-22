@@ -2,8 +2,6 @@
 
 import { unwrap, type components } from "@rp/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import Link from "next/link";
-import { useParams } from "next/navigation";
 import { useState, type SyntheticEvent } from "react";
 
 import { MerchantInput, type MerchantInfo } from "@/components/merchant-input";
@@ -13,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
+import { InlineNotice } from "@/components/ui/inline-notice";
+import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { WALLET_KEY } from "@/components/wallet-panel";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
@@ -26,7 +25,7 @@ type YourQuarterIn = components["schemas"]["YourQuarterIn"];
 type Quarter = components["schemas"]["QuarterTermsOut"];
 type CapPeriod = NonNullable<YourRuleIn["cap_period"]>;
 
-const termsKey = (id: string) => ["wallet", "terms", id] as const;
+export const termsKey = (id: string) => ["wallet", "terms", id] as const;
 
 function useEdit(id: string) {
   const queryClient = useQueryClient();
@@ -175,7 +174,11 @@ function AddRuleForm({ id }: { id: string }) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2" aria-label="Add a rule">
+    <form
+      onSubmit={onSubmit}
+      className="grid grid-cols-1 gap-3 sm:grid-cols-2 [&>*]:min-w-0"
+      aria-label="Add a rule"
+    >
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="rule-type">Applies to</Label>
         <select
@@ -241,7 +244,7 @@ function AddRuleForm({ id }: { id: string }) {
         />
       </div>
       <div className="flex gap-2">
-        <div className="flex flex-1 flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <Label htmlFor="rule-cap">Cap ($, optional)</Label>
           <Input
             id="rule-cap"
@@ -253,7 +256,7 @@ function AddRuleForm({ id }: { id: string }) {
             }}
           />
         </div>
-        <div className="flex flex-1 flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <Label htmlFor="rule-cap-period">Cap period</Label>
           <select
             id="rule-cap-period"
@@ -273,7 +276,7 @@ function AddRuleForm({ id }: { id: string }) {
         </div>
       </div>
       <div className="flex gap-2">
-        <div className="flex flex-1 flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <Label htmlFor="rule-from">From (optional)</Label>
           <Input
             id="rule-from"
@@ -284,7 +287,7 @@ function AddRuleForm({ id }: { id: string }) {
             }}
           />
         </div>
-        <div className="flex flex-1 flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <Label htmlFor="rule-to">Until (optional)</Label>
           <Input
             id="rule-to"
@@ -449,7 +452,7 @@ function QuarterForm({
       className="flex flex-col gap-3 rounded-lg border p-3"
       aria-label="Quarter terms"
     >
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 [&>*]:min-w-0">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="q-period">Quarter</Label>
           <select
@@ -605,8 +608,8 @@ function Rotating({ id, terms }: { id: string; terms: Terms }) {
       <CardHeader>
         <CardTitle>Rotating categories</CardTitle>
         <CardDescription>
-          Enter a quarter&apos;s categories yourself, or replace ours for your card. Activate it on
-          Wallet like any other quarter.
+          Enter a quarter&apos;s categories yourself, or replace ours for your card. Mark it
+          activated on the Overview tab like any other quarter.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
@@ -698,8 +701,7 @@ function Rotating({ id, terms }: { id: string; terms: Terms }) {
   );
 }
 
-export function CardTermsEditor() {
-  const { id } = useParams<{ id: string }>();
+export function CardTermsEditor({ id }: { id: string }) {
   const terms = useQuery({
     queryKey: termsKey(id),
     queryFn: () =>
@@ -713,27 +715,23 @@ export function CardTermsEditor() {
 
   if (terms.isError) {
     return (
-      <p role="alert" className="text-destructive">
+      <ErrorBlock onRetry={() => void terms.refetch()} retrying={terms.isFetching}>
         {errorMessage(terms.error)}
-      </p>
+      </ErrorBlock>
     );
   }
-  if (!terms.data) return <Skeleton className="h-96 w-full" />;
+  if (!terms.data) return <LoadingBlock variant="panel" label="Loading the card's terms" />;
   const data = terms.data;
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Edit {data.card_name}</h1>
-          <p className="max-w-2xl text-muted-foreground">
-            Your changes apply only to <strong>your</strong> copy of this card. They stay with your
-            account and never change the shared card data or anyone else&apos;s results.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          {data.customized ? (
+      <InlineNotice
+        tone="info"
+        title="Only your copy changes"
+        action={
+          data.customized ? (
             <Button
               variant="outline"
+              size="sm"
               disabled={reset.isPending}
               onClick={() => {
                 reset.mutate(() =>
@@ -747,12 +745,12 @@ export function CardTermsEditor() {
             >
               Undo all my edits
             </Button>
-          ) : null}
-          <Link href="/wallet" className="text-sm underline">
-            Back to Wallet
-          </Link>
-        </div>
-      </div>
+          ) : null
+        }
+      >
+        Edits to {data.card_name} stay with your account. They never change the shared card data or
+        anyone else&apos;s results.
+      </InlineNotice>
       <div className="grid gap-6 lg:grid-cols-2">
         <CatalogRules id={id} terms={data} />
         <YourRules id={id} terms={data} />
