@@ -3,8 +3,11 @@
 `carddata seed` loads card-data/changelog.yaml into `data_changelog`. The public
 changelog lists entries for cards users can see (verified or retired) and general entries.
 
-Notices: someone who holds an affected card (open in their wallet) gets one notice per
-changelog entry dated on or after the day they added the card, within the last
+Notices (the in-app inbox) list card data changes and reminders (services/reminders.py,
+created by the daily reminder jobs).
+
+Card data change notices: someone who holds an affected card (open in their wallet) gets
+one notice per changelog entry dated on or after the day they added the card, within the last
 `NOTICE_WINDOW_DAYS`. Notices are created lazily when the user's notices are read
 (`sync`), with a per-user dedupe key, so no background job has to fan out to every user
 and a notice is never created twice.
@@ -23,12 +26,15 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.mixins import new_id
+from app.domain.reminders import ReminderKind
 from app.models import Card, DataChangelog, Notification, UserCard
 from app.models.enums import DataStatus, UserCardStatus
 from app.repositories.reports import NotificationRepository
 
 PUBLIC_CARD_STATUSES = (DataStatus.VERIFIED, DataStatus.RETIRED)
 NOTICE_KIND = "card_data_change"
+# Every kind the notices inbox lists: card data changes and reminders (services/reminders).
+NOTICE_KINDS: tuple[str, ...] = (NOTICE_KIND, *(k.value for k in ReminderKind))
 NOTICE_WINDOW_DAYS = 180
 MAX_NOTICES = 50
 
@@ -132,19 +138,19 @@ class NoticeService:
     async def list(self) -> Notices:
         await self.sync()
         return Notices(
-            unread_count=await self.repo.unread_count(NOTICE_KIND),
-            notices=await self.repo.recent(NOTICE_KIND, MAX_NOTICES),
+            unread_count=await self.repo.unread_count(NOTICE_KINDS),
+            notices=await self.repo.recent(NOTICE_KINDS, MAX_NOTICES),
         )
 
     async def mark_read(self, notice_id: UUID) -> int:
         notice = await self.repo.get(notice_id)
-        if notice is None or notice.kind != NOTICE_KIND:
+        if notice is None or notice.kind not in NOTICE_KINDS:
             raise NoticeError(404, "Notice not found.")
-        await self.repo.mark_read(NOTICE_KIND, self._now(), notice_id)
+        await self.repo.mark_read(NOTICE_KINDS, self._now(), notice_id)
         await self.session.commit()
-        return await self.repo.unread_count(NOTICE_KIND)
+        return await self.repo.unread_count(NOTICE_KINDS)
 
     async def mark_all_read(self) -> int:
-        await self.repo.mark_read(NOTICE_KIND, self._now())
+        await self.repo.mark_read(NOTICE_KINDS, self._now())
         await self.session.commit()
-        return await self.repo.unread_count(NOTICE_KIND)
+        return await self.repo.unread_count(NOTICE_KINDS)

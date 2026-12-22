@@ -46,34 +46,36 @@ class NotificationRepository(UserOwnedRepository[Notification]):
         )
         return {k for k in result.scalars() if k is not None}
 
-    async def recent(self, kind: str, limit: int) -> Sequence[Notification]:
+    async def recent(self, kinds: Sequence[str], limit: int) -> Sequence[Notification]:
         result = await self.session.execute(
             self._scoped()
-            .where(Notification.kind == kind)
+            .where(Notification.kind.in_(kinds))
             .order_by(Notification.created_at.desc(), Notification.id.desc())
             .limit(limit)
         )
         return result.scalars().all()
 
-    async def unread_count(self, kind: str) -> int:
+    async def unread_count(self, kinds: Sequence[str]) -> int:
         count = await self.session.scalar(
             select(func.count())
             .select_from(Notification)
             .where(
                 Notification.user_id == self.user_id,
-                Notification.kind == kind,
+                Notification.kind.in_(kinds),
                 Notification.read_at.is_(None),
             )
         )
         return int(count or 0)
 
-    async def mark_read(self, kind: str, at: datetime, notice_id: UUID | None = None) -> int:
-        """Mark one notice (or all of this kind) read. Returns how many changed."""
+    async def mark_read(
+        self, kinds: Sequence[str], at: datetime, notice_id: UUID | None = None
+    ) -> int:
+        """Mark one notice (or all of these kinds) read. Returns how many changed."""
         stmt = (
             update(Notification)
             .where(
                 Notification.user_id == self.user_id,
-                Notification.kind == kind,
+                Notification.kind.in_(kinds),
                 Notification.read_at.is_(None),
             )
             .values(read_at=at)

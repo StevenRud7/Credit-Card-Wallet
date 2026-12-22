@@ -139,6 +139,17 @@ def _progress(engine: UserEngine, wallet_card: d.WalletCard, offer: Offer) -> Bo
     return bonus_progress(started, txns, engine.ctx, as_of, bonus=bonus, wallet=pool)
 
 
+def tracked_progress(
+    engine: UserEngine, wallet_card: d.WalletCard, tracker: SignupBonusTracker | None
+) -> tuple[Offer, BonusProgress] | None:
+    """The card's offer (your tracker's terms, else the catalog's) and its live progress,
+    exactly as the tracker shows them; None without an offer."""
+    offer = _offer(wallet_card, tracker)
+    if offer is None:
+        return None
+    return offer, _progress(engine, wallet_card, offer)
+
+
 class BonusService:
     def __init__(self, session: AsyncSession, user_id: UUID) -> None:
         self.session = session
