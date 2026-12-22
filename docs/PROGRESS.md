@@ -166,6 +166,26 @@ Every discrepancy and choice is logged in [DATA_DECISIONS.md](DATA_DECISIONS.md)
 
 ---
 
+## Frontend redesign (✅ 2026-12-22)
+
+The site was cluttered (16 nav links scrolling sideways) and drifted from the core purpose: add your cards, see how they overlap and where they don't, know which card to use, and which to get next. Two waves of two agents (ADR 0006), plus the lead:
+
+- **Wave 1:**
+  - **U1:** new design tokens (an indigo accent, soft tones, elevation, and chart colors checked for colorblind readability). A shell with five destinations (Overview, My cards, Coverage, Spending, Next card), an account menu, a mobile bottom tab bar and a slim footer. Shared page building blocks (`components/ui/README.md`).
+  - **U2:**
+    - **Per-issuer card art:** generic patterns and layouts, matte/satin/metal finishes by annual fee, three sizes, and contrast tested on every theme. No logos, art or digits.
+    - **A coverage engine** and `GET /rewards/coverage`: ¢ per $1 per category per card, best and runner-up, overlaps within 0.05¢, gaps under 1.5¢ (a catch-all card isn't a gap), cards that never win.
+- **Wave 2:**
+  - **U3:** Overview (a **Get started** checklist ticked from real data, _Coming up_ alerts, _Use these cards_), My cards with an add dialog and a per-card hub (tabs), Spending tabs, Settings tabs (Household folded in). It also fixed a hydration mismatch, a chart that could draw empty bars, and a stale refresh.
+  - **U4:** Coverage (a quick lookup, the coverage map with a phone layout, summary panels, points pooling) and Next card tabs (Recommended, Compare, What if, Browse), plus card detail led by large card art and **Compare with my cards**.
+- **Lead:**
+  - **Tooling:** the `pnpm --filter @rp/web shot` Playwright smoke and screenshot tool (fails on console errors, failed API calls or sideways scrolling), and a separate database and ports per agent.
+  - **Integration:** redirects from every old route to its tab, the nav without old prefixes, and the Next.js dev badge turned off.
+  - **Card colors** that suggest each card's name.
+  - **Fixed at the root:** `unwrap` treats 204 No Content as success (deletes no longer show a false error anywhere).
+  - **Final sweep:** 29 routes and redirects at desktop and phone, light and dark, with real data. No problems.
+- **Docker Desktop's Resource Saver** froze the database container three times. Turn it off (Settings → Resources).
+
 ## Phase 1: MVP (✅ complete, 2026-12-13)
 
 | Step                                                       | Status      |
