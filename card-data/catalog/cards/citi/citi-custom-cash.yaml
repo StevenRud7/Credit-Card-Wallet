@@ -1,0 +1,80 @@
+slug: citi-custom-cash
+name: Citi Custom Cash Card
+issuer: citi
+network: mastercard
+card_kind: personal
+program: cash
+color: "#0f7c7a"
+status: closed_to_new_applicants
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: normal
+public_url: https://www.citi.com/credit-cards/citi-custom-cash-credit-card
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: choice
+    multiplier: "5"
+    cap_group: top-category-cycle
+    notes: 5% on your top eligible spend category each billing cycle, on up to $500 spent, then 1%.
+      Picked automatically; nothing to choose or activate
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "1"
+    notes: 1% on all other purchases
+cap_groups:
+  - valid_from: "2026-12-22"
+    id: top-category-cycle
+    amount_cents: 50000
+    period: month
+pooling:
+  - pools_into: citi-thankyou
+    requires_any:
+      - citi-strata-premier
+      - citi-strata-elite
+choice_options:
+  - categories:
+      - dining
+      - gas
+      - groceries
+      - travel_general
+      - transit
+      - streaming
+      - drugstores
+      - home_improvement
+      - fitness_clubs
+      - entertainment
+    change_frequency: automatic
+    notes:
+      "Eligible categories: restaurants, gas stations, grocery stores, select travel, select transit,
+      select streaming services, drugstores, home improvement stores, fitness clubs and live entertainment.
+      Each billing cycle the one with the most spend gets 5% (cycles are approximated as calendar months)."
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  credits:
+    source: issuer
+    verified_on: "2026-12-22"
+  network:
+    source: opencard@17546ba1d775
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.citi.com/credit-cards/citi-custom-cash-credit-card
+  - https://files.consumerfinance.gov/a/assets/bulk_agreements/2026_Q1.zip
+  - https://www.citigroup.com/global/news/press-release/2021/print/citi-launches-custom-cash-a-next-gen-cash-back-credit-card
