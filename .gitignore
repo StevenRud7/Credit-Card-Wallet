@@ -24,6 +24,8 @@ node_modules/
 npm-debug.log*
 pnpm-debug.log*
 coverage/
+# The /coverage page is a route, not a test coverage report.
+!apps/web/src/app/coverage/
 
 # ---- Next.js ----
 .next/
