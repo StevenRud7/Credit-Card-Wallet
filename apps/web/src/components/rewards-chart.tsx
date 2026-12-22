@@ -23,7 +23,7 @@ const chartConfig = {
 /** Earned vs. missed per month, stacked. The backend shapes the series; we only draw. */
 export function RewardsChart({ groups }: { groups: Group[] }) {
   return (
-    <ChartContainer config={chartConfig} className="min-h-56 w-full">
+    <ChartContainer config={chartConfig} className="aspect-auto h-64 w-full sm:h-72">
       <BarChart accessibilityLayer data={groups}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="label" tickLine={false} axisLine={false} />
@@ -48,12 +48,18 @@ export function RewardsChart({ groups }: { groups: Group[] }) {
           }
         />
         <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="earned_cents" stackId="r" fill="var(--color-earned_cents)" />
+        <Bar
+          dataKey="earned_cents"
+          stackId="r"
+          fill="var(--color-earned_cents)"
+          isAnimationActive={false}
+        />
         <Bar
           dataKey="missed_cents"
           stackId="r"
           fill="var(--color-missed_cents)"
           radius={[4, 4, 0, 0]}
+          isAnimationActive={false}
         />
       </BarChart>
     </ChartContainer>
