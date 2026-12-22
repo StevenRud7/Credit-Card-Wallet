@@ -1,5 +1,3 @@
-import { Placeholder } from "@/components/placeholder";
+import { AddCardSheet } from "@/features/cards/add-card-sheet";
 
-export default function AddCardSheet() {
-  return <Placeholder title="Add a card" />;
-}
+export default AddCardSheet;
