@@ -4,7 +4,7 @@ issuer: amex
 network: amex
 card_kind: personal
 program: cash
-color: "#0f5257"
+color: "#2f7fc1"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

@@ -4,7 +4,7 @@ issuer: column
 network: mastercard
 card_kind: personal
 program: bilt-rewards
-color: "#3d4451"
+color: "#1c1d22"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

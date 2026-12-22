@@ -4,7 +4,7 @@ issuer: chase
 network: mastercard
 card_kind: personal
 program: ihg-one-rewards
-color: "#2e5e4e"
+color: "#3a3f47"
 status: available
 data_status: verified
 last_verified_on: "2026-12-13"

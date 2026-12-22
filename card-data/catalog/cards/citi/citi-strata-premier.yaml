@@ -4,7 +4,7 @@ issuer: citi
 network: mastercard
 card_kind: personal
 program: citi-thankyou
-color: "#0f5257"
+color: "#3c2f5e"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

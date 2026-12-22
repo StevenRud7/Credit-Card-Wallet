@@ -4,7 +4,7 @@ issuer: amex
 network: amex
 card_kind: personal
 program: amex-mr
-color: "#1b3b5f"
+color: "#c9a04a"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

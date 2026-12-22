@@ -4,7 +4,7 @@ issuer: chase
 network: visa
 card_kind: personal
 program: united-mileageplus
-color: "#22314f"
+color: "#2a3a52"
 status: available
 data_status: verified
 last_verified_on: "2026-12-13"

@@ -4,7 +4,7 @@ issuer: citi
 network: mastercard
 card_kind: personal
 program: cash
-color: "#4a3f6b"
+color: "#2a6f97"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

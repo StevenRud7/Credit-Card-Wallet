@@ -4,7 +4,7 @@ issuer: bank-of-america
 network: visa
 card_kind: personal
 program: cash
-color: "#264653"
+color: "#b0233a"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

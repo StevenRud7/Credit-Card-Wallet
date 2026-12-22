@@ -4,7 +4,7 @@ issuer: capital-one
 network: mastercard
 card_kind: personal
 program: cash
-color: "#7a2e2e"
+color: "#6b2737"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

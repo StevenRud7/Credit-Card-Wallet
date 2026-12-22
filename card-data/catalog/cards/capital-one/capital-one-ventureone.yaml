@@ -4,7 +4,7 @@ issuer: capital-one
 network: visa
 card_kind: personal
 program: capital-one-miles
-color: "#1b3b5f"
+color: "#3f6f9f"
 status: available
 data_status: verified
 last_verified_on: "2026-12-13"

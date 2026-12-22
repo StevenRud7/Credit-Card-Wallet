@@ -4,7 +4,7 @@ issuer: amex
 network: amex
 card_kind: personal
 program: hilton-honors
-color: "#2f4858"
+color: "#4a5a6a"
 status: available
 data_status: verified
 last_verified_on: "2026-12-13"

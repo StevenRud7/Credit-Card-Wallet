@@ -4,7 +4,7 @@ issuer: chase
 network: mastercard
 card_kind: personal
 program: chase-ur-cash
-color: "#1f4e79"
+color: "#2b6cb0"
 status: available
 data_status: verified
 last_verified_on: "2026-12-13"

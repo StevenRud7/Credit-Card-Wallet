@@ -4,7 +4,7 @@ issuer: us-bank
 network: visa
 card_kind: personal
 program: us-bank-rewards
-color: "#5b2a86"
+color: "#26444f"
 status: available
 data_status: verified
 last_verified_on: "2026-12-13"

@@ -4,7 +4,7 @@ issuer: wells-fargo
 network: visa
 card_kind: personal
 program: cash
-color: "#3b5249"
+color: "#2e7d5b"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

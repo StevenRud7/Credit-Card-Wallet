@@ -4,7 +4,7 @@ issuer: amex
 network: amex
 card_kind: personal
 program: delta-skymiles
-color: "#264653"
+color: "#b8892f"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

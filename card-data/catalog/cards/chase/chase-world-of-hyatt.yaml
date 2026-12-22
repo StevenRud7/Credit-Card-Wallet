@@ -4,7 +4,7 @@ issuer: chase
 network: visa
 card_kind: personal
 program: world-of-hyatt
-color: "#2f4858"
+color: "#20435c"
 status: available
 data_status: verified
 last_verified_on: "2026-12-13"

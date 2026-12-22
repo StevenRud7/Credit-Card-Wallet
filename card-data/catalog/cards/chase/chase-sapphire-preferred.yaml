@@ -4,7 +4,7 @@ issuer: chase
 network: visa
 card_kind: personal
 program: chase-ur
-color: "#1f4e79"
+color: "#1e4fa3"
 status: available
 data_status: verified
 last_verified_on: "2026-12-12"

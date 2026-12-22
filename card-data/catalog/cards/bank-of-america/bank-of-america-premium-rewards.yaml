@@ -4,7 +4,7 @@ issuer: bank-of-america
 network: visa
 card_kind: personal
 program: boa-points
-color: "#4a3f6b"
+color: "#2b2f3a"
 status: available
 data_status: verified
 last_verified_on: "2026-12-13"
