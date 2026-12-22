@@ -10,8 +10,9 @@ import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
 import { profileFromRows, type ProfileRow } from "@/lib/recommendations";
 
+/** Native selects (best on phones), sized like `Input` and 44px tall on touch screens. */
 export const SELECT_CLASS =
-  "h-9 rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30";
+  "h-9 rounded-lg border border-input bg-background px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:h-11 dark:bg-input/30";
 
 export interface SpendingState {
   source: "transactions" | "profile";
@@ -99,14 +100,15 @@ export function SpendingControls({
   };
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border p-4">
+    <div className="flex flex-col gap-4 rounded-xl bg-card p-4 shadow-xs ring-1 ring-foreground/8 sm:p-5">
       <fieldset className="flex flex-col gap-2">
-        <legend className="text-sm font-medium">Spending to analyze</legend>
-        <div className="flex flex-wrap gap-4 text-sm">
-          <label className="flex items-center gap-2">
+        <legend className="mb-2 text-sm font-medium">Spending to use</legend>
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          <label className="flex min-h-9 items-center gap-2 pointer-coarse:min-h-11">
             <input
               type="radio"
               name="spending-source"
+              className="size-4 accent-primary"
               checked={value.source === "transactions"}
               onChange={() => {
                 set({ source: "transactions" });
@@ -114,10 +116,11 @@ export function SpendingControls({
             />
             My last 12 months of spending
           </label>
-          <label className="flex items-center gap-2">
+          <label className="flex min-h-9 items-center gap-2 pointer-coarse:min-h-11">
             <input
               type="radio"
               name="spending-source"
+              className="size-4 accent-primary"
               checked={value.source === "profile"}
               onChange={() => {
                 set({ source: "profile" });
@@ -132,7 +135,7 @@ export function SpendingControls({
         <div className="flex flex-col gap-2">
           {value.rows.map((row, i) => (
             <div key={i} className="flex flex-wrap items-end gap-2">
-              <div className="flex flex-col gap-1">
+              <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-none">
                 <Label htmlFor={`profile-cat-${i}`} className="sr-only">
                   Category {i + 1}
                 </Label>
@@ -160,7 +163,7 @@ export function SpendingControls({
                   id={`profile-amt-${i}`}
                   inputMode="decimal"
                   placeholder="$ a year"
-                  className="w-32"
+                  className="w-32 pointer-coarse:h-11"
                   value={row.dollars}
                   onChange={(e) => {
                     setRow(i, { dollars: e.target.value });
@@ -171,6 +174,7 @@ export function SpendingControls({
                 type="button"
                 variant="ghost"
                 size="sm"
+                className="pointer-coarse:h-11"
                 aria-label={`Remove category ${i + 1}`}
                 onClick={() => {
                   set({ rows: value.rows.filter((_, j) => j !== i) });
@@ -185,6 +189,7 @@ export function SpendingControls({
               type="button"
               variant="outline"
               size="sm"
+              className="pointer-coarse:h-11"
               onClick={() => {
                 set({ rows: [...value.rows, { category: "", dollars: "" }] });
               }}
@@ -195,9 +200,11 @@ export function SpendingControls({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-end gap-4">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="usage-pct">Credits you&apos;d use: {value.usagePct}%</Label>
+          <Label htmlFor="usage-pct">
+            Credits you&apos;d use: <span className="tabular-nums">{value.usagePct}%</span>
+          </Label>
           <input
             id="usage-pct"
             type="range"
@@ -205,7 +212,7 @@ export function SpendingControls({
             max={100}
             step={5}
             value={value.usagePct}
-            className="w-48 accent-primary"
+            className="h-9 w-48 accent-primary pointer-coarse:h-11"
             onChange={(e) => {
               set({ usagePct: Number(e.target.value) });
             }}
