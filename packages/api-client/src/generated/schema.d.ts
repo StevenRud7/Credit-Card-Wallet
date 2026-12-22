@@ -2006,7 +2006,7 @@ export interface components {
             multiplier: string;
             /**
              * Base Only
-             * @description Only the card's everywhere (base) rate applies.
+             * @description Only the card's everywhere (base) rate applies: a catch-all card.
              */
             base_only: boolean;
             /** Reasons */
@@ -2344,7 +2344,7 @@ export interface components {
             overlap: boolean;
             /**
              * Gap
-             * @description The best card earns only a base rate or under the threshold.
+             * @description No card earns anything, or the best is under the threshold.
              */
             gap: boolean;
             /**

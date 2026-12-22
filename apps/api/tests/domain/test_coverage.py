@@ -89,11 +89,13 @@ def test_golden_wallet() -> None:
     # 2.25c; "Flat" sorts first): 3.75c per $1, on $5,000 = 18,750c.
     assert rows["groceries"].gain_cents_per_dollar == D("3.75")
     assert rows["groceries"].gain_cents == 18750
-    # Gas: Flat and Freedom both earn 2.25c from their base rate: an overlap and a gap.
+    # Gas: Flat and Freedom both earn 2.25c from their base rate: an overlap, and good
+    # cover from catch-all cards (2.25c >= 1.5c), not a gap.
     gas = rows["gas"]
     assert gas.leaders == ("D", "F")
     assert gas.overlap
-    assert gas.gap
+    assert not gas.gap
+    assert all(c.base_only for c in gas.cards[:2])
     assert gas.gain_cents_per_dollar == 0
     # Airfare (a child of travel): Travel 2x x 1.5c = 3c vs 2.25c: 0.75c, on $1,000 = 750c.
     assert rows["airfare"].leaders == ("T",)
@@ -104,7 +106,8 @@ def test_golden_wallet() -> None:
 
     assert result.top == ("dining", "groceries", "gas", "airfare")
     assert result.overlaps == ("gas", "travel", "hotels")
-    assert result.gaps == ("gas", "travel", "hotels")
+    # Every category's best is at least 2.25c per $1: no gaps.
+    assert result.gaps == ()
     assert [(r.user_card_id, r.annual_fee_cents) for r in result.redundant] == [("H", 9500)]
     assert result.reasons == (
         "Dining: use Gold (6¢ per $1), $90 a year more than Freedom",
@@ -112,8 +115,6 @@ def test_golden_wallet() -> None:
         "Gas: use Flat (2.25¢ per $1)",
         "Airfare: use Travel (3¢ per $1), $7.50 a year more than Flat",
         "Flat and Freedom overlap on Gas, Travel and Hotels",
-        "No card earns a bonus on Gas, Travel and Hotels (your best there is a base rate "
-        "or under 1.5¢ per $1)",
         "Hotel isn't your best card in any category and costs $95 a year: "
         "check that its perks are worth it",
     )
@@ -133,11 +134,21 @@ def test_near_ties_count_as_overlap_within_five_hundredths() -> None:
     assert [r.user_card_id for r in apart.redundant] == ["F"]
 
 
-def test_low_bonus_rate_is_a_gap_but_a_good_one_is_not() -> None:
+def test_gaps_are_rates_under_the_threshold_not_catch_all_cards() -> None:
     low = card(rule("category", "1.25", category="gas"), base(1), slug="low")
     good = card(rule("category", 3, category="gas"), base(1), slug="good")
+    flat2 = card(base(2), slug="flat2")
+    one = card(base(1), slug="one")
+    # A 1.25x bonus is still under 1.5c: a gap.
     assert coverage([wallet_card(low, "L")], ctx(), ON, ["gas"]).categories[0].gap
     assert not coverage([wallet_card(good, "G")], ctx(), ON, ["gas"]).categories[0].gap
+    # 2% everywhere covers gas (via a catch-all card); 1% everywhere doesn't.
+    (flat_row,) = coverage([wallet_card(flat2, "F")], ctx(), ON, ["gas"]).categories
+    assert not flat_row.gap
+    assert flat_row.cards[0].base_only
+    weak = coverage([wallet_card(one, "O")], ctx(), ON, ["gas", "dining"])
+    assert weak.gaps == ("gas", "dining")
+    assert weak.reasons == ("Gaps: none of your cards earns 1.5¢ per $1 or more on gas and dining",)
 
 
 def test_caps_used_so_far_lower_the_value() -> None:

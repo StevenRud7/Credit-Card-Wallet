@@ -6498,7 +6498,7 @@
           "base_only": {
             "type": "boolean",
             "title": "Base Only",
-            "description": "Only the card's everywhere (base) rate applies."
+            "description": "Only the card's everywhere (base) rate applies: a catch-all card."
           },
           "reasons": {
             "items": {
@@ -7399,7 +7399,7 @@
           "gap": {
             "type": "boolean",
             "title": "Gap",
-            "description": "The best card earns only a base rate or under the threshold."
+            "description": "No card earns anything, or the best is under the threshold."
           },
           "gain_cents_per_dollar": {
             "type": "string",

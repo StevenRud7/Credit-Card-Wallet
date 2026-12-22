@@ -36,7 +36,9 @@ class CardCategoryValue(BaseModel):
     program: ProgramRef
     cents_per_dollar: str = Field(description="Value per $1 in cents, e.g. '4.5'.")
     multiplier: str = Field(description="Points (or cents) per $1, e.g. '3'.")
-    base_only: bool = Field(description="Only the card's everywhere (base) rate applies.")
+    base_only: bool = Field(
+        description="Only the card's everywhere (base) rate applies: a catch-all card."
+    )
     reasons: list[str]
 
 
@@ -49,7 +51,7 @@ class CategoryCoverage(BaseModel):
     )
     runner_up_id: UUID | None
     overlap: bool = Field(description="Two or more cards are (about) equally good here.")
-    gap: bool = Field(description="The best card earns only a base rate or under the threshold.")
+    gap: bool = Field(description="No card earns anything, or the best is under the threshold.")
     gain_cents_per_dollar: str = Field(description="The best card's edge over the runner-up.")
     gain_cents: int = Field(description="That edge over your spending here.")
 

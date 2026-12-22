@@ -8,8 +8,9 @@ rotating activation, choice picks and cap room left in `ledger`.
 Per category:
 - leaders: the best card and every card within `OVERLAP_TOLERANCE` of it;
 - overlap: two or more leaders (the cards cover the same ground);
-- gap: no card earns anything, the best earns only its base rate, or it earns under
-  `GAP_THRESHOLD` per $1;
+- gap: no card earns anything, or the best earns under `GAP_THRESHOLD` per $1 (a
+  strong catch-all card, e.g. 2% everywhere, covers a category: `base_only` tells the UI
+  it is "via your catch-all card");
 - gain: the best card's edge over the runner-up per $1, and over `spend_cents` (the
   member's spending in the category, when given).
 
@@ -137,7 +138,7 @@ def _category(
         leaders=leaders,
         runner_up=runner_up,
         overlap=len(leaders) >= 2,
-        gap=top <= 0 or cards[0].base_only or top < GAP_THRESHOLD,
+        gap=top <= 0 or top < GAP_THRESHOLD,
         gain_cents_per_dollar=gain,
         gain_cents=gain * spend_cents / 100,
     )
@@ -186,8 +187,8 @@ def _reasons(
     gaps = [ctx.name(r.category) for r in rows if r.gap]
     if gaps:
         out.append(
-            f"No card earns a bonus on {_listing(gaps)} (your best there is a base rate "
-            f"or under {_cpd(GAP_THRESHOLD)} per $1)"
+            f"Gaps: none of your cards earns {_cpd(GAP_THRESHOLD)} per $1 or more on "
+            f"{_listing(gaps)}"
         )
     for card in redundant:
         if card.annual_fee_cents > 0:
