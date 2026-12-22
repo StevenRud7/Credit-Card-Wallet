@@ -110,6 +110,7 @@ async def load_card_terms(
                 cap_group=cap_key.get(r.cap_group_id) if r.cap_group_id else None,
                 requires_activation=r.requires_activation,
                 portal_only=r.portal_only,
+                apple_pay_only=r.apple_pay_only,
                 valid_from=r.valid_from,
                 valid_to=r.valid_to,
                 note=r.notes,
@@ -221,6 +222,8 @@ async def load_card_terms(
                 points=b.reward_points,
                 cents=b.reward_cents,
                 program=program_slug.get(b.program_id) if b.program_id else None,
+                match_multiplier=b.match_multiplier,
+                match_days=b.match_days,
                 valid_from=b.valid_from,
                 valid_to=b.valid_to,
             )
@@ -451,6 +454,7 @@ async def load_wallet(session: AsyncSession, user_id: UUID) -> list[d.WalletCard
             choice_selections=tuple(choices[uc.id]),
             nickname=uc.nickname,
             member_id=str(uc.member_id),
+            pays_with_apple_pay=uc.pays_with_apple_pay,
         )
         for uc in user_cards
         if uc.card_id in terms

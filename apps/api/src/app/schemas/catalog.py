@@ -42,6 +42,7 @@ class EarnSummary(BaseModel):
     cap_period: CapPeriodName | None
     rate_after_cap: str | None
     requires_activation: bool
+    apple_pay_only: bool = Field(description="Only when paying with Apple Pay.")
     notes: str | None
 
 
@@ -61,6 +62,10 @@ class SignupBonusSummary(BaseModel):
     reward_cents: int | None
     min_spend_cents: int
     window_days: int
+    match_multiplier: str | None = Field(
+        description="First-year rewards match, e.g. '1' = every reward matched dollar for dollar."
+    )
+    match_days: int | None = Field(description="The match period from opening, in days.")
     eligibility_notes: str | None
 
 

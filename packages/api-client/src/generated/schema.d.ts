@@ -1859,6 +1859,16 @@ export interface components {
              * @enum {string}
              */
             source: "catalog" | "yours";
+            /**
+             * Match Multiplier
+             * @description First-year rewards match, e.g. '1' = dollar for dollar.
+             */
+            match_multiplier?: string | null;
+            /**
+             * Match Days
+             * @description The match period from opening.
+             */
+            match_days?: number | null;
         };
         /** BonusProgressOut */
         BonusProgressOut: {
@@ -1910,6 +1920,23 @@ export interface components {
             value_cents: number;
             /** Reasons */
             reasons: string[];
+            /**
+             * Match Ends On
+             * @description Rewards match: the last day of the match period.
+             */
+            match_ends_on?: string | null;
+            /**
+             * Match Earned Cents
+             * @description Rewards match: rewards earned on the card so far in the period.
+             * @default 0
+             */
+            match_earned_cents: number;
+            /**
+             * Match Cents
+             * @description Rewards match: the match earned so far.
+             * @default 0
+             */
+            match_cents: number;
         };
         /** CandidateCard */
         CandidateCard: {
@@ -2316,6 +2343,12 @@ export interface components {
              * @description You turned this rule off for your card.
              */
             hidden: boolean;
+            /**
+             * Apple Pay Only
+             * @description Only when paying with Apple Pay.
+             * @default false
+             */
+            apple_pay_only: boolean;
         };
         /** CategoryCoverage */
         CategoryCoverage: {
@@ -2859,6 +2892,11 @@ export interface components {
             rate_after_cap: string | null;
             /** Requires Activation */
             requires_activation: boolean;
+            /**
+             * Apple Pay Only
+             * @description Only when paying with Apple Pay.
+             */
+            apple_pay_only: boolean;
             /** Notes */
             notes: string | null;
         };
@@ -4653,6 +4691,16 @@ export interface components {
             min_spend_cents: number;
             /** Window Days */
             window_days: number;
+            /**
+             * Match Multiplier
+             * @description First-year rewards match, e.g. '1' = every reward matched dollar for dollar.
+             */
+            match_multiplier: string | null;
+            /**
+             * Match Days
+             * @description The match period from opening, in days.
+             */
+            match_days: number | null;
             /** Eligibility Notes */
             eligibility_notes: string | null;
         };
@@ -4861,6 +4909,16 @@ export interface components {
             /** Counts Toward 524 */
             counts_toward_524: boolean;
             /**
+             * Pays With Apple Pay
+             * @description You pay with Apple Pay on this card (rates that need it apply).
+             */
+            pays_with_apple_pay: boolean;
+            /**
+             * Apple Pay Rules
+             * @description The card has rates that need Apple Pay.
+             */
+            apple_pay_rules: boolean;
+            /**
              * Rotating
              * @description This and announced later quarters, for rotating-category cards.
              */
@@ -4905,6 +4963,11 @@ export interface components {
              * @default true
              */
             counts_toward_524: boolean;
+            /**
+             * Pays With Apple Pay
+             * @default true
+             */
+            pays_with_apple_pay: boolean;
         };
         /** WalletCardUpdate */
         WalletCardUpdate: {
@@ -4920,6 +4983,8 @@ export interface components {
             notes?: string | null;
             /** Counts Toward 524 */
             counts_toward_524?: boolean | null;
+            /** Pays With Apple Pay */
+            pays_with_apple_pay?: boolean | null;
             /**
              * Member Id
              * @description Move the card (and its spending and bills) to this member.

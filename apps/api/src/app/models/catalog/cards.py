@@ -125,6 +125,8 @@ class EarnRule(UUIDPrimaryKeyMixin, EffectiveDatedMixin, Base):
     )
     requires_activation: Mapped[bool] = mapped_column(default=False)
     portal_only: Mapped[bool] = mapped_column(default=False)
+    # Only when paying with Apple Pay; a user can switch these off per wallet card.
+    apple_pay_only: Mapped[bool] = mapped_column(default=False, server_default=text("false"))
     notes: Mapped[str | None] = mapped_column(Text)
     # Only purchases of at least this size qualify (e.g. Peloton "over $150").
     min_transaction_cents: Mapped[Cents | None]
@@ -238,7 +240,8 @@ class SignupBonus(UUIDPrimaryKeyMixin, EffectiveDatedMixin, Base):
     __tablename__ = "signup_bonuses"
 
     card_id: Mapped[UUID] = _card_fk()
-    # Exactly one of: points/miles in `program_id`, or a cash amount.
+    # At most one of: points/miles in `program_id`, or a cash amount. Without either the
+    # offer is a rewards match alone.
     reward_points: Mapped[int | None]
     reward_cents: Mapped[Cents | None]
     program_id: Mapped[UUID | None] = mapped_column(
@@ -246,13 +249,26 @@ class SignupBonus(UUIDPrimaryKeyMixin, EffectiveDatedMixin, Base):
     )
     min_spend_cents: Mapped[Cents]
     window_days: Mapped[int]
+    # First-year rewards match (Discover's Cashback Match): multiplier x the rewards the
+    # card earns in its first `match_days` days.
+    match_multiplier: Mapped[Decimal | None]
+    match_days: Mapped[int | None]
     extra_conditions: Mapped[dict[str, Any]] = mapped_column(default=dict)
     eligibility_notes: Mapped[str | None] = mapped_column(Text)
     is_public_offer: Mapped[bool] = mapped_column(default=True)
 
     __table_args__ = (
         valid_range_check(),
-        CheckConstraint("(reward_points IS NULL) <> (reward_cents IS NULL)", name="one_reward"),
+        CheckConstraint(
+            "(reward_points IS NULL OR reward_cents IS NULL) AND (reward_points IS NOT NULL "
+            "OR reward_cents IS NOT NULL OR match_multiplier IS NOT NULL)",
+            name="one_reward",
+        ),
+        CheckConstraint(
+            "(match_multiplier IS NULL) = (match_days IS NULL) AND "
+            "(match_multiplier IS NULL OR (match_multiplier > 0 AND match_days > 0))",
+            name="match_complete",
+        ),
         CheckConstraint("reward_points IS NULL OR program_id IS NOT NULL", name="points_program"),
         CheckConstraint("window_days > 0", name="window_positive"),
     )

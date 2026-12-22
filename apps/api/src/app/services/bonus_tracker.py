@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
+from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
@@ -49,6 +50,9 @@ class Offer:
     program_slug: str | None
     # "catalog" or "yours" (any of your own terms).
     source: str
+    # First-year rewards match (always the catalog's terms).
+    match_multiplier: Decimal | None = None
+    match_days: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,6 +79,8 @@ def _catalog_offer(wallet_card: d.WalletCard) -> Offer | None:
         cents=bonus.cents,
         program_slug=bonus.program if bonus.points is not None else None,
         source="catalog",
+        match_multiplier=bonus.match_multiplier,
+        match_days=bonus.match_days,
     )
 
 
@@ -90,7 +96,8 @@ def _offer(wallet_card: d.WalletCard, tracker: SignupBonusTracker | None) -> Off
         if tracker.min_spend_cents is not None
         else (catalog.min_spend_cents if catalog else None)
     )
-    if min_spend is None or (points is None and cents is None):
+    match_multiplier = catalog.match_multiplier if catalog else None
+    if min_spend is None or (points is None and cents is None and match_multiplier is None):
         return None
     program = None
     if points is not None:
@@ -110,6 +117,8 @@ def _offer(wallet_card: d.WalletCard, tracker: SignupBonusTracker | None) -> Off
         cents=cents,
         program_slug=program,
         source="yours" if yours else "catalog",
+        match_multiplier=match_multiplier,
+        match_days=catalog.match_days if catalog else None,
     )
 
 
@@ -122,6 +131,8 @@ def _progress(engine: UserEngine, wallet_card: d.WalletCard, offer: Offer) -> Bo
         points=offer.points,
         cents=offer.cents,
         program=offer.program_slug,
+        match_multiplier=offer.match_multiplier,
+        match_days=offer.match_days,
     )
     as_of = max(engine.today, offer.started_on)
     pool = [w for w in [*mine, *others] if w.id != wallet_card.id]

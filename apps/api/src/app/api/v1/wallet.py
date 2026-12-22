@@ -77,6 +77,8 @@ def _wallet_card(row: WalletRow, state: CardState | None = None) -> WalletCard:
         nickname=uc.nickname,
         notes=uc.notes,
         counts_toward_524=uc.counts_toward_524,
+        pays_with_apple_pay=uc.pays_with_apple_pay,
+        apple_pay_rules=row.apple_pay_rules,
         rotating=[
             QuarterStatus(
                 year=q.year,
@@ -250,6 +252,7 @@ async def _terms(session: DbSession, user_id: UUID, user_card_id: UUID) -> CardT
                 valid_to=v.rule.valid_to,
                 notes=v.rule.notes,
                 hidden=v.hidden,
+                apple_pay_only=v.rule.apple_pay_only,
             )
             for v in view.catalog_rules
         ],

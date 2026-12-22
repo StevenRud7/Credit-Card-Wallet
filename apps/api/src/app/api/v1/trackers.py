@@ -201,6 +201,10 @@ def _offer(offer: Offer | None, program: str | None) -> BonusOfferOut | None:
         reward_cents=offer.cents,
         program=program if offer.points is not None else None,
         source="yours" if offer.source == "yours" else "catalog",
+        match_multiplier=None
+        if offer.match_multiplier is None
+        else format(offer.match_multiplier.normalize(), "f"),
+        match_days=offer.match_days,
     )
 
 
@@ -231,6 +235,9 @@ def _bonus(view: BonusView) -> SignupBonusResponse:
             projected_met_on=p.projected_met_on,
             value_cents=cents(Decimal(p.value_cents)),
             reasons=list(p.reasons),
+            match_ends_on=p.match_ends_on,
+            match_earned_cents=cents(p.match_earned_cents),
+            match_cents=cents(p.match_cents),
         ),
     )
 

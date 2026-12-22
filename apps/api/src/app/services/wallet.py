@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import (
     Card,
     CardFee,
+    EarnRule,
     HouseholdMember,
     Issuer,
     Network,
@@ -51,6 +52,8 @@ class WalletRow:
     program: RewardProgram
     member: HouseholdMember
     fee: CardFee | None
+    # The card has earn rates that need Apple Pay (in force today).
+    apple_pay_rules: bool = False
 
 
 def _check_text(value: str | None, field: str) -> str | None:
@@ -116,6 +119,7 @@ class WalletService:
                 nickname=_check_text(data.get("nickname"), "Nickname"),
                 notes=_check_text(data.get("notes"), "Notes"),
                 counts_toward_524=data.get("counts_toward_524", True),
+                pays_with_apple_pay=data.get("pays_with_apple_pay", True),
             )
         )
         await self.session.commit()
@@ -144,6 +148,8 @@ class WalletService:
                 setattr(user_card, field, _check_text(changes[field], field.capitalize()))
         if changes.get("counts_toward_524") is not None:
             user_card.counts_toward_524 = changes["counts_toward_524"]
+        if changes.get("pays_with_apple_pay") is not None:
+            user_card.pays_with_apple_pay = changes["pays_with_apple_pay"]
         if changes.get("member_id") is not None and changes["member_id"] != user_card.member_id:
             await self._move(user_card, changes["member_id"])
         await self.session.commit()
@@ -201,7 +207,22 @@ class WalletService:
                 )
             ).scalars():
                 fees[fee.card_id] = fee
+        apple_pay: set[UUID] = set()
+        if card_ids:
+            apple_pay = set(
+                (
+                    await self.session.execute(
+                        select(EarnRule.card_id).where(
+                            EarnRule.card_id.in_(card_ids),
+                            EarnRule.apple_pay_only.is_(True),
+                            in_force(EarnRule, on),
+                        )
+                    )
+                ).scalars()
+            )
         return [
-            WalletRow(uc, card, issuer, network, program, member, fees.get(card.id))
+            WalletRow(
+                uc, card, issuer, network, program, member, fees.get(card.id), card.id in apple_pay
+            )
             for uc, card, issuer, network, program, member in result
         ]

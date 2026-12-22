@@ -128,6 +128,10 @@ class BonusOfferOut(BaseModel):
     reward_cents: int | None
     program: str | None = Field(description="Program name for points bonuses.")
     source: Literal["catalog", "yours"]
+    match_multiplier: str | None = Field(
+        default=None, description="First-year rewards match, e.g. '1' = dollar for dollar."
+    )
+    match_days: int | None = Field(default=None, description="The match period from opening.")
 
 
 class BonusProgressOut(BaseModel):
@@ -146,6 +150,13 @@ class BonusProgressOut(BaseModel):
     projected_met_on: date | None
     value_cents: int = Field(description="The bonus's value at your point values.")
     reasons: list[str]
+    match_ends_on: date | None = Field(
+        default=None, description="Rewards match: the last day of the match period."
+    )
+    match_earned_cents: int = Field(
+        default=0, description="Rewards match: rewards earned on the card so far in the period."
+    )
+    match_cents: int = Field(default=0, description="Rewards match: the match earned so far.")
 
 
 class SignupBonusResponse(BaseModel):

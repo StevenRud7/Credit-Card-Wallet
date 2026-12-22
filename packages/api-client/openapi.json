@@ -6109,6 +6109,30 @@
               "yours"
             ],
             "title": "Source"
+          },
+          "match_multiplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Multiplier",
+            "description": "First-year rewards match, e.g. '1' = dollar for dollar."
+          },
+          "match_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Days",
+            "description": "The match period from opening."
           }
         },
         "type": "object",
@@ -6214,6 +6238,31 @@
             },
             "type": "array",
             "title": "Reasons"
+          },
+          "match_ends_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Ends On",
+            "description": "Rewards match: the last day of the match period."
+          },
+          "match_earned_cents": {
+            "type": "integer",
+            "title": "Match Earned Cents",
+            "description": "Rewards match: rewards earned on the card so far in the period.",
+            "default": 0
+          },
+          "match_cents": {
+            "type": "integer",
+            "title": "Match Cents",
+            "description": "Rewards match: the match earned so far.",
+            "default": 0
           }
         },
         "type": "object",
@@ -7335,6 +7384,12 @@
             "type": "boolean",
             "title": "Hidden",
             "description": "You turned this rule off for your card."
+          },
+          "apple_pay_only": {
+            "type": "boolean",
+            "title": "Apple Pay Only",
+            "description": "Only when paying with Apple Pay.",
+            "default": false
           }
         },
         "type": "object",
@@ -8585,6 +8640,11 @@
             "type": "boolean",
             "title": "Requires Activation"
           },
+          "apple_pay_only": {
+            "type": "boolean",
+            "title": "Apple Pay Only",
+            "description": "Only when paying with Apple Pay."
+          },
           "notes": {
             "anyOf": [
               {
@@ -8607,6 +8667,7 @@
           "cap_period",
           "rate_after_cap",
           "requires_activation",
+          "apple_pay_only",
           "notes"
         ],
         "title": "EarnSummary"
@@ -13074,6 +13135,30 @@
             "type": "integer",
             "title": "Window Days"
           },
+          "match_multiplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Multiplier",
+            "description": "First-year rewards match, e.g. '1' = every reward matched dollar for dollar."
+          },
+          "match_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Days",
+            "description": "The match period from opening, in days."
+          },
           "eligibility_notes": {
             "anyOf": [
               {
@@ -13092,6 +13177,8 @@
           "reward_cents",
           "min_spend_cents",
           "window_days",
+          "match_multiplier",
+          "match_days",
           "eligibility_notes"
         ],
         "title": "SignupBonusSummary"
@@ -13665,6 +13752,16 @@
             "type": "boolean",
             "title": "Counts Toward 524"
           },
+          "pays_with_apple_pay": {
+            "type": "boolean",
+            "title": "Pays With Apple Pay",
+            "description": "You pay with Apple Pay on this card (rates that need it apply)."
+          },
+          "apple_pay_rules": {
+            "type": "boolean",
+            "title": "Apple Pay Rules",
+            "description": "The card has rates that need Apple Pay."
+          },
           "rotating": {
             "items": {
               "$ref": "#/components/schemas/QuarterStatus"
@@ -13702,6 +13799,8 @@
           "nickname",
           "notes",
           "counts_toward_524",
+          "pays_with_apple_pay",
+          "apple_pay_rules",
           "rotating",
           "choice"
         ],
@@ -13781,6 +13880,11 @@
           "counts_toward_524": {
             "type": "boolean",
             "title": "Counts Toward 524",
+            "default": true
+          },
+          "pays_with_apple_pay": {
+            "type": "boolean",
+            "title": "Pays With Apple Pay",
             "default": true
           }
         },
@@ -13867,6 +13971,17 @@
               }
             ],
             "title": "Counts Toward 524"
+          },
+          "pays_with_apple_pay": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pays With Apple Pay"
           },
           "member_id": {
             "anyOf": [

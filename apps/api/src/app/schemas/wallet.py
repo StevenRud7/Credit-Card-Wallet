@@ -62,6 +62,10 @@ class WalletCard(BaseModel):
     nickname: str | None
     notes: str | None
     counts_toward_524: bool
+    pays_with_apple_pay: bool = Field(
+        description="You pay with Apple Pay on this card (rates that need it apply)."
+    )
+    apple_pay_rules: bool = Field(description="The card has rates that need Apple Pay.")
     rotating: list[QuarterStatus] = Field(
         description="This and announced later quarters, for rotating-category cards."
     )
@@ -84,6 +88,7 @@ class WalletCardCreate(BaseModel):
     notes: str | None = Field(default=None, max_length=2000)
     member_id: UUID | None = Field(default=None, description="Defaults to your primary member.")
     counts_toward_524: bool = True
+    pays_with_apple_pay: bool = True
 
 
 class WalletCardUpdate(BaseModel):
@@ -93,6 +98,7 @@ class WalletCardUpdate(BaseModel):
     nickname: str | None = Field(default=None, max_length=100)
     notes: str | None = Field(default=None, max_length=2000)
     counts_toward_524: bool | None = None
+    pays_with_apple_pay: bool | None = None
     member_id: UUID | None = Field(
         default=None, description="Move the card (and its spending and bills) to this member."
     )
@@ -120,6 +126,7 @@ class CatalogRuleOut(BaseModel):
     valid_to: date | None
     notes: str | None
     hidden: bool = Field(description="You turned this rule off for your card.")
+    apple_pay_only: bool = Field(default=False, description="Only when paying with Apple Pay.")
 
 
 class YourRuleOut(BaseModel):

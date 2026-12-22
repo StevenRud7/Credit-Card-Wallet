@@ -58,6 +58,8 @@ class UserCard(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     notes: Mapped[str | None] = mapped_column(Text)
     # Editable for authorized-user cards that issuers may not count.
     counts_toward_524: Mapped[bool] = mapped_column(default=True)
+    # Whether the holder pays with Apple Pay (Apple Pay-only earn rules apply).
+    pays_with_apple_pay: Mapped[bool] = mapped_column(default=True, server_default=text("true"))
 
     __table_args__ = (
         owned_target("user_cards"),

@@ -10,6 +10,7 @@ from decimal import Decimal
 import httpx
 import pytest
 from fastapi import FastAPI
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.domain.periods import add_months
@@ -20,6 +21,7 @@ from app.models import (
     EarnRule,
     ProductChangePath,
     SignupBonus,
+    User,
     UserCard,
 )
 from app.models.enums import (
@@ -32,6 +34,7 @@ from app.models.enums import (
 )
 from app.services.dev_seed import DEV_TIMEZONE, seed_dev_user
 from app.services.recurring import user_today
+from app.services.rewards import score_user
 from tests.db.conftest import Catalog, make_catalog, make_user
 
 LONG_AGO = date(2000, 1, 1)
@@ -362,3 +365,73 @@ async def test_signup_bonus_on_a_card_without_an_offer(client: httpx.AsyncClient
     assert body["offer"]["reward_cents"] == 20000
     assert body["progress"]["value_cents"] == 20000
     assert body["progress"]["remaining_cents"] == 50000
+
+
+async def test_rewards_match_and_apple_pay_switch(
+    client: httpx.AsyncClient, session: AsyncSession, setup: Catalog
+) -> None:
+    # A match-only offer (Discover it Chrome style) and Apple Pay-only rates.
+    match_card = await _card(session, setup, "match-card", 0, "1")
+    apple = await _card(session, setup, "apple-card", 0, "1")
+    session.add_all(
+        [
+            SignupBonus(
+                card_id=match_card.id,
+                min_spend_cents=0,
+                window_days=365,
+                match_multiplier=Decimal(1),
+                match_days=365,
+                valid_from=LONG_AGO,
+            ),
+            EarnRule(
+                card_id=apple.id,
+                base_or_bonus=BaseOrBonus.BASE,
+                multiplier=Decimal(2),
+                match_type=EarnMatchType.BASE,
+                apple_pay_only=True,
+                valid_from=LONG_AGO,
+            ),
+        ]
+    )
+    await session.commit()
+
+    opened = TODAY - timedelta(days=10)
+    matched = await wallet(client, "match-card", opened)
+    await spend(client, matched, TODAY - timedelta(days=1), 10000)
+    body = (await client.get(f"/api/v1/cards/{matched}/signup-bonus")).json()
+    assert (body["offer"]["match_multiplier"], body["offer"]["match_days"]) == ("1", 365)
+    progress = body["progress"]
+    assert progress["status"] == "met"
+    assert progress["match_ends_on"] == (opened + timedelta(days=364)).isoformat()
+    # $100 at 1x = 100 points at 1.25 cents = 125 cents earned, matched 1:1.
+    assert (progress["match_earned_cents"], progress["match_cents"]) == (125, 125)
+    assert progress["value_cents"] == 125
+    catalog = (await client.get("/api/v1/catalog/cards/match-card")).json()
+    assert catalog["card"]["signup_bonus"]["match_multiplier"] == "1"
+
+    card_id = await wallet(client, "apple-card", opened)
+    cards = {c["id"]: c for c in (await client.get("/api/v1/wallet/cards")).json()["cards"]}
+    assert (cards[card_id]["apple_pay_rules"], cards[card_id]["pays_with_apple_pay"]) == (
+        True,
+        True,
+    )
+    assert cards[matched]["apple_pay_rules"] is False
+    await spend(client, card_id, TODAY, 10000)
+    earned = await _earned_on(session, card_id)
+    assert earned == Decimal(250)  # 2x with Apple Pay: 200 points at 1.25 cents
+
+    off = await client.patch(f"/api/v1/wallet/cards/{card_id}", json={"pays_with_apple_pay": False})
+    assert off.status_code == 200, off.text
+    assert off.json()["pays_with_apple_pay"] is False
+    assert await _earned_on(session, card_id) == Decimal(125)  # back to 1x
+
+
+async def _earned_on(session: AsyncSession, user_card_id: str) -> Decimal:
+    user_id = (
+        await session.execute(select(User.id).where(User.is_dev_local_user.is_(True)))
+    ).scalar_one()
+    scored = await score_user(session, user_id, TODAY)
+    return sum(
+        (t.earned_cents for t in scored.report.transactions if t.user_card_id == user_card_id),
+        Decimal(0),
+    )

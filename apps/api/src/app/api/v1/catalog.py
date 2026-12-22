@@ -298,6 +298,7 @@ def _card(row: CatalogCardRow, today: date) -> CatalogCard:
                 cap_period=e.cap.period.value if e.cap else None,
                 rate_after_cap=_num(e.cap.rate_after_cap) if e.cap else None,
                 requires_activation=e.rule.requires_activation,
+                apple_pay_only=e.rule.apple_pay_only,
                 notes=e.rule.notes,
             )
             for e in row.earn
@@ -319,6 +320,10 @@ def _card(row: CatalogCardRow, today: date) -> CatalogCard:
                 reward_cents=bonus.reward_cents,
                 min_spend_cents=bonus.min_spend_cents,
                 window_days=bonus.window_days,
+                match_multiplier=_num(bonus.match_multiplier)
+                if bonus.match_multiplier is not None
+                else None,
+                match_days=bonus.match_days,
                 eligibility_notes=bonus.eligibility_notes,
             )
             if bonus
