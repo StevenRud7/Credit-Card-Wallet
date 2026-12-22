@@ -196,6 +196,14 @@ def _rotating_quarter(card: CardTerms, on: date) -> RotatingQuarter | None:
     return None
 
 
+def activation_needed(rule: EarnRule, rq: RotatingQuarter) -> bool:
+    """Whether a rotating quarter earns its rate only once activated: the user's own
+    quarter terms decide when they say so, else the card's rotating rule."""
+    return (
+        rq.requires_activation if rq.requires_activation is not None else rule.requires_activation
+    )
+
+
 def _label(rule: EarnRule, detail: str) -> str:
     mine = " (your edit)" if rule.user_defined else ""
     return f"{fmt_multiplier(rule.multiplier)}x {detail}{mine}"
@@ -249,10 +257,7 @@ def _match_rotating(rule: EarnRule, m: _MatchInput) -> _Matched:
     by_merchant = m.spend.merchant is not None and m.spend.merchant in rq.merchants
     if not (rq.categories & m.lineage or by_merchant) or m.blocked_by_exclusion():
         return None
-    needs_activation = (
-        rq.requires_activation if rq.requires_activation is not None else rule.requires_activation
-    )
-    if needs_activation and (rq.year, rq.quarter) not in m.wallet_card.activations:
+    if activation_needed(rule, rq) and (rq.year, rq.quarter) not in m.wallet_card.activations:
         rate = rq.multiplier if rq.multiplier is not None else rule.multiplier
         m.notes.append(
             f"Activate {rq.year} Q{rq.quarter} on {m.wallet_card.label} "
