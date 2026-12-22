@@ -15,7 +15,6 @@ import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 import { HOUSEHOLD_KEY, PLANNER_KEY, newCardsText } from "@/lib/planner";
-import { expectNoContent } from "@/lib/no-content";
 
 type Member = components["schemas"]["HouseholdMemberOut"];
 
@@ -91,7 +90,7 @@ function MemberItem({ member }: { member: Member }) {
   });
   const remove = useMutation({
     mutationFn: () =>
-      expectNoContent(
+      unwrap(
         api.DELETE("/api/v1/household/members/{member_id}", {
           params: { path: { member_id: member.id } },
         }),

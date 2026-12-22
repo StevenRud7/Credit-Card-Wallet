@@ -63,6 +63,10 @@ export async function unwrap<T>(
   if (error !== undefined || !response.ok) {
     throw new ApiError(response.status, isProblem(error) ? error : undefined);
   }
+  if (response.status === 204) {
+    // No Content (e.g. a delete): nothing to return.
+    return undefined as T;
+  }
   if (data === undefined) {
     throw new ApiError(response.status, undefined);
   }

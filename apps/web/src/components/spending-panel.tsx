@@ -27,7 +27,6 @@ import { useWallet } from "@/components/wallet-panel";
 import { api } from "@/lib/api";
 import { formatUsd } from "@/lib/format";
 import { useHydrated } from "@/lib/use-hydrated";
-import { expectNoContent } from "@/lib/no-content";
 
 function QuickAddBar({ onPick }: { onPick: (q: QuickAdd) => void }) {
   const queryClient = useQueryClient();
@@ -37,9 +36,7 @@ function QuickAddBar({ onPick }: { onPick: (q: QuickAdd) => void }) {
   });
   const remove = useMutation({
     mutationFn: (id: string) =>
-      expectNoContent(
-        api.DELETE("/api/v1/quick-add/{preset_id}", { params: { path: { preset_id: id } } }),
-      ),
+      unwrap(api.DELETE("/api/v1/quick-add/{preset_id}", { params: { path: { preset_id: id } } })),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: QUICK_ADD_KEY });
     },

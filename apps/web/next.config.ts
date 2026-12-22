@@ -49,8 +49,31 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The Next.js dev badge sat over the phone tab bar.
+  devIndicators: false,
   headers() {
     return Promise.resolve([{ source: "/:path*", headers: securityHeaders }]);
+  },
+  // Old routes from before the redesign now live in tabs. Query strings carry over.
+  redirects() {
+    const to = (source: string, destination: string) => ({ source, destination, permanent: true });
+    return Promise.resolve([
+      to("/best-card", "/coverage"),
+      to("/ecosystem", "/coverage#points-pooling"),
+      to("/fit", "/next?tab=compare"),
+      to("/what-if", "/next?tab=what-if"),
+      to("/planner", "/next"),
+      to("/cards", "/next?tab=browse"),
+      to("/transactions", "/spending?tab=history"),
+      to("/transactions/import", "/spending?tab=import"),
+      to("/recurring", "/spending?tab=recurring"),
+      to("/household", "/settings?tab=household"),
+      to("/wallet/credits", "/wallet?tab=credits"),
+      to("/wallet/:id/terms", "/wallet/:id?tab=terms"),
+      to("/wallet/:id/fee-check", "/wallet/:id?tab=fee-check"),
+      to("/wallet/:id/credits", "/wallet/:id?tab=credits"),
+      to("/wallet/:id/bonus", "/wallet/:id?tab=bonus"),
+    ]);
   },
 };
 

@@ -18,7 +18,6 @@ import { errorMessage, formText } from "@/lib/auth";
 import { NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER } from "@/lib/disclaimers";
 import { centsToInput, formatDate, formatUsd, parseDollarsToCents } from "@/lib/format";
 import { BONUS_STATUS_LABEL, daysText, frequencyText, percentOf, signedUsd } from "@/lib/trackers";
-import { expectNoContent } from "@/lib/no-content";
 
 type FeeWindow = components["schemas"]["FeeWindowOut"];
 type CardCredits = components["schemas"]["CardCreditsResponse"];
@@ -643,7 +642,7 @@ export function BonusTrackerView({ id }: { id: string }) {
   });
   const stop = useMutation({
     mutationFn: () =>
-      expectNoContent(
+      unwrap(
         api.DELETE("/api/v1/cards/{user_card_id}/signup-bonus", {
           params: { path: { user_card_id: id } },
         }),

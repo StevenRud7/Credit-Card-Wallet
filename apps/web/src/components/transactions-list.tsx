@@ -17,7 +17,6 @@ import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
 import { formatDate, formatUsd } from "@/lib/format";
-import { expectNoContent } from "@/lib/no-content";
 
 export type TxFilters = NonNullable<paths["/api/v1/transactions"]["get"]["parameters"]["query"]>;
 
@@ -30,7 +29,7 @@ function Row({ tx }: { tx: Tx }) {
   const [reporting, setReporting] = useState(false);
   const remove = useMutation({
     mutationFn: () =>
-      expectNoContent(
+      unwrap(
         api.DELETE("/api/v1/transactions/{transaction_id}", {
           params: { path: { transaction_id: tx.id } },
         }),

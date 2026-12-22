@@ -17,7 +17,6 @@ import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
 import { centsToInput, formatDate, formatUsd, parseDollarsToCents, todayIso } from "@/lib/format";
-import { expectNoContent } from "@/lib/no-content";
 
 type Bill = components["schemas"]["RecurringOut"];
 type Frequency = Bill["frequency"];
@@ -222,9 +221,7 @@ function BillItem({ bill }: { bill: Bill }) {
   });
   const remove = useMutation({
     mutationFn: () =>
-      expectNoContent(
-        api.DELETE("/api/v1/recurring/{bill_id}", { params: { path: { bill_id: bill.id } } }),
-      ),
+      unwrap(api.DELETE("/api/v1/recurring/{bill_id}", { params: { path: { bill_id: bill.id } } })),
     onSuccess: invalidate,
   });
   const advice = bill.advice;

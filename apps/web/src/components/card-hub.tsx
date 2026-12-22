@@ -36,7 +36,6 @@ import { feeText } from "@/lib/card-format";
 import { formatDate, todayIso } from "@/lib/format";
 import { HOUSEHOLD_KEY, PLANNER_KEY } from "@/lib/planner";
 import { useHydrated } from "@/lib/use-hydrated";
-import { expectNoContent } from "@/lib/no-content";
 
 type WalletCard = components["schemas"]["WalletCard"];
 type Status = WalletCard["status"];
@@ -397,7 +396,7 @@ function RemoveCard({ item }: { item: WalletCard }) {
   const [confirm, setConfirm] = useState(false);
   const remove = useMutation({
     mutationFn: () =>
-      expectNoContent(
+      unwrap(
         api.DELETE("/api/v1/wallet/cards/{user_card_id}", {
           params: { path: { user_card_id: item.id } },
         }),

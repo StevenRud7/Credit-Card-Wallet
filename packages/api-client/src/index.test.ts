@@ -41,6 +41,20 @@ describe("api client", () => {
     expect((error as ApiError).problem?.title).toBe("Not Found");
   });
 
+  it("treats 204 No Content as success", async () => {
+    const api = createApiClient({
+      baseUrl: "http://api.test",
+      fetch: () => Promise.resolve(new Response(null, { status: 204 })),
+    });
+    await expect(
+      unwrap(
+        api.DELETE("/api/v1/wallet/cards/{user_card_id}", {
+          params: { path: { user_card_id: "x" } },
+        }),
+      ),
+    ).resolves.toBeUndefined();
+  });
+
   it("recognizes problem bodies", () => {
     expect(isProblem({ title: "x", status: 500 })).toBe(true);
     expect(isProblem({ detail: "x" })).toBe(false);

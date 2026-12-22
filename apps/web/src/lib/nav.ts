@@ -7,10 +7,7 @@ export interface NavItem {
   /** One line for tooltips and screen readers. */
   description: string;
   icon: LucideIcon;
-  /**
-   * Path prefixes that also mark this item active. Older routes stay reachable until the
-   * lead adds redirects, so they light up the destination they now belong to.
-   */
+  /** Path prefixes that mark this item active. */
   matches: readonly string[];
 }
 
@@ -35,21 +32,21 @@ export const PRIMARY_NAV: readonly NavItem[] = [
     label: "Coverage",
     description: "Where your cards overlap, where they leave gaps, and which card to use",
     icon: Layers,
-    matches: ["/coverage", "/best-card", "/ecosystem", "/merchants"],
+    matches: ["/coverage", "/merchants"],
   },
   {
     href: "/spending",
     label: "Spending",
     description: "Your spending and what each purchase earned",
     icon: ChartPie,
-    matches: ["/spending", "/transactions", "/recurring", "/household"],
+    matches: ["/spending"],
   },
   {
     href: "/next",
     label: "Next card",
     description: "Which card to get next, and the full card catalog",
     icon: Sparkles,
-    matches: ["/next", "/cards", "/fit", "/what-if", "/planner"],
+    matches: ["/next", "/cards"],
   },
 ];
 
