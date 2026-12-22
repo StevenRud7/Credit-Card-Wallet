@@ -39,6 +39,8 @@ function walletCard(over: Partial<WalletCard> = {}): WalletCard {
     nickname: null,
     notes: null,
     counts_toward_524: true,
+    pays_with_apple_pay: true,
+    apple_pay_rules: false,
     rotating: [],
     choice: null,
     customized: false,

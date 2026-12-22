@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   cardTheme,
+  isTitanium,
   ISSUER_KEYS,
   issuerKey,
   materialFor,
@@ -150,6 +151,21 @@ describe("cardTheme", () => {
     expect(silver.material).toBe("metal");
     expect(silver.chip).toBe("silver");
     expect(silver.text).not.toBe("#ffffff");
+  });
+
+  it("gives a very light gray card the titanium (brushed silver) look, even with no fee", () => {
+    expect(isTitanium("#d4d6db")).toBe(true);
+    // Light but tinted (Discover it Chrome) and mid grays (Quicksilver) stay plastic.
+    expect(isTitanium("#cfd5db")).toBe(false);
+    expect(isTitanium("#9aa3ad")).toBe(false);
+    const titanium = cardTheme({ issuer: "Goldman Sachs", color: "#d4d6db", annualFeeCents: 0 });
+    expect(titanium.material).toBe("metal");
+    expect(titanium.chip).toBe("silver");
+    expect(titanium.text).toBe("#0f172a");
+    expect(themeBackground(titanium)).toContain("repeating-linear-gradient");
+    expect(minTextContrast(titanium)).toBeGreaterThanOrEqual(CARD_TEXT_MIN_CONTRAST);
+    const plastic = cardTheme({ issuer: "Discover", color: "#cfd5db", annualFeeCents: 0 });
+    expect(plastic.material).toBe("matte");
   });
 });
 

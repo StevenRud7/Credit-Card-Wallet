@@ -18,12 +18,16 @@ import { StatGrid, StatTile } from "@/components/ui/stat-tile";
 import { LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import {
+  baseEarn,
+  bonusHeadline,
   bonusText,
   capText,
   creditText,
-  earnLines,
+  earnLabel,
+  orderedEarnLines,
   feeText,
   rate,
+  topEarnLine,
   rotatingText,
   yearlyCreditCents,
 } from "@/lib/card-format";
@@ -33,6 +37,7 @@ import { CONFIDENCE } from "@/lib/recommendations";
 import { useHydrated } from "@/lib/use-hydrated";
 
 type Detail = components["schemas"]["CatalogCardDetail"];
+type Kind = Detail["program"]["kind"];
 type Source = Detail["sources"][number];
 
 const SOURCE_KIND: Record<Source["kind"], string> = {
@@ -69,22 +74,22 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /** The card's best earn line (highest rate that isn't the everywhere rate), for the header. */
 function topRate(card: Detail): { value: string; label: string } | null {
-  const lines = earnLines(card.earn);
-  const byRate = (a: (typeof lines)[number], b: (typeof lines)[number]) =>
-    Number(b.earn.multiplier) - Number(a.earn.multiplier);
-  // Portal-only rates come last: they need booking through the issuer's site.
-  const best =
-    lines.filter((l) => !["base", "portal"].includes(l.earn.match_type)).sort(byRate)[0] ??
-    lines.filter((l) => l.earn.match_type === "portal").sort(byRate)[0];
-  const pick = best ?? lines.find((l) => l.earn.match_type === "base");
-  if (!pick) return null;
-  return { value: rate(pick.earn.multiplier, card.program.kind), label: pick.label };
+  const top = topEarnLine(card.earn, card.name);
+  if (top) return { value: rate(top.line.earn.multiplier, card.program.kind), label: top.label };
+  const base = baseEarn(card.earn);
+  return base ? { value: rate(base.multiplier, card.program.kind), label: earnLabel(base) } : null;
+}
+
+/** "; 2% everything else with Apple Pay" beside the top rate. */
+function everywhereText(base: Detail["earn"][number] | undefined, kind: Kind): string {
+  if (!base) return "";
+  return `; ${rate(base.multiplier, kind)} everything else${base.apple_pay_only ? " with Apple Pay" : ""}`;
 }
 
 function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) {
   const kind = card.program.kind;
   const top = topRate(card);
-  const base = card.earn.find((e) => e.match_type === "base");
+  const base = baseEarn(card.earn);
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-8 md:flex-row md:items-center">
@@ -165,21 +170,13 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
           value={top?.value ?? "–"}
           hint={
             top
-              ? `${top.label}${base && top.label !== "Everything else" ? `; ${rate(base.multiplier, kind)} everything else` : ""}`
+              ? `${top.label}${top.label !== "Everything else" ? everywhereText(base, kind) : ""}`
               : undefined
           }
         />
         <StatTile
           label="Welcome offer"
-          value={
-            card.signup_bonus
-              ? card.signup_bonus.reward_cents != null
-                ? formatUsd(card.signup_bonus.reward_cents)
-                : card.signup_bonus.reward_points != null
-                  ? `${card.signup_bonus.reward_points.toLocaleString("en-US")} points`
-                  : "Yes"
-              : "None"
-          }
+          value={card.signup_bonus ? bonusHeadline(card.signup_bonus) : "None"}
           hint={card.signup_bonus ? bonusText(card.signup_bonus) : undefined}
           className="col-span-2 sm:col-span-1"
         />
@@ -209,12 +206,17 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
 
         <Section title="Earning">
           <ul className="flex flex-col gap-2">
-            {earnLines(card.earn).map(({ key, earn: e, label }) => {
+            {orderedEarnLines(card.earn, card.name).map(({ key, earn: e, label }) => {
               const cap = capText(e, kind);
               return (
                 <li key={key}>
                   <span className="font-medium tabular-nums">{rate(e.multiplier, kind)}</span>{" "}
                   {label}
+                  {e.apple_pay_only ? (
+                    <Badge variant="secondary" className="ml-2 align-middle">
+                      Apple Pay
+                    </Badge>
+                  ) : null}
                   {cap ? <span className="text-muted-foreground"> {cap}</span> : null}
                   {e.notes ? (
                     <span className="block text-xs text-muted-foreground">{e.notes}</span>

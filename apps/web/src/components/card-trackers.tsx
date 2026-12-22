@@ -552,53 +552,81 @@ function BonusProgress({ data }: { data: Bonus }) {
   const p = data.progress;
   const offer = data.offer;
   if (!p || !offer) return null;
+  const hasFixed = offer.reward_points != null || offer.reward_cents != null;
   const reward =
     offer.reward_points != null
       ? `${offer.reward_points.toLocaleString("en-US")} ${offer.program ?? "points"}`
       : formatUsd(offer.reward_cents ?? 0);
+  const match = offer.match_multiplier != null && p.match_ends_on != null;
+  const matchHow =
+    offer.match_multiplier === "1" ? "dollar for dollar" : `at ${offer.match_multiplier ?? ""}x`;
   const status = data.received_on ? "Received" : BONUS_STATUS_LABEL[p.status];
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2">
-          {reward} (worth about {formatUsd(p.value_cents)})
-          <Badge
-            variant={p.status === "at_risk" || p.status === "missed" ? "destructive" : "secondary"}
-          >
-            {status}
-          </Badge>
+          {hasFixed
+            ? `${reward}${match ? " + rewards match" : ""} (worth about ${formatUsd(p.value_cents)})`
+            : `Rewards match: ${formatUsd(p.match_cents)} so far`}
+          {hasFixed ? (
+            <Badge
+              variant={
+                p.status === "at_risk" || p.status === "missed" ? "destructive" : "secondary"
+              }
+            >
+              {status}
+            </Badge>
+          ) : null}
           {offer.source === "yours" ? <Badge variant="outline">Your offer</Badge> : null}
         </CardTitle>
         <CardDescription>
-          Spend {formatUsd(offer.min_spend_cents)} from {formatDate(offer.started_on)} through{" "}
-          {formatDate(offer.deadline_on)}.
+          {hasFixed
+            ? `Spend ${formatUsd(offer.min_spend_cents)} from ${formatDate(offer.started_on)} through ${formatDate(offer.deadline_on)}.`
+            : ""}
+          {match
+            ? `${hasFixed ? " " : ""}Everything you earn on this card through ${formatDate(p.match_ends_on ?? "")} is matched ${matchHow}, paid after that.`
+            : ""}
           {data.received_on ? ` Received on ${formatDate(data.received_on)}.` : ""}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1">
-          <div className="flex justify-between text-sm">
-            <span>{formatUsd(p.progress_cents)} spent</span>
-            <span>{formatUsd(p.remaining_cents)} to go</span>
-          </div>
-          <Meter
-            value={percentOf(p.progress_cents, offer.min_spend_cents)}
-            label="Minimum spend progress"
-          />
-        </div>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-          <dt className="text-muted-foreground">Days left</dt>
-          <dd>{p.days_left}</dd>
-          <dt className="text-muted-foreground">Needed</dt>
-          <dd>
-            {formatUsd(p.required_monthly_cents)} a month ({formatUsd(p.required_daily_cents)} a
-            day)
-          </dd>
-          <dt className="text-muted-foreground">Your usual pace</dt>
-          <dd>{formatUsd(p.average_monthly_cents)} a month across your cards</dd>
-          <dt className="text-muted-foreground">Projected by the deadline</dt>
-          <dd>{formatUsd(p.projected_cents)}</dd>
-        </dl>
+        {hasFixed ? (
+          <>
+            <div className="flex flex-col gap-1">
+              <div className="flex justify-between text-sm">
+                <span>{formatUsd(p.progress_cents)} spent</span>
+                <span>{formatUsd(p.remaining_cents)} to go</span>
+              </div>
+              <Meter
+                value={percentOf(p.progress_cents, offer.min_spend_cents)}
+                label="Minimum spend progress"
+              />
+            </div>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+              <dt className="text-muted-foreground">Days left</dt>
+              <dd>{p.days_left}</dd>
+              <dt className="text-muted-foreground">Needed</dt>
+              <dd>
+                {formatUsd(p.required_monthly_cents)} a month ({formatUsd(p.required_daily_cents)} a
+                day)
+              </dd>
+              <dt className="text-muted-foreground">Your usual pace</dt>
+              <dd>{formatUsd(p.average_monthly_cents)} a month across your cards</dd>
+              <dt className="text-muted-foreground">Projected by the deadline</dt>
+              <dd>{formatUsd(p.projected_cents)}</dd>
+            </dl>
+          </>
+        ) : null}
+        {match ? (
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+            <dt className="text-muted-foreground">Rewards earned so far</dt>
+            <dd>{formatUsd(p.match_earned_cents)}</dd>
+            <dt className="text-muted-foreground">Match so far</dt>
+            <dd>{formatUsd(p.match_cents)}</dd>
+            <dt className="text-muted-foreground">Match period ends</dt>
+            <dd>{formatDate(p.match_ends_on ?? "")}</dd>
+          </dl>
+        ) : null}
         <Reasons items={p.reasons} />
       </CardContent>
     </Card>

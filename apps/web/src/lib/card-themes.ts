@@ -6,7 +6,9 @@
  *
  * Materials: matte plastic (no annual fee), satin (a fee), metal (a fee of
  * PREMIUM_FEE_CENTS or more, or `tier: "premium"`). Metal is dark and tinted by the color,
- * or brushed silver when the color is nearly gray.
+ * or brushed silver when the color is nearly gray. A very light, nearly neutral color is a
+ * titanium card (brushed silver) whatever the fee, so a $0 titanium card doesn't read as
+ * blue-gray plastic.
  *
  * Every theme's text meets WCAG AA (4.5:1) on every surface it can sit on: the gradient
  * stops, the glows blended over them, and the pattern and sheen overlays at full
@@ -272,6 +274,12 @@ export interface ThemeInput {
   tier?: CardTier | undefined;
 }
 
+/** A very light, nearly neutral color: a titanium (brushed silver) card. */
+export function isTitanium(color: string): boolean {
+  const { s, l } = toHsl(color);
+  return l >= 0.8 && s < 0.12;
+}
+
 export function materialFor(annualFeeCents?: number, tier?: CardTier): Material {
   if (tier === "premium" || (annualFeeCents ?? 0) >= PREMIUM_FEE_CENTS) return "metal";
   if ((annualFeeCents ?? 0) > 0) return "satin";
@@ -341,7 +349,7 @@ export function cardTheme(input: ThemeInput): CardTheme {
 function buildTheme({ issuer, color, name, annualFeeCents, tier }: ThemeInput): CardTheme {
   const key = issuerKey(issuer);
   const style = STYLES[key];
-  const material = materialFor(annualFeeCents, tier);
+  const material = isTitanium(color) ? "metal" : materialFor(annualFeeCents, tier);
   const seed = seedOf(`${issuer}|${name ?? ""}`);
   const flip = seed % 2 === 0 ? 1 : -1;
   const hsl = toHsl(color);

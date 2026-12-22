@@ -85,6 +85,7 @@ describe("catalog card text", () => {
     cap_period: null,
     rate_after_cap: null,
     requires_activation: false,
+    apple_pay_only: false,
     notes: null,
   } as const;
 

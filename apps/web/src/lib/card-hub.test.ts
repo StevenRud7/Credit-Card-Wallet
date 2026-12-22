@@ -19,6 +19,7 @@ function rule(over: Partial<CatalogRule>): CatalogRule {
     valid_to: null,
     notes: null,
     hidden: false,
+    apple_pay_only: false,
     ...over,
   };
 }
@@ -105,6 +106,35 @@ describe("earnLines", () => {
       ],
     });
     expect(earnLines(t, "points", today).map((l) => l.what)).toEqual(["Netflix, Hulu"]);
+  });
+
+  it("drops Apple Pay rates when the card isn't paid with Apple Pay", () => {
+    const t = terms({
+      catalog_rules: [
+        rule({ match_type: "base", multiplier: "1" }),
+        rule({ match_type: "base", multiplier: "2", apple_pay_only: true }),
+        rule({
+          match_type: "merchant",
+          merchant: { slug: "u", name: "Uber" },
+          multiplier: "3",
+          apple_pay_only: true,
+        }),
+        rule({ match_type: "merchant", merchant: { slug: "a", name: "Apple" }, multiplier: "3" }),
+      ],
+      card_name: "Apple Card",
+    });
+    const on = earnLines(t, "cash", today);
+    expect(on.map((l) => [l.rate, l.what, l.applePay])).toEqual([
+      ["3%", "Apple", false],
+      ["3%", "Uber", true],
+      ["2%", "Everything else", true],
+      ["1%", "Everything else without Apple Pay", false],
+    ]);
+    const off = earnLines(t, "cash", today, false);
+    expect(off.map((l) => [l.rate, l.what])).toEqual([
+      ["3%", "Apple"],
+      ["1%", "Everything else"],
+    ]);
   });
 });
 

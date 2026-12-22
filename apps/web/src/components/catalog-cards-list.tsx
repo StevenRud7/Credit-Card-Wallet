@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
-import { bonusText, earnLines, feeText, rate } from "@/lib/card-format";
+import { baseEarn, bonusText, earnLines, feeText, rankEarnLines, rate } from "@/lib/card-format";
 import { compareHref } from "@/lib/next-card";
 
 // Re-exported for existing imports/tests.
@@ -43,11 +43,12 @@ type Sort = keyof typeof SORTS;
  */
 function topEarn(card: CatalogCard, most = 2) {
   const lines = earnLines(card.earn);
-  const portal = (l: (typeof lines)[number]) => (l.earn.match_type === "portal" ? 1 : 0);
-  const bonus = lines
-    .filter((l) => l.earn.match_type !== "base")
-    .sort((a, b) => portal(a) - portal(b) || Number(b.earn.multiplier) - Number(a.earn.multiplier));
-  const base = lines.find((l) => l.earn.match_type === "base");
+  const bonus = rankEarnLines(
+    lines.filter((l) => l.earn.match_type !== "base"),
+    card.name,
+  );
+  const best = baseEarn(card.earn);
+  const base = lines.find((l) => l.earn === best);
   return [...bonus.slice(0, most), ...(base ? [base] : [])];
 }
 

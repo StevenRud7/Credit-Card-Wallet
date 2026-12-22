@@ -150,6 +150,58 @@ function EditCard({ item, onDone }: { item: WalletCard; onDone: () => void }) {
   );
 }
 
+/** Cards with Apple Pay-only rates (Apple Card): whether the holder pays with Apple Pay. */
+function ApplePayControl({ item }: { item: WalletCard }) {
+  const queryClient = useQueryClient();
+  const save = useMutation({
+    mutationFn: (on: boolean) =>
+      unwrap(
+        api.PATCH("/api/v1/wallet/cards/{user_card_id}", {
+          params: { path: { user_card_id: item.id } },
+          body: { pays_with_apple_pay: on },
+        }),
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: WALLET_KEY });
+      // Past purchases are re-scored at the rate that applies.
+      await queryClient.invalidateQueries({ queryKey: TX_KEY });
+    },
+  });
+  if (item.status !== "open" || !item.apple_pay_rules) return null;
+  return (
+    <Section
+      title="Apple Pay"
+      description="Some of this card's rates only apply when you pay with Apple Pay."
+      card
+    >
+      <label className="flex min-h-11 items-start gap-3 rounded-lg p-2 text-sm hover:bg-muted/60">
+        <input
+          type="checkbox"
+          className="mt-1 size-4 accent-primary"
+          checked={item.pays_with_apple_pay}
+          disabled={save.isPending}
+          onChange={(e) => {
+            save.mutate(e.target.checked);
+          }}
+        />
+        <span className="flex flex-col gap-0.5">
+          <span className="font-medium">I pay with Apple Pay on this card</span>
+          <span className="text-muted-foreground">
+            {item.pays_with_apple_pay
+              ? "We count the Apple Pay rates. Untick this if you mostly use the physical card or the card number."
+              : "We count the rates for the physical card or the card number (no Apple Pay rates)."}
+          </span>
+        </span>
+      </label>
+      {save.isError ? (
+        <p role="alert" className="text-sm text-destructive">
+          {errorMessage(save.error)}
+        </p>
+      ) : null}
+    </Section>
+  );
+}
+
 /** Rotating-category activation toggles and the choose-your-category pick. */
 function CardStateControls({ item }: { item: WalletCard }) {
   const queryClient = useQueryClient();
@@ -282,7 +334,9 @@ function EarnRules({ item }: { item: WalletCard }) {
         }),
       ),
   });
-  const lines = terms.data ? earnLines(terms.data, item.card.program.kind, todayIso()) : [];
+  const lines = terms.data
+    ? earnLines(terms.data, item.card.program.kind, todayIso(), item.pays_with_apple_pay)
+    : [];
   return (
     <Section
       title="What it earns"
@@ -314,6 +368,11 @@ function EarnRules({ item }: { item: WalletCard }) {
               <span className="flex min-w-0 flex-1 flex-col text-sm">
                 <span className="font-medium">
                   {l.what}
+                  {l.applePay ? (
+                    <Badge variant="secondary" className="ml-2 align-middle">
+                      Apple Pay
+                    </Badge>
+                  ) : null}
                   {l.yours ? (
                     <Badge variant="outline" className="ml-2 align-middle">
                       Yours
@@ -576,6 +635,7 @@ export function CardHub() {
           <UrlTabsContent value="overview">
             <SectionStack>
               <CardStateControls item={item} />
+              <ApplePayControl item={item} />
               <EarnRules item={item} />
               <Details item={item} />
               <RemoveCard item={item} />

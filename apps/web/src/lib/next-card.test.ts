@@ -25,6 +25,7 @@ function earn(
     cap_period: null,
     rate_after_cap: null,
     requires_activation: false,
+    apple_pay_only: false,
     notes: null,
   };
 }

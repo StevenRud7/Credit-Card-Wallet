@@ -38,12 +38,15 @@ export interface EarnLine {
   what: string;
   detail: string | null;
   yours: boolean;
+  /** Only when paying with Apple Pay. */
+  applePay: boolean;
 }
 
 interface RuleIn extends RuleLike {
   id: string;
   valid_from: string | null;
   valid_to: string | null;
+  apple_pay_only?: boolean;
 }
 
 function what(rule: RuleLike): string {
@@ -81,35 +84,76 @@ function activeOn(rule: RuleIn, today: string): boolean {
  * plus your own, best rate first and "everything else" last. Merchant rules with the same
  * rate and cap read as one line ("Netflix, Hulu").
  */
-export function earnLines(terms: Terms, kind: Kind, today: string): EarnLine[] {
-  const rules: (RuleIn & { yours: boolean })[] = [
+export function earnLines(
+  terms: Terms,
+  kind: Kind,
+  today: string,
+  paysWithApplePay = true,
+): EarnLine[] {
+  const all: (RuleIn & { yours: boolean })[] = [
     ...terms.catalog_rules.filter((r) => !r.hidden).map((r) => ({ ...r, yours: false })),
     ...terms.your_rules.map((r) => ({ ...r, yours: true })),
-  ].filter((r) => activeOn(r, today));
+  ];
+  const rules = all.filter((r) => activeOn(r, today) && (paysWithApplePay || !r.apple_pay_only));
+  // With an Apple Pay rate for everything, the plain one is for the physical card.
+  const applePayBase = rules.some((r) => r.match_type === "base" && r.apple_pay_only);
 
-  const lines: (EarnLine & { order: number })[] = [];
-  const merged = new Map<string, EarnLine>();
+  // On a tie, the merchant the card is named after (Apple on Apple Card) comes first.
+  const cardName = terms.card_name.toLowerCase();
+  const lines: (EarnLine & { order: number; named: boolean })[] = [];
+  const merged = new Map<string, EarnLine & { order: number; named: boolean }>();
   for (const r of rules) {
     const rate = rateText(r.multiplier, kind);
     const detail = capDetail(r, kind);
-    const order = r.match_type === "base" ? -1 : Number(r.multiplier);
+    const order = r.match_type === "base" ? -1 + Number(r.multiplier) / 1000 : Number(r.multiplier);
+    const applePay = Boolean(r.apple_pay_only);
     if (r.match_type === "merchant") {
-      const key = `${rate}|${detail ?? ""}|${String(r.yours)}`;
+      const key = `${rate}|${detail ?? ""}|${String(r.yours)}|${String(applePay)}`;
       const line = merged.get(key);
       if (line) {
         line.what = `${line.what}, ${what(r)}`;
         continue;
       }
-      const created = { key: r.id, rate, what: what(r), detail, yours: r.yours, order };
+      const named = cardName.includes(what(r).toLowerCase());
+      const created = {
+        key: r.id,
+        rate,
+        what: what(r),
+        detail,
+        yours: r.yours,
+        applePay,
+        order,
+        named,
+      };
       merged.set(key, created);
       lines.push(created);
       continue;
     }
-    lines.push({ key: r.id, rate, what: what(r), detail, yours: r.yours, order });
+    const label =
+      r.match_type === "base" && applePayBase && !applePay
+        ? "Everything else without Apple Pay"
+        : what(r);
+    lines.push({
+      key: r.id,
+      rate,
+      what: label,
+      detail,
+      yours: r.yours,
+      applePay,
+      order,
+      named: false,
+    });
   }
   return lines
-    .sort((a, b) => b.order - a.order)
-    .map((l) => ({ key: l.key, rate: l.rate, what: l.what, detail: l.detail, yours: l.yours }));
+    .sort((a, b) => b.order - a.order || Number(b.named) - Number(a.named))
+    .map((l) => ({
+      key: l.key,
+      rate: l.rate,
+      what: l.what,
+      detail: l.detail,
+      yours: l.yours,
+      applePay: l.applePay,
+    }));
 }
 
 /** The current quarter, if it's announced and you haven't said you activated it. */

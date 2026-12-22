@@ -122,6 +122,7 @@ export function AddCardDialog({
       opened_on: formText(form, "opened_on"),
       status: "open",
       counts_toward_524: true,
+      pays_with_apple_pay: true,
       member_id: memberId || null,
       nickname: optionalText(form, "nickname"),
       notes: null,
