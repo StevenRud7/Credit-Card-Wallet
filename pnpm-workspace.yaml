@@ -22,3 +22,8 @@ overrides:
   "eslint-plugin-react>eslint:peer": "^9 || ^10"
   "eslint-plugin-jsx-a11y>eslint:peer": "^9 || ^10"
   "eslint-plugin-import>eslint:peer": "^9 || ^10"
+  # Security advisories in dev/build-only dependencies (pnpm audit, 2026-12-22):
+  # parse5 < 8.1.1 (GHSA-wp8c-jm64-5g84) via jsdom, an optional vitest/jest peer (web tests
+  # use happy-dom); plist < 5.0.1 (GHSA-rwwr-mcmf-whxp) via Expo's native config plugins.
+  "parse5": "^8.1.1"
+  "plist": "^5.0.1"
