@@ -215,3 +215,8 @@ valuations:
     source: "FM 2.56 only (TPG and UP don't list it)"
     updated_on: 2026-12-13
     data_status: needs_review
+  - program: onekeycash
+    cpp: "0.9"
+    source: "FM 0.9 only ('One Key (Expedia, Hotels.com, VRBO)', 90% of face value); TPG and UP don't list it. 1 point = 1 cent of OneKeyCash, which can only pay for Expedia, Hotels.com and Vrbo bookings"
+    updated_on: 2026-12-22
+    data_status: needs_review

@@ -336,3 +336,21 @@ programs:
   - { slug: i-prefer-hotel-rewards, name: I Prefer Hotel Rewards, kind: points }
   - { slug: leaders-club, name: Leading Hotels of the World Leaders Club, kind: points }
   - { slug: amtrak-guest-rewards, name: Amtrak Guest Rewards, kind: points }
+  # Added 2026-12-22 (DATA_DECISIONS.md "Card batch 4"): Expedia's One Key rewards, earned by
+  # Wells Fargo's One Key cards. Stored as 1 point = 1 cent of OneKeyCash.
+  - slug: onekeycash
+    name: OneKeyCash (Expedia One Key)
+    kind: points
+    household_sharing:
+      allowed: false
+      scope: none
+      notes: Expedia's One Key terms - OneKeyCash "may not be transferred to another Member"
+        and "may not be assigned, sold, transferred, and/or pledged" to anyone, and accounts
+        "cannot be shared or transferred". You can still use it to book travel for someone
+        else. OneKeyCash earned on an authorized user's card goes to the primary cardholder
+        (Wells Fargo's One Key rewards terms).
+      confidence: official
+      sources:
+        - https://www.expedia.com/one-key-terms
+        - https://www.wellsfargo.com/credit-cards/terms/onekey/
+      last_reviewed_on: 2026-12-22
