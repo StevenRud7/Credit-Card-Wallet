@@ -167,7 +167,7 @@ function MemberItem({ member }: { member: Member }) {
         </form>
       ) : (
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <Link href={`/planner?member=${member.id}`} className="underline">
+          <Link href={`/next?member=${member.id}`} className="underline">
             Plan for {member.name}
           </Link>
           <Button
