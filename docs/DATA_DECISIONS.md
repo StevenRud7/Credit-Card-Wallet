@@ -9,6 +9,52 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-22 · Card batch 4: Apple Card (D4)
+
+Researched on Apple's own pages (Apple publishes the card's terms for the issuer), cross-checked against opencard-db. Effective dates are the verification date, **2026-12-22**. Sources: <https://www.apple.com/apple-card/>, <https://support.apple.com/en-us/120400> (3% merchants, published 2026-09-25), <https://support.apple.com/en-us/HT209227> (Daily Cash, published 2026-09-14), <https://learn.applecard.apple/transition>.
+
+### Issuer → **Goldman Sachs Bank USA** (new `goldman-sachs` issuer)
+
+- **Today:** Apple's page says Apple Card is "issued by Goldman Sachs Bank USA, Salt Lake City Branch" (Apple Payments Services LLC is its service provider). The card name stays **Apple Card**; the issuer shows as "Goldman Sachs Bank USA" in the card details.
+- **Announced move to Chase (not modelled):** Goldman Sachs, JPMorganChase and Apple announced on **2026-01-07** that Chase will become the issuer, "expected in approximately 24 months", "subject to closing conditions and regulatory approvals". Goldman "will continue to service Apple Card users until the transition to Chase is complete"; Mastercard stays the network; users don't reapply. Sources: Apple Newsroom (apple.com/newsroom/2026/01/chase-to-become-new-issuer-of-apple-card/), learn.applecard.apple/transition, Goldman Sachs and JPMorganChase press releases of the same day. When it happens, re-verify the card under `chase` (the slug `apple-card` can stay).
+- **Changed:** `catalog/issuers.yaml` (new `goldman-sachs`: goldmansachs.com, plus apple.com and applecard.apple because Apple publishes the card terms, like the Bilt pages for Column).
+- **Issuer rules:** none added. Goldman/Apple publish no application or bonus rules (the card has no welcome offer), and the rule guides don't list any.
+
+### Earn modelling: payment method (assumes Apple Pay)
+
+Daily Cash is 3% at Apple and select merchants (with Apple Pay), **2% with Apple Pay**, **1% with the titanium card or the card number**. The schema has no payment-method condition, so (data only, no schema or engine change):
+
+- The **base rule is 2%**, with the note "With Apple Pay. 1% with the titanium card or the card number."
+- **3% is one merchant rule per merchant**, each with a note on its conditions.
+- **Caveat:** this assumes Apple Pay wherever it's accepted, so it **overstates** spending where Apple Pay isn't taken (1% there). A payment-method condition would fix it; it's a schema change and wasn't made.
+
+### 3% merchant list (Apple support page 120400, checked 2026-12-22)
+
+Apple (all purchases, incl. Monthly Installments; Apple's pages don't tie it to Apple Pay), Ace Hardware, Booking.com, ChargePoint, Duane Reade, Exxon and Mobil, Hertz, Nike, Uber, Uber Eats, Walgreens. All existed in `catalog/merchants/`, so **no merchants or categories were added**. Conditions worth knowing (in each rule's note):
+
+- Booking.com: only prepaid stays and car rentals booked through Apple Card's exclusive Booking.com link (not pay-at-property, flights, packages). Modelled as a plain merchant rule, so it overstates bookings made without the link.
+- Duane Reade: New York and New Jersey stores (plus U.S. online and in-app).
+- Hertz: U.S. corporate locations booked on Hertz.com or the Hertz app only.
+- Uber / Uber Eats: in the app or website, and only where Apple Pay is available (not split fares, group orders, Uber Family and similar).
+- Exxon Mobil, Ace, Nike, Walgreens: U.S. only. Gift cards and drive-thru are excluded where Apple says so.
+
+### Discrepancies and choices
+
+| Field           | Datasets                                         | Issuer / research (chosen)                                                                                                                                                                   |
+| --------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Issuer          | opencard `goldman-sachs` (not in `issuers.yaml`) | **Goldman Sachs Bank USA** (Apple's page); issuer added. Chase transition logged above, not modelled                                                                                         |
+| Base earn       | opencard 1x base; 2% and 3% unmapped             | **2% base (Apple Pay)** with the 1% note, plus 11 merchant rules at 3% (see above)                                                                                                           |
+| 3% merchants    | opencard (2026-07-25): the same 10 plus Apple    | **Same list** on Apple's 2026-09-25 support page; Panera (removed 2025-02-01) and T-Mobile (in older reviews) are not on it                                                                  |
+| Daily Cash      | opencard `cash`                                  | **`cash`**: Daily Cash goes to Apple Cash, Savings (Goldman Sachs) or, with neither set up, a credit on the card balance. All are cash at face value                                         |
+| Fees            | opencard $0, FX 0%                               | **$0 annual, no foreign-transaction, late or over-the-limit fees** (Apple's page)                                                                                                            |
+| Welcome offer   | none                                             | **None** (Apple advertises none)                                                                                                                                                             |
+| Booking.com     | —                                                | Apple also mentions 2% Booking.com **Travel Credits**, "unaffiliated with Apple Card's Daily Cash program": **not modelled**                                                                 |
+| Color           | opencard `#5b2a86` (purple)                      | **`#d4d6db`** (a generic soft titanium gray, after the titanium card; no Apple logo or art). The web's generic "other" issuer theme renders it as a blue-gray plastic card, which reads fine |
+| Priority        | `normal`                                         | **`top`**: the 3% merchant list changes often, so it's re-checked weekly                                                                                                                     |
+| Effective dates | 2026-07-25 (opencard)                            | **2026-12-22** (verification date)                                                                                                                                                           |
+
+---
+
 ## 2026-12-14 · Two conservative valuations (your decision after Wave A)
 
 - **U.S. Bank Rewards: 1.55 cents -> 1.0 cent.** The guide medians (TPG 1.6, FM 1.5) assume the Altitude Reserve's 1.5x travel redemption. The cards we cover (Altitude Go, Altitude Connect) redeem at 1 cent, so 1.55 overstated them by about half.

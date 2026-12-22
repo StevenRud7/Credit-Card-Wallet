@@ -1,0 +1,123 @@
+slug: apple-card
+name: Apple Card
+issuer: goldman-sachs
+network: mastercard
+card_kind: personal
+program: cash
+color: "#d4d6db"
+status: available
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: top
+public_url: https://www.apple.com/apple-card/
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "2"
+    notes: With Apple Pay. 1% with the titanium card or the card number.
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: apple
+    multiplier: "3"
+    notes: All purchases at Apple (Apple Store, apple.com, the App Store and Apple services),
+      including Apple Card Monthly Installments
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: ace-hardware
+    multiplier: "3"
+    notes: With Apple Pay in the U.S. (acehardware.com, the Ace app and participating stores). Not
+      gift cards bought online or in the app
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: booking-com
+    multiplier: "3"
+    notes: With Apple Pay, on prepaid stays and car rentals booked through Apple Card's Booking.com
+      link (U.S.). Not pay-at-property, flights, packages or cruises
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: chargepoint
+    multiplier: "3"
+    notes: With Apple Pay, at public ChargePoint stations (app or contactless) and on home chargers
+      from ChargePoint.com. Not private stations or fleet services
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: duane-reade
+    multiplier: "3"
+    notes: With Apple Pay, in New York and New Jersey stores, online and in the app. Not gift cards,
+      drive-thru or third-party delivery apps
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: exxon
+    multiplier: "3"
+    notes: With Apple Pay at U.S. Exxon and Mobil stations (pump, Exxon Mobil Rewards+ app or the
+      station store). Not independent car washes
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: hertz
+    multiplier: "3"
+    notes: With Apple Pay, on rentals at U.S. corporate locations booked on Hertz.com or the Hertz
+      app. Not phone or counter bookings, franchises or rentals over 61 days
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: nike
+    multiplier: "3"
+    notes: With Apple Pay in the U.S. (Nike stores, nike.com and the Nike app). Not pop-up events
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: uber
+    multiplier: "3"
+    notes: With Apple Pay in the Uber app or on uber.com. Not split fares, group orders or Uber gift
+      cards bought in a browser
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: uber-eats
+    multiplier: "3"
+    notes: With Apple Pay in the Uber Eats app or on ubereats.com. Not group orders or alcohol in
+      some states
+  - valid_from: "2026-12-22"
+    match:
+      type: merchant
+      merchant: walgreens
+    multiplier: "3"
+    notes: With Apple Pay in the U.S. (Walgreens stores, walgreens.com and the app). Not gift cards,
+      drive-thru or third-party delivery apps
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  credits:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: issuer
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.apple.com/apple-card/
+  - https://support.apple.com/en-us/120400
+  - https://support.apple.com/en-us/HT209227
+  - https://learn.applecard.apple/transition

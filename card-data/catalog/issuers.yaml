@@ -95,3 +95,13 @@ issuers:
       # publish the card terms, so they count as issuer sources.
       domains: [column.com, bilt.com, biltrewards.com, cardless.com],
     }
+  - {
+      slug: goldman-sachs,
+      name: Goldman Sachs Bank USA,
+      website: https://www.goldmansachs.com,
+      # Goldman Sachs Bank USA (Salt Lake City Branch) issues Apple Card; Apple publishes the
+      # card terms (apple.com, support.apple.com, learn.applecard.apple), so those count as
+      # issuer sources. Chase is to take over the program (announced 2026-01-07, about 24
+      # months, pending approvals): not modelled until it happens.
+      domains: [goldmansachs.com, apple.com, applecard.apple],
+    }
