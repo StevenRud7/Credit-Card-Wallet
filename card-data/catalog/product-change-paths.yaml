@@ -89,6 +89,13 @@ product_change_paths:
     confidence: anecdotal
     notes: Citi's options are unpredictable and change over time.
     sources: *fm
+  - from_card: citi-strata-premier
+    to_card: citi-strata
+    kind: downgrade
+    confidence: anecdotal
+    notes: Keeps your ThankYou points earning (at the Strata's lower transfer ratios). Citi's
+      options are unpredictable and change over time.
+    sources: *fm
   # ---- Bank of America
   - from_card: bank-of-america-premium-rewards
     to_card: bank-of-america-travel-rewards

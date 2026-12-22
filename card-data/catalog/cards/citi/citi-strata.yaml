@@ -1,0 +1,132 @@
+slug: citi-strata
+name: Citi Strata Card
+issuer: citi
+network: mastercard
+card_kind: personal
+program: citi-thankyou
+color: "#6b4f1d"
+status: available
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: top
+public_url: https://www.citi.com/credit-cards/citi-strata-credit-card
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 0
+    first_year_fee_cents: 0
+    fx_fee_bps: 300
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "1"
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "5"
+    notes: Hotels booked through Citi Travel (cititravel.com or 1-833-737-1288)
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "5"
+    notes: Car rentals booked through Citi Travel (cititravel.com or 1-833-737-1288)
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: entertainment
+    multiplier: "5"
+    notes: Attractions booked through Citi Travel (cititravel.com or 1-833-737-1288)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: groceries
+    multiplier: "3"
+    notes: Supermarkets. Not superstores, warehouse clubs, drugstores, convenience stores, bakeries
+      or meal kits
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: gas
+    multiplier: "3"
+    notes: Gas stations (not gas at warehouse clubs, superstores or convenience stores)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: ev_charging
+    multiplier: "3"
+    notes: EV charging stations
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: transit
+    multiplier: "3"
+    notes: Select transit (ferries, commuter and passenger rail, subways, taxis and car services,
+      tolls, parking, buses). Not bike or scooter rentals
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: car_rental
+    multiplier: "3"
+    notes: Car rentals and motor home / RV rentals (part of Citi's Select Transit)
+  - valid_from: "2026-12-22"
+    match:
+      type: choice
+    multiplier: "3"
+    notes: Your Self-Select Category (Select Streaming Services unless you change it)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: dining
+    multiplier: "2"
+    notes: Restaurants, including delivery. Not bakeries, caterers or restaurants inside another
+      business
+signup_bonuses:
+  - valid_from: "2026-12-22"
+    reward:
+      points: 20000
+      program: citi-thankyou
+    min_spend_cents: 100000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 20,000 points after $1,000 in 3 months (the issuer page fills the amounts in
+      by script; figures from current reviews). Not if you currently have or previously had a Citi
+      Strata or Citi Strata Student account; other factors may apply.
+choice_options:
+  - categories:
+      - streaming
+      - fitness_clubs
+      - entertainment
+      - personal_care
+      - pet_supplies
+    change_frequency: quarterly
+    notes:
+      "Self-Select Category: Select Streaming Services (the default; Citi's list of 21 providers),
+      Fitness Clubs, Live Entertainment (concerts, live sports, theater, amusement parks; not movie theaters,
+      museums or tourist attractions), Cosmetic Stores / Barber Shops / Hair Salons, or Pet Supply Stores.
+      Change it once each calendar quarter at citi.com/selfselect."
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  credits:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: benefits@5c9c341fefb7
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.citi.com/credit-cards/citi-strata-credit-card
+  - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CITIBANK_N.A./Citi_Strata_Pricing_and_Information_Table-256154.pdf
+  - https://onemileatatime.com/deals/citi-strata-card-bonus/

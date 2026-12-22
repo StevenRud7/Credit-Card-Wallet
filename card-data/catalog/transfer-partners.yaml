@@ -388,180 +388,414 @@ transfer_partners:
     to_program: aa-aadvantage
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: accor-live-limitless
     ratio_from: 2
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: avianca-lifemiles
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: cathay-asia-miles
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: choice-privileges
     ratio_from: 2
     ratio_to: 3
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: emirates-skywards
     ratio_from: 5
     ratio_to: 4
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: etihad-guest
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: flying-blue
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: i-prefer-hotel-rewards
     ratio_from: 1
     ratio_to: 2
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: jal-mileage-bank
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: jetblue-trueblue
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: leaders-club
     ratio_from: 5
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: qantas-frequent-flyer
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: avios
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier. Via Qatar Privilege Club (Avios)"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate. Via Qatar Privilege Club (Avios)."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: singapore-krisflyer
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: turkish-miles-and-smiles
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: virgin-atlantic-flying-club
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: citi-thankyou
     to_program: wyndham-rewards
     ratio_from: 1
     ratio_to: 1
+    requires_any: [citi-strata-premier, citi-strata-elite]
     valid_from: 2026-12-13
-    notes: "Strata Premier / Strata Elite rate. Cards without an annual fee (Strata, Double Cash, Custom Cash) transfer at 70% of it; Double Cash points pool into this rate with a Strata Premier"
+    notes: "Strata Premier / Strata Elite rate. Points moved into a Strata Premier or Strata Elite account (from a Strata, Double Cash or Custom Cash) transfer at this rate."
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: aa-aadvantage
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: accor-live-limitless
+    ratio_from: 20
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.35)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: avianca-lifemiles
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: cathay-asia-miles
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: choice-privileges
+    ratio_from: 20
+    ratio_to: 21
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:1.05)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: emirates-skywards
+    ratio_from: 25
+    ratio_to: 14
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.56)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: etihad-guest
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: flying-blue
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: i-prefer-hotel-rewards
+    ratio_from: 5
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:1.40)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: jal-mileage-bank
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: jetblue-trueblue
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: leaders-club
+    ratio_from: 50
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.14)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: qantas-frequent-flyer
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: avios
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70). Via Qatar Privilege Club (Avios)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: singapore-krisflyer
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: turkish-miles-and-smiles
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: virgin-atlantic-flying-club
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
+      - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
+      - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
+  - from_program: citi-thankyou
+    to_program: wyndham-rewards
+    ratio_from: 10
+    ratio_to: 7
+    requires_any: [citi-strata]
+    valid_from: 2026-12-22
+    notes: "Citi Strata (no annual fee) rate: 70% of the Strata Premier / Elite rate (1:0.70)."
+    sources:
+      - https://www.citi.com/credit-cards/citi-strata-credit-card
       - https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/
       - https://thepointsguy.com/loyalty-programs/citi-transfer-partners/
   - from_program: bilt-rewards

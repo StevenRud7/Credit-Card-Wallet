@@ -1,0 +1,152 @@
+slug: citi-strata-elite
+name: Citi Strata Elite Card
+issuer: citi
+network: mastercard
+card_kind: personal
+program: citi-thankyou
+color: "#26292f"
+status: available
+data_status: verified
+last_verified_on: "2026-12-22"
+priority: top
+public_url: https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+fees:
+  - valid_from: "2026-12-22"
+    annual_fee_cents: 59500
+    first_year_fee_cents: 59500
+    fx_fee_bps: 0
+earn:
+  - valid_from: "2026-12-22"
+    match:
+      type: base
+    multiplier: "1.5"
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: hotels
+    multiplier: "12"
+    notes: Hotels booked through Citi Travel (cititravel.com or 1-833-737-1288). No points on the
+      part paid by the annual hotel benefit
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: car_rental
+    multiplier: "12"
+    notes: Car rentals booked through Citi Travel (cititravel.com or 1-833-737-1288)
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: entertainment
+    multiplier: "12"
+    notes: Attractions booked through Citi Travel (cititravel.com or 1-833-737-1288)
+  - valid_from: "2026-12-22"
+    match:
+      type: portal
+      category: airfare
+    multiplier: "6"
+    notes: Air travel booked through Citi Travel (cititravel.com or 1-833-737-1288)
+  - valid_from: "2026-12-22"
+    match:
+      type: category
+      category: dining
+    multiplier: "3"
+    notes: Restaurants, including delivery. 6x on Citi Nights (purchases authorized Friday 6 PM to
+      Saturday 6 AM ET and Saturday 6 PM to Sunday 6 AM ET); we count 3x because we don't know the
+      time of a purchase. Not bakeries, caterers or restaurants inside another business
+credits:
+  - valid_from: "2026-12-22"
+    id: hotel-benefit
+    name: Annual hotel benefit
+    amount_cents: 30000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - citi travel
+        - cititravel
+      categories:
+        - hotels
+    notes: Up to $300 off a prepaid hotel stay of 2 nights or more booked through cititravel.com or
+      1-833-737-1288, once per calendar year (Eastern Time). Applied at booking; an unused balance
+      stays available for another stay that year. Package rates (air + hotel, hotel + car) don't
+      qualify.
+  - valid_from: "2026-12-22"
+    id: splurge-credit
+    name: Splurge Credit
+    amount_cents: 20000
+    frequency: annual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - splurge
+      merchants:
+        - best-buy
+        - american-airlines
+        - ticketmaster
+    enrollment_required: true
+    notes:
+      "Up to $200 in statement credits per calendar year at up to 2 merchants you activate (and can
+      change any time): 1stDibs, American Airlines (not car rentals, hotels, AAdvantage status or AA Cargo),
+      Best Buy, Future Personal Training, Live Nation (livenation.com or ticketmaster.com, U.S. events)."
+  - valid_from: "2026-12-22"
+    id: blacklane-credit
+    name: Blacklane credit
+    amount_cents: 10000
+    frequency: semiannual
+    reset_basis: calendar
+    match_hints:
+      keywords:
+        - blacklane
+      categories:
+        - rideshare
+    notes: Up to $100 January-June and $100 July-December (by the sale date) on Blacklane bookings
+      made in its app or at blacklane.com. Automatic, no enrollment.
+  - valid_from: "2026-12-22"
+    id: global-entry-precheck
+    name: Global Entry / TSA PreCheck
+    amount_cents: 12000
+    frequency: every_n_years
+    every_n_years: 4
+    reset_basis: cardmember_year
+    match_hints:
+      keywords:
+        - global entry
+        - precheck
+    notes: One statement credit per account every 4 years for the Global Entry or TSA PreCheck
+      application fee, up to $120.
+signup_bonuses:
+  - valid_from: "2026-12-22"
+    reward:
+      points: 75000
+      program: citi-thankyou
+    min_spend_cents: 600000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes: 75,000 points after $6,000 in 3 months (the issuer page fills the amounts in
+      by script; figures from current reviews; a limited-time 100,000 offer was reported earlier).
+      Not if you currently have or previously had a Citi Strata Elite account; other factors may
+      apply.
+provenance:
+  name:
+    source: issuer
+    verified_on: "2026-12-22"
+  fees:
+    source: issuer
+    verified_on: "2026-12-22"
+  earn:
+    source: issuer
+    verified_on: "2026-12-22"
+  credits:
+    source: issuer
+    verified_on: "2026-12-22"
+  signup_bonuses:
+    source: benefits@5c9c341fefb7
+    verified_on: "2026-12-22"
+  verification:
+    source: issuer
+    verified_on: "2026-12-22"
+sources:
+  - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+  - https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/CITIBANK_N.A./Citi_Strata_Elite_Pricing_and_Information_Table-559123.pdf
+  - https://onemileatatime.com/deals/citi-strata-card-bonus/

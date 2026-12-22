@@ -496,7 +496,8 @@ rules:
     sources:
       - https://www.citi.com/credit-cards/citi-strata-premier-credit-card
       - https://www.citi.com/credit-cards/citi-strata-credit-card
-    last_reviewed_on: 2026-12-13
+      - https://www.citi.com/credit-cards/citi-strata-elite-credit-card
+    last_reviewed_on: 2026-12-22
     explanation: >
       The new account bonus isn't available if you currently have or previously had that
       Strata card (the Strata's also counts a Strata Student account).
