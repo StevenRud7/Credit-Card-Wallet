@@ -1,10 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import { SettingsPanel } from "@/components/settings-panel";
+import { PREFERENCES_KEY, SettingsPanel } from "@/components/settings-panel";
+import { api } from "@/lib/api";
 import { ME_QUERY_KEY, type Me } from "@/lib/auth";
 
 vi.mock("next/navigation", () => ({
@@ -67,5 +68,50 @@ describe("SettingsPanel", () => {
     expect(container.textContent).toContain("Appearance");
     expect(container.textContent).toContain("Time zone");
     container.remove();
+  });
+});
+
+describe("Reminders", () => {
+  it("shows a switch per reminder kind and saves just the one you change", async () => {
+    const qc = client(me);
+    qc.setQueryData(PREFERENCES_KEY, {
+      signup_bonus_deadline: true,
+      credit_reset: true,
+      annual_fee_upcoming: false,
+      rotating_activation: true,
+    });
+    const put = vi.spyOn(api, "PUT").mockResolvedValue({
+      data: {
+        signup_bonus_deadline: true,
+        credit_reset: false,
+        annual_fee_upcoming: false,
+        rotating_activation: true,
+      },
+      error: undefined,
+      response: new Response(),
+    });
+    const container = document.createElement("div");
+    document.body.append(container);
+    await act(async () => {
+      createRoot(container).render(
+        <QueryClientProvider client={qc}>
+          <SettingsPanel />
+        </QueryClientProvider>,
+      );
+      await Promise.resolve();
+    });
+    const switches = [...container.querySelectorAll<HTMLInputElement>('input[role="switch"]')];
+    expect(switches).toHaveLength(4);
+    expect(switches.map((s) => s.checked)).toEqual([true, true, false, true]);
+    expect(container.textContent).toContain("Credits about to reset");
+    await act(async () => {
+      switches[1]?.click();
+      await Promise.resolve();
+    });
+    expect(put).toHaveBeenCalledWith("/api/v1/me/notification-preferences", {
+      body: { credit_reset: false },
+    });
+    container.remove();
+    put.mockRestore();
   });
 });

@@ -25,8 +25,34 @@ import { useSavedTheme, type ThemeChoice } from "@/lib/theme";
 import { useHydrated } from "@/lib/use-hydrated";
 
 type Valuation = components["schemas"]["ProgramValuation"];
+type Preferences = components["schemas"]["NotificationPreferences"];
+type ReminderKind = keyof Preferences;
 
 const VALUATIONS_KEY = ["me", "valuations"] as const;
+export const PREFERENCES_KEY = ["me", "notification-preferences"] as const;
+
+const REMINDERS: { kind: ReminderKind; label: string; detail: string }[] = [
+  {
+    kind: "signup_bonus_deadline",
+    label: "Sign-up bonus deadlines",
+    detail: "30, 14, 7, 3 and 1 days before the last day to reach a minimum spend.",
+  },
+  {
+    kind: "credit_reset",
+    label: "Credits about to reset",
+    detail: "A week before a statement credit with money left resets.",
+  },
+  {
+    kind: "annual_fee_upcoming",
+    label: "Annual fee coming up",
+    detail: "30 days before a card's annual fee, so you can decide whether to keep it.",
+  },
+  {
+    kind: "rotating_activation",
+    label: "Rotating categories to activate",
+    detail: "When a quarter's categories open, and a week before the activation deadline.",
+  },
+];
 
 const THEMES: { value: ThemeChoice; label: string; icon: typeof Sun }[] = [
   { value: "light", label: "Light", icon: Sun },
@@ -137,6 +163,68 @@ function TimeZone({ me }: { me: Me }) {
             </span>
           ) : null}
         </div>
+        {save.isError ? (
+          <p role="alert" className="text-sm text-destructive">
+            {errorMessage(save.error)}
+          </p>
+        ) : null}
+      </CardContent>
+    </Card>
+  );
+}
+
+/** Which reminders you get: in the app's notices, and on your phone (Rewards Planner app). */
+function Reminders() {
+  const queryClient = useQueryClient();
+  const prefs = useQuery({
+    queryKey: PREFERENCES_KEY,
+    queryFn: () => unwrap(api.GET("/api/v1/me/notification-preferences")),
+  });
+  const save = useMutation({
+    mutationFn: (change: Partial<Preferences>) =>
+      unwrap(api.PUT("/api/v1/me/notification-preferences", { body: change })),
+    onSuccess: (data) => {
+      queryClient.setQueryData(PREFERENCES_KEY, data);
+    },
+  });
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Reminders</CardTitle>
+        <CardDescription>
+          Shown with your notices (the bell) and, on your phone, as notifications.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-1">
+        {prefs.isPending ? (
+          <LoadingBlock label="Loading your reminders" />
+        ) : prefs.isError ? (
+          <ErrorBlock onRetry={() => void prefs.refetch()} retrying={prefs.isFetching}>
+            {errorMessage(prefs.error)}
+          </ErrorBlock>
+        ) : (
+          REMINDERS.map(({ kind, label, detail }) => (
+            <label
+              key={kind}
+              className="flex min-h-11 items-start gap-3 rounded-lg p-2 text-sm hover:bg-muted/60"
+            >
+              <input
+                type="checkbox"
+                role="switch"
+                className="mt-1 size-4 accent-primary"
+                checked={prefs.data[kind]}
+                disabled={save.isPending}
+                onChange={(e) => {
+                  save.mutate({ [kind]: e.target.checked });
+                }}
+              />
+              <span className="flex flex-col gap-0.5">
+                <span className="font-medium">{label}</span>
+                <span className="text-muted-foreground">{detail}</span>
+              </span>
+            </label>
+          ))
+        )}
         {save.isError ? (
           <p role="alert" className="text-sm text-destructive">
             {errorMessage(save.error)}
@@ -350,6 +438,7 @@ export function SettingsPanel() {
           <div className="grid max-w-3xl gap-6">
             <Appearance />
             {me.data ? <TimeZone me={me.data} /> : <SignedOut what="set your time zone" />}
+            {me.data ? <Reminders /> : null}
           </div>
         </UrlTabsContent>
         <UrlTabsContent value="points">
@@ -376,7 +465,7 @@ export function SettingsPanel() {
     <>
       <PageHeader
         title="Settings"
-        description="How the app looks, what day it is for you, what your points are worth, and who's in your household."
+        description="How the app looks, what day it is for you, your reminders, what your points are worth, and who's in your household."
       />
       {body}
     </>
