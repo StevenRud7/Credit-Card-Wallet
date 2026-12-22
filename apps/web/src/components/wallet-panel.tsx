@@ -6,7 +6,7 @@ import { cn } from "cn";
 import { ChevronRight, CreditCard, Plus, RotateCw, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState, type SyntheticEvent } from "react";
+import { useMemo, useRef, useState, type SyntheticEvent } from "react";
 
 import { CreditsOverview } from "@/components/card-trackers";
 import { Field } from "@/components/auth-forms";
@@ -66,7 +66,7 @@ export function optionalText(form: FormData, name: string): string | null {
   return value === "" ? null : value;
 }
 
-function AddCardDialog({
+export function AddCardDialog({
   open,
   onOpenChange,
   preselect,
@@ -83,6 +83,7 @@ function AddCardDialog({
   const [filter, setFilter] = useState("");
   const [slug, setSlug] = useState(preselect);
   const [memberId, setMemberId] = useState("");
+  const detailsRef = useRef<HTMLDivElement>(null);
   const catalog = useQuery({
     queryKey: ["catalog", "cards", {}],
     queryFn: () => unwrap(api.GET("/api/v1/catalog/cards")),
@@ -176,8 +177,22 @@ function AddCardDialog({
                     <li key={c.slug}>
                       <label
                         className={cn(
-                          "flex min-h-14 cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 ring-1 ring-transparent transition-colors hover:bg-muted has-[:checked]:bg-primary-soft has-[:checked]:ring-primary/40 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+                          "relative flex min-h-14 cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 ring-1 ring-transparent transition-colors hover:bg-muted has-[:checked]:bg-primary-soft has-[:checked]:ring-primary/40 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
                         )}
+                        onClick={(e) => {
+                          // A tap or click (not arrow keys, which shouldn't jump away from
+                          // the list): show the next step, the open date and nickname.
+                          if (e.detail === 0) return;
+                          requestAnimationFrame(() => {
+                            const reduce = window.matchMedia(
+                              "(prefers-reduced-motion: reduce)",
+                            ).matches;
+                            detailsRef.current?.scrollIntoView({
+                              block: "nearest",
+                              behavior: reduce ? "auto" : "smooth",
+                            });
+                          });
+                        }}
                       >
                         <input
                           type="radio"
@@ -222,7 +237,7 @@ function AddCardDialog({
               </>
             )}
           </fieldset>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div ref={detailsRef} className="grid scroll-mt-4 gap-4 sm:grid-cols-2">
             <Field
               name="opened_on"
               label="Opened on"
