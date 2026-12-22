@@ -179,3 +179,13 @@ describe("patternImage", () => {
     }
   });
 });
+
+describe("patternSvg", () => {
+  it("is the same drawing patternImage embeds", async () => {
+    const { patternSvg } = await import("./card-themes");
+    const theme = cardTheme({ issuer: "Chase", color: "#264653", name: "Freedom" });
+    const svg = patternSvg(theme);
+    expect(svg.startsWith("<svg")).toBe(true);
+    expect(patternImage(theme)).toBe(`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  });
+});

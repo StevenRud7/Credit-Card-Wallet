@@ -10,3 +10,30 @@ export const API_URL: string =
   typeof fromEnv === "string" && fromEnv !== "" ? fromEnv : "http://localhost:8000";
 
 export const api = createApiClient({ baseUrl: API_URL });
+
+/**
+ * Accounts mode: every request carries `Authorization: Bearer <token>`. The token lives in
+ * memory here and in the keychain (session-token.ts); the session provider keeps them in sync.
+ */
+let bearer: string | null = null;
+let onUnauthorized: (() => void) | null = null;
+
+export function setBearerToken(token: string | null): void {
+  bearer = token;
+}
+
+/** Called when the API answers 401 with a token attached (expired or revoked). */
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  onUnauthorized = handler;
+}
+
+api.use({
+  onRequest({ request }) {
+    if (bearer) request.headers.set("Authorization", `Bearer ${bearer}`);
+    return request;
+  },
+  onResponse({ response }) {
+    if (response.status === 401 && bearer) onUnauthorized?.();
+    return response;
+  },
+});

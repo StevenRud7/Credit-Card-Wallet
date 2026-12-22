@@ -1,30 +1,81 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-import { useTheme } from "@/lib/theme";
+import { ConnectionProblem } from "@/components/connection-problem";
+import { SessionProvider, useSession } from "@/lib/session";
+import { useTheme } from "@/ui/theme";
+
+void SplashScreen.preventAutoHideAsync();
+
+/** Sheets: grabber, swipe to dismiss, medium and large heights (HIG "Sheets"). */
+const SHEET = {
+  presentation: "formSheet" as const,
+  sheetGrabberVisible: true,
+  sheetAllowedDetents: [0.6, 1],
+  headerShown: true,
+};
+
+function RootStack() {
+  const session = useSession();
+  const { colors } = useTheme();
+  useEffect(() => {
+    if (session.state !== "loading") void SplashScreen.hideAsync();
+  }, [session.state]);
+  if (session.state === "loading") return null;
+  if (session.state === "unreachable") return <ConnectionProblem onRetry={session.retry} />;
+  const signedIn = session.state === "signed-in";
+  return (
+    <Stack
+      screenOptions={{
+        contentStyle: { backgroundColor: colors.background },
+        headerBackButtonDisplayMode: "minimal",
+      }}
+    >
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="add-card" options={{ ...SHEET, title: "Add a card" }} />
+        <Stack.Screen name="add-spending" options={{ ...SHEET, title: "Log spending" }} />
+        <Stack.Screen name="settings" options={{ presentation: "modal", headerShown: false }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+      </Stack.Protected>
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   const [queryClient] = useState(
-    () => new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 30_000 } } }),
+    () =>
+      new QueryClient({
+        defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
+      }),
   );
-  const { colors } = useTheme();
+  const theme = useTheme();
+  const nav = theme.dark ? DarkTheme : DefaultTheme;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <QueryClientProvider client={queryClient}>
-        <StatusBar style="auto" />
-        <Stack
-          screenOptions={{
-            headerStyle: { backgroundColor: colors.background },
-            headerTintColor: colors.foreground,
-            contentStyle: { backgroundColor: colors.background },
-          }}
-        >
-          <Stack.Screen name="index" options={{ title: "Rewards Planner" }} />
-        </Stack>
-      </QueryClientProvider>
+      <ThemeProvider
+        value={{
+          ...nav,
+          colors: {
+            ...nav.colors,
+            primary: theme.colors.tint,
+            background: theme.hex.background,
+            card: theme.hex.surface,
+          },
+        }}
+      >
+        <QueryClientProvider client={queryClient}>
+          <SessionProvider>
+            <StatusBar style="auto" />
+            <RootStack />
+          </SessionProvider>
+        </QueryClientProvider>
+      </ThemeProvider>
     </GestureHandlerRootView>
   );
 }

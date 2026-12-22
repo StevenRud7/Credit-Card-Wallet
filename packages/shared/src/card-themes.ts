@@ -453,9 +453,11 @@ export function themeBackground(theme: CardTheme): string {
 const W = 400;
 const H = 252;
 
+/** The card pattern's viewBox (a card's proportions), for native renderers. */
+export const PATTERN_SIZE = { width: W, height: H } as const;
+
 function svgUrl(body: string): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
 }
 
 function fade(id: string, color: string, alpha: number, x2 = 1, y2 = 1): string {
@@ -464,6 +466,11 @@ function fade(id: string, color: string, alpha: number, x2 = 1, y2 = 1): string 
 
 /** The pattern as a CSS background image (an inline SVG; decorative, no text). */
 export function patternImage(theme: CardTheme): string {
+  return `url("data:image/svg+xml,${encodeURIComponent(patternSvg(theme))}")`;
+}
+
+/** The pattern as a standalone SVG document (mobile draws it with Skia). */
+export function patternSvg(theme: CardTheme): string {
   const c = theme.text;
   const a = theme.patternAlpha;
   const s = theme.seed;
