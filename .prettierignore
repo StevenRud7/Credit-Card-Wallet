@@ -20,3 +20,4 @@ card-data/changelog.yaml
 card-data/ATTRIBUTION.md
 THIRD_PARTY_NOTICES.md
 tools/carddata/tests/fixtures/
+.claude/

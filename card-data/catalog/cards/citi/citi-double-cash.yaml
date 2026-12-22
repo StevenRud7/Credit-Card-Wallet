@@ -54,6 +54,7 @@ pooling:
   - pools_into: citi-thankyou
     requires_any:
       - citi-strata-premier
+      - citi-strata-elite
 provenance:
   name:
     source: issuer

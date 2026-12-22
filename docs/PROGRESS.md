@@ -186,6 +186,17 @@ The site was cluttered (16 nav links scrolling sideways) and drifted from the co
   - **Final sweep:** 29 routes and redirects at desktop and phone, light and dark, with real data. No problems.
 - **Docker Desktop's Resource Saver** froze the database container three times. Turn it off (Settings → Resources).
 
+## Card batch 4 and fixes (✅ 2026-12-22, before Phase 3)
+
+- **Add a card fix:** picking a card no longer jumps to a blank area. The hidden radios were positioned against the scrolling dialog; each row is now positioned, and a click brings the open date and nickname into view (regression test).
+- **12 cards verified** by four data agents (D1–D4, no shared files), each logged in DATA_DECISIONS.md. The catalog now has **47 verified cards**.
+  - **Capital One / Discover (D1):** QuicksilverOne, Quicksilver Student, Quicksilver Secured, Discover it Chrome (issuer Capital One, like Discover it Cash Back). Chrome's Cashback Match is described in its notes; there's no "match" bonus type yet.
+  - **Citi (D2):** Strata, Strata Elite, and **Custom Cash** (finally verified from Citi's CFPB filings and page data; closed to new applicants). Strata's Self-Select category is a quarterly choice; Strata Elite's weekend-evening 6x dining is modelled at 3x with the condition in its note. Full-rate ThankYou transfers now require a Strata Premier or Elite; the no-fee Strata gets its own 70% rows. Double Cash and Custom Cash pool into a Strata Premier or Elite (widely reported). New categories: `personal_care`, `pet_supplies`.
+  - **Bank of America / Wells Fargo (D3):** Unlimited Cash Rewards, Premium Rewards Elite, One Key, One Key+ (closed to new applicants). New **OneKeyCash** program at 0.9¢ (`needs_review`, one published value). Two official One Key application rules.
+  - **Apple Card (D4):** a new **Goldman Sachs Bank USA** issuer (Chase's announced takeover logged, not modelled). The 2% Apple Pay rate is the base rule with the note "With Apple Pay. 1% with the titanium card or the card number", and 3% merchant rules for Apple and 10 select merchants.
+- **Housekeeping:** finished agent worktrees removed; `.claude/` added to `.prettierignore` (a root `pnpm format` was reformatting files inside agent worktrees).
+- **Open for you:** the ThankYou valuation (1.6¢) assumes full-rate transfers, which overstates the no-fee Strata.
+
 ## Phase 1: MVP (✅ complete, 2026-12-13)
 
 | Step                                                       | Status      |
