@@ -3699,7 +3699,7 @@
           "me"
         ],
         "summary": "Get Notices",
-        "description": "Changes to cards in your wallet (newest first), with how many are unread.",
+        "description": "Changes to cards in your wallet and your reminders (newest first), with how many\nare unread.",
         "operationId": "getNotices",
         "responses": {
           "200": {
@@ -5182,6 +5182,140 @@
         "responses": {
           "204": {
             "description": "Successful Response"
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reminders": {
+      "get": {
+        "tags": [
+          "reminders"
+        ],
+        "summary": "Get Reminders",
+        "description": "Your reminders due from today through `days` ahead, for the kinds you have on.",
+        "operationId": "getReminders",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 1,
+              "default": 30,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemindersResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/notification-preferences": {
+      "get": {
+        "tags": [
+          "reminders",
+          "me"
+        ],
+        "summary": "Get Preferences",
+        "operationId": "getNotificationPreferences",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferences"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem details (RFC 9457)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "reminders",
+          "me"
+        ],
+        "summary": "Set Preferences",
+        "description": "Turn reminder kinds on or off. Kinds you leave out keep their setting.",
+        "operationId": "setNotificationPreferences",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationPreferencesUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferences"
+                }
+              }
+            }
           },
           "default": {
             "description": "Problem details (RFC 9457)",
@@ -10934,8 +11068,15 @@
           },
           "kind": {
             "type": "string",
-            "const": "card_data_change",
-            "title": "Kind"
+            "enum": [
+              "card_data_change",
+              "signup_bonus_deadline",
+              "credit_reset",
+              "annual_fee_upcoming",
+              "rotating_activation"
+            ],
+            "title": "Kind",
+            "description": "card_data_change, or the reminder kind (see GET /reminders)."
           },
           "card": {
             "anyOf": [
@@ -10957,7 +11098,8 @@
                 "type": "null"
               }
             ],
-            "title": "Changed On"
+            "title": "Changed On",
+            "description": "Card data changes: the day it changed."
           },
           "summary": {
             "type": "string",
@@ -10979,6 +11121,43 @@
               }
             ],
             "title": "Read At"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Reminders: a short headline."
+          },
+          "href": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Href",
+            "description": "Reminders: where to act on it (a web route)."
+          },
+          "due_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due On",
+            "description": "Reminders: the deadline."
           }
         },
         "type": "object",
@@ -11026,6 +11205,90 @@
           "notices"
         ],
         "title": "NoticesResponse"
+      },
+      "NotificationPreferences": {
+        "properties": {
+          "signup_bonus_deadline": {
+            "type": "boolean",
+            "title": "Signup Bonus Deadline",
+            "description": "Sign-up bonus deadlines."
+          },
+          "credit_reset": {
+            "type": "boolean",
+            "title": "Credit Reset",
+            "description": "Statement credits about to reset unused."
+          },
+          "annual_fee_upcoming": {
+            "type": "boolean",
+            "title": "Annual Fee Upcoming",
+            "description": "An annual fee coming up in 30 days."
+          },
+          "rotating_activation": {
+            "type": "boolean",
+            "title": "Rotating Activation",
+            "description": "Rotating categories to activate."
+          }
+        },
+        "type": "object",
+        "required": [
+          "signup_bonus_deadline",
+          "credit_reset",
+          "annual_fee_upcoming",
+          "rotating_activation"
+        ],
+        "title": "NotificationPreferences",
+        "description": "Which reminders you get (on the phone and in the app). All on by default."
+      },
+      "NotificationPreferencesUpdate": {
+        "properties": {
+          "signup_bonus_deadline": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signup Bonus Deadline"
+          },
+          "credit_reset": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credit Reset"
+          },
+          "annual_fee_upcoming": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Fee Upcoming"
+          },
+          "rotating_activation": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rotating Activation"
+          }
+        },
+        "type": "object",
+        "title": "NotificationPreferencesUpdate",
+        "description": "Only the kinds you send change."
       },
       "PasswordResetRequest": {
         "properties": {
@@ -12606,6 +12869,118 @@
         },
         "type": "object",
         "title": "RejectMerchantReport"
+      },
+      "ReminderCard": {
+        "properties": {
+          "user_card_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Card Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_card_id",
+          "slug",
+          "name"
+        ],
+        "title": "ReminderCard"
+      },
+      "ReminderOut": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "signup_bonus_deadline",
+              "credit_reset",
+              "annual_fee_upcoming",
+              "rotating_activation"
+            ],
+            "title": "Kind"
+          },
+          "dedupe_key": {
+            "type": "string",
+            "title": "Dedupe Key",
+            "description": "Stable id of this reminder step."
+          },
+          "due_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Due On",
+            "description": "The deadline the reminder is about."
+          },
+          "notify_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Notify On",
+            "description": "The day to deliver it (the phone uses 9:00 local)."
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "href": {
+            "type": "string",
+            "title": "Href",
+            "description": "Where to act on it (a web route; the app maps it)."
+          },
+          "card": {
+            "$ref": "#/components/schemas/ReminderCard"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "dedupe_key",
+          "due_on",
+          "notify_on",
+          "title",
+          "body",
+          "href",
+          "card"
+        ],
+        "title": "ReminderOut"
+      },
+      "RemindersResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of",
+            "description": "Today in your time zone."
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "reminders": {
+            "items": {
+              "$ref": "#/components/schemas/ReminderOut"
+            },
+            "type": "array",
+            "title": "Reminders",
+            "description": "Soonest first."
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "days",
+          "reminders"
+        ],
+        "title": "RemindersResponse"
       },
       "ResetPasswordRequest": {
         "properties": {
