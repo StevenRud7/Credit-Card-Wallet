@@ -82,6 +82,9 @@ class EarnRule:
     min_transaction_cents: int | None = None
     # Only during the first N months after the card was opened (intro rates).
     intro_months: int | None = None
+    # Only when paying with Apple Pay (e.g. Apple Card's 2%). Skipped for a wallet card
+    # whose holder says they don't pay with Apple Pay (`WalletCard.pays_with_apple_pay`).
+    apple_pay_only: bool = False
     # Spend-ratio tiers, highest first or in any order: (min %, multiplier). The rate on
     # this rule's category is set by the card's OTHER spend in the same billing cycle as
     # a percentage of the spend in this category (e.g. Bilt housing: 25% -> 0.5x ...
@@ -197,23 +200,43 @@ class Credit:
 @dataclass(frozen=True, slots=True)
 class SignupBonus:
     """A welcome offer: `points` in `program`, OR `cents` of cash, after spending
-    `min_spend_cents` within `window_days` of opening (the open date is day 1)."""
+    `min_spend_cents` within `window_days` of opening (the open date is day 1).
+
+    A rewards match (Discover's Cashback Match) adds `match_multiplier` x every reward the
+    card earns in its first `match_days` days (the open date is day 1), paid after that
+    period. An offer can be a match alone (no points or cents), or a fixed bonus plus a
+    match.
+    """
 
     min_spend_cents: int
     window_days: int
     points: int | None = None
     cents: int | None = None
     program: str | None = None
+    match_multiplier: Decimal | None = None
+    match_days: int | None = None
     valid_from: date = date.min
     valid_to: date | None = None
 
     def __post_init__(self) -> None:
-        if (self.points is None) == (self.cents is None):
+        if self.points is not None and self.cents is not None:
             raise ValueError("a sign-up bonus has either points or cents, not both")
+        if self.points is None and self.cents is None and self.match_multiplier is None:
+            raise ValueError("a sign-up bonus needs points, cents or a rewards match")
         if self.points is not None and self.program is None:
             raise ValueError("a points sign-up bonus needs its program")
         if self.window_days <= 0 or self.min_spend_cents < 0:
             raise ValueError("a sign-up bonus needs a positive window and a minimum spend >= 0")
+        if (self.match_multiplier is None) != (self.match_days is None):
+            raise ValueError("a rewards match needs both a multiplier and a period")
+        if self.match_multiplier is not None and (
+            self.match_multiplier <= 0 or (self.match_days or 0) <= 0
+        ):
+            raise ValueError("a rewards match needs a positive multiplier and period")
+
+    @property
+    def has_fixed_reward(self) -> bool:
+        return self.points is not None or self.cents is not None
 
 
 @dataclass(frozen=True, slots=True)
@@ -292,6 +315,9 @@ class WalletCard:
     # Household member holding the card (pooling, see PoolingRule). None = the only /
     # primary member; two None ids count as the same member.
     member_id: str | None = None
+    # The holder pays with Apple Pay where it's accepted (rules marked `apple_pay_only`
+    # apply). On by default: hypothetical cards assume it too.
+    pays_with_apple_pay: bool = True
 
     def is_open_on(self, on: date) -> bool:
         return self.opened_on <= on and (self.closed_on is None or on < self.closed_on)

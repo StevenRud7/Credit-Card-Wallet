@@ -22,6 +22,12 @@ Pace
 Status
   met (minimum reached) > missed (after the deadline) > on track (progress + average
   daily pace x days left reaches the minimum) > at risk.
+
+Rewards match (Discover's Cashback Match)
+  `match_multiplier` x the rewards the card earned from the open date through the match
+  period's last day (open date + match_days - 1), paid after the period. Progress counts
+  rewards earned so far (as the card's earn rules value them, against its own caps). An
+  offer with only a match has no minimum spend, so it is met on the open date.
 """
 
 from __future__ import annotations
@@ -34,6 +40,7 @@ from enum import StrEnum
 
 from app.domain.best_card import format_usd
 from app.domain.earn import earning_program
+from app.domain.scoring import score
 from app.domain.types import EngineContext, SignupBonus, Transaction, WalletCard, in_effect
 from app.domain.valuation import points_value_cents
 
@@ -69,8 +76,14 @@ class BonusProgress:
     # When the average pace reaches the minimum (None if met, missed or no spending).
     projected_met_on: date | None
     status: BonusStatus
+    # Fixed bonus + the match earned so far.
     value_cents: Decimal
     reasons: tuple[str, ...]
+    # Rewards match: the period's last day, rewards earned on the card so far in it, and
+    # the match they've earned (None/0 when the offer has no match).
+    match_ends_on: date | None = None
+    match_earned_cents: Decimal = Decimal(0)
+    match_cents: Decimal = Decimal(0)
 
 
 def _ceil_div(a: int | Decimal, b: int | Decimal) -> int:
@@ -96,15 +109,36 @@ def bonus_value_cents(
     ctx: EngineContext,
     on: date,
     wallet: Sequence[WalletCard] = (),
+    *,
+    match_base_cents: Decimal = Decimal(0),
 ) -> Decimal:
     """Cash bonuses at face value; points at the program's cpp. Points in the card's own
-    program follow its pooling (e.g. Freedom points worth Ultimate Rewards)."""
+    program follow its pooling (e.g. Freedom points worth Ultimate Rewards). A rewards
+    match adds `match_multiplier` x `match_base_cents` (the value of the rewards earned in
+    the match period)."""
+    total = match_value_cents(bonus, match_base_cents)
     if bonus.cents is not None:
-        return Decimal(bonus.cents)
+        return total + Decimal(bonus.cents)
+    if bonus.points is None:
+        return total
     program = bonus.program or wallet_card.card.program
     if program == wallet_card.card.program:
         program = earning_program(wallet_card, [wallet_card, *wallet], on)
-    return points_value_cents(Decimal(bonus.points or 0), program, ctx)
+    return total + points_value_cents(Decimal(bonus.points), program, ctx)
+
+
+def match_value_cents(bonus: SignupBonus, earned_cents: Decimal) -> Decimal:
+    """The rewards match on `earned_cents` of rewards (0 without a match)."""
+    if bonus.match_multiplier is None:
+        return Decimal(0)
+    return bonus.match_multiplier * max(Decimal(0), earned_cents)
+
+
+def match_ends_on(bonus: SignupBonus, opened_on: date) -> date | None:
+    """The match period's last day (the open date is day 1)."""
+    if bonus.match_days is None:
+        return None
+    return opened_on + timedelta(days=bonus.match_days - 1)
 
 
 def average_daily_cents(transactions: Sequence[Transaction], as_of: date) -> tuple[int, int]:
@@ -159,6 +193,18 @@ def bonus_progress(
     )
     card_daily = max(0, card_total) // ((as_of - opened).days + 1)
 
+    match_end = match_ends_on(bonus, opened)
+    match_earned = Decimal(0)
+    if match_end is not None:
+        through = min(as_of, match_end)
+        own = [
+            t
+            for t in txns
+            if t.user_card_id == wallet_card.id and opened <= t.spend.occurred_on <= through
+        ]
+        others = [w for w in wallet if w.id != wallet_card.id]
+        match_earned = score(own, [wallet_card], ctx, household=others).earned_cents
+
     projected = progress + avg_daily * days_left
     projected_met_on: date | None = None
     if met_on is not None:
@@ -188,8 +234,13 @@ def bonus_progress(
         projected_cents=projected,
         projected_met_on=projected_met_on,
         status=status,
-        value_cents=bonus_value_cents(bonus, wallet_card, ctx, as_of, wallet),
+        value_cents=bonus_value_cents(
+            bonus, wallet_card, ctx, as_of, wallet, match_base_cents=match_earned
+        ),
         reasons=(),
+        match_ends_on=match_end,
+        match_earned_cents=match_earned,
+        match_cents=match_value_cents(bonus, match_earned),
     )
     return replace(result, reasons=_reasons(result))
 
@@ -210,10 +261,24 @@ def _progress(
     return max(0, running), met_on
 
 
+def _match_reason(p: BonusProgress) -> list[str]:
+    if p.match_ends_on is None:
+        return []
+    when = "after" if p.as_of > p.match_ends_on else "so far, matched after"
+    return [
+        f"Rewards match: {format_usd(p.match_cents)} on {format_usd(p.match_earned_cents)} "
+        f"of rewards earned {when} {p.match_ends_on.isoformat()}"
+    ]
+
+
 def _reasons(p: BonusProgress) -> tuple[str, ...]:
+    fixed = p.value_cents - p.match_cents
+    if p.match_ends_on is not None and fixed == 0 and p.min_spend_cents == 0:
+        return tuple(_match_reason(p))  # a match alone: no minimum spend to track
     reasons = [
-        f"Bonus worth {format_usd(p.value_cents)} after {format_usd(p.min_spend_cents)} of "
-        f"purchases by {p.deadline.isoformat()}"
+        f"Bonus worth {format_usd(fixed)} after {format_usd(p.min_spend_cents)} of "
+        f"purchases by {p.deadline.isoformat()}",
+        *_match_reason(p),
     ]
     if p.status is BonusStatus.MET and p.met_on is not None:
         reasons.append(f"Minimum spend met on {p.met_on.isoformat()}")

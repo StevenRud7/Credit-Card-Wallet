@@ -116,6 +116,36 @@ def test_fit_bonus_in_pooled_program_and_unreachable_bonus() -> None:
     assert any("more than you usually spend" in r for r in result.reasons)
 
 
+def test_fit_values_a_first_year_rewards_match() -> None:
+    # Dining $1,200 a year moves from a 1x card to the candidate's 2x: the candidate earns
+    # $24 a year, so a 1:1 first-year match is worth $24 (and $200 more with a fixed bonus).
+    flat = card(base(), slug="flat")
+    match_only = SignupBonus(0, 365, match_multiplier=D(1), match_days=365)
+    with_cash = SignupBonus(50000, 90, cents=20000, match_multiplier=D(1), match_days=365)
+    for bonus, expected in ((match_only, 2400), (with_cash, 22400)):
+        chrome = card(
+            rule("category", 2, category="dining"), base(), signup_bonuses=(bonus,), slug="chrome"
+        )
+        result = fit(chrome, [wallet_card(flat, "f")], ctx(), AS_OF, profile={"dining": 120000})
+        assert result.marginal_rewards_cents == 1200
+        assert result.signup_bonus_cents == expected
+        assert any(
+            "Rewards match worth about $24: the first 365 days of this card's rewards matched "
+            "dollar for dollar" in r
+            for r in result.reasons
+        )
+        assert any("Sign-up bonus worth" in r for r in result.reasons) == (bonus is with_cash)
+
+
+def test_signup_bonus_needs_a_reward_or_a_match() -> None:
+    with pytest.raises(ValueError, match="points, cents or a rewards match"):
+        SignupBonus(0, 365)
+    with pytest.raises(ValueError, match="both a multiplier and a period"):
+        SignupBonus(0, 365, match_multiplier=D(1))
+    with pytest.raises(ValueError, match="positive multiplier and period"):
+        SignupBonus(0, 365, match_multiplier=D(0), match_days=365)
+
+
 def test_cap_limits_the_gain() -> None:
     capped = card(
         rule("category", 6, category="groceries", cap_group="g"),

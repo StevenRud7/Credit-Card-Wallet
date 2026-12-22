@@ -42,10 +42,11 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from app.domain.best_card import format_usd
 from app.domain.credits import DEFAULT_USAGE_PCT, expected_yearly_benefits_cents
-from app.domain.earn import earning_program
+from app.domain.earn import earning_program, fmt_multiplier
 from app.domain.fees import fee_terms_on, ongoing_fee_cents
 from app.domain.periods import add_months
 from app.domain.scoring import order
+from app.domain.signup_bonus import match_value_cents
 from app.domain.simulate import (
     MatchCache,
     Simulation,
@@ -422,6 +423,34 @@ def _bonus_on(terms: CardTerms, on: date) -> SignupBonus | None:
     return next((b for b in terms.signup_bonuses if in_effect(b.valid_from, b.valid_to, on)), None)
 
 
+def _bonus_value(
+    bonus: SignupBonus | None,
+    *,
+    candidate: CardTerms,
+    new_card: WalletCard,
+    pool: Sequence[WalletCard],
+    sim: Simulation,
+    ctx: EngineContext,
+    as_of: date,
+) -> tuple[Decimal, Decimal, bool | None]:
+    """(bonus value incl. any match, the match part, whether the minimum is reachable)."""
+    if bonus is None:
+        return Decimal(0), Decimal(0), None
+    value = Decimal(0)
+    if bonus.cents is not None:
+        value = Decimal(bonus.cents)
+    elif bonus.points is not None:
+        program = bonus.program or candidate.program
+        if program == candidate.program:
+            program = earning_program(new_card, pool, as_of)
+        value = points_value_cents(Decimal(bonus.points), program, ctx)
+    # A rewards match on a year of this card's simulated rewards (steady rates, so intro
+    # rates aren't counted: conservative).
+    match = match_value_cents(bonus, sim.value_by_card.get(new_card.id, Decimal(0)))
+    reachable = sim.purchases_cents * bonus.window_days >= bonus.min_spend_cents * 365
+    return value + match, match, reachable
+
+
 def fit(
     candidate: CardTerms,
     wallet: Sequence[WalletCard],
@@ -465,15 +494,15 @@ def fit(
     bonus = _bonus_on(candidate, as_of)
     bonus_value = Decimal(0)
     reachable: bool | None = None
-    if bonus is not None:
-        if bonus.cents is not None:
-            bonus_value = Decimal(bonus.cents)
-        else:
-            program = bonus.program or candidate.program
-            if program == candidate.program:
-                program = earning_program(new_card, [*after_cards, *household], as_of)
-            bonus_value = points_value_cents(Decimal(bonus.points or 0), program, ctx)
-        reachable = sim.purchases_cents * bonus.window_days >= bonus.min_spend_cents * 365
+    bonus_value, match_cents, reachable = _bonus_value(
+        bonus,
+        candidate=candidate,
+        new_card=new_card,
+        pool=[*after_cards, *household],
+        sim=sim,
+        ctx=ctx,
+        as_of=as_of,
+    )
 
     steady = marginal - fee
     reasons = [
@@ -501,11 +530,21 @@ def fit(
         reasons.append(
             f"Credits and awards worth {format_usd(benefits)} a year at {usage_pct}% use"
         )
-    if bonus is not None:
+    if bonus is not None and bonus.has_fixed_reward:
         reasons.append(
-            f"Sign-up bonus worth {format_usd(bonus_value)} after "
+            f"Sign-up bonus worth {format_usd(bonus_value - match_cents)} after "
             f"{format_usd(bonus.min_spend_cents)} in {bonus.window_days} days"
             + ("" if reachable else ": more than you usually spend in that time")
+        )
+    if bonus is not None and bonus.match_multiplier is not None:
+        reasons.append(
+            f"Rewards match worth about {format_usd(match_cents)}: the first "
+            f"{bonus.match_days} days of this card's rewards matched "
+            + (
+                "dollar for dollar"
+                if bonus.match_multiplier == 1
+                else f"at {fmt_multiplier(bonus.match_multiplier)}x"
+            )
         )
     if first_fee != fee:
         reasons.append(f"First-year fee {format_usd(first_fee)}")

@@ -63,8 +63,10 @@ def test_no_spending_and_errors() -> None:
         bonus_progress(wallet_card(card(base()), "x", opened=OPENED), [], ctx(), OPENED)
     with pytest.raises(ValueError, match="before the card was opened"):
         bonus_progress(wc, [], ctx(), OPENED - timedelta(days=1))
-    with pytest.raises(ValueError, match="either points or cents"):
+    with pytest.raises(ValueError, match="points, cents or a rewards match"):
         SignupBonus(1, 1)
+    with pytest.raises(ValueError, match="either points or cents"):
+        SignupBonus(1, 1, points=1, cents=1, program="cash")
 
 
 def test_offer_in_effect_on_the_open_date() -> None:

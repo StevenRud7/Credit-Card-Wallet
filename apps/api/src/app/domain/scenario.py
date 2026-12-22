@@ -97,6 +97,10 @@ def _opt_str(value: object) -> str | None:
     return None if value is None else str(value)
 
 
+def _opt_dec(value: object) -> Decimal | None:
+    return None if value is None else _dec(value)
+
+
 def _opt_int(value: object) -> int | None:
     return None if value is None else int(str(value))
 
@@ -110,6 +114,7 @@ def _rule(d: Data) -> EarnRule:
         cap_group=d.get("cap_group"),
         requires_activation=bool(d.get("requires_activation", False)),
         portal_only=bool(d.get("portal_only", False)),
+        apple_pay_only=bool(d.get("apple_pay_only", False)),
         valid_from=_date(d.get("valid_from", date.min)),
         valid_to=_opt_date(d.get("valid_to")),
         min_transaction_cents=d.get("min_transaction_cents"),
@@ -177,6 +182,8 @@ def _card(slug: str, d: Data) -> CardTerms:
                 points=_opt_int(b.get("points")),
                 cents=_opt_int(b.get("cents")),
                 program=b.get("program"),
+                match_multiplier=_opt_dec(b.get("match_multiplier")),
+                match_days=_opt_int(b.get("match_days")),
                 valid_from=_date(b.get("valid_from", date.min)),
                 valid_to=_opt_date(b.get("valid_to")),
             )
@@ -262,6 +269,7 @@ def load_scenario(data: Data) -> Scenario:
                 for c in w.get("choices", [])
             ),
             nickname=w.get("nickname"),
+            pays_with_apple_pay=bool(w.get("pays_with_apple_pay", True)),
             member_id=_opt_str(w.get("member")),
         )
         for w in data["wallet"]

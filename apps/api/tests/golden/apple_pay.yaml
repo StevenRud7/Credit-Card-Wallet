@@ -1,0 +1,42 @@
+name: apple-pay
+description: >
+  Apple Pay-only rates (Apple Card style). The same card held twice: A's holder pays
+  with Apple Pay, B's doesn't (pays_with_apple_pay false). Rules marked apple_pay_only
+  (2% everywhere, 3% at Uber) only apply to A; B falls back to 1%. The 3% at Apple needs
+  no Apple Pay, so both earn it (a tie keeps the card used as the best card).
+programs:
+  cash: { name: Daily Cash, kind: cash, cpp: "1" }
+categories:
+  other: null
+cards:
+  apple:
+    name: Apple Card
+    program: cash
+    earn:
+      - { type: base, multiplier: 1 }
+      - { type: base, multiplier: 2, apple_pay_only: true }
+      - { type: merchant, merchant: uber, multiplier: 3, apple_pay_only: true }
+      - { type: merchant, merchant: apple, multiplier: 3 }
+wallet:
+  - { id: A, card: apple, opened_on: 2026-01-01 }
+  - { id: B, card: apple, opened_on: 2026-01-01, pays_with_apple_pay: false }
+transactions:
+  - { id: a1, date: 2026-03-01, amount_cents: 10000, category: other, card: A }
+  - { id: b1, date: 2026-03-02, amount_cents: 10000, category: other, card: B }
+  - { id: a2, date: 2026-03-03, amount_cents: 5000, category: other, merchant: uber, card: A }
+  - { id: b2, date: 2026-03-04, amount_cents: 5000, category: other, merchant: uber, card: B }
+  - { id: b3, date: 2026-03-05, amount_cents: 20000, category: other, merchant: apple, card: B }
+expect:
+  transactions:
+    # $100 x 2% (Apple Pay) = 200c.
+    a1: { earned: "200", optimal: "200", missed: "0", best_card: A }
+    # B: the 2% rule is skipped, $100 x 1% = 100c; A would have earned 200c.
+    b1: { earned: "100", optimal: "200", missed: "100", best_card: A }
+    # $50 x 3% at Uber with Apple Pay = 150c.
+    a2: { earned: "150", optimal: "150", missed: "0", best_card: A }
+    # B: Uber's 3% and the 2% are skipped, $50 x 1% = 50c; A would have earned 150c.
+    b2: { earned: "50", optimal: "150", missed: "100", best_card: A }
+    # $200 x 3% at Apple (no Apple Pay needed) = 600c on both cards: B keeps it.
+    b3: { earned: "600", optimal: "600", missed: "0", best_card: B }
+  # earned 200 + 100 + 150 + 50 + 600 = 1100; optimal 200 + 200 + 150 + 150 + 600 = 1300.
+  totals: { earned: "1100", optimal: "1300", missed: "200" }

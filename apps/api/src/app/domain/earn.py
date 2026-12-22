@@ -328,6 +328,8 @@ def candidates_for(
             continue
         if rule.portal_only and not spend.via_portal:
             continue
+        if rule.apple_pay_only and not wallet_card.pays_with_apple_pay:
+            continue
         if rule.intro_months is not None and on >= add_months(
             wallet_card.opened_on, rule.intro_months
         ):

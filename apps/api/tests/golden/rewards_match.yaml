@@ -1,0 +1,82 @@
+name: rewards-match
+description: >
+  First-year rewards match (Discover's Cashback Match): every reward earned from the open
+  date through day 365 is matched 1:1 after that. C has only the match (no minimum
+  spend). D has a fixed $200 after $500 in 90 days plus the match. Refunds inside the
+  period lower the matched rewards; rewards after the period don't count.
+programs:
+  cash: { name: Cash back, kind: cash, cpp: "1" }
+categories:
+  dining: null
+  other: null
+cards:
+  chrome:
+    name: Match only
+    program: cash
+    earn:
+      - { type: category, category: dining, multiplier: 2 }
+      - { type: base, multiplier: 1 }
+    signup_bonuses:
+      - { min_spend_cents: 0, window_days: 365, match_multiplier: 1, match_days: 365 }
+  cashback:
+    name: Bonus and match
+    program: cash
+    earn: [{ type: base, multiplier: 1 }]
+    signup_bonuses:
+      - {
+          cents: 20000,
+          min_spend_cents: 50000,
+          window_days: 90,
+          match_multiplier: 1,
+          match_days: 365,
+        }
+wallet:
+  - { id: C, card: chrome, opened_on: 2026-01-01 }
+  - { id: D, card: cashback, opened_on: 2026-01-01 }
+transactions:
+  # $100 dining x 2% = 200c.
+  - { id: c1, date: 2026-02-01, amount_cents: 10000, category: dining, card: C }
+  # $300 x 1% = 300c.
+  - { id: c2, date: 2026-06-01, amount_cents: 30000, category: other, card: C }
+  # Refund: -$50 x 1% = -50c.
+  - { id: c3, date: 2026-07-01, amount_cents: -5000, category: other, card: C }
+  # Day 365 (Jan 1 + 364 days = Dec 31): still in the period, 100c.
+  - { id: c4, date: 2026-12-31, amount_cents: 10000, category: other, card: C }
+  # Day 366: after the period, not matched.
+  - { id: c5, date: 2027-01-01, amount_cents: 10000, category: other, card: C }
+  # $600 x 1% = 600c; reaches D's $500 minimum on Jan 10.
+  - { id: d1, date: 2026-01-10, amount_cents: 60000, category: other, card: D }
+expect:
+  signup_bonus:
+    - card: C
+      as_of: 2026-07-01
+      # No minimum spend: met on the open date.
+      status: met
+      met_on: 2026-01-01
+      match_ends_on: 2026-12-31
+      # 200 + 300 - 50 = 450c so far, matched 1:1.
+      match_earned: "450"
+      match: "450"
+      value: "450"
+      reasons_include:
+        - "Rewards match: $4.50 on $4.50 of rewards earned so far, matched after 2026-12-31"
+    - card: C
+      as_of: 2027-02-01
+      # 450 + 100 (Dec 31) = 550c; the Jan 1, 2027 purchase is after the period.
+      match_earned: "550"
+      match: "550"
+      value: "550"
+      reasons_include: ["Rewards match: $5.50 on $5.50 of rewards earned after 2026-12-31"]
+    - card: D
+      as_of: 2026-02-01
+      # Day 90 = Jan 1 + 89 days = Mar 31.
+      deadline: 2026-03-31
+      status: met
+      met_on: 2026-01-10
+      match_earned: "600"
+      match: "600"
+      # $200 + 600c match.
+      value: "20600"
+      reasons_include:
+        - "Bonus worth $200 after $500 of purchases by 2026-03-31"
+        - "Rewards match: $6 on $6 of rewards earned so far, matched after 2026-12-31"
