@@ -7,7 +7,7 @@ program: cash
 color: "#e07a2e"
 status: available
 data_status: verified
-last_verified_on: "2026-12-12"
+last_verified_on: "2026-12-22"
 priority: top
 public_url: https://www.discover.com/credit-cards/cash-back/it-card.html
 fees:
@@ -40,6 +40,7 @@ exclusions:
     note: Grocery-store quarters exclude wholesale clubs
 signup_bonuses:
   - valid_from: "2026-12-12"
+    valid_to: "2026-12-22"
     reward:
       cents: 20000
     min_spend_cents: 50000
@@ -51,22 +52,36 @@ signup_bonuses:
       (all cash back earned in the first 365 days is matched dollar-for-dollar at the end of the
       first year). Not available if you received a new cardmember bonus for this card in the past 48
       months.
+  - valid_from: "2026-12-22"
+    reward:
+      cents: 20000
+    rewards_match:
+      multiplier: "1"
+    min_spend_cents: 50000
+    window_days: 90
+    conditions:
+      window_months: 3
+    eligibility_notes:
+      "$200 statement credit after $500 in the first 3 months (not if you got a new cardmember
+      bonus for this card in the past 48 months). Cashback Match: all cash back earned from approval through
+      day 365 is matched dollar-for-dollar, with no limit, within two billing periods after. New cardholders
+      only. Statement credits and rewards transfers aren't matched."
 provenance:
   name:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-22"
   fees:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-22"
   earn:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-22"
   signup_bonuses:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-22"
   verification:
     source: issuer
-    verified_on: "2026-12-12"
+    verified_on: "2026-12-22"
 sources:
   - https://www.discover.com/credit-cards/cash-back/it-card.html
   - https://www.discover.com/credit-cards/cash-back/cashback-calendar.html

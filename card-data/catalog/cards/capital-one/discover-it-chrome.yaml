@@ -20,8 +20,6 @@ earn:
     match:
       type: base
     multiplier: "1"
-    notes: New cardholders also get Cashback Match (all cash back earned in the first 365 days is
-      matched dollar-for-dollar at the end of the first year). There is no fixed welcome bonus.
   - valid_from: "2026-12-22"
     match:
       type: category
@@ -52,6 +50,14 @@ cap_groups:
     id: gas-restaurants-2-quarterly
     amount_cents: 100000
     period: quarter
+signup_bonuses:
+  - valid_from: "2026-12-22"
+    rewards_match:
+      multiplier: "1"
+      days: 365
+    min_spend_cents: 0
+    window_days: 365
+    eligibility_notes: "Cashback Match: all cash back earned from the day the account is approved through the first 365 days is matched dollar-for-dollar, with no limit, and added within two billing periods. New cardholders only; no purchase minimums. Not matched: rewards processed after the match period, statement credits, rewards transfers from deposit accounts, or closed accounts. There is no fixed welcome bonus."
 exclusions:
   - category: superstores
     note: Gas stations affiliated with supercenters may not earn 2%

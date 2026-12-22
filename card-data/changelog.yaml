@@ -106,3 +106,7 @@ entries:
   - date: '2026-12-13'
     card: chase-freedom-unlimited
     summary: 'pooling: points can also move to one household member''s Sapphire (Chase program agreement)'
+  - date: '2026-12-22'
+    card: discover-it-cash-back
+    summary: "sign-up bonus changed ($200.00 + 1x rewards match for 365 days after $500.00 in 90 days):
+      conditions; eligibility_notes; rewards_match: None -> {'multiplier': '1', 'days': 365}"
