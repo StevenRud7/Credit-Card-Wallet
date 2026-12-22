@@ -11,10 +11,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
+import { InlineNotice } from "@/components/ui/inline-notice";
+import { Section, SectionStack } from "@/components/ui/section";
+import { ErrorBlock, LoadingBlock } from "@/components/ui/status-blocks";
 import { api } from "@/lib/api";
 import { errorMessage, formText } from "@/lib/auth";
 import { centsToInput, formatDate, formatUsd, parseDollarsToCents, todayIso } from "@/lib/format";
+import { expectNoContent } from "@/lib/no-content";
 
 type Bill = components["schemas"]["RecurringOut"];
 type Frequency = Bill["frequency"];
@@ -219,12 +222,16 @@ function BillItem({ bill }: { bill: Bill }) {
   });
   const remove = useMutation({
     mutationFn: () =>
-      unwrap(api.DELETE("/api/v1/recurring/{bill_id}", { params: { path: { bill_id: bill.id } } })),
+      expectNoContent(
+        api.DELETE("/api/v1/recurring/{bill_id}", { params: { path: { bill_id: bill.id } } }),
+      ),
     onSuccess: invalidate,
   });
   const advice = bill.advice;
   return (
-    <li className={`flex flex-col gap-2 rounded-xl border p-4 ${bill.active ? "" : "opacity-70"}`}>
+    <li
+      className={`flex flex-col gap-3 rounded-xl bg-card p-4 shadow-xs ring-1 ring-foreground/8 ${bill.active ? "" : "opacity-70"}`}
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <span className="font-medium">{bill.merchant_text}</span>{" "}
@@ -246,24 +253,23 @@ function BillItem({ bill }: { bill: Bill }) {
         <span>· {bill.card ? (bill.card.nickname ?? bill.card.name) : "Unknown card"}</span>
       </div>
       {advice ? (
-        <div
-          role="note"
-          className="flex flex-wrap items-center gap-3 rounded-lg border border-warning p-3 text-sm"
+        <InlineNotice
+          tone="warn"
+          title="A better card for this bill"
+          action={
+            <Button
+              size="sm"
+              disabled={update.isPending}
+              onClick={() => {
+                update.mutate({ user_card_id: advice.better_card.id });
+              }}
+            >
+              Switch to {advice.better_card.nickname ?? advice.better_card.name}
+            </Button>
+          }
         >
-          <p className="flex-1">
-            <span className="font-medium">Better card available:</span> {advice.reason} About{" "}
-            {formatUsd(advice.yearly_gain_cents)} more a year.
-          </p>
-          <Button
-            size="sm"
-            disabled={update.isPending}
-            onClick={() => {
-              update.mutate({ user_card_id: advice.better_card.id });
-            }}
-          >
-            Switch to {advice.better_card.nickname ?? advice.better_card.name}
-          </Button>
-        </div>
+          {advice.reason} About {formatUsd(advice.yearly_gain_cents)} more a year.
+        </InlineNotice>
       ) : null}
       {editing ? (
         <form
@@ -376,24 +382,18 @@ export function RecurringPanel() {
     queryFn: () => unwrap(api.GET("/api/v1/recurring")),
   });
   return (
-    <div className="flex flex-col gap-6">
-      <AddBill />
+    <SectionStack>
       {query.isPending ? (
-        <Skeleton className="h-40 w-full" />
+        <LoadingBlock rows={3} label="Loading your recurring bills" />
       ) : query.isError ? (
-        <p className="text-sm text-destructive">{errorMessage(query.error)}</p>
-      ) : query.data.bills.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No recurring bills yet.</p>
-      ) : (
-        <section aria-labelledby="bills" className="flex flex-col gap-3">
-          <div className="flex items-baseline justify-between">
-            <h2 id="bills" className="text-lg font-semibold">
-              Your bills ({query.data.bills.length})
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              About {formatUsd(query.data.monthly_total_cents)} a month
-            </p>
-          </div>
+        <ErrorBlock onRetry={() => void query.refetch()} retrying={query.isFetching}>
+          {errorMessage(query.error)}
+        </ErrorBlock>
+      ) : query.data.bills.length === 0 ? null : (
+        <Section
+          title={`Your bills (${query.data.bills.length})`}
+          description={`About ${formatUsd(query.data.monthly_total_cents)} a month. Each one logs itself on its charge date.`}
+        >
           <ul className="flex flex-col gap-3">
             {query.data.bills.map((b) => (
               <BillItem key={b.id} bill={b} />
@@ -403,8 +403,9 @@ export function RecurringPanel() {
             Better-card suggestions compare your open cards using default point values. Not
             financial advice.
           </p>
-        </section>
+        </Section>
       )}
-    </div>
+      <AddBill />
+    </SectionStack>
   );
 }

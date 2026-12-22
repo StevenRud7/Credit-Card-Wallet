@@ -311,8 +311,8 @@ export function CsvImport() {
           {done ? (
             <p role="status" className="text-sm">
               {done}{" "}
-              <Link href="/transactions" className="underline">
-                See your transactions
+              <Link href="/spending?tab=history" className="underline">
+                See them in History
               </Link>
               .
             </p>
