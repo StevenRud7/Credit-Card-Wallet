@@ -8,5 +8,9 @@ describe("toAppHref", () => {
     expect(toAppHref("/coverage")).toBe("/search");
     expect(toAppHref("/next")).toBe("/plan");
     expect(toAppHref("/spending")).toBe("/spending");
+    expect(toAppHref("/next?tab=what-if&add=amex-gold")).toBe("/what-if?add=amex-gold");
+    expect(toAppHref("/next?tab=compare&card=x")).toBe("/compare?card=x");
+    expect(toAppHref("/next?tab=plan")).toBe("/plan?tab=plan");
+    expect(toAppHref("/cards/amex-gold")).toBe("/card/amex-gold");
   });
 });
