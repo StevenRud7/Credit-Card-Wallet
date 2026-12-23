@@ -42,10 +42,11 @@ import { isThemeChoice, useSavedTheme } from "@/lib/theme";
 /** Menu rows: roomy enough to tap (44px on touch screens). */
 const ITEM = "min-h-9 gap-2.5 px-2.5 pointer-coarse:min-h-11";
 
-/** Unread card-data notices: a bell with a count that links to them on the changelog page. */
+/** Unread notices (card data changes and reminders): a bell with a count that links to them
+ * on the changelog page. */
 function NoticesIndicator({ unread }: { unread: number }) {
   if (unread === 0) return null;
-  const label = `${unread} unread ${unread === 1 ? "update" : "updates"} about your cards`;
+  const label = `${unread} unread ${unread === 1 ? "notice" : "notices"}`;
   return (
     <Button asChild variant="ghost" size="icon" className="relative size-10 rounded-full">
       <Link href="/changelog#your-cards" aria-label={label} title={label}>

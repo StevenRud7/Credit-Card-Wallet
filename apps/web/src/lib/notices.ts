@@ -8,7 +8,8 @@ import { useMe } from "@/lib/auth";
 
 export const NOTICES_KEY = ["me", "notices"] as const;
 
-/** Card-data notices for cards in your wallet (only while signed in). */
+/** Your notices: card data changes for cards in your wallet, and reminders (only while
+ * signed in). */
 export function useNotices() {
   const me = useMe();
   return useQuery({

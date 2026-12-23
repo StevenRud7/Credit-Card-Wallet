@@ -1118,7 +1118,8 @@ export interface paths {
         };
         /**
          * Get Notices
-         * @description Changes to cards in your wallet (newest first), with how many are unread.
+         * @description Changes to cards in your wallet and your reminders (newest first), with how many
+         *     are unread.
          */
         get: operations["getNotices"];
         put?: never;
@@ -1518,6 +1519,47 @@ export interface paths {
          * @description Stop tracking (the public offer still shows).
          */
         delete: operations["deleteSignupBonus"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Reminders
+         * @description Your reminders due from today through `days` ahead, for the kinds you have on.
+         */
+        get: operations["getReminders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notification-preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Preferences */
+        get: operations["getNotificationPreferences"];
+        /**
+         * Set Preferences
+         * @description Turn reminder kinds on or off. Kinds you leave out keep their setting.
+         */
+        put: operations["setNotificationPreferences"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -3864,11 +3906,15 @@ export interface components {
             id: string;
             /**
              * Kind
-             * @constant
+             * @description card_data_change, or the reminder kind (see GET /reminders).
+             * @enum {string}
              */
-            kind: "card_data_change";
+            kind: "card_data_change" | "signup_bonus_deadline" | "credit_reset" | "annual_fee_upcoming" | "rotating_activation";
             card: components["schemas"]["NamedRef"] | null;
-            /** Changed On */
+            /**
+             * Changed On
+             * @description Card data changes: the day it changed.
+             */
             changed_on: string | null;
             /** Summary */
             summary: string;
@@ -3879,6 +3925,21 @@ export interface components {
             created_at: string;
             /** Read At */
             read_at: string | null;
+            /**
+             * Title
+             * @description Reminders: a short headline.
+             */
+            title?: string | null;
+            /**
+             * Href
+             * @description Reminders: where to act on it (a web route).
+             */
+            href?: string | null;
+            /**
+             * Due On
+             * @description Reminders: the deadline.
+             */
+            due_on?: string | null;
         };
         /** NoticesReadResponse */
         NoticesReadResponse: {
@@ -3891,6 +3952,46 @@ export interface components {
             unread_count: number;
             /** Notices */
             notices: components["schemas"]["NoticeOut"][];
+        };
+        /**
+         * NotificationPreferences
+         * @description Which reminders you get (on the phone and in the app). All on by default.
+         */
+        NotificationPreferences: {
+            /**
+             * Signup Bonus Deadline
+             * @description Sign-up bonus deadlines.
+             */
+            signup_bonus_deadline: boolean;
+            /**
+             * Credit Reset
+             * @description Statement credits about to reset unused.
+             */
+            credit_reset: boolean;
+            /**
+             * Annual Fee Upcoming
+             * @description An annual fee coming up in 30 days.
+             */
+            annual_fee_upcoming: boolean;
+            /**
+             * Rotating Activation
+             * @description Rotating categories to activate.
+             */
+            rotating_activation: boolean;
+        };
+        /**
+         * NotificationPreferencesUpdate
+         * @description Only the kinds you send change.
+         */
+        NotificationPreferencesUpdate: {
+            /** Signup Bonus Deadline */
+            signup_bonus_deadline?: boolean | null;
+            /** Credit Reset */
+            credit_reset?: boolean | null;
+            /** Annual Fee Upcoming */
+            annual_fee_upcoming?: boolean | null;
+            /** Rotating Activation */
+            rotating_activation?: boolean | null;
         };
         /** PasswordResetRequest */
         PasswordResetRequest: {
@@ -4469,6 +4570,69 @@ export interface components {
              * @default false
              */
             apply_to_similar: boolean;
+        };
+        /** ReminderCard */
+        ReminderCard: {
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+        };
+        /** ReminderOut */
+        ReminderOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "signup_bonus_deadline" | "credit_reset" | "annual_fee_upcoming" | "rotating_activation";
+            /**
+             * Dedupe Key
+             * @description Stable id of this reminder step.
+             */
+            dedupe_key: string;
+            /**
+             * Due On
+             * Format: date
+             * @description The deadline the reminder is about.
+             */
+            due_on: string;
+            /**
+             * Notify On
+             * Format: date
+             * @description The day to deliver it (the phone uses 9:00 local).
+             */
+            notify_on: string;
+            /** Title */
+            title: string;
+            /** Body */
+            body: string;
+            /**
+             * Href
+             * @description Where to act on it (a web route; the app maps it).
+             */
+            href: string;
+            card: components["schemas"]["ReminderCard"];
+        };
+        /** RemindersResponse */
+        RemindersResponse: {
+            /**
+             * As Of
+             * Format: date
+             * @description Today in your time zone.
+             */
+            as_of: string;
+            /** Days */
+            days: number;
+            /**
+             * Reminders
+             * @description Soonest first.
+             */
+            reminders: components["schemas"]["ReminderOut"][];
         };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
@@ -8430,6 +8594,102 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getReminders: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RemindersResponse"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getNotificationPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPreferences"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setNotificationPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationPreferencesUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPreferences"];
+                };
             };
             /** @description Problem details (RFC 9457) */
             default: {

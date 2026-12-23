@@ -1,3 +1,4 @@
+from app.workers import jobs
 from app.workers.jobs import heartbeat, materialize_recurring_expenses
 from app.workers.settings import WorkerSettings
 from tests.conftest import make_settings
@@ -21,4 +22,11 @@ async def test_heartbeat_is_idempotent_noop() -> None:
 def test_worker_registers_scheduled_job() -> None:
     assert heartbeat in WorkerSettings.functions
     assert materialize_recurring_expenses in WorkerSettings.functions
-    assert len(WorkerSettings.cron_jobs) == 2
+    for name in (
+        "signup_bonus_deadline_reminders",
+        "credit_reset_reminders",
+        "annual_fee_upcoming",
+        "rotating_activation_reminders",
+    ):
+        assert getattr(jobs, name) in WorkerSettings.functions
+    assert len(WorkerSettings.cron_jobs) == 6

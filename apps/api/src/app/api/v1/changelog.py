@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Annotated, Any
+from typing import Annotated, Any, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Query
@@ -18,11 +18,18 @@ from app.schemas.reports import (
     ChangelogEntryOut,
     ChangelogResponse,
     NamedRef,
+    NoticeKind,
     NoticeOut,
     NoticesReadResponse,
     NoticesResponse,
 )
-from app.services.changelog import NOTICE_KIND, NoticeError, NoticeService, public_changelog
+from app.services.changelog import (
+    NOTICE_KIND,
+    NOTICE_KINDS,
+    NoticeError,
+    NoticeService,
+    public_changelog,
+)
 
 router = APIRouter(tags=["changelog"])
 
@@ -64,20 +71,25 @@ def _notice(n: Notification) -> NoticeOut:
         _text(payload, "card_name"),
         _text(payload, "changed_on"),
     )
+    due = _text(payload, "due_on")
     return NoticeOut(
         id=n.id,
-        kind=NOTICE_KIND,
+        kind=cast(NoticeKind, n.kind if n.kind in NOTICE_KINDS else NOTICE_KIND),
         card=NamedRef(slug=slug, name=name) if slug and name else None,
         changed_on=date.fromisoformat(changed) if changed else None,
         summary=_text(payload, "summary") or "",
         created_at=n.created_at,
         read_at=n.read_at,
+        title=_text(payload, "title"),
+        href=_text(payload, "href"),
+        due_on=date.fromisoformat(due) if due else None,
     )
 
 
 @router.get("/me/notices", operation_id="getNotices", tags=["me"])
 async def get_notices(user: CurrentUserDep, session: DbSession) -> NoticesResponse:
-    """Changes to cards in your wallet (newest first), with how many are unread."""
+    """Changes to cards in your wallet and your reminders (newest first), with how many
+    are unread."""
     notices = await NoticeService(session, user.id).list()
     return NoticesResponse(
         unread_count=notices.unread_count, notices=[_notice(n) for n in notices.notices]

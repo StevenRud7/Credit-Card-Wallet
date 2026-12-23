@@ -136,14 +136,30 @@ class ChangelogResponse(BaseModel):
     disclaimer: str
 
 
+NoticeKind = Literal[
+    "card_data_change",
+    "signup_bonus_deadline",
+    "credit_reset",
+    "annual_fee_upcoming",
+    "rotating_activation",
+]
+
+
 class NoticeOut(BaseModel):
     id: UUID
-    kind: Literal["card_data_change"]
+    kind: NoticeKind = Field(
+        description="card_data_change, or the reminder kind (see GET /reminders)."
+    )
     card: NamedRef | None
-    changed_on: date | None
+    changed_on: date | None = Field(description="Card data changes: the day it changed.")
     summary: str
     created_at: datetime
     read_at: datetime | None
+    title: str | None = Field(default=None, description="Reminders: a short headline.")
+    href: str | None = Field(
+        default=None, description="Reminders: where to act on it (a web route)."
+    )
+    due_on: date | None = Field(default=None, description="Reminders: the deadline.")
 
 
 class NoticesResponse(BaseModel):

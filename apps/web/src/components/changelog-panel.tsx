@@ -16,7 +16,7 @@ import { NOTICES_KEY, useNotices } from "@/lib/notices";
 
 const PAGE = 50;
 
-/** Unread notices about cards in your wallet, with "mark read". */
+/** Your notices: changes to cards in your wallet and reminders, with "mark read". */
 function YourCards() {
   const notices = useNotices();
   const queryClient = useQueryClient();
@@ -40,7 +40,7 @@ function YourCards() {
       <CardHeader>
         <CardTitle>
           <h2 className="text-base font-semibold">
-            Changes to your cards{unread > 0 ? ` (${unread} new)` : ""}
+            Your notices{unread > 0 ? ` (${unread} new)` : ""}
           </h2>
         </CardTitle>
       </CardHeader>
@@ -49,15 +49,30 @@ function YourCards() {
           {items.map((n) => (
             <li key={n.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
               {n.read_at === null ? <Badge>New</Badge> : null}
-              <span className="text-muted-foreground tabular-nums">
-                {n.changed_on ? formatDate(n.changed_on) : ""}
-              </span>
-              {n.card ? (
-                <Link href={`/cards/${n.card.slug}`} className="font-medium underline">
-                  {n.card.name}
-                </Link>
-              ) : null}
-              <span>{n.summary}</span>
+              {n.kind === "card_data_change" ? (
+                <>
+                  <span className="text-muted-foreground tabular-nums">
+                    {n.changed_on ? formatDate(n.changed_on) : ""}
+                  </span>
+                  {n.card ? (
+                    <Link href={`/cards/${n.card.slug}`} className="font-medium underline">
+                      {n.card.name}
+                    </Link>
+                  ) : null}
+                  <span>{n.summary}</span>
+                </>
+              ) : (
+                <>
+                  {n.href ? (
+                    <Link href={n.href} className="font-medium underline">
+                      {n.title ?? "Reminder"}
+                    </Link>
+                  ) : (
+                    <span className="font-medium">{n.title ?? "Reminder"}</span>
+                  )}
+                  <span>{n.summary}</span>
+                </>
+              )}
               {n.read_at === null ? (
                 <Button
                   size="sm"

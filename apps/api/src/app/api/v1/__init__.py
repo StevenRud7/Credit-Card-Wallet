@@ -24,6 +24,7 @@ from app.api.v1 import (
     planner,
     recommendations,
     recurring,
+    reminders,
     reports,
     rewards,
     spending,
@@ -62,3 +63,4 @@ api_router.include_router(admin.router)
 api_router.include_router(planner.router)
 api_router.include_router(household.router)
 api_router.include_router(trackers.router)
+api_router.include_router(reminders.router)

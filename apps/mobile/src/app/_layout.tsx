@@ -5,10 +5,16 @@ import { useEffect, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { ConnectionProblem } from "@/components/connection-problem";
+import {
+  configureNotificationHandler,
+  useReminderLinks,
+  useReminderScheduling,
+} from "@/features/notifications/use-reminder-scheduling";
 import { SessionProvider, useSession } from "@/lib/session";
 import { useTheme } from "@/ui/theme";
 
 void SplashScreen.preventAutoHideAsync();
+configureNotificationHandler();
 
 /** Sheets: grabber, swipe to dismiss, medium and large heights (HIG "Sheets"). */
 const SHEET = {
@@ -21,6 +27,9 @@ const SHEET = {
 function RootStack() {
   const session = useSession();
   const { colors } = useTheme();
+  // Reminders: schedule them as local notifications; open a tapped one's screen.
+  useReminderScheduling();
+  useReminderLinks();
   useEffect(() => {
     if (session.state !== "loading") void SplashScreen.hideAsync();
   }, [session.state]);
