@@ -29,6 +29,23 @@ const ROOTS: Record<string, { name: string; title: string }> = {
   "(search)": { name: "search", title: "Best card" },
 };
 
+/** Sheets: grabber, swipe to dismiss, medium and large heights (as the root layout's SHEET). */
+const SHEET = {
+  presentation: "formSheet" as const,
+  sheetGrabberVisible: true,
+  sheetAllowedDetents: [0.6, 1],
+  headerShown: true,
+  headerTransparent: false,
+};
+
+/** Form sheets opened from inside a tab's stack, by tab. */
+const SHEETS: Record<string, { name: string; title: string }[]> = {
+  "(plan)": [
+    { name: "planner-settings", title: "Planner settings" },
+    { name: "add-application", title: "Add an application" },
+  ],
+};
+
 export default function TabStackLayout({ segment }: { segment: string }) {
   const { colors } = useTheme();
   const root = ROOTS[segment] ?? ROOTS["(home)"];
@@ -50,6 +67,13 @@ export default function TabStackLayout({ segment }: { segment: string }) {
           options={{ headerLargeTitleEnabled: true, title: root.title }}
         />
       ) : null}
+      {(SHEETS[segment] ?? []).map((sheet) => (
+        <Stack.Screen
+          key={sheet.name}
+          name={sheet.name}
+          options={{ ...SHEET, title: sheet.title }}
+        />
+      ))}
     </Stack>
   );
 }

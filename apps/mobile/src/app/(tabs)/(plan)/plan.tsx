@@ -1,5 +1,3 @@
-import { Placeholder } from "@/components/placeholder";
+import { PlanScreen } from "@/features/plan/plan-screen";
 
-export default function PlanScreen() {
-  return <Placeholder title="Plan your next card" />;
-}
+export default PlanScreen;
