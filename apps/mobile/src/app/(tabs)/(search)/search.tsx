@@ -1,5 +1,3 @@
-import { Placeholder } from "@/components/placeholder";
+import { BestCardScreen } from "@/features/search/best-card-screen";
 
-export default function SearchScreen() {
-  return <Placeholder title="Which card?" />;
-}
+export default BestCardScreen;
