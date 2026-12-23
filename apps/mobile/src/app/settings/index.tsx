@@ -1,5 +1,3 @@
-import { Placeholder } from "@/components/placeholder";
+import { SettingsScreen } from "@/features/settings/settings-screen";
 
-export default function SettingsScreen() {
-  return <Placeholder title="Settings" />;
-}
+export default SettingsScreen;
