@@ -1,5 +1,3 @@
-import { Placeholder } from "@/components/placeholder";
+import { SpendingScreen } from "@/features/spending/spending-screen";
 
-export default function SpendingScreen() {
-  return <Placeholder title="Spending" />;
-}
+export default SpendingScreen;

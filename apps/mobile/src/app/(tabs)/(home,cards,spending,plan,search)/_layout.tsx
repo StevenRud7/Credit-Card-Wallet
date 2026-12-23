@@ -44,6 +44,11 @@ const SHEETS: Record<string, { name: string; title: string }[]> = {
     { name: "planner-settings", title: "Planner settings" },
     { name: "add-application", title: "Add an application" },
   ],
+  "(spending)": [
+    { name: "bill", title: "Recurring bill" },
+    { name: "report-purchase", title: "Report how it coded" },
+  ],
+  "(search)": [{ name: "report-merchant", title: "Report how it coded" }],
 };
 
 export default function TabStackLayout({ segment }: { segment: string }) {

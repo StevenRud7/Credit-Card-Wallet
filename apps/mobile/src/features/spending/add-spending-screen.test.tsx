@@ -1,0 +1,125 @@
+import { todayIso } from "@rp/shared/format";
+import { fireEvent, screen, waitFor } from "expo-router/testing-library";
+
+import { AddSpendingScreen } from "@/features/spending/add-spending-screen";
+import {
+  bestCard,
+  CATEGORIES,
+  COSTCO,
+  ONE_MEMBER,
+  tx,
+  WALLET,
+} from "@/features/spending/test-fixtures";
+import { headerItem, pressHeaderButton } from "@/features/spending/test-utils";
+import { TX_KEY } from "@/lib/keys";
+import { mockApi, type ApiCall } from "@/test/api-mock";
+import { renderScreen, testQueryClient } from "@/test/render";
+
+function routes() {
+  return {
+    "GET /api/v1/wallet/cards": WALLET,
+    "GET /api/v1/catalog/categories": CATEGORIES,
+    "GET /api/v1/household/members": ONE_MEMBER,
+    "GET /api/v1/quick-add": { presets: [] },
+    "GET /api/v1/catalog/merchants": [COSTCO],
+    "GET /api/v1/rewards/best-card": bestCard(COSTCO),
+    "POST /api/v1/transactions": (o: { body: Record<string, unknown> }) =>
+      tx("new", "Costco", todayIso(), o.body.amount_cents as number),
+    "PATCH /api/v1/transactions/{transaction_id}": tx("t1", "Blue Bottle", "2026-12-02", 900),
+  };
+}
+
+const writes = (calls: ApiCall[], method: string) => calls.filter((c) => c.method === method);
+
+describe("AddSpendingScreen", () => {
+  it("logs a purchase with the exact body in integer cents, using the best card", async () => {
+    const calls = mockApi(routes());
+    await renderScreen({ "add-spending": AddSpendingScreen }, { initialUrl: "/add-spending" });
+
+    await fireEvent.changeText(await screen.findByLabelText("Amount in dollars"), "42.5");
+    const merchant = screen.getByLabelText("Merchant");
+    await fireEvent(merchant, "focus");
+    await fireEvent.changeText(merchant, "Cos");
+    await fireEvent.press(await screen.findByLabelText("Costco, Wholesale clubs"));
+
+    expect(await screen.findByText("Best: Amex Gold")).toBeTruthy();
+    expect(screen.getByText(/4\.0¢ per \$1/)).toBeTruthy();
+    await fireEvent.press(screen.getByText("Use"));
+    expect(await screen.findByText("That's your best card here: 4.0¢ per $1.")).toBeTruthy();
+
+    await pressHeaderButton("Add");
+    await waitFor(() => {
+      expect(writes(calls, "POST")).toHaveLength(1);
+    });
+    const post = writes(calls, "POST")[0];
+    expect(post?.path).toBe("/api/v1/transactions");
+    expect((post?.options as { body: unknown }).body).toEqual({
+      occurred_on: todayIso(),
+      amount_cents: 4250,
+      kind: "purchase",
+      merchant_slug: "costco",
+      merchant_text: "Costco",
+      category_slug: "wholesale_clubs",
+      user_card_id: "c2",
+      note: null,
+      via_portal: false,
+      source: "manual",
+    });
+  });
+
+  it("keeps Add disabled until the purchase is valid", async () => {
+    mockApi(routes());
+    await renderScreen({ "add-spending": AddSpendingScreen }, { initialUrl: "/add-spending" });
+    const amount = await screen.findByLabelText("Amount in dollars");
+    expect(headerItem("Add")).toMatchObject({ disabled: true });
+    await fireEvent.changeText(amount, "12");
+    expect(headerItem("Add")).toMatchObject({ disabled: true });
+    await fireEvent.changeText(screen.getByLabelText("Merchant"), "Corner deli");
+    expect(headerItem("Add")).toMatchObject({ disabled: false });
+  });
+
+  it("edits a purchase from the list cache with ?id= and PATCHes it", async () => {
+    const calls = mockApi(routes());
+    const client = testQueryClient();
+    const existing = tx("t1", "Blue Bottle", "2026-12-02", 650);
+    client.setQueryData([...TX_KEY, "list", {}], {
+      pages: [{ transactions: [existing], total_count: 1, purchases_cents: 650, refunds_cents: 0 }],
+      pageParams: [0],
+    });
+    await renderScreen(
+      { "add-spending": AddSpendingScreen },
+      { initialUrl: "/add-spending?id=t1", client },
+    );
+
+    const amount = await screen.findByLabelText("Amount in dollars");
+    expect(amount.props.value).toBe("6.50");
+    expect(screen.getByDisplayValue("Blue Bottle")).toBeTruthy();
+    await fireEvent.changeText(amount, "9");
+    await pressHeaderButton("Save");
+
+    await waitFor(() => {
+      expect(writes(calls, "PATCH")).toHaveLength(1);
+    });
+    const patch = writes(calls, "PATCH")[0]?.options as {
+      params: { path: { transaction_id: string } };
+      body: Record<string, unknown>;
+    };
+    expect(patch.params.path.transaction_id).toBe("t1");
+    expect(patch.body).toMatchObject({
+      amount_cents: 900,
+      occurred_on: "2026-12-02",
+      merchant_text: "Blue Bottle",
+      user_card_id: "c1",
+    });
+    expect(writes(calls, "POST")).toHaveLength(0);
+  });
+
+  it("explains when an edited purchase isn't in the cache", async () => {
+    mockApi(routes());
+    await renderScreen(
+      { "add-spending": AddSpendingScreen },
+      { initialUrl: "/add-spending?id=missing" },
+    );
+    expect(await screen.findByText("Couldn't open this purchase")).toBeTruthy();
+  });
+});
