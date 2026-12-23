@@ -8,28 +8,28 @@ import { todayIso } from "@rp/shared/format";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
-import { FlatList, StyleSheet, TextInput, View } from "react-native";
+import { FlatList, StyleSheet, View } from "react-native";
 
 import { CardArt } from "@/components/card-art";
-import { ChoiceRows, confirmDiscard, DateRow, InlineError, SwitchRow } from "@/features/cards/form";
+import { confirmDiscard, InlineError } from "@/features/cards/form";
 import {
   afterAdd,
   NO_NUMBERS_HINT,
   useHouseholdMembers,
   useWallet,
 } from "@/features/cards/wallet-data";
+import { DateRow, OptionRow, SearchField, SwitchRow } from "@/features/plan/controls";
 import { api } from "@/lib/api";
 import { Badge } from "@/ui/badge";
 import { Button } from "@/ui/button";
 import { LastVerified } from "@/ui/disclaimer";
 import { Field } from "@/ui/field";
 import { haptic } from "@/ui/haptics";
-import { Icon } from "@/ui/icon";
 import { Row, Section } from "@/ui/list";
 import { Screen } from "@/ui/screen";
 import { EmptyState, ErrorState, errorMessage, Loading } from "@/ui/states";
-import { Txt, TYPE } from "@/ui/text";
-import { HIT, RADIUS, SPACE, useTheme } from "@/ui/theme";
+import { Txt } from "@/ui/text";
+import { RADIUS, SPACE, useTheme } from "@/ui/theme";
 
 /** How many catalog matches the list shows at once (as on the web). */
 const MAX_MATCHES = 40;
@@ -47,33 +47,6 @@ function matchCards(cards: CatalogCard[], filter: string): CatalogCard[] {
     const text = `${c.name} ${c.issuer} ${c.program.name}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
-}
-
-function SearchField({ value, onChange }: { value: string; onChange: (text: string) => void }) {
-  const { colors } = useTheme();
-  return (
-    <View style={[styles.search, { backgroundColor: colors.fill }]}>
-      <Icon
-        name={{ ios: "magnifyingglass", android: "search" }}
-        size={16}
-        color={colors.secondaryLabel}
-      />
-      <TextInput
-        value={value}
-        onChangeText={onChange}
-        placeholder="Card name, issuer or program"
-        placeholderTextColor={colors.secondaryLabel}
-        accessibilityLabel="Find your card"
-        autoCorrect={false}
-        autoCapitalize="none"
-        clearButtonMode="while-editing"
-        returnKeyType="search"
-        selectionColor={colors.tint}
-        maxFontSizeMultiplier={2}
-        style={[TYPE.body, styles.searchInput, { color: colors.label }]}
-      />
-    </View>
-  );
 }
 
 function CardRow({
@@ -141,7 +114,12 @@ function Picker({
           <Txt variant="subheadline" color="secondaryLabel">
             Pick the card from the catalog and tell us when you opened it. No card numbers.
           </Txt>
-          <SearchField value={filter} onChange={setFilter} />
+          <SearchField
+            value={filter}
+            onChange={setFilter}
+            label="Find your card"
+            placeholder="Card name, issuer or program"
+          />
         </View>
       }
       renderItem={({ item, index }) => (
@@ -351,10 +329,8 @@ export function AddCardSheet() {
           <DateRow
             label="Opened on"
             value={openedOn}
-            maximumDate={todayIso()}
-            onChange={(iso) => {
-              if (iso) edit(setOpenedOn)(iso);
-            }}
+            max={todayIso()}
+            onChange={edit(setOpenedOn)}
           />
           <Field
             label="Nickname"
@@ -367,13 +343,13 @@ export function AddCardSheet() {
         </Section>
         {members.length > 1 ? (
           <Section title="Held by" footer="Whose card it is: their spending and 5/24 count.">
-            <ChoiceRows
+            <OptionRow
               label="Household member"
               options={members.map((m) => ({
                 value: m.id,
                 label: m.is_primary ? `${m.name} (you)` : m.name,
               }))}
-              value={memberId ?? primary?.id ?? null}
+              value={memberId ?? primary?.id ?? ""}
               onChange={edit(setMemberId)}
             />
           </Section>
@@ -385,17 +361,9 @@ export function AddCardSheet() {
               : "Turn off for business cards that don't appear on your personal credit report."
           }
         >
-          <SwitchRow
-            title="Counts toward 5/24"
-            value={counts524}
-            onValueChange={edit(setCounts524)}
-          />
+          <SwitchRow label="Counts toward 5/24" value={counts524} onChange={edit(setCounts524)} />
           {applePayRates ? (
-            <SwitchRow
-              title="I pay with Apple Pay"
-              value={applePay}
-              onValueChange={edit(setApplePay)}
-            />
+            <SwitchRow label="I pay with Apple Pay" value={applePay} onChange={edit(setApplePay)} />
           ) : null}
         </Section>
         {add.isError ? <InlineError message={errorMessage(add.error)} /> : null}
@@ -414,15 +382,6 @@ export function AddCardSheet() {
 const styles = StyleSheet.create({
   list: { paddingHorizontal: SPACE.lg, paddingTop: SPACE.sm, paddingBottom: SPACE.section * 2 },
   listHeader: { gap: SPACE.md, paddingBottom: SPACE.lg },
-  search: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: SPACE.sm,
-    minHeight: HIT,
-    paddingHorizontal: SPACE.md,
-    borderRadius: RADIUS.capsule,
-  },
-  searchInput: { flex: 1, paddingVertical: SPACE.sm },
   item: { overflow: "hidden" },
   first: { borderTopLeftRadius: RADIUS.section, borderTopRightRadius: RADIUS.section },
   last: { borderBottomLeftRadius: RADIUS.section, borderBottomRightRadius: RADIUS.section },

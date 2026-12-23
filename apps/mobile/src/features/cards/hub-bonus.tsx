@@ -9,7 +9,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 
-import { Bullets, DateRow, Facts, FormSheet, InlineError } from "@/features/cards/form";
+import { Facts, FormSheet, InlineError, OptionalDateRow } from "@/features/cards/form";
+import { Reasons } from "@/features/plan/controls";
 import { api } from "@/lib/api";
 import { bonusKey } from "@/lib/keys";
 import { Badge, Meter } from "@/ui/badge";
@@ -134,21 +135,19 @@ function BonusSheet({ id, data, onClose }: { id: string; data: Bonus; onClose: (
         />
       </Section>
       <Section title="Window" footer="The start defaults to the day you opened the card.">
-        <DateRow
+        <OptionalDateRow
           label="Start"
-          optional
           placeholder="Open date"
           value={form.startedOn}
           onChange={(iso) => {
             set("startedOn", iso);
           }}
         />
-        <DateRow
+        <OptionalDateRow
           label="Last day to reach the minimum"
-          optional
           placeholder="Offer's window"
           value={form.deadlineOn}
-          minimumDate={form.startedOn ?? undefined}
+          min={form.startedOn ?? undefined}
           onChange={(iso) => {
             set("deadlineOn", iso);
           }}
@@ -249,7 +248,7 @@ function Progress({ data }: { data: Bonus }) {
           ]}
         />
       ) : null}
-      <Bullets items={p.reasons} />
+      <Reasons lines={p.reasons} />
     </Section>
   );
 }

@@ -77,15 +77,3 @@ export async function afterCreditUsage(client: QueryClient, cardId: string): Pro
   await client.invalidateQueries({ queryKey: REWARDS_KEY });
   await client.invalidateQueries({ queryKey: feeKey(cardId) });
 }
-
-/** "2026-12-23" for a Date, in local time (dates are calendar dates). */
-export function toIso(date: Date): string {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
-
-/** A calendar date as a local Date at midnight. */
-export function fromIso(iso: string): Date {
-  const [y, m, d] = iso.split("-").map(Number);
-  if (y === undefined || m === undefined || d === undefined) return new Date();
-  return new Date(y, m - 1, d);
-}

@@ -15,7 +15,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useState } from "react";
 import { Alert, Pressable, StyleSheet, Switch, View } from "react-native";
 
-import { ChoiceRows, DateRow, FormSheet, InlineError, SwitchRow } from "@/features/cards/form";
+import { FormSheet, InlineError, OptionalDateRow, SwipeToRemove } from "@/features/cards/form";
+import { OptionRow, SwitchRow } from "@/features/plan/controls";
 import { afterWalletChange } from "@/features/cards/wallet-data";
 import { api } from "@/lib/api";
 import { termsKey } from "@/lib/keys";
@@ -183,7 +184,7 @@ function RuleSheet({ id, onClose }: { id: string; onClose: () => void }) {
         title="Applies to"
         footer="A bonus your card has that the card data is missing (a targeted offer, a new category)."
       >
-        <ChoiceRows
+        <OptionRow
           label="Applies to"
           options={MATCH_TYPES}
           value={matchType}
@@ -193,16 +194,15 @@ function RuleSheet({ id, onClose }: { id: string; onClose: () => void }) {
           }}
         />
         {matchType === "category" ? (
-          <ChoiceRows
+          <OptionRow
             label="Category"
-            options={categoryOptions}
-            value={category || null}
-            placeholder="Pick a category"
+            options={[{ value: "", label: "Pick a category" }, ...categoryOptions]}
+            value={category}
             onChange={setCategory}
           />
         ) : null}
         {matchType === "portal" ? (
-          <ChoiceRows
+          <OptionRow
             label="Category"
             options={[{ value: "", label: "All travel" }, ...categoryOptions]}
             value={category}
@@ -250,7 +250,7 @@ function RuleSheet({ id, onClose }: { id: string; onClose: () => void }) {
           onChangeText={setCapText}
         />
         {capText.trim() ? (
-          <ChoiceRows
+          <OptionRow
             label="Cap period"
             options={CAP_PERIODS.map((p) => ({ value: p, label: periodLabel(p) }))}
             value={capPeriod}
@@ -259,13 +259,12 @@ function RuleSheet({ id, onClose }: { id: string; onClose: () => void }) {
         ) : null}
       </Section>
       <Section title="When">
-        <DateRow label="From" optional placeholder="Always" value={from} onChange={setFrom} />
-        <DateRow
+        <OptionalDateRow label="From" placeholder="Always" value={from} onChange={setFrom} />
+        <OptionalDateRow
           label="Until"
-          optional
           placeholder="No end"
           value={to}
-          minimumDate={from ?? undefined}
+          min={from ?? undefined}
           onChange={setTo}
         />
       </Section>
@@ -361,7 +360,7 @@ function QuarterSheet({
     >
       <Section>
         {isNew ? (
-          <ChoiceRows
+          <OptionRow
             label="Quarter"
             options={quarters.map((q) => ({
               value: `${q.year}-${q.quarter}`,
@@ -467,9 +466,9 @@ function QuarterSheet({
       </Section>
       <Section>
         <SwitchRow
-          title="Needs activation each quarter"
+          label="Needs activation each quarter"
           value={d.activation}
-          onValueChange={(activation) => {
+          onChange={(activation) => {
             setD({ ...d, activation });
           }}
         />
@@ -605,7 +604,7 @@ export function HubTerms({ id }: { id: string }) {
 
       <Section
         title="Your rules"
-        footer="Bonuses your card has that the card data is missing (a targeted offer, a new category). Tap one to remove it."
+        footer="Bonuses your card has that the card data is missing (a targeted offer, a new category). Swipe or tap one to remove it."
       >
         {data.your_rules.map((r) => {
           const when = [
@@ -615,26 +614,28 @@ export function HubTerms({ id }: { id: string }) {
           ]
             .filter(Boolean)
             .join(" · ");
+          const askRemove = () => {
+            confirm("Remove this rule?", ruleText(r), "Remove", () => {
+              edit.mutate(() =>
+                unwrap(
+                  api.DELETE("/api/v1/wallet/cards/{user_card_id}/terms/rules/{rule_id}", {
+                    params: { path: { user_card_id: id, rule_id: r.id } },
+                  }),
+                ),
+              );
+            });
+          };
           return (
-            <Row
-              key={r.id}
-              title={ruleText(r)}
-              subtitle={when || undefined}
-              accessory={<Badge label="Yours" />}
-              accessibilityHint="Remove this rule"
-              disabled={edit.isPending}
-              onPress={() => {
-                confirm("Remove this rule?", ruleText(r), "Remove", () => {
-                  edit.mutate(() =>
-                    unwrap(
-                      api.DELETE("/api/v1/wallet/cards/{user_card_id}/terms/rules/{rule_id}", {
-                        params: { path: { user_card_id: id, rule_id: r.id } },
-                      }),
-                    ),
-                  );
-                });
-              }}
-            />
+            <SwipeToRemove key={r.id} label={ruleText(r)} onRemove={askRemove}>
+              <Row
+                title={ruleText(r)}
+                subtitle={when || undefined}
+                accessory={<Badge label="Yours" />}
+                accessibilityHint="Remove this rule"
+                disabled={edit.isPending}
+                onPress={askRemove}
+              />
+            </SwipeToRemove>
           );
         })}
         <Row

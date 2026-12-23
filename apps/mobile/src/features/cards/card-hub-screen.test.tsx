@@ -261,4 +261,39 @@ describe("CardHubScreen", () => {
       params: { path: { user_card_id: "c1", earn_rule_id: "r1" } },
     });
   });
+
+  it("swipes to remove your own rule, after confirming", async () => {
+    const alert = jest.spyOn(Alert, "alert");
+    const yours = terms({
+      customized: true,
+      your_rules: [
+        {
+          id: "y1",
+          match_type: "category",
+          category: { slug: "dining", name: "Dining" },
+          merchant: null,
+          multiplier: "4",
+          cap: null,
+          valid_from: null,
+          valid_to: null,
+          note: null,
+        },
+      ],
+    });
+    const calls = mockApi({
+      ...base,
+      "GET /api/v1/wallet/cards/{user_card_id}/terms": yours,
+      "DELETE /api/v1/wallet/cards/{user_card_id}/terms/rules/{rule_id}": terms(),
+    });
+    await renderScreen(routes, { initialUrl: "/wallet/c1?tab=terms" });
+    await fireEvent.press(await screen.findByRole("button", { name: "Remove 4x on Dining" }));
+    const buttons = alert.mock.calls.at(-1)?.[2] ?? [];
+    buttons.find((b) => b.style === "destructive")?.onPress?.();
+    const call = await findCall(
+      calls,
+      "DELETE",
+      "/api/v1/wallet/cards/{user_card_id}/terms/rules/{rule_id}",
+    );
+    expect(call.options).toEqual({ params: { path: { user_card_id: "c1", rule_id: "y1" } } });
+  });
 });

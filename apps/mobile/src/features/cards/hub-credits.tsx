@@ -6,8 +6,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { Bullets, FormSheet, InlineError } from "@/features/cards/form";
+import { FormSheet, InlineError } from "@/features/cards/form";
 import { afterCreditUsage } from "@/features/cards/wallet-data";
+import { Reasons } from "@/features/plan/controls";
 import { api } from "@/lib/api";
 import { creditsKey } from "@/lib/keys";
 import { Badge, Meter } from "@/ui/badge";
@@ -155,7 +156,7 @@ function CreditBlock({
           label={`${credit.name}: ${formatUsd(credit.used_cents)} of ${formatUsd(credit.amount_cents)} used`}
           tone={usedAll ? "success" : "tint"}
         />
-        <Bullets items={credit.reasons} />
+        <Reasons lines={credit.reasons} />
       </View>
       {credit.locked ? null : (
         <Row

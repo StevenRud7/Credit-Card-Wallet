@@ -10,7 +10,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Alert, StyleSheet, Switch, View } from "react-native";
 
-import { InlineError, RatePill, SwitchRow } from "@/features/cards/form";
+import { InlineError, RatePill } from "@/features/cards/form";
+import { SwitchRow } from "@/features/plan/controls";
 import {
   afterWalletChange,
   cardTitle,
@@ -181,17 +182,15 @@ export function ApplePaySwitch({ item }: { item: WalletCard }) {
       title="Apple Pay"
       footer={
         on
-          ? "We count the Apple Pay rates. Turn this off if you mostly use the physical card or the card number."
+          ? "Some of this card's rates only apply with Apple Pay, and we count them. Turn this off if you mostly use the physical card or the card number."
           : "We count the rates for the physical card or the card number (no Apple Pay rates)."
       }
     >
       <SwitchRow
-        title="I pay with Apple Pay on this card"
-        subtitle="Some of this card's rates only apply when you pay with Apple Pay."
+        label="I pay with Apple Pay on this card"
         value={on}
-        disabled={save.isPending}
-        onValueChange={(next) => {
-          save.mutate(next);
+        onChange={(next) => {
+          if (!save.isPending) save.mutate(next);
         }}
       />
       {save.isError ? <InlineError message={errorMessage(save.error)} /> : null}

@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { StyleSheet, View } from "react-native";
 
-import { Bullets } from "@/features/cards/form";
+import { Reasons } from "@/features/plan/controls";
 import { api } from "@/lib/api";
 import { feeKey } from "@/lib/keys";
 import { Badge } from "@/ui/badge";
@@ -76,7 +76,7 @@ export function HubFeeCheck({ id }: { id: string }) {
                 plus credits you marked as used.
               </Txt>
             </View>
-            <Bullets items={data.reasons} />
+            <Reasons lines={data.reasons} />
           </Section>
           <StatRow>
             <Stat
@@ -112,7 +112,7 @@ export function HubFeeCheck({ id }: { id: string }) {
                         label={`${signedUsd(d.gain_cents, formatUsd)} a year vs. keeping`}
                         tone={d.gain_cents > 0 ? "success" : "neutral"}
                       />
-                      <Bullets items={d.reasons} />
+                      <Reasons lines={d.reasons} />
                       {d.notes ? (
                         <Txt variant="footnote" color="secondaryLabel">
                           {d.notes}

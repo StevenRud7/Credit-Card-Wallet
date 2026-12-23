@@ -5,7 +5,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { StyleSheet } from "react-native";
 
-import { ChoiceRows, DateRow, FormSheet, InlineError } from "@/features/cards/form";
+import { FormSheet, InlineError } from "@/features/cards/form";
+import { DateRow, OptionRow } from "@/features/plan/controls";
 import {
   afterEdit,
   NO_NUMBERS_HINT,
@@ -115,17 +116,17 @@ export function EditCardSheet({
         <DateRow
           label="Opened on"
           value={form.openedOn}
-          maximumDate={todayIso()}
+          max={todayIso()}
           onChange={(iso) => {
-            if (iso) set("openedOn", iso);
+            set("openedOn", iso);
           }}
         />
         {form.status !== "open" ? (
           <DateRow
             label={form.status === "closed" ? "Closed on" : "Changed on"}
-            value={form.closedOn}
-            minimumDate={form.openedOn}
-            maximumDate={todayIso()}
+            value={form.closedOn ?? todayIso()}
+            min={form.openedOn}
+            max={todayIso()}
             onChange={(iso) => {
               set("closedOn", iso);
             }}
@@ -157,7 +158,7 @@ export function EditCardSheet({
       </Section>
       {members.length > 1 ? (
         <Section title="Held by" footer="Its spending and bills move with it.">
-          <ChoiceRows
+          <OptionRow
             label="Household member"
             options={members.map((m) => ({
               value: m.id,

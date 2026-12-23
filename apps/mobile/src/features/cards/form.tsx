@@ -1,23 +1,15 @@
 /**
- * Form pieces for the Cards area: a native page sheet with iOS 26 close/confirm buttons,
- * a date row with the compact system date picker, a switch row, a single-choice list and
- * a plain bulleted list. Candidates for promotion to src/ui.
+ * Form pieces for the Cards area that Plan's controls (features/plan/controls) don't cover:
+ * a native page sheet with iOS 26 close/confirm buttons, an optional date row, a rate pill,
+ * label/value facts and an inline error. Candidates for promotion to src/ui.
  */
-import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
-import { formatDate } from "@rp/shared/format";
-import { useState, type ReactNode } from "react";
-import {
-  Alert,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Switch,
-  View,
-} from "react-native";
+import { todayIso } from "@rp/shared/format";
+import { useRef, type ReactNode } from "react";
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 
-import { fromIso, toIso } from "@/features/cards/wallet-data";
+import Swipeable, { type SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
+
+import { DateRow } from "@/features/plan/controls";
 import { Glass } from "@/ui/glass";
 import { haptic } from "@/ui/haptics";
 import { Icon } from "@/ui/icon";
@@ -147,35 +139,45 @@ export function FormSheet({
 }
 
 /**
- * A date in a grouped row: the compact system picker on iOS (tap for the calendar), the
- * Material dialog on Android. Optional dates show "None" and a clear button.
+ * An optional date (a bonus deadline, a rule's end): "None" until set, then the system
+ * date picker (Plan's DateRow) with a clear button.
  */
-export function DateRow({
+export function OptionalDateRow({
   label,
   value,
   onChange,
-  maximumDate,
-  minimumDate,
-  optional,
+  min,
+  max,
   placeholder = "None",
 }: {
   label: string;
   value: string | null;
   onChange: (iso: string | null) => void;
-  maximumDate?: string;
-  minimumDate?: string;
-  optional?: boolean;
+  min?: string;
+  max?: string;
   placeholder?: string;
 }) {
   const { colors } = useTheme();
-  const max = maximumDate ? fromIso(maximumDate) : undefined;
-  const min = minimumDate ? fromIso(minimumDate) : undefined;
-  const set = (date: Date) => {
-    haptic.selection();
-    onChange(toIso(date));
-  };
-  const clear =
-    optional && value ? (
+  if (!value) {
+    return (
+      <Row
+        title={label}
+        detail={placeholder}
+        accessibilityLabel={`${label}: ${placeholder}`}
+        accessibilityHint="Set a date"
+        onPress={() => {
+          haptic.selection();
+          const today = todayIso();
+          onChange(max && today > max ? max : min && today < min ? min : today);
+        }}
+      />
+    );
+  }
+  return (
+    <View style={styles.dateRow}>
+      <View style={styles.flex}>
+        <DateRow label={label} value={value} onChange={onChange} min={min} max={max} />
+      </View>
       <Pressable
         onPress={() => {
           haptic.selection();
@@ -184,6 +186,7 @@ export function DateRow({
         accessibilityRole="button"
         accessibilityLabel={`Clear ${label}`}
         hitSlop={10}
+        style={styles.clear}
       >
         <Icon
           name={{ ios: "xmark.circle.fill", android: "cancel" }}
@@ -191,172 +194,59 @@ export function DateRow({
           color={colors.tertiaryLabel}
         />
       </Pressable>
-    ) : null;
-
-  if (Platform.OS === "ios" && value) {
-    return (
-      <Row
-        title={label}
-        accessibilityLabel={undefined}
-        accessory={
-          <View style={styles.dateRight}>
-            <DateTimePicker
-              value={fromIso(value)}
-              mode="date"
-              display="compact"
-              accentColor={colors.tint}
-              maximumDate={max}
-              minimumDate={min}
-              accessibilityLabel={label}
-              onValueChange={(_, date) => {
-                set(date);
-              }}
-            />
-            {clear}
-          </View>
-        }
-      />
-    );
-  }
-  const open = () => {
-    const start = value ? fromIso(value) : (max ?? new Date());
-    if (Platform.OS === "android") {
-      DateTimePickerAndroid.open({
-        value: start,
-        mode: "date",
-        maximumDate: max,
-        minimumDate: min,
-        onValueChange: (_, date) => {
-          set(date);
-        },
-      });
-    } else {
-      // iOS with no value yet: start from today (or the latest allowed date).
-      set(start);
-    }
-  };
-  return (
-    <Row
-      title={label}
-      detail={value ? formatDate(value) : placeholder}
-      accessory={clear}
-      onPress={open}
-      accessibilityLabel={`${label}: ${value ? formatDate(value) : placeholder}`}
-      accessibilityHint={value ? "Change the date" : "Set a date"}
-    />
-  );
-}
-
-/** An on/off setting in a grouped row, with an optional explanation. */
-export function SwitchRow({
-  title,
-  subtitle,
-  value,
-  onValueChange,
-  disabled,
-}: {
-  title: string;
-  subtitle?: string;
-  value: boolean;
-  onValueChange: (on: boolean) => void;
-  disabled?: boolean;
-}) {
-  const { colors } = useTheme();
-  return (
-    <Row
-      title={title}
-      subtitle={subtitle}
-      accessory={
-        <Switch
-          value={value}
-          disabled={disabled}
-          trackColor={{ true: colors.tint }}
-          accessibilityLabel={title}
-          accessibilityHint={subtitle}
-          onValueChange={(on) => {
-            haptic.selection();
-            onValueChange(on);
-          }}
-        />
-      }
-    />
+    </View>
   );
 }
 
 /**
- * A picker as a collapsible list of rows with a checkmark (iOS Settings style). Collapsed
- * it shows the current choice; tap to expand.
+ * Swipe a row left to reveal Remove (then the caller confirms). VoiceOver gets the same
+ * action from the rotor.
  */
-export function ChoiceRows<T extends string>({
+export function SwipeToRemove({
   label,
-  options,
-  value,
-  onChange,
-  placeholder = "Choose",
+  onRemove,
+  children,
 }: {
   label: string;
-  options: readonly { value: T; label: string }[];
-  value: T | null;
-  onChange: (value: T) => void;
-  placeholder?: string;
+  onRemove: () => void;
+  children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-  const current = options.find((o) => o.value === value);
-  return (
-    <>
-      <Row
-        title={label}
-        detail={current?.label ?? placeholder}
-        accessory={
-          <Icon
-            name={{
-              ios: open ? "chevron.up" : "chevron.down",
-              android: open ? "expand_less" : "expand_more",
-            }}
-            size={13}
-            weight="bold"
-          />
-        }
-        accessibilityLabel={`${label}: ${current?.label ?? placeholder}`}
-        accessibilityHint={open ? "Hide the choices" : "Show the choices"}
-        onPress={() => {
-          setOpen((v) => !v);
-        }}
-      />
-      {open
-        ? options.map((o) => (
-            <Row
-              key={o.value}
-              title={<Txt style={styles.indent}>{o.label}</Txt>}
-              accessory={o.value === value ? "check" : <View style={styles.checkSpace} />}
-              accessibilityLabel={o.label}
-              onPress={() => {
-                haptic.selection();
-                onChange(o.value);
-                setOpen(false);
-              }}
-            />
-          ))
-        : null}
-    </>
-  );
-}
-
-/** Plain bullet points (the API's reasons). */
-export function Bullets({ items }: { items: readonly string[] }) {
   const { colors } = useTheme();
-  if (items.length === 0) return null;
+  const swipe = useRef<SwipeableMethods>(null);
+  const remove = () => {
+    swipe.current?.close();
+    onRemove();
+  };
   return (
-    <View style={styles.bullets}>
-      {items.map((item) => (
-        <View key={item} style={styles.bullet}>
-          <View style={[styles.dot, { backgroundColor: colors.secondaryLabel }]} />
-          <Txt variant="subheadline" style={styles.bulletText}>
-            {item}
+    <Swipeable
+      ref={swipe}
+      friction={2}
+      rightThreshold={40}
+      overshootRight={false}
+      renderRightActions={() => (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Remove ${label}`}
+          onPress={remove}
+          style={[styles.swipeAction, { backgroundColor: colors.destructive }]}
+        >
+          <Icon name={{ ios: "trash.fill", android: "delete" }} size={18} color="#ffffff" />
+          <Txt variant="footnote" weight="600" style={styles.swipeText}>
+            Remove
           </Txt>
-        </View>
-      ))}
-    </View>
+        </Pressable>
+      )}
+    >
+      <View
+        accessibilityActions={[{ name: "remove", label: "Remove" }]}
+        onAccessibilityAction={(e) => {
+          if (e.nativeEvent.actionName === "remove") remove();
+        }}
+        style={{ backgroundColor: colors.surface }}
+      >
+        {children}
+      </View>
+    </Swipeable>
   );
 }
 
@@ -426,13 +316,11 @@ const styles = StyleSheet.create({
     paddingBottom: SPACE.section * 2,
     gap: SPACE.xxl,
   },
-  dateRight: { flexDirection: "row", alignItems: "center", gap: SPACE.sm },
-  indent: { paddingLeft: SPACE.sm },
-  checkSpace: { width: 16 },
-  bullets: { gap: SPACE.xs },
-  bullet: { flexDirection: "row", gap: SPACE.sm, alignItems: "flex-start" },
-  dot: { width: 5, height: 5, borderRadius: 3, marginTop: 8 },
-  bulletText: { flex: 1 },
+  dateRow: { flexDirection: "row", alignItems: "center" },
+  flex: { flex: 1 },
+  clear: { paddingRight: SPACE.lg },
+  swipeAction: { width: 88, alignItems: "center", justifyContent: "center", gap: 2 },
+  swipeText: { color: "#ffffff" },
   pill: {
     minWidth: 48,
     paddingHorizontal: SPACE.sm,
