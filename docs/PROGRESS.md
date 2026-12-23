@@ -206,6 +206,34 @@ The site was cluttered (16 nav links scrolling sideways) and drifted from the co
 - **Fix:** `carddata review` changelog summaries are short (they overflowed on seed).
 - Schema additions (flagged): `apple_pay_only`, `pays_with_apple_pay`, `rewards_match`; migration `0011`. Details in DATA_DECISIONS.md.
 
+## Phase 3: Mobile and quality of life (✅ in Expo Go, 2026-12-23)
+
+Scope and choices (approved 2026-12-22): everything that runs in **Expo Go**, with no dev build. Reminders are **local notifications** scheduled by the phone from server-computed reminders, with no push service. The planner and what-if are included. Work ran as a lead plus 4 parallel agents (Cards, Spending + Best card, Plan, Reminders + Settings), each in its own worktree, merged to `main`.
+
+| Brief item (4.4, 13)                           | Status                                                                                                                                                                                               |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Expo app with the core features                | ✅ Home, Cards (hub, catalog detail, Explore, add card), Spending (add/edit sheet, recurring, quick-add), Plan (plan, settings, applications, compare, what-if), Best card + coverage, Settings      |
+| Push notifications for the four reminder kinds | ✅ as local notifications: `GET /api/v1/reminders`, per-kind switches (`/me/notification-preferences`, also on web Settings), daily worker jobs create in-app notices. Remote push needs a dev build |
+| Siri shortcut "Which card for Costco?"         | ✅ via an Apple Shortcuts **Open URL** deep link (`/search?q=`). A native App Intent needs a dev build                                                                                               |
+| Home-screen widget                             | ⏳ needs a dev build (native WidgetKit code isn't available in Expo Go)                                                                                                                              |
+
+**Design:** iOS 26 Liquid Glass, following Apple's HIG. Glass is used only on the navigation and control layer (native tabs that minimize on scroll, toolbars, sheet buttons), never on content. Inset grouped lists, system colors, the iOS type ramp, SF Symbols, form sheets with detents and discard confirmation, haptics, and Reduce Transparency / Reduce Motion fallbacks. Conventions are in `docs/MOBILE.md`. Display logic is shared with the web through `packages/shared`.
+
+**Schema and API additions (additive; flagged per the brief):**
+
+- New endpoints `GET /api/v1/reminders?days=` and `GET/PUT /api/v1/me/notification-preferences`.
+- No new migration: preferences live in the existing `user_settings.notification_prefs` JSON.
+- The notice `kind` now also takes the four reminder kinds. `NoticeOut` gained optional `title`, `href` and `due_on`.
+- Pure reminder rules in `domain/reminders.py`; `earn.activation_needed()` is now public.
+
+**Release-age policy:** Expo's newest patch releases (published 2026-12-22) are younger than pnpm's 24-hour minimum release age. The app pins the previous, aged Expo 58 releases (`@expo/ui` ~58.2.0) with no `minimumReleaseAgeExclude` entries. Upgrade after 2026-12-23 ~20:10 UTC.
+
+**Gaps to follow up:**
+
+- API: `GET /transactions/{id}` (spending edit links now rely on the list cache), a `member_id` filter on `/transactions`, per-transaction earned/missed in `TransactionOut`, and a rewards-kind filter on the catalog list (Explore filters on the phone).
+- Mobile: promote the shared form primitives (`features/plan/controls.tsx`, `features/cards/form.tsx`, `CardChooser`, `ActionChip`) and the toolbar test helpers into `src/ui` and `src/test`. The hub's edit, close and report forms are full-height sheets with no half-height detent.
+- Dev build (later): home-screen widget, Siri App Intent, remote push, `rewardsplanner://` links.
+
 ## Phase 1: MVP (✅ complete, 2026-12-13)
 
 | Step                                                       | Status      |
