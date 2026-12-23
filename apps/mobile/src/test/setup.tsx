@@ -78,6 +78,8 @@ jest.mock("@expo/ui/swift-ui", () => {
     Menu: Pass,
     ContextMenu: Object.assign(Pass, { Items: Pass, Trigger: Pass, Preview: Pass }),
     Toggle: Pass,
+    Slider: () => null,
+    Stepper: Pass,
     DatePicker: Pass,
     Section: Pass,
     Divider: () => null,
@@ -85,3 +87,36 @@ jest.mock("@expo/ui/swift-ui", () => {
 });
 
 jest.mock("@expo/ui/swift-ui/modifiers", () => new Proxy({}, { get: () => () => ({}) }));
+
+jest.mock("@react-native-community/datetimepicker", () => {
+  const { View } = jest.requireActual<typeof ReactNative>("react-native");
+  const DateTimePicker = ({ accessibilityLabel }: { accessibilityLabel?: string }) => (
+    <View accessibilityLabel={accessibilityLabel} />
+  );
+  return {
+    __esModule: true,
+    default: DateTimePicker,
+    DateTimePickerAndroid: { open: jest.fn(), dismiss: jest.fn() },
+  };
+});
+
+// Swipe rows render their actions inline, so tests can press them.
+jest.mock("react-native-gesture-handler/ReanimatedSwipeable", () => {
+  const { View } = jest.requireActual<typeof ReactNative>("react-native");
+  const Swipeable = ({
+    children,
+    renderLeftActions,
+    renderRightActions,
+  }: {
+    children?: ReactNode;
+    renderLeftActions?: () => ReactNode;
+    renderRightActions?: () => ReactNode;
+  }) => (
+    <View>
+      {renderLeftActions?.()}
+      {children}
+      {renderRightActions?.()}
+    </View>
+  );
+  return { __esModule: true, default: Swipeable };
+});
