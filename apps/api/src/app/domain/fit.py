@@ -13,6 +13,12 @@ What-if
   best card, caps filled in order). So values are cap-aware: if a new card's cap runs out,
   later purchases go back to the old cards. Added cards are in steady state
   (`simulate.hypothetical_card`); removed cards are wallet card ids.
+  The question is forward-looking ("the wallet you hold today, over a year of spending"),
+  so the wallet and household cards are the ones open on `as_of`, each held for the whole
+  period: a card opened during the period counts from its start, opened on
+  `simulate.steady_open_date` like an added card (intro rates over). Otherwise purchases
+  before a recent card's open date would have no card of yours, and an added card would
+  look like it wins them. Cards closed by `as_of` are left out.
   - yearly rewards: the simulated total; fees: the regular annual fees in effect on
     `as_of` of the cards open that day; benefits: credits and awards per year at the
     usage percentage (spend-unlocked ones only if the simulated spend on the card reaches
@@ -54,6 +60,7 @@ from app.domain.simulate import (
     hypothetical_card,
     prepare_wallet,
     simulate_prepared,
+    steady_open_date,
 )
 from app.domain.types import (
     CardTerms,
@@ -167,6 +174,15 @@ class WhatIf:
         return self.after.net_cents - self.before.net_cents
 
 
+def held_all_period(cards: Sequence[WalletCard], start: date, end: date) -> list[WalletCard]:
+    """The cards open on `end`, each held from `start` on (see the module docstring)."""
+    return [
+        w if w.opened_on <= start else replace(w, opened_on=steady_open_date(w.card, start))
+        for w in cards
+        if w.is_open_on(end)
+    ]
+
+
 def _common_member(wallet: Sequence[WalletCard]) -> str | None:
     members = {w.member_id for w in wallet}
     return members.pop() if len(members) == 1 else None
@@ -272,6 +288,8 @@ def what_if(
     txns = period_transactions(transactions, profile, as_of)
     start, end = analysis_period(as_of)
     member = member_id if member_id is not None else _common_member(wallet)
+    wallet = held_all_period(wallet, start, end)
+    household = held_all_period(household, start, end)
     new_cards = [
         hypothetical_card(terms, f"new-{i}-{terms.slug}", start, txns, ctx, member_id=member)
         for i, terms in enumerate(added)

@@ -225,3 +225,28 @@ def test_what_if_benchmark_typical_wallet() -> None:
     print(f"\nwhat-if on {len(wallet)} cards / {len(txns)} transactions: {best * 1000:.0f} ms")
     assert result.after.rewards_cents > 0
     assert best < 1.0
+
+
+def test_a_recently_opened_card_counts_for_the_whole_year() -> None:
+    # Regression: the wallet's only card was opened in July, so before the fix Jan-Jun
+    # purchases had no card of yours and an equal 2% candidate "won" half the spending.
+    flat = card(base(2), slug="flat")
+    same = card(base(2), slug="same")
+    wallet = [wallet_card(flat, "f", opened=date(2026, 7, 7))]
+    result = fit(same, wallet, ctx(), AS_OF, profile={"groceries": 1_200_00})
+    assert result.marginal_rewards_cents == 0
+    assert result.overlap_pct == 100
+    better = card(rule("category", 3, category="groceries"), base(), slug="better")
+    gain = fit(better, wallet, ctx(), AS_OF, profile={"groceries": 1_200_00})
+    assert gain.marginal_rewards_cents == 1_200  # 1% more on $1,200, all year
+
+
+def test_cards_closed_by_as_of_are_left_out() -> None:
+    flat = card(base(2), slug="flat")
+    closed = card(base(5), slug="closed")
+    wallet = [
+        wallet_card(flat, "f"),
+        wallet_card(closed, "c", closed_on=date(2026, 6, 1)),
+    ]
+    result = what_if(wallet, ctx(), AS_OF, profile={"groceries": 1_200_00})
+    assert result.before.rewards_cents == 2_400  # the closed 5% card earns nothing
