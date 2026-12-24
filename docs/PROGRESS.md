@@ -234,6 +234,17 @@ Scope and choices (approved 2026-12-22): everything that runs in **Expo Go**, wi
 - Mobile: promote the shared form primitives (`features/plan/controls.tsx`, `features/cards/form.tsx`, `CardChooser`, `ActionChip`) and the toolbar test helpers into `src/ui` and `src/test`. The hub's edit, close and report forms are full-height sheets with no half-height detent.
 - Dev build (later): home-screen widget, Siri App Intent, remote push, `rewardsplanner://` links.
 
+## Compare rebuild and fixes (✅ 2026-12-24, after Phase 3)
+
+- **Engine:** new pure modules `domain/compare.py` (per-category rates for a candidate against your best open card, named; choice categories valued as picked; better/same/worse within 0.05¢), `domain/spending_basis.py` (under 90 logged days, logged spending is blended with typical spending at weight days/90) and `domain/typical_spending.py` (BLS Consumer Expenditure 2025, Table 2500; see DATA_DECISIONS.md). Fit reasons and planner "why" lines now name your card ("6¢ per $1 vs 2¢ on your Apple Card").
+- **Engine fix:** What-if and fit now value your current cards for the whole year (`held_all_period`). Before, a card opened mid-year was missing for the months before it opened, so a candidate could look like it beat it.
+- **API (additive, no migration):** `FitResult.rates`, `rate_overlap`, `highlights`; `spending_basis` on fit, what-if and planner responses; request field `SpendingInput.basis` (`auto` | `logged`); `spending_source` gained `blended` and `typical`. Rate reasons use category names. **Flagged schema deviation:** these keep the brief's vision (better explanations), they don't change it.
+- **Shared:** `compare.ts` and `compare-view.ts` (rates, overlap, gains, head to head; ties with your card go to your card).
+- **Web:** Compare a card rebuilt (verdict, overlap by rate and by spending, rates by category with your named card, gains by spending or rate); two cards head to head (`/next?tab=compare&card=a&vs=b`); a compare summary on card pages; spending-basis notes on What if and Recommended with "Use only my spending" in Compare and What if.
+- **Mobile:** the same compare, two-card screen (`/compare?card=a&vs=b`) and "Compared with your cards" on card detail.
+- **Fixes:** card tab bars no longer show a pointless vertical scrollbar (also Settings and Spending); Expo Go blank screen (an unreachable API address now resolves to the Expo host automatically, with a Connecting screen and an 8 s health timeout); `unstable_settings.anchor` replaces the deprecated `initialRouteName`.
+- **Not done (optional):** a `basis` query on GET /planner, so Recommended could offer "Use only my spending" too.
+
 ## Phase 1: MVP (✅ complete, 2026-12-13)
 
 | Step                                                       | Status      |
