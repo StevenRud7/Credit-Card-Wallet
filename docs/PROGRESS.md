@@ -243,6 +243,7 @@ Scope and choices (approved 2026-12-22): everything that runs in **Expo Go**, wi
 - **Web:** Compare a card rebuilt (verdict, overlap by rate and by spending, rates by category with your named card, gains by spending or rate); two cards head to head (`/next?tab=compare&card=a&vs=b`); a compare summary on card pages; spending-basis notes on What if and Recommended with "Use only my spending" in Compare and What if.
 - **Mobile:** the same compare, two-card screen (`/compare?card=a&vs=b`) and "Compared with your cards" on card detail.
 - **Fixes:** card tab bars no longer show a pointless vertical scrollbar (also Settings and Spending); Expo Go blank screen (an unreachable API address now resolves to the Expo host automatically, with a Connecting screen and an 8 s health timeout); `unstable_settings.anchor` replaces the deprecated `initialRouteName`.
+- **Apple Pay on bills:** categories gain `apple_pay_accepted` (migration 0012). Apple Card's Apple Pay rates skip Utilities, Phone/internet, Insurance, Rent and mortgage and Education, so 1% applies there (DATA_DECISIONS.md).
 - **Not done (optional):** a `basis` query on GET /planner, so Recommended could offer "Use only my spending" too.
 
 ## Phase 1: MVP (✅ complete, 2026-12-13)
