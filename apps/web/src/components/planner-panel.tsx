@@ -9,6 +9,7 @@ import { useId, useState, type ReactNode, type SyntheticEvent } from "react";
 
 import { Field } from "@/components/auth-forms";
 import { useCatalogCards } from "@/components/card-picker";
+import { BasisNote } from "@/components/compare-parts";
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
 import { MemberPicker, useHouseholdMembers } from "@/components/member-picker";
@@ -627,6 +628,7 @@ export function PlannerPanel() {
                 </Badge>
               ) : null}
             </div>
+            <BasisNote basis={plan.data.spending_basis} />
             {plan.data.notes.map((n) => (
               <InlineNotice
                 key={n}

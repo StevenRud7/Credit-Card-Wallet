@@ -9,6 +9,7 @@ import { useMemo, useState } from "react";
 
 import { useCatalogCards } from "@/components/card-picker";
 import { CardSwatch } from "@/components/card-swatch";
+import { BasisNote } from "@/components/compare-parts";
 import {
   DEFAULT_SPENDING,
   SELECT_CLASS,
@@ -228,6 +229,13 @@ export function WhatIfView() {
         </ErrorBlock>
       ) : data ? (
         <div className="flex flex-col gap-10" aria-busy={result.isFetching} aria-live="polite">
+          <BasisNote
+            basis={data.spending_basis}
+            chosen={spending.basis ?? "auto"}
+            onChoose={(basis) => {
+              setSpending({ ...spending, basis });
+            }}
+          />
           <StatGrid columns={3}>
             <StatTile
               label="Net with credits"
