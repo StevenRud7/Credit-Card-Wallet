@@ -37,7 +37,7 @@ export function InlineNotice({
     <div
       role={tone === "error" ? "alert" : undefined}
       className={cn(
-        "flex gap-3 rounded-xl px-4 py-3 text-sm text-foreground ring-1 ring-foreground/5",
+        "flex flex-wrap gap-x-3 gap-y-2 rounded-xl px-4 py-3 text-sm sm:flex-nowrap text-foreground ring-1 ring-foreground/5",
         t.box,
         className,
       )}
@@ -47,7 +47,7 @@ export function InlineNotice({
         {title ? <p className="font-semibold">{title}</p> : null}
         {children ? <div className="leading-relaxed text-foreground/85">{children}</div> : null}
       </div>
-      {action ? <div className="shrink-0 self-center">{action}</div> : null}
+      {action ? <div className="basis-full pl-7 sm:basis-auto sm:shrink-0 sm:self-center sm:pl-0">{action}</div> : null}
     </div>
   );
 }
