@@ -4,6 +4,7 @@ import * as WebBrowser from "expo-web-browser";
 import { CardDetailScreen } from "@/features/catalog/card-detail-screen";
 import { ExploreScreen } from "@/features/catalog/explore-screen";
 import { catalogCard, catalogResponse, sapphireCatalog } from "@/features/cards/fixtures";
+import { fitResponse, fitResult } from "@/features/plan/fixtures";
 import { mockApi } from "@/test/api-mock";
 import { renderScreen } from "@/test/render";
 
@@ -54,18 +55,52 @@ const detailRoutes = {
   "card/[slug]": CardDetailScreen,
   "add-card": Stub,
   "what-if": Stub,
+  compare: Stub,
+};
+
+const detailApi = {
+  "GET /api/v1/catalog/cards/{slug}": {
+    as_of: "2026-12-23",
+    card: detail,
+    disclaimer: "Card terms change. Verify with the issuer before applying.",
+  },
+  "GET /api/v1/catalog/cards": catalogResponse([catalogCard(), sapphireCatalog]),
+  "GET /api/v1/wallet/cards": { cards: [] },
+  "POST /api/v1/recommendations/fit": fitResponse([
+    fitResult("chase-sapphire-preferred", "Chase Sapphire Preferred", 4200),
+  ]),
+  "POST /api/v1/reports/data": { id: "rep1" },
 };
 
 describe("CardDetailScreen", () => {
   beforeEach(() => {
-    mockApi({
-      "GET /api/v1/catalog/cards/{slug}": {
-        as_of: "2026-12-23",
-        card: detail,
-        disclaimer: "Card terms change. Verify with the issuer before applying.",
-      },
-      "POST /api/v1/reports/data": { id: "rep1" },
+    mockApi(detailApi);
+  });
+
+  it("compares it with your cards, naming them, and links to the full and two-card compare", async () => {
+    const calls = mockApi(detailApi);
+    await renderScreen(detailRoutes, { initialUrl: "/card/chase-sapphire-preferred" });
+    expect(await screen.findByText("Compared with your cards")).toBeTruthy();
+    expect(
+      await screen.findByRole("progressbar", {
+        name: "Reward overlap: 33% overlap. Earns more than your cards in 2 of 3 categories.",
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText("This card 5¢ vs Your Blue Cash Everyday 3¢")).toBeTruthy();
+    expect(calls.find((c) => c.path === "/api/v1/recommendations/fit")?.options).toEqual({
+      body: { basis: "auto", usage_pct: 50, card_slugs: ["chase-sapphire-preferred"] },
     });
+
+    await fireEvent.press(screen.getByRole("button", { name: /^Compare with another card/ }));
+    await fireEvent.changeText(
+      screen.getByLabelText("Compare Chase Sapphire Preferred with"),
+      catalogCard().name.slice(0, 6),
+    );
+    await fireEvent.press(
+      screen.getByRole("button", { name: new RegExp(`^${catalogCard().name},`) }),
+    );
+    expect(screen).toHavePathname("/compare");
+    expect(screen).toHaveSearchParams({ card: "chase-sapphire-preferred", vs: catalogCard().slug });
   });
 
   it("shows the headline numbers, earning, credits and issuer rules", async () => {
@@ -95,14 +130,7 @@ describe("CardDetailScreen", () => {
   });
 
   it("sends a data report like the web", async () => {
-    const calls = mockApi({
-      "GET /api/v1/catalog/cards/{slug}": {
-        as_of: "2026-12-23",
-        card: detail,
-        disclaimer: "Card terms change.",
-      },
-      "POST /api/v1/reports/data": { id: "rep1" },
-    });
+    const calls = mockApi(detailApi);
     await renderScreen(detailRoutes, { initialUrl: "/card/chase-sapphire-preferred" });
     await fireEvent.press(
       await screen.findByRole("button", { name: "Report outdated or incorrect data" }),
@@ -112,10 +140,11 @@ describe("CardDetailScreen", () => {
     const [send] = screen.getAllByRole("button", { name: "Send report" });
     if (!send) throw new Error("No Send report button");
     await fireEvent.press(send);
+    const report = () => calls.find((c) => c.path === "/api/v1/reports/data");
     await waitFor(() => {
-      expect(calls.some((c) => c.method === "POST")).toBe(true);
+      expect(report()).toBeTruthy();
     });
-    expect(calls.find((c) => c.method === "POST")?.options).toEqual({
+    expect(report()?.options).toEqual({
       body: {
         entity_type: "card",
         entity_slug: "chase-sapphire-preferred",
