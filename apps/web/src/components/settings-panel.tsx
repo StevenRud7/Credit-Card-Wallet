@@ -423,7 +423,7 @@ export function SettingsPanel() {
   } else {
     body = (
       <UrlTabs values={SETTINGS_TABS} defaultValue="general" className="gap-6">
-        <UrlTabsList aria-label="Settings" className="max-w-full justify-start overflow-x-auto">
+        <UrlTabsList aria-label="Settings" className="tabs-scroll max-w-full justify-start">
           <UrlTabsTrigger value="general" className="flex-none">
             General
           </UrlTabsTrigger>

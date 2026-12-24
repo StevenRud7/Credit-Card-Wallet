@@ -153,7 +153,7 @@ export function SpendingPanel() {
       />
       {hydrated ? (
         <UrlTabs values={SPENDING_TABS} defaultValue="add" className="gap-6">
-          <UrlTabsList aria-label="Spending" className="max-w-full justify-start overflow-x-auto">
+          <UrlTabsList aria-label="Spending" className="tabs-scroll max-w-full justify-start">
             <UrlTabsTrigger value="add" className="flex-none">
               Add
             </UrlTabsTrigger>

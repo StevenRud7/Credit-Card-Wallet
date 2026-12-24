@@ -131,3 +131,18 @@
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/*
+ * A tab list that may be wider than a phone screen: it scrolls sideways (swipe, trackpad,
+ * arrow keys move focus) with no visible scrollbar. overflow-x alone also makes the vertical
+ * axis scrollable, and the triggers' focus ring and shadow then show a pointless vertical
+ * scrollbar, so clip it.
+ */
+@utility tabs-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

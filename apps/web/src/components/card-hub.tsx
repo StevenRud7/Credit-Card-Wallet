@@ -622,10 +622,7 @@ export function CardHub() {
       <SectionStack>
         <Summary item={item} />
         <UrlTabs values={tabs} defaultValue="overview" className="gap-6">
-          <UrlTabsList
-            aria-label="Card sections"
-            className="max-w-full justify-start overflow-x-auto"
-          >
+          <UrlTabsList aria-label="Card sections" className="tabs-scroll max-w-full justify-start">
             {tabs.map((t) => (
               <UrlTabsTrigger key={t} value={t} className="flex-none">
                 {HUB_TAB_LABEL[t]}
