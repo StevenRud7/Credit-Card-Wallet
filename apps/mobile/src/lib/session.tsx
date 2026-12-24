@@ -16,6 +16,7 @@ import {
 } from "react";
 
 import { api, setBearerToken, setUnauthorizedHandler } from "@/lib/api";
+import { describeConnectionError, timeoutSignal } from "@/lib/connection-error";
 import { clearSessionToken, readSessionToken, saveSessionToken } from "@/lib/session-token";
 
 export type SessionState = "loading" | "unreachable" | "signed-out" | "signed-in";
@@ -26,6 +27,8 @@ interface Session {
   signIn: (token: string) => Promise<void>;
   signOut: () => Promise<void>;
   retry: () => void;
+  /** Why the launch check failed (state "unreachable"), in one line. */
+  problem: string | undefined;
 }
 
 const SessionContext = createContext<Session | null>(null);
@@ -36,18 +39,19 @@ const SessionContext = createContext<Session | null>(null);
  */
 export const HEALTH_TIMEOUT_MS = 8_000;
 
-function withTimeout(signal: AbortSignal, ms: number): AbortSignal {
-  const controller = new AbortController();
-  const timer = setTimeout(() => {
-    controller.abort();
-  }, ms);
-  const stop = () => {
-    clearTimeout(timer);
-    controller.abort();
-  };
-  if (signal.aborted) stop();
-  else signal.addEventListener("abort", stop);
-  return controller.signal;
+/** The launch check: GET /health with a time limit. Failures carry a readable reason. */
+async function checkHealth(parent: AbortSignal) {
+  const t = timeoutSignal(parent, HEALTH_TIMEOUT_MS);
+  try {
+    return await unwrap(api.GET("/api/v1/health", { signal: t.signal }));
+  } catch (error) {
+    const reason = describeConnectionError(error, t.timedOut(), HEALTH_TIMEOUT_MS);
+    // Shows in the Expo terminal, so a failed launch can be diagnosed from the computer.
+    console.warn(`Health check failed: ${reason}`);
+    throw new Error(reason, { cause: error });
+  } finally {
+    t.clear();
+  }
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -55,8 +59,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null | undefined>(undefined);
   const health = useQuery({
     queryKey: ["health"],
-    queryFn: ({ signal }) =>
-      unwrap(api.GET("/api/v1/health", { signal: withTimeout(signal, HEALTH_TIMEOUT_MS) })),
+    queryFn: ({ signal }) => checkHealth(signal),
     retry: 0,
     staleTime: 5 * 60_000,
   });
@@ -115,6 +118,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       retry: () => {
         void health.refetch();
       },
+      problem: health.error?.message,
     }),
     [state, authMode, signIn, signOut, health],
   );

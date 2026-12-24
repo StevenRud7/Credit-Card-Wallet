@@ -34,7 +34,8 @@ function RootStack() {
     if (session.state !== "loading") void SplashScreen.hideAsync();
   }, [session.state]);
   if (session.state === "loading") return <Connecting />;
-  if (session.state === "unreachable") return <ConnectionProblem onRetry={session.retry} />;
+  if (session.state === "unreachable")
+    return <ConnectionProblem onRetry={session.retry} problem={session.problem} />;
   const signedIn = session.state === "signed-in";
   return (
     <Stack

@@ -25,7 +25,7 @@ export function Connecting() {
 }
 
 /** Shown at launch when the API can't be reached (common on a dev phone off Wi-Fi). */
-export function ConnectionProblem({ onRetry }: { onRetry: () => void }) {
+export function ConnectionProblem({ onRetry, problem }: { onRetry: () => void; problem?: string }) {
   const { colors } = useTheme();
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: colors.background }]}>
@@ -44,6 +44,11 @@ export function ConnectionProblem({ onRetry }: { onRetry: () => void }) {
             ? `The app is looking for the API at ${API_URL}. Start it on your computer, and keep your phone on the same Wi-Fi.`
             : "Check your connection and try again."}
         </Txt>
+        {__DEV__ && problem ? (
+          <Txt variant="footnote" color="secondaryLabel" center selectable>
+            {problem}
+          </Txt>
+        ) : null}
         <Button title="Try again" onPress={onRetry} size="large" />
       </View>
     </SafeAreaView>
