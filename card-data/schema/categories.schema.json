@@ -35,6 +35,11 @@
           ],
           "default": null,
           "title": "Description"
+        },
+        "apple_pay_accepted": {
+          "default": true,
+          "title": "Apple Pay Accepted",
+          "type": "boolean"
         }
       },
       "required": [

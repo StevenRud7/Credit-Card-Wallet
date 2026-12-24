@@ -335,6 +335,11 @@ def candidates_for(
             continue
         if rule.apple_pay_only and not wallet_card.pays_with_apple_pay:
             continue
+        if rule.apple_pay_only and (bill := m.lineage & ctx.no_apple_pay):
+            # Bills (utilities, insurance, rent...) are paid by bank transfer, autopay or
+            # card number, not Apple Pay: the card's non-Apple Pay rate applies.
+            m.notes.append(f"Apple Pay usually isn't possible for {ctx.name(min(bill))}")
+            continue
         if rule.intro_months is not None and on >= add_months(
             wallet_card.opened_on, rule.intro_months
         ):

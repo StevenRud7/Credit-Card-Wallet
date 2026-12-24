@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 
 import pytest
 
-from app.domain.earn import CapLedger, category_lineage, earn
+from app.domain.earn import CapLedger, EarnResult, category_lineage, earn
 from app.domain.periods import anniversary, period_start, quarter_of
 from app.domain.types import CapPeriod, ChoiceSelection, Exclusion, RotatingQuarter
 from app.domain.valuation import effective_cpp, points_for
@@ -118,6 +119,26 @@ def test_exclusion_by_merchant_category_and_merchant() -> None:
     assert any("exclude superstores" in n for n in excluded.notes)
     assert run(terms, spend(DAY, 100, merchant="target")).points == D(100)
     assert run(terms, spend(DAY, 100, merchant="kroger")).points == D(400)
+
+
+def test_apple_pay_rates_skip_bills() -> None:
+    """Bills (no Apple Pay) earn the card-number rate, children included."""
+    terms = card(base(), rule("base", 2, apple_pay_only=True))
+    c = replace(
+        ctx(),
+        category_parents={**ctx().category_parents, "bills": None, "water": "bills"},
+        no_apple_pay=frozenset({"bills"}),
+        names={"bills": "Bills"},
+    )
+    wc = wallet_card(terms)
+
+    def pts(category: str) -> EarnResult:
+        return earn(spend(DAY, 100, category), wc, [wc], c, CapLedger())
+
+    assert pts("dining").points == D(200)
+    water = pts("water")
+    assert water.points == D(100)
+    assert "Apple Pay usually isn't possible for Bills" in water.notes
 
 
 def test_rotating_requires_activation_and_quarter() -> None:

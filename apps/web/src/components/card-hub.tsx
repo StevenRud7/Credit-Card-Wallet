@@ -188,7 +188,7 @@ function ApplePayControl({ item }: { item: WalletCard }) {
           <span className="font-medium">I pay with Apple Pay on this card</span>
           <span className="text-muted-foreground">
             {item.pays_with_apple_pay
-              ? "We count the Apple Pay rates. Untick this if you mostly use the physical card or the card number."
+              ? "We count the Apple Pay rates, except on bills like utilities, insurance and rent, where Apple Pay usually isn't possible. Untick this if you mostly use the physical card or the card number."
               : "We count the rates for the physical card or the card number (no Apple Pay rates)."}
           </span>
         </span>

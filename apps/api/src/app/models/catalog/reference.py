@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import ForeignKey, String, Text
+from sqlalchemy import ForeignKey, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, JSONType
@@ -64,3 +64,6 @@ class Category(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     name: Mapped[str] = mapped_column(String(200))
     parent_id: Mapped[UUID | None] = mapped_column(ForeignKey("categories.id", ondelete="RESTRICT"))
     description: Mapped[str | None] = mapped_column(Text)
+    # False for bills usually paid by bank transfer, autopay or card number: Apple Pay-only
+    # earn rules don't apply there (children inherit it).
+    apple_pay_accepted: Mapped[bool] = mapped_column(default=True, server_default=text("true"))

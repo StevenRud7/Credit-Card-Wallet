@@ -251,6 +251,7 @@ def load_scenario(data: Data) -> Scenario:
         programs=programs,
         category_parents=dict(data.get("categories", {})),
         cpp_overrides={k: _dec(v) for k, v in data.get("cpp_overrides", {}).items()},
+        no_apple_pay=frozenset(data.get("no_apple_pay", [])),
     )
     cards = {slug: _card(slug, c) for slug, c in data["cards"].items()}
     every_card = tuple(

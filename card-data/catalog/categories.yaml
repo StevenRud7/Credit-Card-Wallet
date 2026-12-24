@@ -48,11 +48,11 @@ categories:
       name: Fitness clubs and gyms,
       description: "Gyms and fitness club memberships (added 2026-12-13 for the World of Hyatt card's 2x)",
     }
-  - { slug: utilities, name: Utilities }
-  - { slug: phone_internet, name: "Phone, internet and cable" }
-  - { slug: insurance, name: Insurance }
-  - { slug: rent_mortgage, name: Rent and mortgage }
-  - { slug: education, name: Education }
+  - { slug: utilities, name: Utilities, apple_pay_accepted: false }
+  - { slug: phone_internet, name: "Phone, internet and cable", apple_pay_accepted: false }
+  - { slug: insurance, name: Insurance, apple_pay_accepted: false }
+  - { slug: rent_mortgage, name: Rent and mortgage, apple_pay_accepted: false }
+  - { slug: education, name: Education, apple_pay_accepted: false }
   - { slug: healthcare, name: Healthcare }
   - { slug: other, name: Other }
   - {

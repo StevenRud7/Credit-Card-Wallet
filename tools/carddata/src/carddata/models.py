@@ -213,6 +213,9 @@ class Category(Strict):
     name: str
     parent: str | None = None
     description: str | None = None
+    # False where purchases are usually bills paid by bank transfer, autopay or the card
+    # number, so Apple Pay-only rates (Apple Card's 2%) don't apply. Children inherit it.
+    apple_pay_accepted: bool = True
 
 
 class CategoriesFile(Strict):

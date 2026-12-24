@@ -182,7 +182,7 @@ export function ApplePaySwitch({ item }: { item: WalletCard }) {
       title="Apple Pay"
       footer={
         on
-          ? "Some of this card's rates only apply with Apple Pay, and we count them. Turn this off if you mostly use the physical card or the card number."
+          ? "Some of this card's rates only apply with Apple Pay, and we count them, except on bills like utilities, insurance and rent, where Apple Pay usually isn't possible. Turn this off if you mostly use the physical card or the card number."
           : "We count the rates for the physical card or the card number (no Apple Pay rates)."
       }
     >

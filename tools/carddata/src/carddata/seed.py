@@ -102,7 +102,16 @@ async def _seed_reference(
         ids["network"][n.slug] = (await _upsert(session, Network, n.slug, {"name": n.name})).id
     for c in catalog.categories.categories:
         ids["category"][c.slug] = (
-            await _upsert(session, Category, c.slug, {"name": c.name, "description": c.description})
+            await _upsert(
+                session,
+                Category,
+                c.slug,
+                {
+                    "name": c.name,
+                    "description": c.description,
+                    "apple_pay_accepted": c.apple_pay_accepted,
+                },
+            )
         ).id
     await session.flush()
     for c in catalog.categories.categories:

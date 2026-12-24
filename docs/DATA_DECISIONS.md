@@ -9,6 +9,16 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-24 · Bills don't get Apple Pay rates (category flag)
+
+**Request:** Apple Card should default to 1% where Apple Pay isn't possible, such as bills and insurance.
+
+**Change (schema addition):** categories gain `apple_pay_accepted` (default true; migration 0012). Rules marked `apple_pay_only` (Apple Card's 2% and its 3% merchant rates) skip spending in a category with the flag off, or in one of its children, and the card's 1% base applies. The explanation says "Apple Pay usually isn't possible for Utilities".
+
+**Categories set to false:** Utilities, Phone, internet and cable, Insurance, Rent and mortgage, Education. These are usually paid by bank transfer, autopay or the card number on a biller's site, where Apple Pay isn't offered.
+
+**Left on:** Healthcare (many offices and pharmacies take Apple Pay at the counter) and every shopping, dining and travel category. A biller that does take Apple Pay in its app is the exception; you can untick "I pay with Apple Pay" on the card if your spending differs.
+
 ## 2026-12-24 · Typical household spending (for valuing cards before enough is logged)
 
 **Why:** compare, what-if and the planner value a card's category rates through spending. With little or none logged, a 5%-groceries card looked worthless next to a sign-up bonus. Until 90 days of spending are logged, values now blend the member's own spending (scaled to a year) with a typical U.S. household's (`apps/api/src/app/domain/spending_basis.py`, figures in `domain/typical_spending.py`). The weight is logged days / 90.

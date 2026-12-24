@@ -3,11 +3,14 @@ description: >
   Apple Pay-only rates (Apple Card style). The same card held twice: A's holder pays
   with Apple Pay, B's doesn't (pays_with_apple_pay false). Rules marked apple_pay_only
   (2% everywhere, 3% at Uber) only apply to A; B falls back to 1%. The 3% at Apple needs
-  no Apple Pay, so both earn it (a tie keeps the card used as the best card).
+  no Apple Pay, so both earn it (a tie keeps the card used as the best card). Bills
+  (utilities here) can't usually be paid with Apple Pay, so A earns 1% on them too.
 programs:
   cash: { name: Daily Cash, kind: cash, cpp: "1" }
 categories:
   other: null
+  utilities: null
+no_apple_pay: [utilities]
 cards:
   apple:
     name: Apple Card
@@ -26,6 +29,7 @@ transactions:
   - { id: a2, date: 2026-03-03, amount_cents: 5000, category: other, merchant: uber, card: A }
   - { id: b2, date: 2026-03-04, amount_cents: 5000, category: other, merchant: uber, card: B }
   - { id: b3, date: 2026-03-05, amount_cents: 20000, category: other, merchant: apple, card: B }
+  - { id: a3, date: 2026-03-06, amount_cents: 10000, category: utilities, card: A }
 expect:
   transactions:
     # $100 x 2% (Apple Pay) = 200c.
@@ -38,5 +42,7 @@ expect:
     b2: { earned: "50", optimal: "150", missed: "100", best_card: A }
     # $200 x 3% at Apple (no Apple Pay needed) = 600c on both cards: B keeps it.
     b3: { earned: "600", optimal: "600", missed: "0", best_card: B }
-  # earned 200 + 100 + 150 + 50 + 600 = 1100; optimal 200 + 200 + 150 + 150 + 600 = 1300.
-  totals: { earned: "1100", optimal: "1300", missed: "200" }
+    # A utility bill: no Apple Pay, so the 2% is skipped even for A: $100 x 1% = 100c.
+    a3: { earned: "100", optimal: "100", missed: "0", best_card: A }
+  # earned 200 + 100 + 150 + 50 + 600 + 100 = 1200; optimal 1300 + 100 = 1400.
+  totals: { earned: "1200", optimal: "1400", missed: "200" }

@@ -55,9 +55,14 @@ async def load_context(session: AsyncSession, user_id: UUID) -> d.EngineContext:
         )
         for p in (await session.execute(select(RewardProgram))).scalars()
     }
-    cats = (await session.execute(select(Category.id, Category.slug, Category.parent_id))).all()
-    slug_by_id = {cid: slug for cid, slug, _ in cats}
-    parents = {slug: slug_by_id.get(parent) if parent else None for _, slug, parent in cats}
+    cats = (
+        await session.execute(
+            select(Category.id, Category.slug, Category.parent_id, Category.apple_pay_accepted)
+        )
+    ).all()
+    slug_by_id = {cid: slug for cid, slug, _, _ in cats}
+    parents = {slug: slug_by_id.get(parent) if parent else None for _, slug, parent, _ in cats}
+    no_apple_pay = frozenset(slug for _, slug, _, accepted in cats if not accepted)
     overrides = {
         slug: cpp
         for slug, cpp in (
@@ -72,7 +77,11 @@ async def load_context(session: AsyncSession, user_id: UUID) -> d.EngineContext:
     for model in (Merchant, Card, Category):  # later wins: categories over same-named slugs
         names.update(dict((await session.execute(select(model.slug, model.name))).all()))
     return d.EngineContext(
-        programs=programs, category_parents=parents, cpp_overrides=overrides, names=names
+        programs=programs,
+        category_parents=parents,
+        cpp_overrides=overrides,
+        no_apple_pay=no_apple_pay,
+        names=names,
     )
 
 

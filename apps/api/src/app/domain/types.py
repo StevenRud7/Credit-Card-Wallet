@@ -361,6 +361,9 @@ class EngineContext:
     # Memo of category -> lineage (earn.category_lineage). Treat the context as
     # immutable once built: the memo assumes `category_parents` never changes.
     lineage_memo: dict[str, frozenset[str]] = field(default_factory=dict, compare=False, repr=False)
+    # Categories where Apple Pay usually isn't possible (bills paid by bank transfer,
+    # autopay or card number). Apple Pay-only rules skip spending in them or their children.
+    no_apple_pay: frozenset[str] = frozenset()
     # Display names for category, merchant and card slugs (explanations use them).
     names: dict[str, str] = field(default_factory=dict, compare=False, repr=False)
 
