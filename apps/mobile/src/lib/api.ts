@@ -16,7 +16,12 @@ export const API_URL: string = resolveApiUrl({
   dev: __DEV__,
 });
 
-export const api = createApiClient({ baseUrl: API_URL });
+// `fetch` is looked up per request (not captured at import), so it's always the runtime's
+// current one; tests can stub it too.
+export const api = createApiClient({
+  baseUrl: API_URL,
+  fetch: (input: Request) => globalThis.fetch(input),
+});
 
 /**
  * Accounts mode: every request carries `Authorization: Bearer <token>`. The token lives in
@@ -34,13 +39,14 @@ export function setUnauthorizedHandler(handler: (() => void) | null): void {
   onUnauthorized = handler;
 }
 
+// Both hooks return nothing ("unchanged"). openapi-fetch only accepts a returned value that
+// is `instanceof Response`/`Request`, and React Native's fetch objects can fail that check:
+// returning `response` made every request throw in Expo Go (not in Jest).
 api.use({
   onRequest({ request }) {
     if (bearer) request.headers.set("Authorization", `Bearer ${bearer}`);
-    return request;
   },
   onResponse({ response }) {
     if (response.status === 401 && bearer) onUnauthorized?.();
-    return response;
   },
 });
