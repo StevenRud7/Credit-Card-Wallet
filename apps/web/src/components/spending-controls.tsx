@@ -20,6 +20,8 @@ export interface SpendingState {
   usagePct: number;
   /** null: the primary member. */
   memberId: string | null;
+  /** "logged": only your own spending, no typical spending blended in. Default "auto". */
+  basis?: "auto" | "logged";
 }
 
 export const DEFAULT_SPENDING: SpendingState = {
@@ -43,7 +45,7 @@ export interface SpendingInput {
 /** The request fields for a spending state, or a message saying what to fix. */
 export function spendingInput(state: SpendingState): SpendingInput | { error: string } {
   const base: SpendingInput = {
-    basis: "auto",
+    basis: state.basis ?? "auto",
     usage_pct: state.usagePct,
     ...(state.memberId ? { member_id: state.memberId } : {}),
   };

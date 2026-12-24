@@ -6,6 +6,7 @@ import { CreditCard, SearchX } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
+import { CardCompareSummary } from "@/components/card-compare-summary";
 import { SharingText } from "@/components/ecosystem-view";
 import { GenericCard } from "@/components/generic-card";
 import { LastVerifiedBadge } from "@/components/last-verified-badge";
@@ -32,6 +33,7 @@ import {
   yearlyCreditCents,
 } from "@rp/shared/card-format";
 import { formatDate, formatUsd } from "@rp/shared/format";
+import { compareTwoHref } from "@rp/shared/compare-view";
 import { compareHref, nextHref } from "@rp/shared/next-card";
 import { CONFIDENCE } from "@rp/shared/recommendations";
 import { useHydrated } from "@/lib/use-hydrated";
@@ -141,6 +143,12 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
             >
               Try it in What if
             </Link>
+            <Link
+              href={compareTwoHref(card.slug)}
+              className="inline-flex min-h-9 items-center underline underline-offset-2 pointer-coarse:min-h-11"
+            >
+              Compare with another card
+            </Link>
             {card.public_url ? (
               <a
                 href={card.public_url}
@@ -181,6 +189,8 @@ function DetailBody({ card, disclaimer }: { card: Detail; disclaimer: string }) 
           className="col-span-2 sm:col-span-1"
         />
       </StatGrid>
+
+      <CardCompareSummary slug={card.slug} />
 
       <div className="grid grid-cols-1 items-start gap-x-6 gap-y-8 lg:grid-cols-2">
         <Section title="Fees">
