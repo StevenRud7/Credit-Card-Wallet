@@ -4,9 +4,11 @@
  */
 import { unwrap } from "@rp/api-client";
 import { HOUSEHOLD_KEY, PLANNER_KEY } from "@rp/shared/planner";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { Href } from "expo-router";
 
+import { spendingInput, type SpendingState } from "@/features/plan/logic";
+import { useDebouncedValue } from "@/features/plan/use-debounced-value";
 import { api } from "@/lib/api";
 import { CATALOG_KEY, WALLET_KEY } from "@/lib/keys";
 import { routeHref } from "@/lib/links";
@@ -74,6 +76,8 @@ function withQuery(path: string, params: Record<string, string | undefined>): Hr
 /** Routes the Plan screens open. Card, explore and settings routes belong to other areas. */
 export const planHref = {
   compare: (card?: string) => withQuery("/compare", { card }),
+  /** Two cards you don't have, head to head (and against yours). */
+  twoCards: (a: string, b: string) => withQuery("/compare", { card: a, vs: b }),
   whatIf: (add?: string) => withQuery("/what-if", { add }),
   applications: (member?: string) => withQuery("/applications", { member }),
   addApplication: (member?: string) => withQuery("/add-application", { member }),
@@ -99,4 +103,34 @@ export function useApplications(memberId: string) {
 /** Close a sheet (it always has the Plan stack beneath it in the app). */
 export function dismiss(router: { canGoBack: () => boolean; back: () => void }): void {
   if (router.canGoBack()) router.back();
+}
+
+/**
+ * POST /recommendations/fit for `slugs` on a spending state, debounced so typing a budget
+ * doesn't send a request per keystroke. `body` is null when there's nothing to send yet.
+ * Compare, two-card compare and the card detail share the cache (same key, same body).
+ */
+export function useFit(
+  slugs: readonly string[],
+  spending: SpendingState,
+  { delayMs = 400, enabled = true }: { delayMs?: number; enabled?: boolean } = {},
+) {
+  // Debounce a string so the settled value only changes when the request does.
+  const settled = JSON.parse(useDebouncedValue(JSON.stringify({ slugs, spending }), delayMs)) as {
+    slugs: string[];
+    spending: SpendingState;
+  };
+  const input = spendingInput(settled.spending);
+  const body =
+    "error" in input || settled.slugs.length === 0 ? null : { ...input, card_slugs: settled.slugs };
+  const query = useQuery({
+    queryKey: ["recommendations", "fit", body],
+    queryFn: () =>
+      body
+        ? unwrap(api.POST("/api/v1/recommendations/fit", { body }))
+        : Promise.reject(new Error("Nothing to compare yet.")),
+    enabled: enabled && body !== null,
+    placeholderData: keepPreviousData,
+  });
+  return { query, body };
 }
