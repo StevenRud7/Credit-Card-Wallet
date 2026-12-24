@@ -30,13 +30,34 @@ interface Session {
 
 const SessionContext = createContext<Session | null>(null);
 
+/**
+ * How long the launch check waits for the API. Without a limit iOS waits about a minute on
+ * an address it can't route to, and the app sits on a blank screen meanwhile.
+ */
+export const HEALTH_TIMEOUT_MS = 8_000;
+
+function withTimeout(signal: AbortSignal, ms: number): AbortSignal {
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort();
+  }, ms);
+  const stop = () => {
+    clearTimeout(timer);
+    controller.abort();
+  };
+  if (signal.aborted) stop();
+  else signal.addEventListener("abort", stop);
+  return controller.signal;
+}
+
 export function SessionProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [token, setToken] = useState<string | null | undefined>(undefined);
   const health = useQuery({
     queryKey: ["health"],
-    queryFn: () => unwrap(api.GET("/api/v1/health")),
-    retry: 1,
+    queryFn: ({ signal }) =>
+      unwrap(api.GET("/api/v1/health", { signal: withTimeout(signal, HEALTH_TIMEOUT_MS) })),
+    retry: 0,
     staleTime: 5 * 60_000,
   });
 

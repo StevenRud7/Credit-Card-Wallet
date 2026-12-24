@@ -1,4 +1,4 @@
-import { StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { API_URL } from "@/lib/api";
@@ -6,6 +6,23 @@ import { Button } from "@/ui/button";
 import { Icon } from "@/ui/icon";
 import { Txt } from "@/ui/text";
 import { SPACE, useTheme } from "@/ui/theme";
+
+/** Shown while the launch check runs, so the app is never a blank screen. */
+export function Connecting() {
+  const { colors } = useTheme();
+  return (
+    <View
+      style={[styles.fill, styles.center, { backgroundColor: colors.background }]}
+      accessible
+      accessibilityLabel="Connecting"
+    >
+      <ActivityIndicator size="large" />
+      <Txt variant="subheadline" color="secondaryLabel" center>
+        Connecting…
+      </Txt>
+    </View>
+  );
+}
 
 /** Shown at launch when the API can't be reached (common on a dev phone off Wi-Fi). */
 export function ConnectionProblem({ onRetry }: { onRetry: () => void }) {
@@ -35,6 +52,7 @@ export function ConnectionProblem({ onRetry }: { onRetry: () => void }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  center: { alignItems: "center", justifyContent: "center", gap: SPACE.md },
   body: {
     flex: 1,
     justifyContent: "center",

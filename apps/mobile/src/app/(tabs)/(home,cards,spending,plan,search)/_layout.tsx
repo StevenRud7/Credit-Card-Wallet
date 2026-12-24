@@ -13,11 +13,11 @@ import { useTheme } from "@/ui/theme";
 const IOS_26 = Platform.OS === "ios" && Number.parseInt(Platform.Version, 10) >= 26;
 
 export const unstable_settings = {
-  home: { initialRouteName: "index" },
-  cards: { initialRouteName: "cards" },
-  spending: { initialRouteName: "spending" },
-  plan: { initialRouteName: "plan" },
-  search: { initialRouteName: "search" },
+  home: { anchor: "index" },
+  cards: { anchor: "cards" },
+  spending: { anchor: "spending" },
+  plan: { anchor: "plan" },
+  search: { anchor: "search" },
 };
 
 /** Each tab's root screen and its large title. */

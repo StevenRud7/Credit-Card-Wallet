@@ -10,12 +10,13 @@ import { unwrap } from "@rp/api-client";
 import { todayIso } from "@rp/shared/format";
 import { codingReportSchema, NOTE_MAX, orNull } from "@rp/shared/reports";
 import { useMutation } from "@tanstack/react-query";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, type Href } from "expo-router";
 import { useState } from "react";
 import { Alert } from "react-native";
 
 import { DateRow, OptionRow } from "@/features/plan/controls";
 import { CardChooser, SheetToolbar, useSheetGuard } from "@/features/spending/form";
+import { routeHref } from "@/lib/links";
 import { useCategories, useWallet } from "@/features/spending/queries";
 import { api } from "@/lib/api";
 import { Field } from "@/ui/field";
@@ -32,11 +33,11 @@ export function reportHref(
   route: "/report-purchase" | "/report-merchant",
   merchant: { slug: string; name: string },
   extra: { card?: string | null; on?: string } = {},
-): `/${string}` {
+): Href {
   const params = new URLSearchParams({ merchant: merchant.slug, name: merchant.name });
   if (extra.card) params.set("card", extra.card);
   if (extra.on) params.set("on", extra.on);
-  return `${route}?${params.toString()}`;
+  return routeHref(`${route}?${params.toString()}`);
 }
 
 export function ReportCodingScreen() {

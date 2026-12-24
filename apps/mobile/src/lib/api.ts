@@ -1,13 +1,20 @@
 import { createApiClient } from "@rp/api-client";
+import Constants from "expo-constants";
+
+import { resolveApiUrl } from "@/lib/api-url";
 
 /**
- * Inlined at bundle time from EXPO_PUBLIC_API_URL (root .env, loaded by metro.config.js).
- * On a physical device use your computer's LAN IP; on the Android emulator, 10.0.2.2.
- * (Expo types `process.env` loosely, so narrow it to a string here.)
+ * EXPO_PUBLIC_API_URL is inlined at bundle time (root .env, loaded by metro.config.js). In
+ * development a local address is re-pointed at the computer Expo Go loaded the app from, so
+ * the phone always uses a reachable IP (see api-url.ts). Expo types `process.env` loosely,
+ * so narrow it to a string here.
  */
 const fromEnv: unknown = process.env.EXPO_PUBLIC_API_URL;
-export const API_URL: string =
-  typeof fromEnv === "string" && fromEnv !== "" ? fromEnv : "http://localhost:8000";
+export const API_URL: string = resolveApiUrl({
+  envUrl: typeof fromEnv === "string" ? fromEnv : undefined,
+  hostUri: Constants.expoConfig?.hostUri,
+  dev: __DEV__,
+});
 
 export const api = createApiClient({ baseUrl: API_URL });
 

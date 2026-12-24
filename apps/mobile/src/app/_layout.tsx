@@ -4,7 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-import { ConnectionProblem } from "@/components/connection-problem";
+import { Connecting, ConnectionProblem } from "@/components/connection-problem";
 import {
   configureNotificationHandler,
   useReminderLinks,
@@ -33,7 +33,7 @@ function RootStack() {
   useEffect(() => {
     if (session.state !== "loading") void SplashScreen.hideAsync();
   }, [session.state]);
-  if (session.state === "loading") return null;
+  if (session.state === "loading") return <Connecting />;
   if (session.state === "unreachable") return <ConnectionProblem onRetry={session.retry} />;
   const signedIn = session.state === "signed-in";
   return (

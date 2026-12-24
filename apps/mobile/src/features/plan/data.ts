@@ -9,6 +9,7 @@ import type { Href } from "expo-router";
 
 import { api } from "@/lib/api";
 import { CATALOG_KEY, WALLET_KEY } from "@/lib/keys";
+import { routeHref } from "@/lib/links";
 
 /** `{ member_id }` when a member is chosen; empty means the primary member. */
 export function memberQuery(memberId: string): { member_id?: string } {
@@ -67,8 +68,7 @@ function withQuery(path: string, params: Record<string, string | undefined>): Hr
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
   const qs = query.toString();
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- required once typed routes are generated
-  return (qs ? `${path}?${qs}` : path) as Href;
+  return routeHref(qs ? `${path}?${qs}` : path);
 }
 
 /** Routes the Plan screens open. Card, explore and settings routes belong to other areas. */
