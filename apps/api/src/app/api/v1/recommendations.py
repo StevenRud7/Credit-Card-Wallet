@@ -45,6 +45,7 @@ from app.schemas.recommendations import (
 from app.schemas.reports import NamedRef
 from app.schemas.wallet import MemberRef
 from app.services.dashboard import cents
+from app.services.lookup import humanize
 from app.services.recommendations import (
     CatalogInfo,
     EcosystemReport,
@@ -144,7 +145,7 @@ def _rate_card(r: cmp.Rate, setup: Setup) -> RateCard:
         cents_per_dollar=_pct(r.cents_per_dollar.quantize(Decimal("0.01"))),
         multiplier=_pct(r.multiplier.quantize(Decimal("0.01"))),
         kind=r.kind,
-        reasons=list(r.reasons),
+        reasons=[humanize(x, setup.ctx.names) for x in r.reasons],
     )
 
 
@@ -226,7 +227,7 @@ async def post_fit(user: CurrentUserDep, session: DbSession, body: FitRequest) -
                 ],
                 new_programs=[_program(p, setup) for p in r.fit.new_programs],
                 pooling_unlocks=_pooling(r.fit.pooling_unlocks, setup),
-                reasons=list(r.reasons),
+                reasons=[humanize(x, setup.ctx.names) for x in r.reasons],
                 rates=_rates(r.rates, {c.category: c.gain_cents for c in r.categories}, setup),
                 rate_overlap=RateOverlap(
                     better=r.rates.better,

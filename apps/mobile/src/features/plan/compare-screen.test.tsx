@@ -215,7 +215,7 @@ describe("Two-card compare", () => {
     ).toBeTruthy();
     expect(
       screen.getByText(
-        "Sapphire Preferred earns more in 1 category, Gold Card in 1 category, they tie in 1 category.",
+        "Sapphire Preferred earns more in 0 categories, Gold Card in 1 category, they tie in 1 category, your cards match or beat both in 1 category.",
       ),
     ).toBeTruthy();
     expect(
@@ -228,7 +228,7 @@ describe("Two-card compare", () => {
     ).toBeTruthy();
     expect(
       screen.getByLabelText(
-        "Travel: Sapphire Preferred 1¢, Gold Card 0.5¢, your Blue Cash Everyday 1¢. Sapphire Preferred earns the most.",
+        "Travel: Sapphire Preferred 1¢, Gold Card 0.5¢, your Blue Cash Everyday 1¢. Your Blue Cash Everyday matches or beats both.",
       ),
     ).toBeTruthy();
     expect(screen.getByText(/^Card B: where Gold Card beats your cards/)).toBeTruthy();

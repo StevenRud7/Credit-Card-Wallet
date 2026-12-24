@@ -220,7 +220,7 @@ describe("two cards", () => {
 
   it("summarizes the win counts", () => {
     expect(winsText(h, "A", "B")).toBe(
-      "A earns more in 1 category, B in 0, your cards beat both in 1.",
+      "A earns more in 1 category, B in 0, your cards match or beat both in 1.",
     );
   });
 

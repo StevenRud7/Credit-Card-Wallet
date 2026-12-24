@@ -446,6 +446,8 @@ async def test_rates_compare_each_category_with_your_best_card(world: World) -> 
     assert dining["your_best"]["cents_per_dollar"] == "1.25"
     assert dining["your_best"]["user_card_id"] == str(world.wallet["cash-card"])
     assert (dining["edge_cents_per_dollar"], dining["verdict"]) == ("2.5", "better")
+    # Reasons name categories, not slugs.
+    assert dining["candidate"]["reasons"] == ["3x on Dining"]
     assert (dining["spend_cents"], dining["gain_cents"]) == (100_000, 2500)
     # Spending first: dining ($1,000), then groceries ($500).
     assert [r["category"]["slug"] for r in first["rates"][:2]] == ["dining", "groceries"]

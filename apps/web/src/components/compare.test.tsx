@@ -338,7 +338,9 @@ describe("FitView", () => {
       body: { basis: "auto", usage_pct: 50, card_slugs: ["gold", "blue"] },
     });
     expect(
-      screen.getByText("Gold earns more in 1 category, Blue in 1, your cards beat both in 1."),
+      screen.getByText(
+        "Gold earns more in 1 category, Blue in 1, your cards match or beat both in 1.",
+      ),
     ).toBeInTheDocument();
     const rows = screen.getByRole("list", { name: "Categories head to head" });
     expect(rows).toHaveTextContent("Your Citi Double Cash");

@@ -176,7 +176,7 @@ export function winsText(h: HeadToHead, aName: string, bName: string): string {
   const n = (count: number) => `${String(count)} ${count === 1 ? "category" : "categories"}`;
   const parts = [`${aName} earns more in ${n(h.aWins)}`, `${bName} in ${n(h.bWins)}`];
   if (h.ties > 0) parts.push(`they tie in ${n(h.ties)}`);
-  if (h.yoursWins > 0) parts.push(`your cards beat both in ${n(h.yoursWins)}`);
+  if (h.yoursWins > 0) parts.push(`your cards match or beat both in ${n(h.yoursWins)}`);
   return `${parts.join(", ")}.`;
 }
 
@@ -193,7 +193,7 @@ export function headToHeadA11y(row: HeadToHeadRow, aName: string, bName: string)
       : row.winner === "b"
         ? `${bName} earns the most`
         : row.winner === "yours"
-          ? `Your ${row.yourBest?.name ?? "card"} beats both`
+          ? `Your ${row.yourBest?.name ?? "card"} matches or beats both`
           : "The two cards tie";
   const mine = row.yourBest
     ? `your ${row.yourBest.name} ${cpd(row.yourBest.cents_per_dollar)}`

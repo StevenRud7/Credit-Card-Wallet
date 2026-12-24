@@ -195,11 +195,11 @@ function categories(n: number): string {
   return `${String(n)} ${n === 1 ? "category" : "categories"}`;
 }
 
-/** "Card A earns more in 4 categories, Card B in 2, they tie in 1, your cards beat both in 3." */
+/** "Card A earns more in 4 categories, Card B in 2, they tie in 1, your cards match or beat both in 3." */
 export function winsText(h: HeadToHead, aName: string, bName: string): string {
   const parts = [`${aName} earns more in ${categories(h.aWins)}`, `${bName} in ${String(h.bWins)}`];
   if (h.ties > 0) parts.push(`they tie in ${String(h.ties)}`);
-  if (h.yoursWins > 0) parts.push(`your cards beat both in ${String(h.yoursWins)}`);
+  if (h.yoursWins > 0) parts.push(`your cards match or beat both in ${String(h.yoursWins)}`);
   return `${parts.join(", ")}.`;
 }
 

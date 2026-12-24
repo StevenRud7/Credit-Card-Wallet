@@ -151,7 +151,7 @@ export interface HeadToHeadRow {
   a: RateCard;
   b: RateCard;
   yourBest: RateCard | null;
-  /** The best of the two here, or "yours" when your card beats both. */
+  /** The best of the two here, or "yours" when your card matches or beats both (adding either gains nothing). */
   winner: Winner;
   gainACents: number;
   gainBCents: number;
@@ -174,7 +174,7 @@ const TOLERANCE = 0.05;
 
 function best(a: number, b: number, mine: number | null): Winner {
   const top = Math.max(a, b);
-  if (mine !== null && mine - top > TOLERANCE) return "yours";
+  if (mine !== null && mine >= top - TOLERANCE) return "yours";
   if (Math.abs(a - b) <= TOLERANCE) return "tie";
   return a > b ? "a" : "b";
 }

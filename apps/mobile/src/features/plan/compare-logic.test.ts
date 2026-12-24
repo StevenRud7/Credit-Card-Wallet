@@ -61,7 +61,7 @@ describe("compare logic", () => {
       fitResult("b", "B", 0, { groceries: "5", dining: "5", travel: "0.5" }),
     );
     expect(winsText(h, "A", "B")).toBe(
-      "A earns more in 1 category, B in 1 category, they tie in 1 category.",
+      "A earns more in 0 categories, B in 1 category, they tie in 1 category, your cards match or beat both in 1 category.",
     );
     expect(differingRows(h.rows).map((r) => r.slug)).toEqual(["dining", "travel"]);
   });

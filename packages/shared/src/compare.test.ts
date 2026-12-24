@@ -174,7 +174,7 @@ describe("headToHead", () => {
       [
         rate("groceries", "6", "2", { gain: 12000 }),
         rate("dining", "1", "3"),
-        rate("gas", "2", "2"),
+        rate("gas", "2", "1"),
       ],
       5000,
       20000,
@@ -184,7 +184,7 @@ describe("headToHead", () => {
       [
         rate("groceries", "1", "2"),
         rate("dining", "4", "3", { gain: 3000 }),
-        rate("gas", "2", "2"),
+        rate("gas", "2", "1"),
       ],
       1000,
       25000,
@@ -205,12 +205,18 @@ describe("headToHead", () => {
     );
   });
 
-  it("says when your card beats both, and when they're even", () => {
+  it("says when your card matches or beats both, and when they're even", () => {
     const a = result("A", [rate("dining", "1", "3")]);
     const b = result("B", [rate("dining", "2", "3")]);
     const h = headToHead(a, b);
     expect(h.rows[0]?.winner).toBe("yours");
     expect(h.yoursWins).toBe(1);
+    // A tie with your card goes to yours too: adding either card gains nothing there.
+    const tied = headToHead(
+      result("A", [rate("insurance", "2", "2")]),
+      result("B", [rate("insurance", "1", "2")]),
+    );
+    expect(tied.rows[0]?.winner).toBe("yours");
     expect(h.verdict).toBe("A and B add the same yearly value for your spending, after fees.");
   });
 

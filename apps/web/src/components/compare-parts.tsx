@@ -368,13 +368,18 @@ export function OverlapMeasures({
   const covered = same + worse;
   const coveredPct = total > 0 ? Math.round((covered * 100) / total) : 0;
   const winPct = spendingWinPct(result);
+  // Both measures headline the overlap (what your cards already cover), so they read the
+  // same way; the sentence under each says where the card adds something.
+  const keptPct = winPct === null ? null : 100 - winPct;
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <div className="flex flex-col gap-2 rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8">
         <h3 className="text-sm font-medium text-muted-foreground">Reward overlap</h3>
         <p className="text-2xl font-semibold tabular-nums">
           {total > 0 ? `${String(covered)} of ${String(total)}` : "–"}
-          <span className="ml-1.5 text-sm font-normal text-muted-foreground">categories</span>
+          <span className="ml-1.5 text-sm font-normal text-muted-foreground">
+            categories your cards already cover
+          </span>
         </p>
         {total > 0 ? <Meter pct={coveredPct} label="Categories your cards already cover" /> : null}
         <p className="text-sm">{rateOverlapText(result)}</p>
@@ -385,14 +390,16 @@ export function OverlapMeasures({
       <div className="flex flex-col gap-2 rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8">
         <h3 className="text-sm font-medium text-muted-foreground">Spending overlap</h3>
         <p className="text-2xl font-semibold tabular-nums">
-          {winPct === null ? "No spending" : `${String(winPct)}%`}
-          {winPct === null ? null : (
+          {keptPct === null ? "No spending" : `${String(keptPct)}%`}
+          {keptPct === null ? null : (
             <span className="ml-1.5 text-sm font-normal text-muted-foreground">
-              where it beats your cards
+              of spending your cards already cover
             </span>
           )}
         </p>
-        {winPct === null ? null : <Meter pct={winPct} label="Spending where it beats your cards" />}
+        {keptPct === null ? null : (
+          <Meter pct={keptPct} label="Spending your cards already cover" />
+        )}
         <p className="text-sm">{spendingOverlapText(result, source)}</p>
         <p className="text-xs text-muted-foreground">
           Weighs each category by what you spend there, so heavy spending in one strong category
