@@ -109,6 +109,7 @@ describe("WhatIfScreen", () => {
     expect(await screen.findByLabelText("Take Gold Card out")).toBeTruthy();
     await waitFor(() => {
       expect(bodies(calls)[0]).toEqual({
+        basis: "auto",
         usage_pct: 50,
         add_card_slugs: ["amex-gold"],
         remove_user_card_ids: [],
@@ -128,6 +129,7 @@ describe("WhatIfScreen", () => {
     await fireEvent.press(await screen.findByLabelText("Double Cash, in your wallet"));
     await waitFor(() => {
       expect(bodies(calls)).toContainEqual({
+        basis: "auto",
         usage_pct: 50,
         add_card_slugs: ["amex-gold"],
         remove_user_card_ids: ["uc1"],

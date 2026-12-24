@@ -343,6 +343,10 @@ async def test_plan_blocks_one_member_and_allows_the_other(
     plan = mine.json()
     assert plan["member"]["id"] == primary
     assert plan["new_cards_24"] == 5
+    # The first purchase was 61 days ago (62 counting today): under 90, so the plan values
+    # blend in typical spending.
+    assert plan["spending_basis"]["source"] == "blended"
+    assert plan["spending_basis"]["logged_days"] == 62
     assert "Not financial advice" in plan["disclaimers"][0]
     double = next(c for c in plan["candidates"] if c["card"]["slug"] == "other-double")
     assert double["status"] == "blocked"

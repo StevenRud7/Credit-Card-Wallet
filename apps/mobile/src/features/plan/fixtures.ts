@@ -93,6 +93,13 @@ export const plan: S["PlanResponse"] = {
   pause_starts_on: "2027-03-01",
   pause_ends_on: "2027-09-01",
   yearly_spend_cents: 2400000,
+  spending_basis: {
+    source: "transactions",
+    logged_days: 365,
+    logged_weight_pct: "100",
+    full_confidence_days: 90,
+    typical_source: null,
+  },
   new_cards_24: 3,
   profile,
   notes: [],

@@ -86,6 +86,7 @@ describe("CompareScreen", () => {
 
     await waitFor(() => {
       expect(fitBodies(calls)).toContainEqual({
+        basis: "auto",
         usage_pct: 50,
         profile: { dining: 120000 },
         card_slugs: ["chase-sapphire-preferred", "chase-freedom-unlimited"],
@@ -116,6 +117,7 @@ describe("CompareScreen", () => {
     await renderScreen({ compare: CompareScreen }, { initialUrl: "/compare" });
     await waitFor(() => {
       expect(fitBodies(calls)).toContainEqual({
+        basis: "auto",
         usage_pct: 50,
         card_slugs: ["chase-sapphire-preferred", "amex-gold"],
       });

@@ -2459,6 +2459,33 @@ export interface components {
             /** Description */
             description: string | null;
         };
+        /** CategoryRate */
+        CategoryRate: {
+            category: components["schemas"]["CategoryRef"];
+            /**
+             * Spend Cents
+             * @description Your spending here over the period (spending basis).
+             */
+            spend_cents: number;
+            candidate: components["schemas"]["RateCard"];
+            /** @description Your best open card here; null: no cards. */
+            your_best: components["schemas"]["RateCard"] | null;
+            /**
+             * Edge Cents Per Dollar
+             * @description Candidate minus your best, per $1.
+             */
+            edge_cents_per_dollar: string;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "better" | "same" | "worse";
+            /**
+             * Gain Cents
+             * @description Yearly value it adds here on your spending (cap-aware).
+             */
+            gain_cents: number;
+        };
         /** CategoryRef */
         CategoryRef: {
             /** Slug */
@@ -3136,6 +3163,13 @@ export interface components {
              */
             member_id?: string | null;
             /**
+             * Basis
+             * @description auto: until about 3 months of spending are logged, blend in a typical U.S. household's spending so card rates still count. logged: only your own spending.
+             * @default auto
+             * @enum {string}
+             */
+            basis: "auto" | "logged";
+            /**
              * Card Slugs
              * @description Catalog card slugs.
              */
@@ -3163,7 +3197,8 @@ export interface components {
              * Spending Source
              * @enum {string}
              */
-            spending_source: "transactions" | "profile";
+            spending_source: "transactions" | "blended" | "typical" | "profile";
+            spending_basis: components["schemas"]["SpendingBasisOut"];
             /**
              * Spend Cents
              * @description Purchases analyzed over the period.
@@ -3228,6 +3263,17 @@ export interface components {
             pooling_unlocks: components["schemas"]["PoolingChange"][];
             /** Reasons */
             reasons: string[];
+            /**
+             * Rates
+             * @description Every compared category, the same list for each card in the request: your spending first, then the biggest edge.
+             */
+            rates: components["schemas"]["CategoryRate"][];
+            rate_overlap: components["schemas"]["RateOverlap"];
+            /**
+             * Highlights
+             * @description Top gains, each naming your card it beats.
+             */
+            highlights: string[];
         };
         /** HealthResponse */
         HealthResponse: {
@@ -4055,6 +4101,8 @@ export interface components {
             pause_ends_on: string | null;
             /** Yearly Spend Cents */
             yearly_spend_cents: number;
+            /** @description Which spending values are based on (typical spending while little is logged). */
+            spending_basis: components["schemas"]["SpendingBasisOut"];
             /**
              * New Cards 24
              * @description Personal cards opened in the last 24 months.
@@ -4435,6 +4483,55 @@ export interface components {
         QuickAddResponse: {
             /** Presets */
             presets: components["schemas"]["QuickAddOut"][];
+        };
+        /** RateCard */
+        RateCard: {
+            /**
+             * User Card Id
+             * @description Your wallet card id; null for the candidate.
+             */
+            user_card_id: string | null;
+            /** Name */
+            name: string;
+            program: components["schemas"]["ProgramRef"];
+            /**
+             * Cents Per Dollar
+             * @description Value per $1 spent, in cents (5 = 5%).
+             */
+            cents_per_dollar: string;
+            /**
+             * Multiplier
+             * @description Points or percent per $1, e.g. '5' for 5x / 5%.
+             */
+            multiplier: string;
+            /**
+             * Kind
+             * @description The rule behind the rate; base = the card's everywhere rate.
+             * @enum {string}
+             */
+            kind: "base" | "category" | "merchant" | "portal" | "rotating" | "choice";
+            /**
+             * Reasons
+             * @description Rate details: caps, rotating quarter, choice pick.
+             */
+            reasons: string[];
+        };
+        /** RateOverlap */
+        RateOverlap: {
+            /**
+             * Better
+             * @description Categories where it earns more than your best card.
+             */
+            better: number;
+            /** Same */
+            same: number;
+            /** Worse */
+            worse: number;
+            /**
+             * Overlap Pct
+             * @description Share of categories where it doesn't beat your cards.
+             */
+            overlap_pct: string;
         };
         /** RecoveryCodesResponse */
         RecoveryCodesResponse: {
@@ -4878,6 +4975,35 @@ export interface components {
              */
             kind: "issuer_page" | "upstream_dataset" | "press_release" | "user_report" | "reference_page";
         };
+        /** SpendingBasisOut */
+        SpendingBasisOut: {
+            /**
+             * Source
+             * @description transactions: your logged spending. blended: yours plus typical spending (little logged yet). typical: typical spending (nothing logged). profile: amounts you entered.
+             * @enum {string}
+             */
+            source: "transactions" | "blended" | "typical" | "profile";
+            /**
+             * Logged Days
+             * @description Days of logged spending in the last 12 months.
+             */
+            logged_days: number;
+            /**
+             * Logged Weight Pct
+             * @description Share of the values from your own spending.
+             */
+            logged_weight_pct: string;
+            /**
+             * Full Confidence Days
+             * @description Logged days after which only yours is used.
+             */
+            full_confidence_days: number;
+            /**
+             * Typical Source
+             * @description Where typical spending comes from.
+             */
+            typical_source: string | null;
+        };
         /** TokenRequest */
         TokenRequest: {
             /** Token */
@@ -5247,6 +5373,13 @@ export interface components {
              * @description Defaults to your primary member.
              */
             member_id?: string | null;
+            /**
+             * Basis
+             * @description auto: until about 3 months of spending are logged, blend in a typical U.S. household's spending so card rates still count. logged: only your own spending.
+             * @default auto
+             * @enum {string}
+             */
+            basis: "auto" | "logged";
             /** Add Card Slugs */
             add_card_slugs?: string[];
             /**
@@ -5277,7 +5410,8 @@ export interface components {
              * Spending Source
              * @enum {string}
              */
-            spending_source: "transactions" | "profile";
+            spending_source: "transactions" | "blended" | "typical" | "profile";
+            spending_basis: components["schemas"]["SpendingBasisOut"];
             /** Spend Cents */
             spend_cents: number;
             /** Usage Pct */

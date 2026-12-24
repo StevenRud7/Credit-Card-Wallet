@@ -12,13 +12,17 @@ from fastapi import APIRouter, Query
 from app.auth.dependencies import CurrentUserDep
 from app.content import disclaimers
 from app.db.session import DbSession
+from app.domain import compare as cmp
 from app.domain import fit as f
+from app.domain.spending_basis import FULL_CONFIDENCE_DAYS, SpendingBasis
+from app.domain.typical_spending import TYPICAL_SOURCE
 from app.domain.valuation import effective_cpp
 from app.errors import ProblemError
 from app.schemas.catalog import CategoryRef, HouseholdSharing
 from app.schemas.recommendations import (
     CandidateCard,
     CategoryGain,
+    CategoryRate,
     CategoryShare,
     EcosystemCard,
     EcosystemLink,
@@ -30,6 +34,9 @@ from app.schemas.recommendations import (
     FitResult,
     PoolingChange,
     ProgramRef,
+    RateCard,
+    RateOverlap,
+    SpendingBasisOut,
     WalletTotals,
     WhatIfCard,
     WhatIfRequest,
@@ -114,6 +121,50 @@ def _totals(s: f.WalletSummary) -> WalletTotals:
     )
 
 
+def _basis(setup: Setup) -> SpendingBasisOut:
+    return spending_basis_out(setup.basis)
+
+
+def spending_basis_out(b: SpendingBasis) -> SpendingBasisOut:
+    """The spending basis for responses (also used by the planner)."""
+    return SpendingBasisOut(
+        source=b.source,
+        logged_days=b.logged_days,
+        logged_weight_pct=_pct((b.logged_weight * 100).quantize(Decimal("0.01"))),
+        full_confidence_days=FULL_CONFIDENCE_DAYS,
+        typical_source=TYPICAL_SOURCE if b.uses_typical else None,
+    )
+
+
+def _rate_card(r: cmp.Rate, setup: Setup) -> RateCard:
+    return RateCard(
+        user_card_id=r.user_card_id,
+        name=r.card_name,
+        program=_program(r.program, setup),
+        cents_per_dollar=_pct(r.cents_per_dollar.quantize(Decimal("0.01"))),
+        multiplier=_pct(r.multiplier.quantize(Decimal("0.01"))),
+        kind=r.kind,
+        reasons=list(r.reasons),
+    )
+
+
+def _rates(
+    comparison: cmp.RateComparison, gains: dict[str, Decimal], setup: Setup
+) -> list[CategoryRate]:
+    return [
+        CategoryRate(
+            category=_category(row.category, setup),
+            spend_cents=row.spend_cents,
+            candidate=_rate_card(row.candidate, setup),
+            your_best=_rate_card(row.your_best, setup) if row.your_best is not None else None,
+            edge_cents_per_dollar=_pct(row.edge_cents_per_dollar.quantize(Decimal("0.01"))),
+            verdict=row.verdict,
+            gain_cents=cents(gains.get(row.category, Decimal(0))),
+        )
+        for row in comparison.rows
+    ]
+
+
 def _member(setup: Setup) -> MemberRef:
     return MemberRef(id=setup.member.id, name=setup.member.name)
 
@@ -132,6 +183,7 @@ async def post_fit(user: CurrentUserDep, session: DbSession, body: FitRequest) -
             profile=body.profile,
             usage_pct=body.usage_pct,
             member_id=body.member_id,
+            blend=body.basis == "auto",
         )
     except RecommendationError as exc:
         raise _problem(exc) from exc
@@ -143,7 +195,8 @@ async def post_fit(user: CurrentUserDep, session: DbSession, body: FitRequest) -
         period_start=start,
         period_end=end,
         member=_member(setup),
-        spending_source="profile" if setup.profile is not None else "transactions",
+        spending_source=setup.basis.source,
+        spending_basis=_basis(setup),
         spend_cents=first.after_simulation.purchases_cents if first else 0,
         usage_pct=_pct(body.usage_pct),
         results=[
@@ -174,6 +227,14 @@ async def post_fit(user: CurrentUserDep, session: DbSession, body: FitRequest) -
                 new_programs=[_program(p, setup) for p in r.fit.new_programs],
                 pooling_unlocks=_pooling(r.fit.pooling_unlocks, setup),
                 reasons=list(r.reasons),
+                rates=_rates(r.rates, {c.category: c.gain_cents for c in r.categories}, setup),
+                rate_overlap=RateOverlap(
+                    better=r.rates.better,
+                    same=r.rates.same,
+                    worse=r.rates.worse,
+                    overlap_pct=str(r.rates.overlap_pct),
+                ),
+                highlights=list(r.fit.highlights),
             )
             for r in report.results
         ],
@@ -194,6 +255,7 @@ async def post_what_if(
             profile=body.profile,
             usage_pct=body.usage_pct,
             member_id=body.member_id,
+            blend=body.basis == "auto",
         )
     except RecommendationError as exc:
         raise _problem(exc) from exc
@@ -236,7 +298,8 @@ async def post_what_if(
         period_start=w.period_start,
         period_end=setup.today,
         member=_member(setup),
-        spending_source="profile" if setup.profile is not None else "transactions",
+        spending_source=setup.basis.source,
+        spending_basis=_basis(setup),
         spend_cents=after_sim.purchases_cents,
         usage_pct=_pct(body.usage_pct),
         before=before,

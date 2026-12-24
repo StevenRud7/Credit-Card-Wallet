@@ -88,6 +88,8 @@ class CandidateValue:
     first_year_fee_cents: int
     benefits_cents: Decimal = Decimal(0)
     bonus: BonusOffer | None = None
+    # Where it earns more than the member's cards, naming them (fit.Fit.highlights).
+    highlights: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -359,6 +361,7 @@ def _why(
     run: _Run, candidate: Candidate, value: CandidateValue, elig: Eligibility, limits: list[Limit]
 ) -> list[str]:
     lines = [f"Adds about {about_usd(value.marginal_rewards_cents)} a year in rewards."]
+    lines += [f"{h}." for h in value.highlights]
     if value.annual_fee_cents == 0 and value.first_year_fee_cents == 0:
         lines.append("No annual fee.")
     elif value.first_year_fee_cents != value.annual_fee_cents:

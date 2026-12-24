@@ -122,6 +122,7 @@ def fit_valuer(
                 household=household,
                 usage_pct=usage_pct,
                 member_id=member_id,
+                highlight_scale=scale,
             )
             bonus = bonus_on(terms, as_of)
             out[slug] = CandidateValue(
@@ -134,6 +135,7 @@ def fit_valuer(
                     if bonus is None
                     else BonusOffer(f.signup_bonus_cents, bonus.min_spend_cents, bonus.window_days)
                 ),
+                highlights=f.highlights[:2],
             )
         memo[picked] = out
         return out

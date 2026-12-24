@@ -243,7 +243,7 @@ async def test_requires_sign_in(world: World) -> None:
 
 
 async def test_fit_on_transactions(world: World) -> None:
-    resp = await world.post("fit", {"card_slugs": ["dining-card"]})
+    resp = await world.post("fit", {"card_slugs": ["dining-card"], "basis": "logged"})
     assert resp.status_code == 200, resp.text
     body = resp.json()
     assert body["spending_source"] == "transactions"
@@ -266,12 +266,20 @@ async def test_fit_on_transactions(world: World) -> None:
         2500,
     )
     assert dining["best_before"] == "Flat Card"
-    assert any(r.startswith("Adds value on Dining (") for r in result["reasons"])
+    # The highlight names the card it beats: 3x at 1.25 vs 1x at 1.25 cents. Cash Card
+    # (1% pooled into Test Points through Sam's premium card) ties Flat Card; ties go by name.
+    assert result["highlights"] == [
+        "Dining: 3.75¢ per $1 vs 1.25¢ on your Cash Card (about +$25 a year on your spending)"
+    ]
+    assert result["highlights"][0] in result["reasons"]
+    assert body["spending_basis"]["source"] == "transactions"
     assert len(body["disclaimers"]) == 2
 
 
 async def test_fit_values_match_the_engine(world: World, session: AsyncSession) -> None:
-    body = (await world.post("fit", {"card_slugs": ["dining-card"], "usage_pct": 80})).json()
+    body = (
+        await world.post("fit", {"card_slugs": ["dining-card"], "usage_pct": 80, "basis": "logged"})
+    ).json()
     wallet = await load_wallet(session, world.alice)
     ctx = await load_context(session, world.alice)
     terms = (await load_card_terms(session, [world.cards["dining-card"].id]))[
@@ -339,7 +347,10 @@ async def test_unverified_candidate_is_named(world: World) -> None:
 async def test_member_scoping(world: World) -> None:
     # Sam: only Sam's card and Sam's spending ($200 dining).
     body = (
-        await world.post("fit", {"card_slugs": ["dining-card"], "member_id": str(world.sam)})
+        await world.post(
+            "fit",
+            {"card_slugs": ["dining-card"], "member_id": str(world.sam), "basis": "logged"},
+        )
     ).json()
     assert body["member"]["name"] == "Sam"
     assert body["spend_cents"] == 20_000
@@ -369,6 +380,7 @@ async def test_what_if_add_and_remove(world: World, session: AsyncSession) -> No
         {
             "add_card_slugs": ["dining-card"],
             "remove_user_card_ids": [str(world.wallet["flat-card"])],
+            "basis": "logged",
         },
     )
     assert resp.status_code == 200, resp.text
@@ -395,6 +407,67 @@ async def test_what_if_add_and_remove(world: World, session: AsyncSession) -> No
     assert statuses == {"flat-card": "removed", "cash-card": "kept", "dining-card": "added"}
     assert body["overlap_pct"] == str(expected.overlap_pct)
     assert body["reasons"][0].startswith("Yearly rewards")
+
+
+async def test_little_logged_spending_blends_in_typical_spending(world: World) -> None:
+    # Alice's first purchase was 50 days ago: 51 days counting today, 51/90 of the values.
+    body = (await world.post("fit", {"card_slugs": ["dining-card"]})).json()
+    basis = body["spending_basis"]
+    assert body["spending_source"] == basis["source"] == "blended"
+    assert (basis["logged_days"], basis["logged_weight_pct"]) == (51, "56.67")
+    assert basis["full_confidence_days"] == 90
+    assert basis["typical_source"].startswith("U.S. BLS Consumer Expenditure Surveys")
+    logged = (await world.post("fit", {"card_slugs": ["dining-card"], "basis": "logged"})).json()
+    # Typical dining and the rest add value the 50 logged days alone don't show.
+    assert (
+        body["results"][0]["marginal_rewards_cents"]
+        > logged["results"][0]["marginal_rewards_cents"]
+    )
+    # The what-if uses the same basis.
+    what = (await world.post("what-if", {"add_card_slugs": ["dining-card"]})).json()
+    assert what["spending_basis"]["source"] == "blended"
+
+
+async def test_rates_compare_each_category_with_your_best_card(world: World) -> None:
+    body = (
+        await world.post("fit", {"card_slugs": ["dining-card", "premium-card"], "basis": "logged"})
+    ).json()
+    first, second = body["results"]
+    # The same categories, in the same order, for both cards.
+    assert [r["category"]["slug"] for r in first["rates"]] == [
+        r["category"]["slug"] for r in second["rates"]
+    ]
+    dining = next(r for r in first["rates"] if r["category"]["slug"] == "dining")
+    assert dining["candidate"]["cents_per_dollar"] == "3.75"
+    assert dining["candidate"]["multiplier"] == "3"
+    assert dining["candidate"]["user_card_id"] is None
+    assert dining["candidate"]["kind"] == "category"
+    assert dining["your_best"]["name"] == "Cash Card"  # ties Flat Card at 1.25; by name
+    assert dining["your_best"]["cents_per_dollar"] == "1.25"
+    assert dining["your_best"]["user_card_id"] == str(world.wallet["cash-card"])
+    assert (dining["edge_cents_per_dollar"], dining["verdict"]) == ("2.5", "better")
+    assert (dining["spend_cents"], dining["gain_cents"]) == (100_000, 2500)
+    # Spending first: dining ($1,000), then groceries ($500).
+    assert [r["category"]["slug"] for r in first["rates"][:2]] == ["dining", "groceries"]
+    groceries = first["rates"][1]
+    assert (groceries["verdict"], groceries["gain_cents"]) == ("same", 0)
+    overlap = first["rate_overlap"]
+    assert overlap["better"] == 1
+    assert overlap["better"] + overlap["same"] + overlap["worse"] == len(first["rates"])
+    # premium-card: 1x Test Points, the same as your cards everywhere.
+    assert second["rate_overlap"]["better"] == 0
+    assert second["rate_overlap"]["overlap_pct"] == "100.00"
+    assert second["highlights"] == []
+
+
+async def test_nothing_logged_uses_typical_spending(world: World) -> None:
+    # Bob logged nothing: values come from typical spending, so the 3x dining card adds value.
+    body = (await world.post("fit", {"card_slugs": ["dining-card"]}, who="bob")).json()
+    assert body["spending_basis"]["source"] == "typical"
+    assert body["spending_basis"]["logged_days"] == 0
+    result = body["results"][0]
+    assert result["marginal_rewards_cents"] > 0
+    assert result["highlights"][0].startswith("Dining: 3.75¢ per $1 vs 1.25¢ on your Flat Card")
 
 
 async def test_what_if_with_no_changes(world: World) -> None:

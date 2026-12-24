@@ -41,6 +41,7 @@ from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 from app.domain.best_card import format_usd
+from app.domain.compare import rate_highlights
 from app.domain.credits import DEFAULT_USAGE_PCT, expected_yearly_benefits_cents
 from app.domain.earn import earning_program, fmt_multiplier
 from app.domain.fees import fee_terms_on, ongoing_fee_cents
@@ -403,6 +404,9 @@ class Fit:
     first_year_fee_cents: int
     reasons: tuple[str, ...]
     what_if: WhatIf = field(repr=False, compare=False)
+    # The categories that gain most, each against the member's best card there
+    # (compare.rate_highlights); also in `reasons`.
+    highlights: tuple[str, ...] = ()
 
     @property
     def steady_state_net_cents(self) -> Decimal:
@@ -462,8 +466,10 @@ def fit(
     household: Sequence[WalletCard] = (),
     usage_pct: Decimal = DEFAULT_USAGE_PCT,
     member_id: str | None = None,
+    highlight_scale: Decimal = Decimal(1),
 ) -> Fit:
-    """How `candidate` fits the wallet (see the module docstring)."""
+    """How `candidate` fits the wallet (see the module docstring). `highlight_scale` turns
+    the period's category gains into yearly ones in the highlights (the planner's scale)."""
     w = what_if(
         wallet,
         ctx,
@@ -505,12 +511,22 @@ def fit(
     )
 
     steady = marginal - fee
+    highlights = rate_highlights(
+        candidate,
+        wallet,
+        ctx,
+        as_of,
+        [(c.category, c.gain_cents * highlight_scale) for c in w.new_categories],
+        household=household,
+        member_id=member_id if member_id is not None else _common_member(wallet),
+    )
     reasons = [
         f"Beats your current best card on {HUNDRED - w.overlap_pct}% of your spending "
-        f"(overlap {w.overlap_pct}%)"
+        f"(overlap {w.overlap_pct}%)",
+        *highlights,
     ]
-    if w.new_categories:
-        reasons.append(_category_line(w.new_categories, "Adds value", ctx))
+    if len(w.new_categories) > len(highlights):
+        reasons.append(_category_line(w.new_categories[len(highlights) :], "Also adds value", ctx))
     for slug in w.new_programs:
         reasons.append(f"New program: {_program_name(slug, ctx)}")
     for p in w.pooling_changes:
@@ -566,4 +582,5 @@ def fit(
         first_year_fee_cents=first_fee,
         reasons=tuple(reasons),
         what_if=w,
+        highlights=highlights,
     )

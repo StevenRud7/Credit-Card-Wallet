@@ -7690,6 +7690,62 @@
         ],
         "title": "CategoryInfo"
       },
+      "CategoryRate": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "spend_cents": {
+            "type": "integer",
+            "title": "Spend Cents",
+            "description": "Your spending here over the period (spending basis)."
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/RateCard"
+          },
+          "your_best": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RateCard"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Your best open card here; null: no cards."
+          },
+          "edge_cents_per_dollar": {
+            "type": "string",
+            "title": "Edge Cents Per Dollar",
+            "description": "Candidate minus your best, per $1."
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "better",
+              "same",
+              "worse"
+            ],
+            "title": "Verdict"
+          },
+          "gain_cents": {
+            "type": "integer",
+            "title": "Gain Cents",
+            "description": "Yearly value it adds here on your spending (cap-aware)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "spend_cents",
+          "candidate",
+          "your_best",
+          "edge_cents_per_dollar",
+          "verdict",
+          "gain_cents"
+        ],
+        "title": "CategoryRate"
+      },
       "CategoryRef": {
         "properties": {
           "slug": {
@@ -9211,6 +9267,16 @@
             "title": "Member Id",
             "description": "Defaults to your primary member."
           },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "logged"
+            ],
+            "title": "Basis",
+            "description": "auto: until about 3 months of spending are logged, blend in a typical U.S. household's spending so card rates still count. logged: only your own spending.",
+            "default": "auto"
+          },
           "card_slugs": {
             "items": {
               "type": "string"
@@ -9252,9 +9318,14 @@
             "type": "string",
             "enum": [
               "transactions",
+              "blended",
+              "typical",
               "profile"
             ],
             "title": "Spending Source"
+          },
+          "spending_basis": {
+            "$ref": "#/components/schemas/SpendingBasisOut"
           },
           "spend_cents": {
             "type": "integer",
@@ -9287,6 +9358,7 @@
           "period_end",
           "member",
           "spending_source",
+          "spending_basis",
           "spend_cents",
           "usage_pct",
           "results",
@@ -9380,6 +9452,25 @@
             },
             "type": "array",
             "title": "Reasons"
+          },
+          "rates": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryRate"
+            },
+            "type": "array",
+            "title": "Rates",
+            "description": "Every compared category, the same list for each card in the request: your spending first, then the biggest edge."
+          },
+          "rate_overlap": {
+            "$ref": "#/components/schemas/RateOverlap"
+          },
+          "highlights": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Highlights",
+            "description": "Top gains, each naming your card it beats."
           }
         },
         "type": "object",
@@ -9398,7 +9489,10 @@
           "categories",
           "new_programs",
           "pooling_unlocks",
-          "reasons"
+          "reasons",
+          "rates",
+          "rate_overlap",
+          "highlights"
         ],
         "title": "FitResult"
       },
@@ -11436,6 +11530,10 @@
             "type": "integer",
             "title": "Yearly Spend Cents"
           },
+          "spending_basis": {
+            "$ref": "#/components/schemas/SpendingBasisOut",
+            "description": "Which spending values are based on (typical spending while little is logged)."
+          },
           "new_cards_24": {
             "type": "integer",
             "title": "New Cards 24",
@@ -11468,6 +11566,7 @@
           "pause_starts_on",
           "pause_ends_on",
           "yearly_spend_cents",
+          "spending_basis",
           "new_cards_24",
           "profile",
           "notes",
@@ -12467,6 +12566,101 @@
           "presets"
         ],
         "title": "QuickAddResponse"
+      },
+      "RateCard": {
+        "properties": {
+          "user_card_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Card Id",
+            "description": "Your wallet card id; null for the candidate."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "program": {
+            "$ref": "#/components/schemas/ProgramRef"
+          },
+          "cents_per_dollar": {
+            "type": "string",
+            "title": "Cents Per Dollar",
+            "description": "Value per $1 spent, in cents (5 = 5%)."
+          },
+          "multiplier": {
+            "type": "string",
+            "title": "Multiplier",
+            "description": "Points or percent per $1, e.g. '5' for 5x / 5%."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "base",
+              "category",
+              "merchant",
+              "portal",
+              "rotating",
+              "choice"
+            ],
+            "title": "Kind",
+            "description": "The rule behind the rate; base = the card's everywhere rate."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Rate details: caps, rotating quarter, choice pick."
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_card_id",
+          "name",
+          "program",
+          "cents_per_dollar",
+          "multiplier",
+          "kind",
+          "reasons"
+        ],
+        "title": "RateCard"
+      },
+      "RateOverlap": {
+        "properties": {
+          "better": {
+            "type": "integer",
+            "title": "Better",
+            "description": "Categories where it earns more than your best card."
+          },
+          "same": {
+            "type": "integer",
+            "title": "Same"
+          },
+          "worse": {
+            "type": "integer",
+            "title": "Worse"
+          },
+          "overlap_pct": {
+            "type": "string",
+            "title": "Overlap Pct",
+            "description": "Share of categories where it doesn't beat your cards."
+          }
+        },
+        "type": "object",
+        "required": [
+          "better",
+          "same",
+          "worse",
+          "overlap_pct"
+        ],
+        "title": "RateOverlap"
       },
       "RecoveryCodesResponse": {
         "properties": {
@@ -13583,6 +13777,57 @@
         ],
         "title": "SourceSummary"
       },
+      "SpendingBasisOut": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "transactions",
+              "blended",
+              "typical",
+              "profile"
+            ],
+            "title": "Source",
+            "description": "transactions: your logged spending. blended: yours plus typical spending (little logged yet). typical: typical spending (nothing logged). profile: amounts you entered."
+          },
+          "logged_days": {
+            "type": "integer",
+            "title": "Logged Days",
+            "description": "Days of logged spending in the last 12 months."
+          },
+          "logged_weight_pct": {
+            "type": "string",
+            "title": "Logged Weight Pct",
+            "description": "Share of the values from your own spending."
+          },
+          "full_confidence_days": {
+            "type": "integer",
+            "title": "Full Confidence Days",
+            "description": "Logged days after which only yours is used."
+          },
+          "typical_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Typical Source",
+            "description": "Where typical spending comes from."
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "logged_days",
+          "logged_weight_pct",
+          "full_confidence_days",
+          "typical_source"
+        ],
+        "title": "SpendingBasisOut"
+      },
       "TokenRequest": {
         "properties": {
           "token": {
@@ -14594,6 +14839,16 @@
             "title": "Member Id",
             "description": "Defaults to your primary member."
           },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "logged"
+            ],
+            "title": "Basis",
+            "description": "auto: until about 3 months of spending are logged, blend in a typical U.S. household's spending so card rates still count. logged: only your own spending.",
+            "default": "auto"
+          },
           "add_card_slugs": {
             "items": {
               "type": "string"
@@ -14640,9 +14895,14 @@
             "type": "string",
             "enum": [
               "transactions",
+              "blended",
+              "typical",
               "profile"
             ],
             "title": "Spending Source"
+          },
+          "spending_basis": {
+            "$ref": "#/components/schemas/SpendingBasisOut"
           },
           "spend_cents": {
             "type": "integer",
@@ -14730,6 +14990,7 @@
           "period_end",
           "member",
           "spending_source",
+          "spending_basis",
           "spend_cents",
           "usage_pct",
           "before",

@@ -9,7 +9,8 @@ The pure planner (`app.domain.planner`) does the work; this module loads its inp
 - values: fit against EVERY household card (the household's spending is shared; the new
   card belongs to the member, so pooling follows the issuer's household rules), over the
   last 12 months of the household's spending, compacted per month, scaled to a year when
-  there is less.
+  there is less. Until about 3 months are logged, a blend with a typical household's
+  spending is used instead (`domain.spending_basis`), so card rates still count.
 """
 
 from __future__ import annotations
@@ -29,6 +30,8 @@ from app.domain.planner.schedule import (
     DEFAULT_SPACING_DAYS,
 )
 from app.domain.planner.value import compact
+from app.domain.spending_basis import SpendingBasis, spending_basis
+from app.domain.typical_spending import TYPICAL_YEARLY_CENTS
 from app.models import (
     ApplicationHistory,
     Card,
@@ -112,6 +115,7 @@ class PlanResult:
     cards: dict[str, CardInfo]
     # The generic "x/24" count: counted personal cards opened in the last 24 months.
     new_cards_24: int
+    basis: SpendingBasis
 
 
 def _check_text(value: str | None, field: str) -> str | None:
@@ -416,17 +420,30 @@ class PlannerService:
         wallet = await load_wallet(self.session, self.user_id)
         ctx = await load_context(self.session, self.user_id)
         txns = compact(await engine_transactions(self.session, self.user_id, today))
-        spending = p.yearly_spending(txns, None, today)
-        valuer = p.fit_valuer(
-            by_slug,
-            wallet,
-            ctx,
-            today,
-            member_id=str(member.id),
-            transactions=txns,
-            scale=spending.scale,
-            revalue_top=REVALUE_TOP,
-        )
+        basis = spending_basis(txns, today, TYPICAL_YEARLY_CENTS)
+        if basis.profile is not None:
+            spending = p.yearly_spending(None, basis.profile, today)
+            valuer = p.fit_valuer(
+                by_slug,
+                wallet,
+                ctx,
+                today,
+                member_id=str(member.id),
+                profile=basis.profile,
+                revalue_top=REVALUE_TOP,
+            )
+        else:
+            spending = p.yearly_spending(txns, None, today)
+            valuer = p.fit_valuer(
+                by_slug,
+                wallet,
+                ctx,
+                today,
+                member_id=str(member.id),
+                transactions=txns,
+                scale=spending.scale,
+                revalue_top=REVALUE_TOP,
+            )
         result = p.plan(
             candidates=[
                 p.Candidate(
@@ -444,4 +461,4 @@ class PlannerService:
             yearly_spend_cents=spending.yearly_cents,
         )
         count = len(p.new_accounts(history, today, 24, frozenset({p.CardKind.PERSONAL})))
-        return PlanResult(member, profile, result, candidates, count)
+        return PlanResult(member, profile, result, candidates, count, basis)

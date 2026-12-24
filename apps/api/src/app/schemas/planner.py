@@ -6,6 +6,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from app.schemas.recommendations import SpendingBasisOut
 from app.schemas.wallet import MemberRef
 
 ScoreRangeName = Literal["<580", "580-669", "670-739", "740-799", "800+", "unknown"]
@@ -131,6 +132,9 @@ class PlanResponse(BaseModel):
     pause_starts_on: date | None
     pause_ends_on: date | None
     yearly_spend_cents: int
+    spending_basis: SpendingBasisOut = Field(
+        description="Which spending values are based on (typical spending while little is logged)."
+    )
     new_cards_24: int = Field(description="Personal cards opened in the last 24 months.")
     profile: PlannerProfile
     notes: list[str]

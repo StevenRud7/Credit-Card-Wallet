@@ -30,11 +30,14 @@ export interface SpendingInput {
   profile?: Record<string, number>;
   usage_pct: number;
   member_id?: string;
+  /** "auto": blend in typical spending while little is logged (the API's default). */
+  basis: "auto" | "logged";
 }
 
 /** The request fields for a spending state, or a message saying what to fix. */
 export function spendingInput(state: SpendingState): SpendingInput | { error: string } {
   const base: SpendingInput = {
+    basis: "auto",
     usage_pct: state.usagePct,
     ...(state.memberId ? { member_id: state.memberId } : {}),
   };

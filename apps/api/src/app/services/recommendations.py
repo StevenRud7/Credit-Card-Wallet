@@ -4,7 +4,9 @@
 The engine does the work (`domain.fit`, `domain.ecosystem`); this module loads its inputs:
 - the member's wallet cards; other members' cards go in as `household` (pooling only);
 - spending: the member's transactions over the last 12 months, or a spending profile
-  (category slug -> yearly cents) the user enters;
+  (category slug -> yearly cents) the user enters. Fit and what-if use the spending basis
+  (`domain.spending_basis`): until about 3 months are logged, values blend in a typical
+  household's spending so card rates still count (`basis="logged"` turns that off);
 - candidate terms: verified, personal catalog cards only, loaded once per request.
 
 "Today" is the user's own date (their time zone).
@@ -23,8 +25,11 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain import types as d
+from app.domain.compare import RateComparison, compare_rates, rate_categories
 from app.domain.ecosystem import Ecosystem, ecosystem
 from app.domain.fit import Fit, WhatIf, analysis_period, fit, what_if
+from app.domain.spending_basis import SpendingBasis, spending_basis
+from app.domain.typical_spending import TYPICAL_YEARLY_CENTS
 from app.models import (
     Card,
     Category,
@@ -88,6 +93,8 @@ class FitResult:
     fit: Fit
     categories: tuple[CategoryShare, ...]
     reasons: tuple[str, ...]
+    # Rates per category against the member's best card, regardless of spending.
+    rates: RateComparison
 
 
 @dataclass(frozen=True, slots=True)
@@ -104,10 +111,12 @@ class Setup:
     transactions: list[d.Transaction] | None
     profile: dict[str, int] | None
     category_names: dict[str, str]
+    # How the spending above was chosen (a blend is passed on as `profile`).
+    basis: SpendingBasis
 
     @property
     def source(self) -> str:
-        return "profile" if self.profile is not None else "transactions"
+        return self.basis.source
 
 
 @dataclass(frozen=True, slots=True)
@@ -210,7 +219,10 @@ class RecommendationService:
             )
         return out
 
-    async def _setup(self, member_id: UUID | None, profile: Mapping[str, int] | None) -> Setup:
+    async def _setup(
+        self, member_id: UUID | None, profile: Mapping[str, int] | None, *, blend: bool = False
+    ) -> Setup:
+        """`blend`: use the spending basis (typical spending while little is logged)."""
         member = await self._member(member_id)
         today = await self._today()
         categories = dict((await self.session.execute(select(Category.slug, Category.name))).all())
@@ -239,6 +251,11 @@ class RecommendationService:
         if clean_profile is None:
             start, end = analysis_period(today)
             transactions = await self._member_transactions(member.id, start, end)
+        basis = spending_basis(transactions, today, TYPICAL_YEARLY_CENTS, profile=clean_profile)
+        if not blend and basis.uses_typical:
+            basis = SpendingBasis("transactions", basis.logged_days, Decimal(1), None)
+        if basis.uses_typical:
+            transactions, clean_profile = None, basis.profile
         return Setup(
             today=today,
             member=member,
@@ -249,6 +266,7 @@ class RecommendationService:
             transactions=transactions,
             profile=clean_profile,
             category_names=categories,
+            basis=basis,
         )
 
     async def _candidates(self, slugs: Sequence[str]) -> list[tuple[CatalogInfo, d.CardTerms]]:
@@ -306,12 +324,14 @@ class RecommendationService:
         profile: Mapping[str, int] | None,
         usage_pct: Decimal,
         member_id: UUID | None,
+        blend: bool = True,
     ) -> FitReport:
         if not slugs:
             raise RecommendationError(422, "Choose at least one card.")
-        setup = await self._setup(member_id, profile)
+        setup = await self._setup(member_id, profile, blend=blend)
         candidates = await self._candidates(slugs)
-        results: list[FitResult] = []
+        member = str(setup.member.id)
+        fits: list[tuple[CatalogInfo, d.CardTerms, Fit, tuple[CategoryShare, ...]]] = []
         for info, terms in candidates:
             try:
                 f = fit(
@@ -327,14 +347,42 @@ class RecommendationService:
                 )
             except ValueError as exc:
                 raise RecommendationError(422, str(exc)) from exc
-            results.append(
-                FitResult(
-                    card=info,
-                    fit=f,
-                    categories=_category_shares(f.what_if, setup),
-                    reasons=f.reasons,
-                )
+            fits.append((info, terms, f, _category_shares(f.what_if, setup)))
+        # One category list for every candidate, so two cards line up row by row.
+        spend: dict[str, int] = defaultdict(int)
+        for _, _, _, shares in fits[:1]:
+            for c in shares:
+                spend[c.category] += c.spend_cents
+        top_level = sorted(
+            (c for c, parent in setup.ctx.category_parents.items() if parent is None),
+            key=lambda c: setup.category_names.get(c, c),
+        )
+        categories = rate_categories(
+            top_level,
+            [terms for _, terms, _, _ in fits],
+            setup.wallet,
+            setup.today,
+            spent=sorted(c for c, v in spend.items() if v > 0),
+        )
+        results = [
+            FitResult(
+                card=info,
+                fit=f,
+                categories=shares,
+                reasons=f.reasons,
+                rates=compare_rates(
+                    terms,
+                    setup.wallet,
+                    setup.ctx,
+                    setup.today,
+                    categories,
+                    spend=spend,
+                    household=setup.household,
+                    member_id=member,
+                ),
             )
+            for info, terms, f, shares in fits
+        ]
         return FitReport(setup=setup, results=results)
 
     # ---- what-if ----
@@ -347,8 +395,9 @@ class RecommendationService:
         profile: Mapping[str, int] | None,
         usage_pct: Decimal,
         member_id: UUID | None,
+        blend: bool = True,
     ) -> WhatIfReport:
-        setup = await self._setup(member_id, profile)
+        setup = await self._setup(member_id, profile, blend=blend)
         candidates = await self._candidates(add)
         own = {w.id for w in setup.wallet}
         removed = [str(r) for r in dict.fromkeys(remove)]

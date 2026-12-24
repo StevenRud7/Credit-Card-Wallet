@@ -11,7 +11,7 @@ import {
 
 describe("spendingInput", () => {
   it("uses logged spending by default", () => {
-    expect(spendingInput(DEFAULT_SPENDING)).toEqual({ usage_pct: 50 });
+    expect(spendingInput(DEFAULT_SPENDING)).toEqual({ basis: "auto", usage_pct: 50 });
   });
 
   it("turns budget rows into yearly cents, with the member", () => {
@@ -25,7 +25,7 @@ describe("spendingInput", () => {
           { category: "groceries", dollars: "" },
         ],
       }),
-    ).toEqual({ usage_pct: 50, member_id: "m2", profile: { dining: 120000 } });
+    ).toEqual({ basis: "auto", usage_pct: 50, member_id: "m2", profile: { dining: 120000 } });
   });
 
   it("says what to fix", () => {

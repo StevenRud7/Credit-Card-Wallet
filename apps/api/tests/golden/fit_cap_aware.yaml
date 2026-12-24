@@ -62,7 +62,7 @@ expect:
       first_year_net: "53200"
       reasons_include:
         - "Beats your current best card on 40.00% of your spending (overlap 60.00%)"
-        - "Adds value on groceries ($240)"
+        - "groceries: 6¢ per $1 vs 2¢ on your Flat 2% (about +$240 a year on your spending)"
         - "After the $95 annual fee: +$145 a year"
         - "Sign-up bonus worth $250 after $3,000 in 90 days"
         - "First-year fee $0"

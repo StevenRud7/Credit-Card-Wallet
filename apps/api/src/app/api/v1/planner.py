@@ -11,6 +11,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Query, status
 
+from app.api.v1.recommendations import spending_basis_out
 from app.auth.dependencies import CurrentUserDep
 from app.content.disclaimers import NOT_FINANCIAL_ADVICE, VERIFY_WITH_ISSUER
 from app.db.session import DbSession
@@ -198,6 +199,7 @@ async def get_plan(
         pause_starts_on=plan.pause[0] if plan.pause else None,
         pause_ends_on=plan.pause[1] if plan.pause else None,
         yearly_spend_cents=plan.yearly_spend_cents,
+        spending_basis=spending_basis_out(result.basis),
         new_cards_24=result.new_cards_24,
         profile=_profile(result.profile),
         notes=list(plan.notes),

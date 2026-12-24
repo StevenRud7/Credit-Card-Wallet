@@ -17,7 +17,7 @@ from app.schemas.catalog import CategoryRef, HouseholdSharing
 from app.schemas.reports import NamedRef
 from app.schemas.wallet import MemberRef
 
-SpendingSource = Literal["transactions", "profile"]
+SpendingSource = Literal["transactions", "blended", "typical", "profile"]
 
 PROFILE_DESCRIPTION = (
     "Yearly spending by category slug, in cents. Leave out to use your last 12 months of "
@@ -36,6 +36,26 @@ class SpendingInput(BaseModel):
         description="How much of each card's credits you'd realistically use, in percent.",
     )
     member_id: UUID | None = Field(default=None, description="Defaults to your primary member.")
+    basis: Literal["auto", "logged"] = Field(
+        default="auto",
+        description=(
+            "auto: until about 3 months of spending are logged, blend in a typical U.S. "
+            "household's spending so card rates still count. logged: only your own spending."
+        ),
+    )
+
+
+class SpendingBasisOut(BaseModel):
+    source: SpendingSource = Field(
+        description=(
+            "transactions: your logged spending. blended: yours plus typical spending (little "
+            "logged yet). typical: typical spending (nothing logged). profile: amounts you entered."
+        )
+    )
+    logged_days: int = Field(description="Days of logged spending in the last 12 months.")
+    logged_weight_pct: str = Field(description="Share of the values from your own spending.")
+    full_confidence_days: int = Field(description="Logged days after which only yours is used.")
+    typical_source: str | None = Field(description="Where typical spending comes from.")
 
 
 class FitRequest(SpendingInput):
@@ -90,6 +110,35 @@ class PoolingChange(BaseModel):
     extra_cents: int = Field(description="Extra yearly value of the card's points.")
 
 
+class RateCard(BaseModel):
+    user_card_id: str | None = Field(description="Your wallet card id; null for the candidate.")
+    name: str
+    program: ProgramRef
+    cents_per_dollar: str = Field(description="Value per $1 spent, in cents (5 = 5%).")
+    multiplier: str = Field(description="Points or percent per $1, e.g. '5' for 5x / 5%.")
+    kind: Literal["base", "category", "merchant", "portal", "rotating", "choice"] = Field(
+        description="The rule behind the rate; base = the card's everywhere rate."
+    )
+    reasons: list[str] = Field(description="Rate details: caps, rotating quarter, choice pick.")
+
+
+class CategoryRate(BaseModel):
+    category: CategoryRef
+    spend_cents: int = Field(description="Your spending here over the period (spending basis).")
+    candidate: RateCard
+    your_best: RateCard | None = Field(description="Your best open card here; null: no cards.")
+    edge_cents_per_dollar: str = Field(description="Candidate minus your best, per $1.")
+    verdict: Literal["better", "same", "worse"]
+    gain_cents: int = Field(description="Yearly value it adds here on your spending (cap-aware).")
+
+
+class RateOverlap(BaseModel):
+    better: int = Field(description="Categories where it earns more than your best card.")
+    same: int
+    worse: int
+    overlap_pct: str = Field(description="Share of categories where it doesn't beat your cards.")
+
+
 class FitResult(BaseModel):
     card: CandidateCard
     overlap_pct: str = Field(
@@ -110,6 +159,14 @@ class FitResult(BaseModel):
     new_programs: list[ProgramRef]
     pooling_unlocks: list[PoolingChange]
     reasons: list[str]
+    rates: list[CategoryRate] = Field(
+        description=(
+            "Every compared category, the same list for each card in the request: your "
+            "spending first, then the biggest edge."
+        )
+    )
+    rate_overlap: RateOverlap
+    highlights: list[str] = Field(description="Top gains, each naming your card it beats.")
 
 
 class FitResponse(BaseModel):
@@ -118,6 +175,7 @@ class FitResponse(BaseModel):
     period_end: date
     member: MemberRef
     spending_source: SpendingSource
+    spending_basis: SpendingBasisOut
     spend_cents: int = Field(description="Purchases analyzed over the period.")
     usage_pct: str
     results: list[FitResult]
@@ -150,6 +208,7 @@ class WhatIfResponse(BaseModel):
     period_end: date
     member: MemberRef
     spending_source: SpendingSource
+    spending_basis: SpendingBasisOut
     spend_cents: int
     usage_pct: str
     before: WalletTotals

@@ -9,6 +9,43 @@ Newest entries first. Dates are when the research was done.
 
 ---
 
+## 2026-12-24 · Typical household spending (for valuing cards before enough is logged)
+
+**Why:** compare, what-if and the planner value a card's category rates through spending. With little or none logged, a 5%-groceries card looked worthless next to a sign-up bonus. Until 90 days of spending are logged, values now blend the member's own spending (scaled to a year) with a typical U.S. household's (`apps/api/src/app/domain/spending_basis.py`, figures in `domain/typical_spending.py`). The weight is logged days / 90.
+
+**Source:** U.S. BLS Consumer Expenditure Surveys, **2025**, Table 2500 (all consumer units, calendar-year means; released 2026-10-29): https://www.bls.gov/cex/tables/calendar-year/mean/cu-all-detail-2025.xlsx. Average annual expenditures were $81,905 over 137,994 thousand consumer units. Figures are means rounded to whole dollars. I checked the main lines against the downloaded table.
+
+| Category          | Yearly $ | BLS line items                                                                                                                     |
+| ----------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| groceries         | 6,491    | Food at home                                                                                                                       |
+| dining            | 4,142    | Food away from home                                                                                                                |
+| gas               | 2,494    | Gasoline and other fuels (2,503.49) minus EV charging                                                                              |
+| ev_charging       | 10       | Electric vehicle charging                                                                                                          |
+| transit           | 461      | Intracity mass transit, taxi/limousine, intercity bus and train, parking fees, tolls (no cruises or school bus)                    |
+| airfare           | 692      | Airline fares                                                                                                                      |
+| hotels            | 901      | Lodging on out-of-town trips                                                                                                       |
+| car_rental        | 139      | Auto/truck rental                                                                                                                  |
+| streaming         | 227      | Rental, streaming and downloading video, plus streaming and downloading audio                                                      |
+| utilities         | 3,330    | Electricity, natural gas, water and other public services                                                                          |
+| phone_internet    | 2,617    | Telephone services, cable and satellite TV, computer information services                                                          |
+| insurance         | 3,175    | Vehicle, homeowners and tenant's insurance (no health or life insurance)                                                           |
+| drugstores        | 1,183    | Drugs (Rx, OTC, vitamins) plus personal care products (leans high: some are bought at superstores)                                 |
+| personal_care     | 475      | Personal care services                                                                                                             |
+| entertainment     | 696      | Fees and admissions minus club memberships                                                                                         |
+| fitness_clubs     | 283      | Social, recreation and health club memberships (includes social clubs)                                                             |
+| home_improvement  | 658      | DIY goods: maintenance and repair commodities, lawn and garden supplies and equipment, power and hand tools (no contractor work)   |
+| department_stores | 1,650    | Apparel and services (2,010) as a proxy, minus the online share counted below (360)                                                |
+| online_retail     | 932      | **Estimate:** Census Q3 2026 e-commerce share of retail (17.9%) × (apparel + household furnishings + housekeeping supplies, 5,209) |
+| healthcare        | 1,488    | Medical services plus medical supplies (no premiums; drugs are under drugstores)                                                   |
+| education         | 1,583    | Education                                                                                                                          |
+
+- **Rent is left out (0).** The all-household mean ($6,063) includes homeowners and would credit rent-rewards cards (Bilt) to everyone. Rent a member logs always counts.
+- **Online retail** overlaps apparel. Its apparel part (17.9% × $2,010) is taken out of department stores so nothing is counted twice. Census source: https://www.census.gov/retail/ecommerce.html (Q3 2026, released 2026-11-19).
+- **Other** is 0. Base rates are still compared on every category.
+- Users can turn the blend off (`basis: "logged"`) or enter their own yearly amounts (a profile), which are used as given.
+
+---
+
 ## 2026-12-22 · Apple Pay rates and rewards matches (schema additions)
 
 **Schema additions (additive, vision-preserving; flagged):**
