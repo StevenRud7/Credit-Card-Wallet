@@ -3,6 +3,7 @@
  * standing, the loan pause, and the tools (Compare, What if, Browse, Applications,
  * Planner settings). Every recommendation shows its reasons.
  */
+import { basisText } from "@rp/shared/compare";
 import { formatDate, formatUsd } from "@rp/shared/format";
 import {
   HOUSEHOLD_KEY,
@@ -66,6 +67,13 @@ const RULE_TONE: Record<PlanCandidate["status"], Tone> = {
 
 const NOT_NOW_LIMIT = 4;
 
+const SPEND_NOTE: Record<Plan["spending_basis"]["source"], string> = {
+  transactions: "a year, from your spending",
+  blended: "a year, yours plus typical",
+  typical: "a year, typical household",
+  profile: "a year, from your budget",
+};
+
 function one(value: string | string[] | undefined): string {
   return typeof value === "string" ? value : "";
 }
@@ -90,9 +98,12 @@ function Summary({ plan }: { plan: Plan }) {
         <Stat
           label="Spending"
           value={formatUsd(plan.yearly_spend_cents)}
-          note="a year, from your spending"
+          note={SPEND_NOTE[plan.spending_basis.source]}
         />
       </StatRow>
+      <Txt variant="footnote" color="secondaryLabel" style={styles.basis}>
+        {basisText(plan.spending_basis)}
+      </Txt>
       {plan.pause_starts_on && plan.pause_ends_on ? (
         <Section kind="content">
           <View style={styles.pauseHead}>
@@ -536,6 +547,7 @@ export function PlanScreen() {
 }
 
 const styles = StyleSheet.create({
+  basis: { paddingHorizontal: SPACE.xs },
   block: { gap: SPACE.md },
   flex: { flex: 1 },
   statBadge: { marginTop: SPACE.xs },

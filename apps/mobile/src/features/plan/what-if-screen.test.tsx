@@ -1,6 +1,14 @@
 import { fireEvent, screen, waitFor } from "expo-router/testing-library";
 
-import { catalogCard, categories, household, member, totals } from "@/features/plan/fixtures";
+import {
+  blendedBasis,
+  catalogCard,
+  categories,
+  household,
+  loggedBasis,
+  member,
+  totals,
+} from "@/features/plan/fixtures";
 import { WhatIfScreen } from "@/features/plan/what-if-screen";
 import { mockApi, type ApiCall } from "@/test/api-mock";
 import { renderScreen } from "@/test/render";
@@ -37,6 +45,7 @@ const response = {
   period_end: "2026-12-23",
   member,
   spending_source: "transactions",
+  spending_basis: loggedBasis,
   spend_cents: 2400000,
   usage_pct: "50",
   before: totals(48000, 0),
@@ -136,5 +145,31 @@ describe("WhatIfScreen", () => {
       });
     });
     expect(screen.getByLabelText("Double Cash, taken out")).toBeTruthy();
+  });
+
+  it("explains the spending basis and can use only logged spending", async () => {
+    const calls = mockApi({
+      ...routes(),
+      "POST /api/v1/recommendations/what-if": {
+        ...response,
+        spending_source: "blended",
+        spending_basis: blendedBasis,
+      },
+    });
+    await renderScreen({ "what-if": WhatIfScreen }, { initialUrl: "/what-if?add=amex-gold" });
+    expect(
+      await screen.findByText(
+        "Based on 20 days of your spending plus typical U.S. household spending, until you've logged 90 days.",
+      ),
+    ).toBeTruthy();
+    await fireEvent(screen.getByLabelText("Use only my spending"), "valueChange", true);
+    await waitFor(() => {
+      expect(bodies(calls)).toContainEqual({
+        basis: "logged",
+        usage_pct: 50,
+        add_card_slugs: ["amex-gold"],
+        remove_user_card_ids: [],
+      });
+    });
   });
 });

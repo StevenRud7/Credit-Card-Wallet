@@ -21,6 +21,9 @@ describe("PlanScreen", () => {
     expect(screen.getByText("Counts toward Chase's 5/24.")).toBeTruthy();
     expect(screen.getByText("$850.00")).toBeTruthy();
 
+    // Which spending the plan uses.
+    expect(screen.getByText("Based on your last 12 months of spending.")).toBeTruthy();
+
     // The loan pause.
     expect(screen.getByText("Before your mortgage")).toBeTruthy();
 

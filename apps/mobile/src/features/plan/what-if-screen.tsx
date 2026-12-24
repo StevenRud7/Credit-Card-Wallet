@@ -12,6 +12,7 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { CardSearch } from "@/features/plan/card-search";
+import { BasisNote } from "@/features/plan/compare-parts";
 import { Chip, ChipGroup, Figures, Reasons } from "@/features/plan/controls";
 import { useCatalogCards, useWalletCards } from "@/features/plan/data";
 import { DEFAULT_SPENDING, spendingInput, type SpendingState } from "@/features/plan/logic";
@@ -61,13 +62,32 @@ function Change({ cents }: { cents: number }) {
   );
 }
 
-function Results({ data, added }: { data: WhatIf; added: number }) {
+function Results({
+  data,
+  added,
+  spending,
+  onSpendingChange,
+}: {
+  data: WhatIf;
+  added: number;
+  spending: SpendingState;
+  onSpendingChange: (next: SpendingState) => void;
+}) {
   const [view, setView] = useState<Breakdown>("totals");
   const categories = [...data.new_categories, ...data.lost_categories].sort(
     (a, b) => b.gain_cents - a.gain_cents,
   );
+  const noSpending = data.spend_cents === 0;
   return (
     <View style={styles.results} accessibilityLiveRegion="polite">
+      <BasisNote
+        basis={data.spending_basis}
+        logged={spending.logged}
+        onLoggedChange={(logged) => {
+          onSpendingChange({ ...spending, logged });
+        }}
+        usesBudget={spending.source === "profile"}
+      />
       <Section kind="content">
         <Figures
           items={[
@@ -84,11 +104,13 @@ function Results({ data, added }: { data: WhatIf; added: number }) {
             },
             {
               label: "Overlap",
-              value: added > 0 ? `${data.overlap_pct}%` : "–",
+              value: added > 0 && !noSpending ? `${data.overlap_pct}%` : "–",
               note:
-                added > 0
-                  ? "of your spending the added cards don't improve"
-                  : "add a card to see it",
+                added === 0
+                  ? "add a card to see it"
+                  : noSpending
+                    ? "no spending logged yet to overlap"
+                    : "of your spending the added cards don't improve",
             },
             {
               label: "Annual fees",
@@ -357,7 +379,12 @@ export function WhatIfScreen() {
         ) : result.isError ? (
           <ErrorState error={result.error} onRetry={() => void result.refetch()} />
         ) : (
-          <Results data={result.data} added={request.added.length} />
+          <Results
+            data={result.data}
+            added={request.added.length}
+            spending={spending}
+            onSpendingChange={setSpending}
+          />
         )}
       </Screen>
     </>
