@@ -29,6 +29,7 @@ import { StyleSheet, View } from "react-native";
 import { CardArt } from "@/components/card-art";
 import { ReportSheet } from "@/features/catalog/report-sheet";
 import { RatePill } from "@/features/cards/form";
+import { ComparedWithYours } from "@/features/plan/compared-with-yours";
 import { api } from "@/lib/api";
 import { CATALOG_KEY } from "@/lib/keys";
 import { Badge } from "@/ui/badge";
@@ -241,6 +242,8 @@ function Body({ card, disclaimer }: { card: Detail; disclaimer: string }) {
           );
         })}
       </Section>
+
+      <ComparedWithYours slug={card.slug} name={card.name} />
 
       {card.choice_options.length > 0 ? (
         <Section title="Your choice category" kind="content">
