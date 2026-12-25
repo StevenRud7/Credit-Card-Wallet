@@ -244,6 +244,8 @@ Scope and choices (approved 2026-12-22): everything that runs in **Expo Go**, wi
 - **Mobile:** the same compare, two-card screen (`/compare?card=a&vs=b`) and "Compared with your cards" on card detail.
 - **Fixes:** card tab bars no longer show a pointless vertical scrollbar (also Settings and Spending); Expo Go blank screen (an unreachable API address now resolves to the Expo host automatically, with a Connecting screen and an 8 s health timeout); `unstable_settings.anchor` replaces the deprecated `initialRouteName`.
 - **Apple Pay on bills:** categories gain `apple_pay_accepted` (migration 0012). Apple Card's Apple Pay rates skip Utilities, Phone/internet, Insurance, Rent and mortgage and Education, so 1% applies there (DATA_DECISIONS.md).
+- **Apple Pay per purchase:** `transactions.paid_with_apple_pay` (migration 0013; true/false, null = the card's setting) and `CategoryInfo.apple_pay_accepted`. Web and mobile forms ask on cards with Apple Pay rates and explain bills. **Flagged schema addition**, vision-preserving.
+- **Mobile fixes and polish (2026-12-25):** API middleware no longer breaks every request in Expo Go; the launch check shows why it failed; Discard closes form sheets (it looped); card art draws its gradient natively with a solid fallback (thumbnails use no Skia), so cards always show; Settings > Appearance (System/Light/Dark); Plan shows Compare, Two cards, What if and Browse as tiles up top; unused code removed.
 - **Not done (optional):** a `basis` query on GET /planner, so Recommended could offer "Use only my spending" too.
 
 ## Phase 1: MVP (✅ complete, 2026-12-13)
