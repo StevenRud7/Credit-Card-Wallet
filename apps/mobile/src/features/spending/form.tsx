@@ -4,7 +4,7 @@
  * a card chooser drawn with our card art, an action chip, and the sheet toolbar with its
  * discard guard. Candidates for src/ui once another area needs them.
  */
-import { Stack, useNavigation, usePreventRemove, useRouter } from "expo-router";
+import { Stack, usePreventRemove, useRouter } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 
@@ -189,14 +189,16 @@ export function confirmDiscard(onDiscard: () => void) {
  */
 export function useSheetGuard(dirty: boolean) {
   const router = useRouter();
-  const navigation = useNavigation();
+  // Set after a save or a confirmed Discard: the guard turns off first, then the sheet
+  // closes. (Re-dispatching the blocked action instead was blocked again, so Discard
+  // just re-asked forever.)
   const [done, setDone] = useState(false);
   useEffect(() => {
     if (done && router.canGoBack()) router.back();
   }, [done, router]);
-  usePreventRemove(dirty && !done, ({ data }) => {
+  usePreventRemove(dirty && !done, () => {
     confirmDiscard(() => {
-      navigation.dispatch(data.action);
+      setDone(true);
     });
   });
   return {

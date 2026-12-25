@@ -431,7 +431,15 @@ function buildTheme({ issuer, color, name, annualFeeCents, tier }: ThemeInput): 
 // ---- CSS ----
 
 /** The card's CSS background: sheen, glows, (brushed streaks,) base gradient. */
-export function themeBackground(theme: CardTheme): string {
+/**
+ * The card's CSS background layers. `metalStreaks: false` leaves out the brushed-metal
+ * repeating gradient, for renderers without repeating gradients (React Native draws the
+ * streaks separately).
+ */
+export function themeBackground(
+  theme: CardTheme,
+  { metalStreaks = true }: { metalStreaks?: boolean } = {},
+): string {
   const layers: string[] = [
     `linear-gradient(115deg, transparent 28%, ${rgba(WHITE, theme.sheenAlpha)} 46%, transparent 62%)`,
     ...theme.glows.map(
@@ -439,7 +447,7 @@ export function themeBackground(theme: CardTheme): string {
         `radial-gradient(ellipse at ${g.x}% ${g.y}%, ${rgba(g.color, g.alpha)} 0%, transparent 62%)`,
     ),
   ];
-  if (theme.material === "metal") {
+  if (theme.material === "metal" && metalStreaks) {
     const a = (theme.sheenAlpha / 2).toFixed(3);
     layers.push(
       `repeating-linear-gradient(90deg, rgba(255,255,255,${a}) 0 1px, transparent 1px 3px, rgba(0,0,0,${a}) 3px 4px, transparent 4px 6px)`,

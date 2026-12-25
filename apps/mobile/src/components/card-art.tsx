@@ -1,21 +1,23 @@
 /**
- * OUR generic card visual (ground rule 4), drawn with Skia from the same theme as the web
+ * OUR generic card visual (ground rule 4), from the same theme as the web
  * (@rp/shared/card-themes): issuer style, material (matte, satin, metal, titanium), glows,
  * pattern and sheen. Name, issuer and network are text. Never issuer art or logos.
+ *
+ * The gradient, glows and sheen are the view's own background (React Native draws CSS
+ * gradients natively, over a solid fallback color), so the card shows at once and in every
+ * list. Skia adds only the fine detail on full-size cards: brushed-metal streaks and the
+ * pattern. Thumbnails use no canvas at all: many Skia canvases in a long list could stay
+ * blank on iOS, which looked like cards not loading.
  */
-import {
-  Canvas,
-  Group,
-  ImageSVG,
-  LinearGradient,
-  RadialGradient,
-  Path,
-  Rect,
-  Skia,
-  vec,
-} from "@shopify/react-native-skia";
+import { Canvas, Group, ImageSVG, Path, Skia } from "@shopify/react-native-skia";
 import { CARD_ASPECT_RATIO } from "@rp/design-tokens";
-import { cardTheme, PATTERN_SIZE, patternSvg, type CardTheme } from "@rp/shared/card-themes";
+import {
+  cardTheme,
+  PATTERN_SIZE,
+  patternSvg,
+  themeBackground,
+  type CardTheme,
+} from "@rp/shared/card-themes";
 import { useMemo, useState, type ReactNode } from "react";
 import {
   StyleSheet,
@@ -42,17 +44,6 @@ export interface CardArtProps {
   overlay?: ReactNode;
 }
 
-function gradientLine(angle: number, w: number, h: number) {
-  const rad = (angle * Math.PI) / 180;
-  const dx = Math.sin(rad);
-  const dy = -Math.cos(rad);
-  const half = (Math.abs(w * dx) + Math.abs(h * dy)) / 2;
-  return {
-    start: vec(w / 2 - dx * half, h / 2 - dy * half),
-    end: vec(w / 2 + dx * half, h / 2 + dy * half),
-  };
-}
-
 function alpha(hex: string, a: number): string {
   const v = Math.round(Math.max(0, Math.min(1, a)) * 255)
     .toString(16)
@@ -60,7 +51,8 @@ function alpha(hex: string, a: number): string {
   return `${hex}${v}`;
 }
 
-function CardCanvas({
+/** Fine detail over the native background: brushed-metal streaks and the pattern. */
+function CardDetail({
   theme,
   width,
   height,
@@ -72,9 +64,6 @@ function CardCanvas({
   radius: number;
 }) {
   const svg = useMemo(() => Skia.SVG.MakeFromString(patternSvg(theme)), [theme]);
-  const base = gradientLine(theme.angle, width, height);
-  const sheen = gradientLine(115, width, height);
-  const far = Math.hypot(width, height);
   // Brushed metal: fine light and dark vertical lines (as the web's repeating gradient).
   const streaks = useMemo(() => {
     if (theme.material !== "metal") return null;
@@ -90,41 +79,16 @@ function CardCanvas({
     () => Skia.RRectXY(Skia.XYWHRect(0, 0, width, height), radius, radius),
     [width, height, radius],
   );
-  const [a, b, c] = theme.stops;
+  if (!svg && !streaks) return null;
   return (
     <Canvas style={StyleSheet.absoluteFill} pointerEvents="none">
       <Group clip={clip}>
-        <Rect x={0} y={0} width={width} height={height}>
-          <LinearGradient
-            start={base.start}
-            end={base.end}
-            colors={[a, b, c]}
-            positions={[0, 0.52, 1]}
-          />
-        </Rect>
         {streaks ? (
           <>
             <Path path={streaks.light} color={alpha("#ffffff", theme.sheenAlpha / 2)} />
             <Path path={streaks.dark} color={alpha("#000000", theme.sheenAlpha / 2)} />
           </>
         ) : null}
-        {theme.glows.map((g, i) => (
-          <Rect key={i} x={0} y={0} width={width} height={height}>
-            <RadialGradient
-              c={vec((g.x / 100) * width, (g.y / 100) * height)}
-              r={far * 0.62}
-              colors={[alpha(g.color, g.alpha), alpha(g.color, 0)]}
-            />
-          </Rect>
-        ))}
-        <Rect x={0} y={0} width={width} height={height}>
-          <LinearGradient
-            start={sheen.start}
-            end={sheen.end}
-            colors={["#ffffff00", alpha("#ffffff", theme.sheenAlpha), "#ffffff00"]}
-            positions={[0.28, 0.46, 0.62]}
-          />
-        </Rect>
         {svg ? (
           <ImageSVG
             svg={svg}
@@ -151,6 +115,11 @@ export function CardArt({
   overlay,
 }: CardArtProps) {
   const theme = cardTheme({ issuer, color, name, annualFeeCents: annualFeeCents ?? 0 });
+  // A solid middle color first: it shows even if a gradient can't be drawn.
+  const background = {
+    backgroundColor: theme.stops[1],
+    backgroundImage: themeBackground(theme, { metalStreaks: false }),
+  };
   const [width, setWidth] = useState(0);
   const height = width / CARD_ASPECT_RATIO;
   const radius = width * (size === "sm" ? 0.1 : 0.046);
@@ -314,12 +283,13 @@ export function CardArt({
       style={[
         styles.card,
         small ? null : styles.shadow,
+        background,
         { aspectRatio: CARD_ASPECT_RATIO, borderRadius: radius, shadowColor: theme.stops[2] },
         style,
       ]}
     >
-      {width > 0 ? (
-        <CardCanvas theme={theme} width={width} height={height} radius={radius} />
+      {!small && width > 0 ? (
+        <CardDetail theme={theme} width={width} height={height} radius={radius} />
       ) : null}
       {body ? <View style={[styles.body, { padding: width * 0.06 }]}>{body}</View> : null}
       {overlay ? (

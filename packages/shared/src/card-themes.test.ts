@@ -147,6 +147,11 @@ describe("cardTheme", () => {
     expect(dark.material).toBe("metal");
     expect(dark.text).toBe("#ffffff");
     expect(themeBackground(dark)).toContain("repeating-linear-gradient");
+    // Native renderers draw the streaks themselves: only plain linear/radial layers.
+    const native = themeBackground(dark, { metalStreaks: false });
+    expect(native).not.toContain("repeating");
+    expect(native).toMatch(/^linear-gradient\(115deg/);
+    expect(native).toMatch(/linear-gradient\(\d+deg, #[0-9a-f]{6} 0%/i);
     const silver = cardTheme({ issuer: "American Express", color: "#3d4451", tier: "premium" });
     expect(silver.material).toBe("metal");
     expect(silver.chip).toBe("silver");

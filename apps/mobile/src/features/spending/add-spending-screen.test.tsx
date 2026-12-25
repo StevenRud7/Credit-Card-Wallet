@@ -1,5 +1,7 @@
 import { todayIso } from "@rp/shared/format";
-import { fireEvent, screen, waitFor } from "expo-router/testing-library";
+import { router } from "expo-router";
+import { act, fireEvent, screen, waitFor } from "expo-router/testing-library";
+import { Alert, Text } from "react-native";
 
 import { AddSpendingScreen } from "@/features/spending/add-spending-screen";
 import {
@@ -121,5 +123,29 @@ describe("AddSpendingScreen", () => {
       { initialUrl: "/add-spending?id=missing" },
     );
     expect(await screen.findByText("Couldn't open this purchase")).toBeTruthy();
+  });
+
+  it("Discard closes the sheet after one question (it used to re-ask forever)", async () => {
+    mockApi(routes());
+    // Tap Discard (at most 3 times, so a re-asking loop fails the test instead of hanging).
+    const alert = jest.spyOn(Alert, "alert").mockImplementation((_title, _msg, buttons) => {
+      if (alert.mock.calls.length <= 3) buttons?.find((b) => b.text === "Discard")?.onPress?.();
+    });
+    await renderScreen(
+      { index: () => <Text>Spending list</Text>, "add-spending": AddSpendingScreen },
+      { initialUrl: "/" },
+    );
+    await act(async () => {
+      router.push("/add-spending");
+      await Promise.resolve();
+    });
+    await fireEvent.changeText(await screen.findByLabelText("Amount in dollars"), "12");
+    await pressHeaderButton("Cancel");
+    expect(await screen.findByText("Spending list")).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.queryByLabelText("Amount in dollars")).toBeNull();
+    });
+    expect(alert).toHaveBeenCalledTimes(1);
+    alert.mockRestore();
   });
 });
