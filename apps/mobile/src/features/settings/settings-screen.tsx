@@ -14,12 +14,14 @@ import { useNotices } from "@/features/settings/notices";
 import { usePermission } from "@/features/notifications/permission";
 import { cancelOurs } from "@/features/notifications/scheduler";
 import { api, API_URL } from "@/lib/api";
+import { APPEARANCE_OPTIONS, setAppearance, useAppearance } from "@/lib/appearance";
 import { ME_KEY } from "@/lib/keys";
 import { useSession } from "@/lib/session";
 import { Badge } from "@/ui/badge";
 import { haptic } from "@/ui/haptics";
 import { Row, Section } from "@/ui/list";
 import { Screen } from "@/ui/screen";
+import { Segmented } from "@/ui/segmented";
 import { ErrorState, errorMessage, Loading } from "@/ui/states";
 import { Txt } from "@/ui/text";
 import { SPACE, useTheme } from "@/ui/theme";
@@ -165,6 +167,24 @@ function About() {
   );
 }
 
+function AppearanceSection() {
+  const choice = useAppearance();
+  return (
+    <Section
+      title="Appearance"
+      kind="content"
+      footer={choice === "system" ? "Follows your iPhone's Light or Dark setting." : undefined}
+    >
+      <Segmented
+        label="Appearance"
+        options={APPEARANCE_OPTIONS}
+        value={choice}
+        onChange={setAppearance}
+      />
+    </Section>
+  );
+}
+
 export function SettingsScreen() {
   const router = useRouter();
   const permission = usePermission();
@@ -181,6 +201,7 @@ export function SettingsScreen() {
       }}
     >
       <Account />
+      <AppearanceSection />
       <Section>
         <Row
           icon={{ ios: "bell.badge.fill", android: "notifications" }}

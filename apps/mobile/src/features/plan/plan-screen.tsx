@@ -1,7 +1,8 @@
 /**
  * Plan: which card to get next and when (the web's Recommended tab), each member's 5/24
- * standing, the loan pause, and the tools (Compare, What if, Browse, Applications,
- * Planner settings). Every recommendation shows its reasons.
+ * standing and the loan pause. The tools (Compare, Two cards, What if, Browse) sit up top as
+ * tiles; Applications and Planner settings close the page. Every recommendation shows its
+ * reasons.
  */
 import { basisText } from "@rp/shared/compare";
 import { formatDate, formatUsd } from "@rp/shared/format";
@@ -19,9 +20,9 @@ import {
   type PlanMonth,
 } from "@rp/shared/planner";
 import { useQueryClient } from "@tanstack/react-query";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter, type Href } from "expo-router";
 import { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, View, type ColorValue } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View, type ColorValue } from "react-native";
 
 import { CardArt } from "@/components/card-art";
 import { OptionRow, Reasons } from "@/features/plan/controls";
@@ -36,8 +37,9 @@ import { fiveTwentyFour, pauseTitle } from "@/features/plan/logic";
 import { useMemberOptions } from "@/features/plan/spending-controls";
 import { Badge, type Tone } from "@/ui/badge";
 import { Button } from "@/ui/button";
+import { haptic } from "@/ui/haptics";
 import { LastVerified } from "@/ui/disclaimer";
-import { Icon } from "@/ui/icon";
+import { Icon, type IconName } from "@/ui/icon";
 import { Row, Section } from "@/ui/list";
 import { Screen } from "@/ui/screen";
 import { Segmented } from "@/ui/segmented";
@@ -393,41 +395,89 @@ function Members({ plan }: { plan: Plan }) {
   );
 }
 
-function Tools({ memberId, plan }: { memberId: string; plan: Plan }) {
+interface Shortcut {
+  title: string;
+  subtitle: string;
+  icon: IconName;
+  color: string;
+  href: Href;
+}
+
+const SHORTCUTS: readonly Shortcut[] = [
+  {
+    title: "Compare",
+    subtitle: "A card vs yours",
+    icon: { ios: "chart.bar.xaxis", android: "bar_chart" },
+    color: "#5e5ce6",
+    href: planHref.compare(),
+  },
+  {
+    title: "Two cards",
+    subtitle: "Head to head",
+    icon: { ios: "rectangle.split.2x1.fill", android: "compare" },
+    color: "#0a84ff",
+    href: planHref.twoCards(),
+  },
+  {
+    title: "What if",
+    subtitle: "Add or drop cards",
+    icon: { ios: "wand.and.stars", android: "auto_fix_high" },
+    color: "#af52de",
+    href: planHref.whatIf(),
+  },
+  {
+    title: "Browse",
+    subtitle: "Every card",
+    icon: { ios: "square.grid.2x2.fill", android: "grid_view" },
+    color: "#30b0c7",
+    href: planHref.explore,
+  },
+];
+
+/** The tools, up top as large tiles (they used to sit below the picks). */
+function Shortcuts() {
   const router = useRouter();
   const { colors } = useTheme();
+  return (
+    <View style={styles.shortcuts} accessibilityRole="menu" accessibilityLabel="Tools">
+      {SHORTCUTS.map((t) => (
+        <Pressable
+          key={t.title}
+          accessibilityRole="button"
+          accessibilityLabel={`${t.title}: ${t.subtitle}`}
+          onPress={() => {
+            haptic.selection();
+            router.push(t.href);
+          }}
+          style={({ pressed }) => [
+            styles.shortcut,
+            { backgroundColor: colors.surface },
+            pressed ? styles.pressed : null,
+          ]}
+        >
+          <View style={[styles.shortcutIcon, { backgroundColor: t.color }]}>
+            <Icon name={t.icon} size={18} color="#ffffff" />
+          </View>
+          <View style={styles.flex}>
+            <Txt variant="subheadline" weight="600" numberOfLines={1}>
+              {t.title}
+            </Txt>
+            <Txt variant="caption1" color="secondaryLabel" numberOfLines={1}>
+              {t.subtitle}
+            </Txt>
+          </View>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+/** Applications and planner settings: what the plan is built from. */
+function PlannerRows({ memberId, plan }: { memberId: string; plan: Plan }) {
+  const router = useRouter();
   const applications = useApplicationsCount(memberId);
   return (
-    <Section title="Tools" prominent>
-      <Row
-        icon={{ ios: "chart.bar.xaxis", android: "bar_chart" }}
-        iconColor={colors.tint}
-        title="Compare cards for my spending"
-        subtitle="What each card adds to your wallet"
-        accessory="chevron"
-        onPress={() => {
-          router.push(planHref.compare());
-        }}
-      />
-      <Row
-        icon={{ ios: "wand.and.stars", android: "auto_fix_high" }}
-        iconColor="#af52de"
-        title="What if…"
-        subtitle="Add or drop cards and see the change"
-        accessory="chevron"
-        onPress={() => {
-          router.push(planHref.whatIf());
-        }}
-      />
-      <Row
-        icon={{ ios: "square.grid.2x2.fill", android: "grid_view" }}
-        iconColor="#30b0c7"
-        title="Browse all cards"
-        accessory="chevron"
-        onPress={() => {
-          router.push(planHref.explore);
-        }}
-      />
+    <Section title="Planner">
       <Row
         icon={{ ios: "doc.text.fill", android: "description" }}
         iconColor="#ff9500"
@@ -522,6 +572,7 @@ export function PlanScreen() {
         }
       >
         {header}
+        <Shortcuts />
         {plan.isPending ? (
           <Loading label="Planning" />
         ) : plan.isError ? (
@@ -530,10 +581,10 @@ export function PlanScreen() {
           <>
             <Summary plan={plan.data} />
             <Picks plan={plan.data} />
-            <Tools memberId={memberId} plan={plan.data} />
             <Timeline plan={plan.data} />
             <WhyNotNow plan={plan.data} />
             <Members plan={plan.data} />
+            <PlannerRows memberId={memberId} plan={plan.data} />
             {plan.data.disclaimers.length > 0 ? (
               <Txt variant="caption1" color="secondaryLabel">
                 {plan.data.disclaimers.join(" ")}
@@ -547,6 +598,26 @@ export function PlanScreen() {
 }
 
 const styles = StyleSheet.create({
+  shortcuts: { flexDirection: "row", flexWrap: "wrap", gap: SPACE.sm },
+  shortcut: {
+    flexBasis: "47%",
+    flexGrow: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: SPACE.sm,
+    padding: SPACE.md,
+    borderRadius: RADIUS.tile,
+    borderCurve: "continuous",
+  },
+  shortcutIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 9,
+    borderCurve: "continuous",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pressed: { opacity: 0.6 },
   basis: { paddingHorizontal: SPACE.xs },
   block: { gap: SPACE.md },
   flex: { flex: 1 },

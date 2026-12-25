@@ -522,10 +522,10 @@ function MultiCompare({ initial }: { initial: string[] }) {
 }
 
 export function CompareScreen() {
-  const params = useLocalSearchParams<{ card?: string; vs?: string }>();
+  const params = useLocalSearchParams<{ card?: string; vs?: string; mode?: string }>();
   const cards = parseSlugs(params.card, MAX_CARDS);
   const vs = one(params.vs);
-  if (vs) return <TwoCardScreen a={cards[0] ?? ""} b={vs} />;
+  if (vs || one(params.mode) === "two") return <TwoCardScreen a={cards[0] ?? ""} b={vs} />;
   return <MultiCompare initial={cards} />;
 }
 

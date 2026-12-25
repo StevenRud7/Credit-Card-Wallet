@@ -2,12 +2,8 @@ import { useEffect, useState } from "react";
 import { AccessibilityInfo } from "react-native";
 
 const isReduceTransparencyEnabled = () => AccessibilityInfo.isReduceTransparencyEnabled();
-const isReduceMotionEnabled = () => AccessibilityInfo.isReduceMotionEnabled();
 
-function useA11ySetting(
-  read: () => Promise<boolean>,
-  event: "reduceTransparencyChanged" | "reduceMotionChanged",
-): boolean {
+function useA11ySetting(read: () => Promise<boolean>, event: "reduceTransparencyChanged"): boolean {
   const [on, setOn] = useState(false);
   useEffect(() => {
     let live = true;
@@ -26,9 +22,4 @@ function useA11ySetting(
 /** Settings > Accessibility > Display & Text Size > Reduce Transparency. */
 export function useReduceTransparency(): boolean {
   return useA11ySetting(isReduceTransparencyEnabled, "reduceTransparencyChanged");
-}
-
-/** Settings > Accessibility > Motion > Reduce Motion. */
-export function useReduceMotion(): boolean {
-  return useA11ySetting(isReduceMotionEnabled, "reduceMotionChanged");
 }

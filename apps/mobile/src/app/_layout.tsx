@@ -10,11 +10,14 @@ import {
   useReminderLinks,
   useReminderScheduling,
 } from "@/features/notifications/use-reminder-scheduling";
+import { restoreAppearance } from "@/lib/appearance";
 import { SessionProvider, useSession } from "@/lib/session";
 import { useTheme } from "@/ui/theme";
 
 void SplashScreen.preventAutoHideAsync();
 configureNotificationHandler();
+// Light or Dark chosen in Settings: applied while the splash screen still shows.
+void restoreAppearance();
 
 /** Sheets: grabber, swipe to dismiss, medium and large heights (HIG "Sheets"). */
 const SHEET = {

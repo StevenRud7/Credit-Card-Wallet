@@ -35,10 +35,16 @@ describe("PlanScreen", () => {
     expect(screen.getByLabelText(/^Alex \(you\): Under 5\/24/)).toBeTruthy();
     expect(screen.getByLabelText(/^Sam: At 5\/24/)).toBeTruthy();
 
-    // The tools.
-    expect(screen.getByText("Compare cards for my spending")).toBeTruthy();
-    expect(screen.getByText("What if…")).toBeTruthy();
-    expect(screen.getByText("Browse all cards")).toBeTruthy();
+    // The tools, as tiles up top; the planner's own rows close the page.
+    for (const tool of [
+      "Compare: A card vs yours",
+      "Two cards: Head to head",
+      "What if: Add or drop cards",
+      "Browse: Every card",
+    ]) {
+      expect(screen.getByRole("button", { name: tool })).toBeTruthy();
+    }
+    expect(screen.getByText("Planner settings")).toBeTruthy();
     await waitFor(() => {
       expect(screen.getAllByText(/Not financial advice/).length).toBeGreaterThan(0);
     });

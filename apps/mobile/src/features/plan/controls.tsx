@@ -1,7 +1,7 @@
 /**
  * Form and content pieces the Plan screens share. Candidates for src/ui once another area
  * needs them: a native menu picker row, a date row, a switch row, bullet reasons, a search
- * field, toggle chips, a figures grid and a disclosure.
+ * field, toggle chips and a figures grid.
  */
 import { Host, Picker, Text as SwiftText } from "@expo/ui/swift-ui";
 import { labelsHidden, pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
@@ -358,39 +358,6 @@ export function Figures({
   );
 }
 
-/** A tappable "Show …" line that reveals more detail in place. */
-export function Disclosure({ title, children }: { title: string; children: ReactNode }) {
-  const { colors } = useTheme();
-  const [open, setOpen] = useState(false);
-  return (
-    <View style={styles.disclosure}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        onPress={() => {
-          setOpen(!open);
-        }}
-        style={styles.disclosureButton}
-      >
-        <Txt variant="subheadline" color="tint" weight="600" style={styles.flex}>
-          {title}
-        </Txt>
-        <Icon
-          name={
-            open
-              ? { ios: "chevron.up", android: "expand_less" }
-              : { ios: "chevron.down", android: "expand_more" }
-          }
-          size={13}
-          color={colors.tint}
-          weight="bold"
-        />
-      </Pressable>
-      {open ? children : null}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: {
@@ -429,6 +396,4 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   figures: { flexDirection: "row", flexWrap: "wrap", rowGap: SPACE.md },
   figure: { width: "50%", paddingRight: SPACE.sm, gap: 1 },
-  disclosure: { gap: SPACE.sm },
-  disclosureButton: { minHeight: HIT, flexDirection: "row", alignItems: "center", gap: SPACE.sm },
 });

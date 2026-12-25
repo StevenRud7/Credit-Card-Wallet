@@ -2,7 +2,6 @@
  * Pure helpers for the Plan screens (no React). The spending state mirrors the web's
  * spending-controls so fit and what-if send the same request bodies.
  */
-import type { components } from "@rp/api-client";
 import type { LoanType } from "@rp/shared/planner";
 import { profileFromRows, type ProfileRow } from "@rp/shared/recommendations";
 
@@ -95,8 +94,6 @@ export function addMonths(iso: string, months: number): string {
   return dateToIso(target);
 }
 
-type CategoryShare = components["schemas"]["CategoryShare"];
-
 /** Rank fit results by yearly net after the fee, or by first-year net. Ties by name. */
 export function rankFits<
   T extends {
@@ -107,9 +104,4 @@ export function rankFits<
 >(results: readonly T[], by: "yearly" | "first"): T[] {
   const value = (r: T) => (by === "yearly" ? r.steady_state_net_cents : r.first_year_net_cents);
   return [...results].sort((a, b) => value(b) - value(a) || a.card.name.localeCompare(b.card.name));
-}
-
-/** Categories where a fit changes anything, largest gain first. */
-export function gainRows(categories: readonly CategoryShare[]): CategoryShare[] {
-  return categories.filter((c) => c.gain_cents !== 0).sort((a, b) => b.gain_cents - a.gain_cents);
 }

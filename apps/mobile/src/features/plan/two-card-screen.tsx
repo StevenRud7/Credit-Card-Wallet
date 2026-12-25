@@ -156,8 +156,14 @@ export function TwoCardScreen({ a, b }: { a: string; b: string }) {
     body = (
       <EmptyState
         icon={{ ios: "rectangle.split.2x1", android: "compare" }}
-        title="Pick two different cards"
-        message="Search below for a second card to put side by side."
+        title={
+          a === "" ? "Pick two cards" : a === b ? "Pick two different cards" : "Pick a second card"
+        }
+        message={
+          a === ""
+            ? "Search below for two cards you don't have to put side by side."
+            : "Search below for a second card to put side by side."
+        }
       />
     );
   } else if (fit.isPending) {
@@ -270,13 +276,25 @@ export function TwoCardScreen({ a, b }: { a: string; b: string }) {
         </Txt>
         {body}
         <Section
-          title={valid ? "Compare with a different card" : "Choose the second card"}
+          title={
+            valid
+              ? "Compare with a different card"
+              : a === ""
+                ? "Choose the first card"
+                : "Choose the second card"
+          }
           footer={valid ? "Replaces card B." : undefined}
         >
           <CardSearch
             cards={cards}
             exclude={[a, b, ...held]}
-            label={valid ? "Replace card B" : "Choose the second card"}
+            label={
+              valid
+                ? "Replace card B"
+                : a === ""
+                  ? "Choose the first card"
+                  : "Choose the second card"
+            }
             placeholder="Search for a card"
             onPick={(card) => {
               if (a === "") router.setParams({ card: card.slug });

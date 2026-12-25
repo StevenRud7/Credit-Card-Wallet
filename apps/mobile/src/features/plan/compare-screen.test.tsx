@@ -243,4 +243,11 @@ describe("Two-card compare", () => {
     );
     expect(await screen.findByText("Pick two different cards")).toBeTruthy();
   });
+
+  it("opens empty from the Two cards tile and asks for both", async () => {
+    mockApi(routes(fitResponse([])));
+    await renderScreen({ compare: CompareScreen }, { initialUrl: "/compare?mode=two" });
+    expect(await screen.findByText("Pick two cards")).toBeTruthy();
+    expect(screen.getByText("Choose the first card")).toBeTruthy();
+  });
 });

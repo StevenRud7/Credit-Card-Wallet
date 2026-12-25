@@ -93,6 +93,7 @@ describe("SettingsScreen", () => {
     expect(screen.getByText("Manage on the website")).toBeTruthy();
     expect(await screen.findByText("2 new")).toBeTruthy();
     expect(screen.getByText(/Not financial advice/)).toBeTruthy();
+    expect(screen.getByText("Appearance")).toBeTruthy();
     await fireEvent.press(screen.getByText("Sign Out"));
     await waitFor(() => {
       expect(mockSession.signOut).toHaveBeenCalled();

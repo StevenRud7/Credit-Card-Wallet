@@ -76,8 +76,9 @@ function withQuery(path: string, params: Record<string, string | undefined>): Hr
 /** Routes the Plan screens open. Card, explore and settings routes belong to other areas. */
 export const planHref = {
   compare: (card?: string) => withQuery("/compare", { card }),
-  /** Two cards you don't have, head to head (and against yours). */
-  twoCards: (a: string, b: string) => withQuery("/compare", { card: a, vs: b }),
+  /** Two cards you don't have, head to head (and against yours); empty picks both there. */
+  twoCards: (a = "", b = "") =>
+    withQuery("/compare", { card: a, vs: b, mode: a && b ? undefined : "two" }),
   whatIf: (add?: string) => withQuery("/what-if", { add }),
   applications: (member?: string) => withQuery("/applications", { member }),
   addApplication: (member?: string) => withQuery("/add-application", { member }),
