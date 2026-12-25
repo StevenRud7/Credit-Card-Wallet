@@ -2458,6 +2458,11 @@ export interface components {
             parent: string | null;
             /** Description */
             description: string | null;
+            /**
+             * Apple Pay Accepted
+             * @description False for bills (bank transfer, autopay): Apple Pay-only rates never apply.
+             */
+            apple_pay_accepted: boolean;
         };
         /** CategoryRate */
         CategoryRate: {
@@ -5046,6 +5051,11 @@ export interface components {
              */
             via_portal: boolean;
             /**
+             * Paid With Apple Pay
+             * @description Paid with Apple Pay; None = the card's setting.
+             */
+            paid_with_apple_pay?: boolean | null;
+            /**
              * Source
              * @default manual
              * @enum {string}
@@ -5095,6 +5105,11 @@ export interface components {
              * @description Booked through the card issuer's travel portal.
              */
             via_portal: boolean;
+            /**
+             * Paid With Apple Pay
+             * @description Paid with Apple Pay (Apple Pay-only rates apply); None = the card's setting.
+             */
+            paid_with_apple_pay: boolean | null;
             /** Note */
             note: string | null;
         };
@@ -5118,6 +5133,11 @@ export interface components {
             note?: string | null;
             /** Via Portal */
             via_portal?: boolean | null;
+            /**
+             * Paid With Apple Pay
+             * @description Send null to go back to the card's setting.
+             */
+            paid_with_apple_pay?: boolean | null;
         };
         /** TransactionsResponse */
         TransactionsResponse: {

@@ -65,8 +65,45 @@ describe("AddSpendingScreen", () => {
       user_card_id: "c2",
       note: null,
       via_portal: false,
+      paid_with_apple_pay: null,
       source: "manual",
     });
+  });
+
+  it("asks about Apple Pay on Apple Card, but not on bills", async () => {
+    const calls = mockApi(routes());
+    await renderScreen({ "add-spending": AddSpendingScreen }, { initialUrl: "/add-spending" });
+    await fireEvent.changeText(await screen.findByLabelText("Amount in dollars"), "20");
+    await fireEvent.changeText(screen.getByLabelText("Merchant"), "Corner deli");
+    // Amex Gold has no Apple Pay rates: no switch.
+    await fireEvent.press(await screen.findByRole("radio", { name: /^Amex Gold/ }));
+    expect(screen.queryByLabelText("Paid with Apple Pay")).toBeNull();
+    // Apple Card: the switch starts from the card's setting (on); turning it off is sent.
+    await fireEvent.press(screen.getByRole("radio", { name: /^Apple Card/ }));
+    const toggle = await screen.findByLabelText("Paid with Apple Pay");
+    expect(toggle.props.value).toBe(true);
+    await fireEvent(toggle, "valueChange", false);
+    await pressHeaderButton("Add");
+    await waitFor(() => {
+      expect(writes(calls, "POST")).toHaveLength(1);
+    });
+    expect(
+      (writes(calls, "POST")[0]?.options as { body: Record<string, unknown> }).body,
+    ).toMatchObject({ user_card_id: "c1", paid_with_apple_pay: false });
+  });
+
+  it("explains bills instead of asking", async () => {
+    mockApi(routes());
+    await renderScreen(
+      { "add-spending": AddSpendingScreen },
+      { initialUrl: "/add-spending?card=c1&category=utilities" },
+    );
+    expect(
+      await screen.findByText(
+        /Utilities earn this card's regular rate: bills usually can't be paid with Apple Pay\./,
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByLabelText("Paid with Apple Pay")).toBeNull();
   });
 
   it("keeps Add disabled until the purchase is valid", async () => {

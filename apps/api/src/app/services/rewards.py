@@ -70,6 +70,7 @@ async def engine_transactions(
                     merchant=merchant[0] if merchant else None,
                     merchant_category=cat_slug.get(merchant[1]) if merchant else None,
                     via_portal=tx.via_portal,
+                    apple_pay=tx.paid_with_apple_pay,
                 ),
             )
         )

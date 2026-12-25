@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/auth";
+import { applePayOption, applePayValue, billNote, paidWithApplePay } from "@rp/shared/apple-pay";
 import { centsToInput, parseDollarsToCents, todayIso } from "@rp/shared/format";
 
 export type Tx = components["schemas"]["TransactionOut"];
@@ -31,6 +32,8 @@ export interface Draft {
   cardId: string;
   note: string;
   viaPortal: boolean;
+  /** Paid with Apple Pay: the user's pick, or null to follow the card's setting. */
+  applePay: boolean | null;
 }
 
 export function emptyDraft(): Draft {
@@ -44,6 +47,7 @@ export function emptyDraft(): Draft {
     cardId: "",
     note: "",
     viaPortal: false,
+    applePay: null,
   };
 }
 
@@ -58,6 +62,7 @@ export function draftFromTx(tx: Tx): Draft {
     cardId: tx.card?.id ?? "",
     note: tx.note ?? "",
     viaPortal: tx.via_portal,
+    applePay: tx.paid_with_apple_pay,
   };
 }
 
@@ -107,6 +112,9 @@ export function SpendingForm({
     setDraft((d) => ({ ...d, ...patch }));
   };
 
+  const selectedCard = cards.find((c) => c.id === draft.cardId);
+  const applePay = applePayOption(selectedCard, draft.categorySlug, categories);
+
   const mutation = useMutation({
     mutationFn: async (amountCents: number) => {
       const common = {
@@ -119,6 +127,7 @@ export function SpendingForm({
         user_card_id: draft.cardId || null,
         note: draft.note.trim() || null,
         via_portal: draft.viaPortal,
+        paid_with_apple_pay: paidWithApplePay(applePay, draft.applePay),
       };
       const tx = editing
         ? await unwrap(
@@ -260,7 +269,8 @@ export function SpendingForm({
             className={SELECT_CLASS}
             value={draft.cardId}
             onChange={(e) => {
-              set({ cardId: e.target.value });
+              // A new card starts from its own Apple Pay setting.
+              set({ cardId: e.target.value, applePay: null });
             }}
           >
             <option value="">Unknown card</option>
@@ -281,6 +291,20 @@ export function SpendingForm({
           set({ note: e.target.value });
         }}
       />
+      {applePay.kind === "choose" ? (
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={applePayValue(applePay, draft.applePay)}
+            onChange={(e) => {
+              set({ applePay: e.target.checked });
+            }}
+          />
+          Paid with Apple Pay (this card&apos;s Apple Pay rates apply)
+        </label>
+      ) : applePay.kind === "bill" ? (
+        <p className="text-sm text-muted-foreground">{billNote(applePay)}</p>
+      ) : null}
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"

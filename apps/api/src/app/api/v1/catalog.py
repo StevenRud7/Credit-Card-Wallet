@@ -190,7 +190,13 @@ async def list_programs(session: DbSession) -> list[ProgramInfo]:
 @router.get("/categories", operation_id="listCategories")
 async def list_categories(session: DbSession) -> list[CategoryInfo]:
     return [
-        CategoryInfo(slug=c.slug, name=c.name, parent=parent, description=c.description)
+        CategoryInfo(
+            slug=c.slug,
+            name=c.name,
+            parent=parent,
+            description=c.description,
+            apple_pay_accepted=c.apple_pay_accepted,
+        )
         for c, parent in await CatalogRepository(session).categories()
     ]
 

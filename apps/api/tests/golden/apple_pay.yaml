@@ -5,6 +5,8 @@ description: >
   (2% everywhere, 3% at Uber) only apply to A; B falls back to 1%. The 3% at Apple needs
   no Apple Pay, so both earn it (a tie keeps the card used as the best card). Bills
   (utilities here) can't usually be paid with Apple Pay, so A earns 1% on them too.
+  A purchase can also say whether Apple Pay was used (apple_pay true/false), overriding
+  the card's setting; bills stay at 1% even then, and the highest rate still wins.
 programs:
   cash: { name: Daily Cash, kind: cash, cpp: "1" }
 categories:
@@ -30,6 +32,18 @@ transactions:
   - { id: b2, date: 2026-03-04, amount_cents: 5000, category: other, merchant: uber, card: B }
   - { id: b3, date: 2026-03-05, amount_cents: 20000, category: other, merchant: apple, card: B }
   - { id: a3, date: 2026-03-06, amount_cents: 10000, category: utilities, card: A }
+  - { id: b4, date: 2026-03-07, amount_cents: 10000, category: other, card: B, apple_pay: true }
+  - { id: a4, date: 2026-03-08, amount_cents: 10000, category: other, card: A, apple_pay: false }
+  - {
+      id: a5,
+      date: 2026-03-09,
+      amount_cents: 10000,
+      category: other,
+      merchant: apple,
+      card: A,
+      apple_pay: true,
+    }
+  - { id: a6, date: 2026-03-10, amount_cents: 10000, category: utilities, card: A, apple_pay: true }
 expect:
   transactions:
     # $100 x 2% (Apple Pay) = 200c.
@@ -44,5 +58,13 @@ expect:
     b3: { earned: "600", optimal: "600", missed: "0", best_card: B }
     # A utility bill: no Apple Pay, so the 2% is skipped even for A: $100 x 1% = 100c.
     a3: { earned: "100", optimal: "100", missed: "0", best_card: A }
-  # earned 200 + 100 + 150 + 50 + 600 + 100 = 1200; optimal 1300 + 100 = 1400.
-  totals: { earned: "1200", optimal: "1400", missed: "200" }
+    # B's holder doesn't use Apple Pay, but this purchase was: 2% (A ties, B keeps it).
+    b4: { earned: "200", optimal: "200", missed: "0", best_card: B }
+    # A usually uses Apple Pay, but not here: 1%, and no card could do better without it.
+    a4: { earned: "100", optimal: "100", missed: "0", best_card: A }
+    # Apple Pay at Apple: the 3% Apple rate beats the 2% Apple Pay rate.
+    a5: { earned: "300", optimal: "300", missed: "0", best_card: A }
+    # A bill marked Apple Pay still earns 1%.
+    a6: { earned: "100", optimal: "100", missed: "0", best_card: A }
+  # earned 1200 + 200 + 100 + 300 + 100 = 1900; optimal 1400 + 700 = 2100.
+  totals: { earned: "1900", optimal: "2100", missed: "200" }

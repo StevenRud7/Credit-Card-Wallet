@@ -72,6 +72,7 @@ def _tx(row: TxRow) -> TransactionOut:
         card=_card(row.card),
         source=tx.source.value,
         via_portal=tx.via_portal,
+        paid_with_apple_pay=tx.paid_with_apple_pay,
         note=tx.note,
     )
 

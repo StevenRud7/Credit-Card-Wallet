@@ -338,6 +338,9 @@ class Spend:
     # The merchant's catalog default category (used for exclusions, e.g. superstores).
     merchant_category: str | None = None
     via_portal: bool = False
+    # Paid with Apple Pay (True/False); None = each card's own setting
+    # (`WalletCard.pays_with_apple_pay`). Bills never get Apple Pay rates either way.
+    apple_pay: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

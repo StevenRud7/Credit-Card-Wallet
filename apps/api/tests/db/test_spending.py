@@ -154,6 +154,23 @@ async def test_edit_and_delete(client: httpx.AsyncClient) -> None:
     assert (await client.delete(path)).status_code == 404
 
 
+async def test_apple_pay_per_purchase(client: httpx.AsyncClient) -> None:
+    """Unset follows the card's setting; true/false say what was used; null resets it."""
+    plain = (await add(client, merchant_slug="chipotle")).json()
+    assert plain["paid_with_apple_pay"] is None
+    tx = (await add(client, merchant_slug="chipotle", paid_with_apple_pay=True)).json()
+    assert tx["paid_with_apple_pay"] is True
+    path = f"/api/v1/transactions/{tx['id']}"
+    assert (await client.patch(path, json={"paid_with_apple_pay": False})).json()[
+        "paid_with_apple_pay"
+    ] is False
+    # Another field alone leaves it as it was; null goes back to the card's setting.
+    assert (await client.patch(path, json={"note": "lunch"})).json()["paid_with_apple_pay"] is False
+    assert (await client.patch(path, json={"paid_with_apple_pay": None})).json()[
+        "paid_with_apple_pay"
+    ] is None
+
+
 @pytest.mark.parametrize(
     ("body", "message"),
     [

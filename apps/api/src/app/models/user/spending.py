@@ -86,6 +86,8 @@ class Transaction(UUIDPrimaryKeyMixin, UserOwnedMixin, Base):
     note: Mapped[str | None] = mapped_column(Text)
     # Booked through the card issuer's travel portal (portal-only rates apply).
     via_portal: Mapped[bool] = mapped_column(default=False, server_default=text("false"))
+    # Paid with Apple Pay: True/False, or None = the card's own setting (pays_with_apple_pay).
+    paid_with_apple_pay: Mapped[bool | None]
 
     __table_args__ = (
         *owned_ref("transactions", "member_id", "household_members", on_delete="CASCADE"),

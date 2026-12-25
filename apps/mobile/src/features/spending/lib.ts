@@ -27,6 +27,8 @@ export interface Draft {
   cardId: string;
   note: string;
   viaPortal: boolean;
+  /** Paid with Apple Pay: the user's pick, or null to follow the card's setting. */
+  applePay: boolean | null;
 }
 
 export function emptyDraft(): Draft {
@@ -40,6 +42,7 @@ export function emptyDraft(): Draft {
     cardId: "",
     note: "",
     viaPortal: false,
+    applePay: null,
   };
 }
 
@@ -54,6 +57,7 @@ export function draftFromTx(tx: Tx): Draft {
     cardId: tx.card?.id ?? "",
     note: tx.note ?? "",
     viaPortal: tx.via_portal,
+    applePay: tx.paid_with_apple_pay,
   };
 }
 
@@ -81,7 +85,12 @@ export function validateDraft(draft: Draft): { cents: number | null; errors: Dra
 }
 
 /** The request fields shared by create (POST) and edit (PATCH), exactly as the web sends. */
-export function txFields(draft: Draft, amountCents: number) {
+/** `paidWithApplePay` comes from @rp/shared/apple-pay (null unless the form asked). */
+export function txFields(
+  draft: Draft,
+  amountCents: number,
+  paidWithApplePay: boolean | null = null,
+) {
   return {
     occurred_on: draft.occurredOn,
     amount_cents: amountCents,
@@ -92,6 +101,7 @@ export function txFields(draft: Draft, amountCents: number) {
     user_card_id: draft.cardId || null,
     note: draft.note.trim() || null,
     via_portal: draft.viaPortal,
+    paid_with_apple_pay: paidWithApplePay,
   };
 }
 

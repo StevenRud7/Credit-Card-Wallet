@@ -217,6 +217,7 @@ class SpendingService:
                 source=TransactionSource(data.get("source") or "manual"),
                 note=clean_text(data.get("note"), "Note"),
                 via_portal=bool(data.get("via_portal")),
+                paid_with_apple_pay=data.get("paid_with_apple_pay"),
             )
         )
         await self.session.commit()
@@ -254,6 +255,8 @@ class SpendingService:
             tx.note = clean_text(changes["note"], "Note")
         if changes.get("via_portal") is not None:
             tx.via_portal = changes["via_portal"]
+        if "paid_with_apple_pay" in changes:
+            tx.paid_with_apple_pay = changes["paid_with_apple_pay"]
         await self.session.commit()
         return await self.get(tx.id)
 

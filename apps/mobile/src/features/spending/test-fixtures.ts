@@ -37,14 +37,37 @@ function walletCard(
   };
 }
 
-export const appleCard = walletCard("c1", "Apple Card", "Goldman Sachs Bank USA");
+export const appleCard = {
+  ...walletCard("c1", "Apple Card", "Goldman Sachs Bank USA"),
+  pays_with_apple_pay: true,
+  apple_pay_rules: true,
+};
 export const amexGold = walletCard("c2", "Amex Gold", "American Express");
 export const WALLET = { cards: [appleCard, amexGold] };
 
 export const CATEGORIES = [
-  { slug: "dining", name: "Dining", parent: null, description: null },
-  { slug: "groceries", name: "Groceries", parent: null, description: null },
-  { slug: "wholesale_clubs", name: "Wholesale clubs", parent: null, description: null },
+  { slug: "dining", name: "Dining", parent: null, description: null, apple_pay_accepted: true },
+  {
+    slug: "groceries",
+    name: "Groceries",
+    parent: null,
+    description: null,
+    apple_pay_accepted: true,
+  },
+  {
+    slug: "wholesale_clubs",
+    name: "Wholesale clubs",
+    parent: null,
+    description: null,
+    apple_pay_accepted: true,
+  },
+  {
+    slug: "utilities",
+    name: "Utilities",
+    parent: null,
+    description: null,
+    apple_pay_accepted: false,
+  },
 ];
 
 export const ONE_MEMBER = {
@@ -80,6 +103,7 @@ export function tx(
     card: { id: "c1", name: "Apple Card", nickname: null, color: "#d4d6db" },
     source: "manual",
     via_portal: false,
+    paid_with_apple_pay: null,
     note: null,
     ...extra,
   };

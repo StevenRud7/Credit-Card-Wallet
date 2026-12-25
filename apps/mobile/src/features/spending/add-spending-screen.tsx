@@ -6,6 +6,7 @@
  * Params: `?id=` edits a transaction from the Spending list; `?card=`, `?merchant=` and
  * `?category=` prefill a new one (Best card's "Log a purchase").
  */
+import { applePayOption, applePayValue, billNote, paidWithApplePay } from "@rp/shared/apple-pay";
 import { unwrap } from "@rp/api-client";
 import { centsToInput, formatUsd, parseDollarsToCents, todayIso } from "@rp/shared/format";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -208,6 +209,7 @@ function SpendingForm({ editing, initial }: { editing?: Tx; initial: Draft }) {
 
   const cards = wallet.data?.cards ?? [];
   const selectedCard = cards.find((c) => c.id === draft.cardId);
+  const applePay = applePayOption(selectedCard, draft.categorySlug, categories.data ?? []);
   const primary = members.find((m) => m.is_primary);
   const [memberId, setMemberId] = useState<string>("");
   const member = memberId !== "" ? memberId : (selectedCard?.member.id ?? primary?.id ?? "");
@@ -239,7 +241,7 @@ function SpendingForm({ editing, initial }: { editing?: Tx; initial: Draft }) {
 
   const save = useMutation({
     mutationFn: async (amountCents: number) => {
-      const fields = txFields(draft, amountCents);
+      const fields = txFields(draft, amountCents, paidWithApplePay(applePay, draft.applePay));
       const tx = editing
         ? await unwrap(
             api.PATCH("/api/v1/transactions/{transaction_id}", {
@@ -425,9 +427,14 @@ function SpendingForm({ editing, initial }: { editing?: Tx; initial: Draft }) {
           <Section
             title="Card used"
             footer={
-              best?.card.id === draft.cardId
-                ? `That's your best card here: ${best.cents_per_dollar}¢ per $1.`
-                : undefined
+              [
+                best?.card.id === draft.cardId
+                  ? `That's your best card here: ${best.cents_per_dollar}¢ per $1.`
+                  : null,
+                applePay.kind === "bill" ? billNote(applePay) : null,
+              ]
+                .filter(Boolean)
+                .join(" ") || undefined
             }
           >
             {best && best.card.id !== draft.cardId ? (
@@ -467,9 +474,19 @@ function SpendingForm({ editing, initial }: { editing?: Tx; initial: Draft }) {
               value={draft.cardId}
               best={best?.card.id ?? null}
               onChange={(cardId) => {
-                set({ cardId });
+                // A new card starts from its own Apple Pay setting.
+                set({ cardId, applePay: null });
               }}
             />
+            {applePay.kind === "choose" ? (
+              <SwitchRow
+                label="Paid with Apple Pay"
+                value={applePayValue(applePay, draft.applePay)}
+                onChange={(on) => {
+                  set({ applePay: on });
+                }}
+              />
+            ) : null}
           </Section>
         ) : null}
 

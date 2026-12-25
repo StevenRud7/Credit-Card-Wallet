@@ -37,6 +37,9 @@ class TransactionOut(BaseModel):
     card: CardRef | None = Field(description="None = unknown card.")
     source: Literal["manual", "recurring", "csv", "receipt", "quick_add"]
     via_portal: bool = Field(description="Booked through the card issuer's travel portal.")
+    paid_with_apple_pay: bool | None = Field(
+        description="Paid with Apple Pay (Apple Pay-only rates apply); None = the card's setting."
+    )
     note: str | None
 
 
@@ -59,6 +62,9 @@ class TransactionIn(BaseModel):
     user_card_id: UUID | None = Field(default=None, description="None = unknown card.")
     note: str | None = Field(default=None, max_length=1000)
     via_portal: bool = False
+    paid_with_apple_pay: bool | None = Field(
+        default=None, description="Paid with Apple Pay; None = the card's setting."
+    )
     source: Literal["manual", "quick_add"] = "manual"
 
 
@@ -72,6 +78,9 @@ class TransactionUpdate(BaseModel):
     user_card_id: UUID | None = None
     note: str | None = Field(default=None, max_length=1000)
     via_portal: bool | None = None
+    paid_with_apple_pay: bool | None = Field(
+        default=None, description="Send null to go back to the card's setting."
+    )
 
 
 class TransactionQuery(BaseModel):

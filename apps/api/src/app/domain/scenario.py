@@ -234,6 +234,7 @@ def _spend(d: Data) -> Spend:
         merchant=d.get("merchant"),
         merchant_category=d.get("merchant_category"),
         via_portal=bool(d.get("portal", False)),
+        apple_pay=d.get("apple_pay") if isinstance(d.get("apple_pay"), bool) else None,
     )
 
 

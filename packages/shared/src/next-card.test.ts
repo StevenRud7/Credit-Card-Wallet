@@ -107,8 +107,20 @@ describe("categoryCentsPerDollar", () => {
 
 describe("suggestForCategory", () => {
   const categories = [
-    { slug: "travel_general", name: "Travel", parent: null, description: null },
-    { slug: "airfare", name: "Airfare", parent: "travel_general", description: null },
+    {
+      slug: "travel_general",
+      name: "Travel",
+      parent: null,
+      description: null,
+      apple_pay_accepted: true,
+    },
+    {
+      slug: "airfare",
+      name: "Airfare",
+      parent: "travel_general",
+      description: null,
+      apple_pay_accepted: true,
+    },
   ];
   const cards = [
     card("flat", [earn("2", "base")]),

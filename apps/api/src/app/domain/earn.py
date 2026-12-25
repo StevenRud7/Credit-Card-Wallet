@@ -333,7 +333,9 @@ def candidates_for(
             continue
         if rule.portal_only and not spend.via_portal:
             continue
-        if rule.apple_pay_only and not wallet_card.pays_with_apple_pay:
+        if rule.apple_pay_only and not (
+            wallet_card.pays_with_apple_pay if spend.apple_pay is None else spend.apple_pay
+        ):
             continue
         if rule.apple_pay_only and (bill := m.lineage & ctx.no_apple_pay):
             # Bills (utilities, insurance, rent...) are paid by bank transfer, autopay or

@@ -247,6 +247,9 @@ class CategoryInfo(BaseModel):
     name: str
     parent: str | None = Field(description="Parent category slug; a parent's rules cover it.")
     description: str | None
+    apple_pay_accepted: bool = Field(
+        description="False for bills (bank transfer, autopay): Apple Pay-only rates never apply."
+    )
 
 
 class MerchantInfo(BaseModel):

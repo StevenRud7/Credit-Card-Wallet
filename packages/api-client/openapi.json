@@ -7679,6 +7679,11 @@
               }
             ],
             "title": "Description"
+          },
+          "apple_pay_accepted": {
+            "type": "boolean",
+            "title": "Apple Pay Accepted",
+            "description": "False for bills (bank transfer, autopay): Apple Pay-only rates never apply."
           }
         },
         "type": "object",
@@ -7686,7 +7691,8 @@
           "slug",
           "name",
           "parent",
-          "description"
+          "description",
+          "apple_pay_accepted"
         ],
         "title": "CategoryInfo"
       },
@@ -13932,6 +13938,18 @@
             "title": "Via Portal",
             "default": false
           },
+          "paid_with_apple_pay": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid With Apple Pay",
+            "description": "Paid with Apple Pay; None = the card's setting."
+          },
           "source": {
             "type": "string",
             "enum": [
@@ -14027,6 +14045,18 @@
             "title": "Via Portal",
             "description": "Booked through the card issuer's travel portal."
           },
+          "paid_with_apple_pay": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid With Apple Pay",
+            "description": "Paid with Apple Pay (Apple Pay-only rates apply); None = the card's setting."
+          },
           "note": {
             "anyOf": [
               {
@@ -14052,6 +14082,7 @@
           "card",
           "source",
           "via_portal",
+          "paid_with_apple_pay",
           "note"
         ],
         "title": "TransactionOut"
@@ -14168,6 +14199,18 @@
               }
             ],
             "title": "Via Portal"
+          },
+          "paid_with_apple_pay": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid With Apple Pay",
+            "description": "Send null to go back to the card's setting."
           }
         },
         "type": "object",
