@@ -322,6 +322,7 @@ const styles = StyleSheet.create({
   stacked: { flexDirection: "column" },
   mini: {
     flex: 1,
+    minWidth: 0,
     borderRadius: RADIUS.tile,
     borderCurve: "continuous",
     padding: SPACE.md,

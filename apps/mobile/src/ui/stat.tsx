@@ -49,6 +49,7 @@ export function StatRow({ children }: { children: ReactNode }) {
 const styles = StyleSheet.create({
   tile: {
     flex: 1,
+    minWidth: 0,
     borderRadius: RADIUS.tile,
     borderCurve: "continuous",
     padding: SPACE.lg,

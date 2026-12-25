@@ -1,8 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { StyleSheet } from "react-native";
 
 import { CardArt } from "@/components/card-art";
 import { Badge, Meter } from "@/ui/badge";
 import { Button } from "@/ui/button";
+import { LastVerified } from "@/ui/disclaimer";
 import { Row, Section } from "@/ui/list";
 import { Segmented } from "@/ui/segmented";
 import { EmptyState } from "@/ui/states";
@@ -54,6 +56,14 @@ describe("ui primitives", () => {
       />,
     );
     expect(screen.getByText("Year")).toBeTruthy();
+  });
+
+  it("keeps the Last verified badge inside narrow boxes", async () => {
+    await render(<LastVerified date="2026-12-12" />);
+    const text = screen.getByText("Last verified Dec 12, 2026");
+    expect(StyleSheet.flatten(text.props.style)).toMatchObject({ flexShrink: 1 });
+    const badge = screen.toJSON() as { props: { style: unknown } } | null;
+    expect(StyleSheet.flatten(badge?.props.style as never)).toMatchObject({ maxWidth: "100%" });
   });
 
   it("describes the card art without issuer imagery", async () => {

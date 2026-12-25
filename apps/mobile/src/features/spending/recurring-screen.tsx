@@ -306,6 +306,6 @@ const styles = StyleSheet.create({
     gap: SPACE.md,
   },
   paused: { opacity: 0.7 },
-  rowText: { flex: 1, gap: 2 },
-  rowEnd: { alignItems: "flex-end", gap: 2 },
+  rowText: { flex: 1, minWidth: 0, gap: 2 },
+  rowEnd: { alignItems: "flex-end", gap: 2, maxWidth: "40%" },
 });

@@ -266,7 +266,12 @@ export function ExploreScreen() {
         contentContainerStyle={styles.list}
         ListHeaderComponent={
           <View style={styles.header}>
-            <Txt variant="footnote" color="secondaryLabel" accessibilityLiveRegion="polite">
+            <Txt
+              variant="footnote"
+              color="secondaryLabel"
+              accessibilityLiveRegion="polite"
+              style={styles.shrink}
+            >
               {cards.length} {cards.length === 1 ? "card" : "cards"}
               {summary ? ` · ${summary}` : ""}
             </Txt>
@@ -323,11 +328,13 @@ export function ExploreScreen() {
 }
 
 const styles = StyleSheet.create({
+  shrink: { flexShrink: 1 },
   list: { paddingHorizontal: SPACE.lg, paddingTop: SPACE.sm, paddingBottom: SPACE.section * 2 },
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: SPACE.sm,
     minHeight: 32,
     paddingHorizontal: SPACE.xs,
     paddingBottom: SPACE.sm,

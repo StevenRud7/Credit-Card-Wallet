@@ -385,5 +385,5 @@ const styles = StyleSheet.create({
   flex: { flexShrink: 1 },
   check: { width: 16 },
   earnSub: { gap: SPACE.xs },
-  badges: { flexDirection: "row", gap: SPACE.xs },
+  badges: { flexDirection: "row", flexWrap: "wrap", gap: SPACE.xs },
 });

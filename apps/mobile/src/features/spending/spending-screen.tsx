@@ -557,7 +557,12 @@ export function SpendingScreen() {
         ListEmptyComponent={empty}
         renderSectionHeader={({ section }) => (
           <View style={styles.sectionHeader}>
-            <Txt accessibilityRole="header" variant="title3" weight="700">
+            <Txt
+              accessibilityRole="header"
+              variant="title3"
+              weight="700"
+              style={styles.headerTitle}
+            >
               {section.title}
             </Txt>
             <Txt
@@ -658,6 +663,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-end",
     justifyContent: "space-between",
+    gap: SPACE.md,
     paddingHorizontal: SPACE.xl,
     paddingBottom: SPACE.sm,
     paddingTop: SPACE.sm,
@@ -689,7 +695,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  rowText: { flex: 1, gap: 2 },
+  headerTitle: { flexShrink: 1 },
+  rowText: { flex: 1, minWidth: 0, gap: 2 },
   rowEnd: { alignItems: "flex-end", gap: 2, maxWidth: "40%" },
   separatorWrap: { marginHorizontal: SPACE.lg },
   separator: { height: StyleSheet.hairlineWidth, marginLeft: SPACE.lg + 44 + SPACE.md },

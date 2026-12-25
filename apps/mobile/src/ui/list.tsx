@@ -242,7 +242,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  text: { flex: 1, gap: 2 },
+  // minWidth 0: long titles and badges wrap inside the row instead of pushing it wider.
+  text: { flex: 1, minWidth: 0, gap: 2 },
   detail: { maxWidth: "45%" },
   disabled: { opacity: 0.4 },
 });

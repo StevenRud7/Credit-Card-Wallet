@@ -314,7 +314,7 @@ export function Chip({
         weight="600"
         color={selected ? "tint" : "secondaryLabel"}
         numberOfLines={1}
-        style={selected ? null : styles.struck}
+        style={[styles.chipText, selected ? null : styles.struck]}
       >
         {label}
       </Txt>
@@ -392,6 +392,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 6,
   },
+  chipText: { flexShrink: 1 },
   struck: { textDecorationLine: "line-through" },
   pressed: { opacity: 0.7 },
   figures: { flexDirection: "row", flexWrap: "wrap", rowGap: SPACE.md },

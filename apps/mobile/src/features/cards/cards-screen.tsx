@@ -256,8 +256,8 @@ const styles = StyleSheet.create({
     gap: SPACE.md,
     paddingHorizontal: SPACE.xs,
   },
-  captionText: { flex: 1, gap: 2 },
+  captionText: { flex: 1, minWidth: 0, gap: 2 },
   thumb: { width: 48 },
   pastSub: { gap: SPACE.xs },
-  meta: { flexDirection: "row", gap: SPACE.sm, paddingHorizontal: SPACE.xs },
+  meta: { flexDirection: "row", flexWrap: "wrap", gap: SPACE.sm, paddingHorizontal: SPACE.xs },
 });

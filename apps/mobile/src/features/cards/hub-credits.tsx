@@ -275,5 +275,10 @@ export function HubCredits({ id }: { id: string }) {
 
 const styles = StyleSheet.create({
   meter: { padding: SPACE.lg, gap: SPACE.sm },
-  meterText: { flexDirection: "row", justifyContent: "space-between" },
+  meterText: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    columnGap: SPACE.md,
+  },
 });

@@ -67,6 +67,9 @@ export function Meter({
 const styles = StyleSheet.create({
   badge: {
     alignSelf: "flex-start",
+    // Never wider than its container (a long label truncates on its one line).
+    maxWidth: "100%",
+    flexShrink: 1,
     paddingHorizontal: SPACE.sm,
     paddingVertical: 3,
     borderRadius: RADIUS.capsule,

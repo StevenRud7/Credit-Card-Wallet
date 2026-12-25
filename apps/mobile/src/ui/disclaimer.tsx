@@ -26,7 +26,7 @@ export function LastVerified({ date }: { date: string | null | undefined }) {
         size={12}
         color={colors.secondaryLabel}
       />
-      <Txt variant="caption1" color="secondaryLabel" weight="500">
+      <Txt variant="caption1" color="secondaryLabel" weight="500" style={styles.text}>
         {date ? `Last verified ${formatDate(date)}` : "Not verified yet"}
       </Txt>
     </View>
@@ -39,8 +39,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: SPACE.xs,
     alignSelf: "flex-start",
+    // Never wider than its container: in a narrow tile the text wraps inside the capsule.
+    maxWidth: "100%",
+    flexShrink: 1,
     paddingHorizontal: SPACE.sm,
     paddingVertical: 3,
     borderRadius: RADIUS.capsule,
   },
+  text: { flexShrink: 1 },
 });

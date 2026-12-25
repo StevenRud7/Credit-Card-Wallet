@@ -382,5 +382,10 @@ const styles = StyleSheet.create({
   head: { gap: SPACE.xs },
   badges: { flexDirection: "row", gap: SPACE.xs, flexWrap: "wrap" },
   meter: { gap: SPACE.sm },
-  meterText: { flexDirection: "row", justifyContent: "space-between" },
+  meterText: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    columnGap: SPACE.md,
+  },
 });
